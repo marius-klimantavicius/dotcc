@@ -127,7 +127,7 @@ recipe = Recipe(
             Suite("logs", (), run=run_suite, matrix=True, platforms=("linux",), scope="public logs tokens, exact offscreen editor/codeblock visibility, readonly UTF-8 copy and scrolling", timeout=7200),
             Suite("gallery", (), run=run_suite, matrix=True, scope="all 30 original upstream gallery pages and desktop interactions", timeout=14400),
             Suite("managed", (), run=run_suite, matrix=True, platforms=("linux",), scope="safe public surface, retained lifetimes, failures, allocations and repeated direct/wrapper benchmarks", timeout=14400),
-            Suite("managed-gallery", (), run=run_suite, matrix=True, platforms=("linux",), scope="all 27 authored safe wrapper pages, exact translated/native comparisons and real OS interactions", timeout=28800),
+            Suite("managed-gallery", (), run=run_suite, matrix=True, platforms=("linux",), scope="all 30 authored safe wrapper pages, exact translated/native comparisons and real OS interactions", timeout=28800),
             Suite("native", (), run=run_suite, scope="matching native GLFW selected deterministic upstream suites", timeout=3600),
             Suite("abi", (), run=run_suite, matrix=True, scope="GLFW callbacks, GL execution, platform ABI and guarded adaptations", timeout=3600),
             Suite("upstream", (), run=run_suite, matrix=True, scope="original upstream C suites, bidi and trusted Arabic shaping oracle", timeout=7200),

@@ -638,6 +638,7 @@ public sealed unsafe partial class Ui
         r.max = v.Max;
         r.annotations = CopyChartAnnotation(v.Annotations.Span);
         r.annotation_count = v.Annotations.Length;
+        r.dither = v.Dither;
         return r;
     }
 
@@ -654,6 +655,7 @@ public sealed unsafe partial class Ui
         v.Format = Decode(r.format, old.Format);
         v.Min = r.min;
         v.Max = r.max;
+        v.Dither = r.dither != 0;
         return v;
     }
 
@@ -993,6 +995,11 @@ public sealed unsafe partial class Ui
         r.model = BindInt(v.Model);
         r.max_lines = v.MaxLines;
         r.width = ToNative(v.Width);
+        r.mic = v.Mic;
+        r.recording = v.Recording;
+        r.levels = CopyFrameValues(v.Levels.Span);
+        r.level_count = v.Levels.Length;
+        r.record_seconds = v.RecordSeconds;
         return r;
     }
 
@@ -1003,6 +1010,9 @@ public sealed unsafe partial class Ui
         v.Busy = (r.busy != 0);
         v.MaxLines = r.max_lines;
         v.Width = FromNative(r.width, old.Width);
+        v.Mic = r.mic != 0;
+        v.Recording = r.recording != 0;
+        v.RecordSeconds = r.record_seconds;
         return v;
     }
 
@@ -1316,6 +1326,8 @@ public sealed unsafe partial class Ui
         r.width = v.Width;
         r.no_close_button = v.NoCloseButton;
         r.persistent = v.Persistent;
+        r.draggable = v.Draggable;
+        r.resizable = v.Resizable;
         return r;
     }
 
@@ -1326,6 +1338,8 @@ public sealed unsafe partial class Ui
         v.Width = r.width;
         v.NoCloseButton = (r.no_close_button != 0);
         v.Persistent = (r.persistent != 0);
+        v.Draggable = r.draggable != 0;
+        v.Resizable = r.resizable != 0;
         return v;
     }
 
@@ -1932,6 +1946,7 @@ public sealed unsafe partial class Ui
         cui_gauge_band r = default;
         r.to = v.To;
         r.tone = (cui_tone)CheckEnum(v.Tone);
+        r.name = Utf8(v.Name);
         return r;
     }
 
@@ -1940,6 +1955,7 @@ public sealed unsafe partial class Ui
         var v = old;
         v.To = r.to;
         v.Tone = (Tone)r.tone;
+        v.Name = Decode(r.name, old.Name);
         return v;
     }
 
@@ -3133,6 +3149,7 @@ public sealed unsafe partial class Ui
         r.label = Utf8(v.Label);
         r.show_value = v.ShowValue;
         r.width = ToNative(v.Width);
+        r.dither = v.Dither;
         return r;
     }
 
@@ -3145,6 +3162,7 @@ public sealed unsafe partial class Ui
         v.Label = Decode(r.label, old.Label);
         v.ShowValue = (r.show_value != 0);
         v.Width = FromNative(r.width, old.Width);
+        v.Dither = r.dither != 0;
         return v;
     }
 
@@ -3274,6 +3292,8 @@ public sealed unsafe partial class Ui
         r.target = v.Target;
         r.show_target = v.ShowTarget;
         r.no_needle = v.NoNeedle;
+        r.style = (cui_gauge_style)CheckEnum(v.Style);
+        r.detail = Utf8(v.Detail);
         return r;
     }
 
@@ -3289,6 +3309,8 @@ public sealed unsafe partial class Ui
         v.Target = r.target;
         v.ShowTarget = (r.show_target != 0);
         v.NoNeedle = (r.no_needle != 0);
+        v.Style = (GaugeStyle)r.style;
+        v.Detail = Decode(r.detail, old.Detail);
         return v;
     }
 

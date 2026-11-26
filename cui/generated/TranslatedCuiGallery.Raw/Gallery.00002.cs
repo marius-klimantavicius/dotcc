@@ -440,6 +440,300 @@ using DotCcPointers = global::Managed.Forms.Gallery.Gallery.GalleryFunctionPoint
 
 public static unsafe partial class Gallery
 {
+    public static unsafe void gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui, void* data)
+    {
+        gallery_canvas_pic* t = (gallery_canvas_pic*)(data);
+        if (Cond.B(t->tex))
+            cui_image_destroy(ui, t->tex);
+    }
+
+
+
+    public static unsafe ulong canvas_picture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+    byte* __dotcc_array_storage485 = null;
+    byte* __dotcc_array_storage486 = null;
+        uint pic_id = 0xCA9A5B1Cu;
+        gallery_canvas_pic* held = (gallery_canvas_pic*)(cui_state(ui, pic_id, ((ulong)(sizeof(gallery_canvas_pic)))));
+        if (Cond.B(held->tex))
+            return held->tex;
+        {
+        }
+        for (int y = 0; Cond.B(((CBool)(y < 360))); y++)
+            for (int x = 0; Cond.B(((CBool)(x < 288))); x++)
+            {
+                if (__dotcc_array_storage485 == null)
+                {
+                    byte* __dotcc_array_storage485_new = stackalloc byte[checked(sizeof(float) * 3)];
+                    __dotcc_array_storage485 = __dotcc_array_storage485_new;
+                }
+                float* acc = (float*)__dotcc_array_storage485;
+                new global::System.Span<byte>((void*)acc, checked(sizeof(float) * 3)).Clear();
+                for (int s = 0; Cond.B(((CBool)(s < 4))); s++)
+                {
+                    float fx = x + 0.25f + 0.5f * (s & 1), fy = y + 0.25f + 0.5f * (s >> 1), v = fy / 360;
+                    if (__dotcc_array_storage486 == null)
+                    {
+                        byte* __dotcc_array_storage486_new = stackalloc byte[checked(sizeof(float) * 3)];
+                        __dotcc_array_storage486 = __dotcc_array_storage486_new;
+                    }
+                    float* c = (float*)__dotcc_array_storage486;
+                    new global::System.Span<byte>((void*)c, checked(sizeof(float) * 3)).Clear();
+                    float k = ((float)(Cond.B(((CBool)(v < 0.48f))) ? v / 0.48f : (v - 0.48f) / 0.52f));
+                    if (Cond.B(((CBool)(v < 0.48f))))
+                    {
+                        c[0] = 118 + 67 * k;
+                        c[1] = 169 + 43 * k;
+                        c[2] = 236 + 10 * k;
+                    }
+                    else
+                    {
+                        c[0] = 185 + 57 * k;
+                        c[1] = 212 + 5 * k;
+                        c[2] = 246 - 43 * k;
+                    }
+                    float dx = fx - 288 * 0.66f, dy = fy - 360 * 0.32f, d = sqrtf(dx * dx + dy * dy) / 288;
+                    float sun = ((float)(Cond.B(((CBool)(d < 0.08f))) ? (float)(1) : ((float)(Cond.B(((CBool)(d < 0.24f))) ? 0.55f * (1 - (d - 0.09f) / 0.15f) : (float)(0)))));
+                    if (Cond.B(((CBool)(sun > 1))))
+                        sun = 1;
+                    c[0] += (255 - c[0]) * sun;
+                    c[1] += (247 - c[1]) * sun;
+                    c[2] += (236 - c[2]) * sun;
+                    for (int h = 0; Cond.B(((CBool)(h < 3))); h++)
+                    {
+                        float ex = (fx / 288 - (global::Managed.Forms.Gallery.Gallery.Globals.hills__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[0]) / (global::Managed.Forms.Gallery.Gallery.Globals.hills__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[2], ey = (v - (global::Managed.Forms.Gallery.Gallery.Globals.hills__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[1]) / (global::Managed.Forms.Gallery.Gallery.Globals.hills__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[3];
+                        if (Cond.B(((CBool)(ex * ex + ey * ey < 1))))
+                        {
+                            c[0] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[0];
+                            c[1] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[1];
+                            c[2] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[2];
+                        }
+                    }
+                    for (int i = 0; Cond.B(((CBool)(i < 3))); i++)
+                        acc[i] += c[i] * 0.25f;
+                }
+                byte* p = &global::Managed.Forms.Gallery.Gallery.Globals.px__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[(y * 288 + x) * 4];
+                p[0] = (byte)acc[0];
+                p[1] = (byte)acc[1];
+                p[2] = (byte)acc[2];
+                p[3] = 255;
+            }
+        held->tex = cui_image_create(ui, 288, 360, global::Managed.Forms.Gallery.Gallery.Globals.px__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        cui_state_on_free(ui, pic_id, DotCcPointers.gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        return held->tex;
+    }
+
+
+
+    public static unsafe void page_canvas__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S845 /*"Grouped toolbar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S153 /*"Raised groups in one pill, an inset set of modes and a primary action. Narrow the window and the end folds into the “more” menu."*/));
+        {
+            cui_toolbar_opts __cl495 = new cui_toolbar_opts { _ = 0, style = __DotCcEnum_6375695F746F6F6C6261725F7374796C65.CUI_TOOLBAR_GROUPED };
+            cui_toolbar_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S114 /*"canvas-tools"*/), &__cl495);
+            int cui__scope_1884 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1884) ? 0 : 1)); cui__scope_1884 = 1, cui_toolbar_end(ui))
+            {
+                {
+                    cui_toolbar_group_begin(ui);
+                    int cui__scope_1885 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1885) ? 0 : 1)); cui__scope_1885 = 1, cui_toolbar_group_end(ui))
+                    {
+                        cui_tool_opts __cl496 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1647 /*"Undo"*/), shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S473 /*"Ctrl Z"*/) };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1627 /*""*/), &__cl496);
+                        cui_tool_opts __cl497 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1062 /*"Redo"*/), shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S35 /*"Ctrl Shift Z"*/) };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1498 /*""*/), &__cl497);
+                    }
+                }
+                {
+                    cui_toolbar_group_begin(ui);
+                    int cui__scope_1889 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1889) ? 0 : 1)); cui__scope_1889 = 1, cui_toolbar_group_end(ui))
+                    {
+                        cui_tool_opts __cl498 = new cui_tool_opts { _ = 0, label = (DotCcLiterals.Pointer + DotCcLiterals.S1215 /*"123"*/), tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S406 /*"Numbers"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_numbers__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, null, &__cl498);
+                        cui_tool_opts __cl499 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1391 /*"Bold"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_bold__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S168 /*""*/), &__cl499);
+                        cui_tool_opts __cl500 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1225 /*"Italic"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_italic__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1499 /*""*/), &__cl500);
+                        cui_toolbar_radio_opts __cl501 = new cui_toolbar_radio_opts { _ = 0, labels = global::Managed.Forms.Gallery.Gallery.Globals.mode_names__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_radio_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S47 /*"mode"*/), global::Managed.Forms.Gallery.Gallery.Globals.modes__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_mode__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl501);
+                    }
+                }
+                cui_tool_opts __cl502 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1408 /*"Generate"*/) };
+                _ = cui_toolbar_primary_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S347 /*""*/), &__cl502);
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1477 /*"Format bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S886 /*"Color, bold, underline, link, the text style (each previewed at its size), alignment and lists. Delete asks first."*/));
+        cui_format_bar_opts __cl503 = new cui_format_bar_opts { _ = 0 };
+        int fr = cui_format_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1722 /*"format"*/), ((cui_text_format*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.fmt__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl503);
+        if (Cond.B(fr & 4))
+            global::Managed.Forms.Gallery.Gallery.Globals.deleted__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+        if (Cond.B(fr & 2))
+            global::Managed.Forms.Gallery.Gallery.Globals.fmt__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.link = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.fmt__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.link) ? 0 : 1);
+        byte* note = stackalloc byte[64];
+        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+            snprintf(note, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1558 /*"Deleted %d time%s."*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2).Arg(((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 1))) ? (DotCcLiterals.Pointer + DotCcLiterals.S802 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S287 /*"s"*/)))).Done();
+        cui_muted(ui, ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? note : (DotCcLiterals.Pointer + DotCcLiterals.S1562 /*"The bar edits one struct; the app applies it to the selection."*/))));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S436 /*"Live cursors and canvas controls"*/), (DotCcLiterals.Pointer + DotCcLiterals.S837 /*"Three people on one canvas: their pointers glide to where they move, one talks, one has a node selected. The rail zooms in steps; click the percentage to reset."*/));
+        cui_live_user* people = stackalloc cui_live_user[]{ new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1239 /*"Paul"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING, speaking = 1 }, new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1689 /*"Kate"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO, says = (DotCcLiterals.Pointer + DotCcLiterals.S335 /*"Bumping steps to 40?"*/) }, new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1038 /*"Mario"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE } };
+        double now = cui_time(ui);
+        for (int k = 0; Cond.B(((CBool)(k < 3))); k++)
+        {
+            uint step = (uint)(now / (1.6 + 0.4 * k)), h = step * 2654435761u + (uint)k * 40503u;
+            people[k].x = 60 + (float)(h % (uint)(420));
+            people[k].y = 60 + (float)((h >> 12) % (uint)(220));
+            if (Cond.B(((CBool)(k == 1))))
+                people[k].says = ((byte*)(Cond.B(step % (uint)(3)) ? (DotCcLiterals.Pointer + DotCcLiterals.S335 /*"Bumping steps to 40?"*/) : null));
+        }
+        cui_request_wakeup(ui, 0.4f);
+        cui_canvas_toggle* toggles = stackalloc cui_canvas_toggle[]{ new cui_canvas_toggle { icon = (DotCcLiterals.Pointer + DotCcLiterals.S794 /*""*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S1137 /*"Show grid"*/), on = ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.grid__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) }, new cui_canvas_toggle { icon = (DotCcLiterals.Pointer + DotCcLiterals.S1771 /*""*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S1658 /*"Layers"*/), on = ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.layers__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) } };
+        {
+            cui_box __cl504 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_STACK, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 }, radius = 14, clip = 1 };
+            cui_box_begin(ui, &__cl504);
+            int cui__scope_1927 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1927) ? 0 : 1)); cui__scope_1927 = 1, cui_box_end(ui))
+            {
+                cui_node_editor_opts __cl505 = new cui_node_editor_opts { _ = 0, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 }, no_grid = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.grid__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1) };
+                if (Cond.B(cui_node_editor_begin_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1266 /*"canvas-graph"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl505)))
+                {
+                    for (int i = 0; Cond.B(((CBool)(i < 3))); i++)
+                    {
+                        cui_node_opts __cl506 = new cui_node_opts { _ = 0, width = 184 };
+                        _ = cui_node_begin_ex(ui, i, &(global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + i * 2)[0], &(global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + i * 2)[1], global::Managed.Forms.Gallery.Gallery.Globals.titles__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i], &__cl506);
+                        if (Cond.B(((CBool)(i < 2))))
+                        {
+                            cui_pin_opts __cl507 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_output_ex(ui, i + 1, ((byte*)(Cond.B(((CBool)(i == 0))) ? (DotCcLiterals.Pointer + DotCcLiterals.S955 /*"Prompt"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S726 /*"Avoid"*/))), &__cl507);
+                        }
+                        else
+                        {
+                            cui_pin_opts __cl508 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_input_ex(ui, 3, (DotCcLiterals.Pointer + DotCcLiterals.S955 /*"Prompt"*/), &__cl508);
+                            cui_pin_opts __cl509 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_input_ex(ui, 4, (DotCcLiterals.Pointer + DotCcLiterals.S726 /*"Avoid"*/), &__cl509);
+                        }
+                        {
+                            cui_node_content_begin(ui);
+                            int cui__scope_1935 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1935) ? 0 : 1)); cui__scope_1935 = 1, cui_node_content_end(ui))
+                            {
+                                cui_text_opts __cl510 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.bodies__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i], &__cl510);
+                            }
+                        }
+                        cui_node_end(ui);
+                        if (Cond.B(((CBool)(i == 2))))
+                        {
+                            cui_selection_ring_opts __cl511 = new cui_selection_ring_opts { _ = 0, name = (DotCcLiterals.Pointer + DotCcLiterals.S1239 /*"Paul"*/) };
+                            cui_selection_ring_ex(ui, cui_color_of(ui, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_WARNING, g = 0xC5, b = 0x1D, a = 0 }), &__cl511);
+                        }
+                    }
+                    _ = cui_node_link(ui, 1, 1, 3);
+                    _ = cui_node_link(ui, 2, 2, 4);
+                    cui_node_editor_end(ui);
+                }
+                cui_rect bounds = new cui_rect { x = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[0], y = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[1], w = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 2 * 2)[0] + 184 - (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[0], h = 290 };
+                cui_canvas_controls_opts __cl512 = new cui_canvas_controls_opts { _ = 0, content = bounds, toggles = toggles, toggle_count = 2 };
+                cui_canvas_controls_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S672 /*"canvas-zoom"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl512);
+                cui_live_cursors_opts __cl513 = new cui_live_cursors_opts { _ = 0, view = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_live_cursors_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S285 /*"canvas-people"*/), people, 3, &__cl513);
+                {
+                    cui_box __cl514 = new cui_box { _ = 0, pad = 12 };
+                    cui_box_begin(ui, &__cl514);
+                    int cui__scope_1946 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1946) ? 0 : 1)); cui__scope_1946 = 1, cui_box_end(ui))
+                    {
+                        cui_presence_pill_opts __cl515 = new cui_presence_pill_opts { _ = 0 };
+                        cui_presence_pill_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S586 /*"canvas-here"*/), people, 3, &__cl515);
+                    }
+                }
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S191 /*"Result card and selection bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S987 /*"A picture with its status and caption, and its actions in a floating toolbar. Tick files and a bar slides up; Esc clears."*/));
+        {
+            cui_box __cl516 = new cui_box { _ = 0, gap = 28, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, pad_bottom = 60 };
+            cui_row_begin(ui, &__cl516);
+            int cui__scope_1957 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1957) ? 0 : 1)); cui__scope_1957 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_box __cl517 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, min_width = 360 };
+                    cui_column_begin(ui, &__cl517);
+                    int cui__scope_1958 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1958) ? 0 : 1)); cui__scope_1958 = 1, cui_box_end(ui))
+                    {
+                        cui_result_card_opts __cl518 = new cui_result_card_opts { _ = 0, caption = (DotCcLiterals.Pointer + DotCcLiterals.S1003 /*"Minimal illustration, soft gradients and smooth shapes against a clear sky"*/), badge = (DotCcLiterals.Pointer + DotCcLiterals.S1555 /*"Done in 4.2 s"*/), image_w = 288, image_h = 360, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)344 } };
+                        _ = cui_result_card_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1704 /*"canvas-result"*/), canvas_picture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui), (DotCcLiterals.Pointer + DotCcLiterals.S1534 /*"Final result"*/), &__cl518);
+                        {
+                            cui_toolbar_opts __cl519 = new cui_toolbar_opts { _ = 0, style = __DotCcEnum_6375695F746F6F6C6261725F7374796C65.CUI_TOOLBAR_FLOATING };
+                            cui_toolbar_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1666 /*"canvas-result-actions"*/), &__cl519);
+                            int cui__scope_1961 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1961) ? 0 : 1)); cui__scope_1961 = 1, cui_toolbar_end(ui))
+                            {
+                                cui_tool_opts __cl520 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S140 /*"Expand"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S22 /*""*/), &__cl520);
+                                cui_tool_opts __cl521 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1551 /*"Save"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_saved__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S909 /*""*/), &__cl521);
+                                cui_tool_opts __cl522 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1825 /*"Copy"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1371 /*""*/), &__cl522);
+                                cui_tool_opts __cl523 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1843 /*"Compare"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S478 /*""*/), &__cl523);
+                                cui_toolbar_separator(ui);
+                                cui_tool_opts __cl524 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1721 /*"Scale"*/) };
+                                _ = cui_toolbar_cycle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1755 /*"scale"*/), global::Managed.Forms.Gallery.Gallery.Globals.scales__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_scale__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl524);
+                                cui_tool_opts __cl525 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1763 /*"Format"*/) };
+                                _ = cui_toolbar_cycle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S38 /*"type"*/), global::Managed.Forms.Gallery.Gallery.Globals.types__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_type__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl525);
+                                cui_toolbar_separator(ui);
+                                cui_tool_opts __cl526 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S689 /*"Download"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S814 /*""*/), &__cl526);
+                            }
+                        }
+                    }
+                }
+                {
+                    cui_box __cl527 = new cui_box { _ = 0, id = (DotCcLiterals.Pointer + DotCcLiterals.S758 /*"canvas-files"*/), width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, min_width = 280, max_width = 520, pad = 4, gap = 2, bg = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE, g = 0xC5, b = 0x1D, a = 0 }, border = 1, radius = 14 };
+                    cui_column_begin(ui, &__cl527);
+                    int cui__scope_1973 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1973) ? 0 : 1)); cui__scope_1973 = 1, cui_box_end(ui))
+                    {
+                        for (int k__1 = 0; Cond.B(((CBool)(k__1 < 5))); k__1++)
+                        {
+                            cui_push_id_int(ui, k__1);
+                            {
+                                cui_box __cl528 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)44 }, pad_x = 10, gap = 12, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, radius = 10, bg = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.picked__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]) ? new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_SUBTLE, g = 0xC5, b = 0x1D, a = 0 } : new cui_color {  }) };
+                                cui_row_begin(ui, &__cl528);
+                                int cui__scope_1976 = 0;
+                                for (; Cond.B((Cond.B(cui__scope_1976) ? 0 : 1)); cui__scope_1976 = 1, cui_box_end(ui))
+                                {
+                                    cui_check_opts __cl529 = new cui_check_opts { _ = 0 };
+                                    _ = cui_checkbox_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1086 /*"##pick"*/), &global::Managed.Forms.Gallery.Gallery.Globals.picked__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl529);
+                                    cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S376 /*""*/), 15, cui_color_of(ui, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 }));
+                                    {
+                                        cui_box __cl530 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                                        cui_box_begin(ui, &__cl530);
+                                        int cui__scope_1980 = 0;
+                                        for (; Cond.B((Cond.B(cui__scope_1980) ? 0 : 1)); cui__scope_1980 = 1, cui_box_end(ui))
+                                        {
+                                            cui_label(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]);
+                                        }
+                                    }
+                                    cui_text_opts __cl531 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 }, tabular = 1 };
+                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.sizes__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl531);
+                                }
+                            }
+                            cui_pop_id(ui);
+                        }
+                    }
+                }
+                cui_selection_bar_opts __cl532 = new cui_selection_bar_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.Globals.picked__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, item_count = 5, anchor = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S758 /*"canvas-files"*/)) };
+                cui_selection_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1293 /*"canvas-bulk"*/), 0, global::Managed.Forms.Gallery.Gallery.Globals.acts__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl532);
+            }
+        }
+    }
+
+
+
     public static unsafe float voice_noise(float t, float s)
     {
         return (sinf(t * 1.7f + s) * 0.5f + sinf(t * 3.1f + s * 2.3f) * 0.3f + sinf(t * 7.3f + s * 0.7f) * 0.2f) * 0.5f + 0.5f;
@@ -478,45 +772,45 @@ public static unsafe partial class Gallery
     public static unsafe void page_voice__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         double now = cui_time(ui);
-        float dt = ((float)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.last__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0))) ? (float)(0) : (float)(now - global::Managed.Forms.Gallery.Gallery.Globals.last__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)));
-        global::Managed.Forms.Gallery.Gallery.Globals.last__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
-        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 0))))
+        float dt = ((float)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.last__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0))) ? (float)(0) : (float)(now - global::Managed.Forms.Gallery.Gallery.Globals.last__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)));
+        global::Managed.Forms.Gallery.Gallery.Globals.last__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
+        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 0))))
         {
-            voice_msg* m = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++];
+            voice_msg* m = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++];
             for (int k = 0; Cond.B(((CBool)(k < 64))); k++)
                 m->levels[k] = (0.2f + voice_noise(k * 0.3f, 0.4f) * 0.8f) * ((float)(Cond.B(((CBool)(sinf(k * 0.45f + 0.4f) > -0.7f))) ? 1.0f : 0.15f));
             m->note = new cui_voice_note { levels = m->levels, count = 64, position = 0, duration = 9, speed = 1, playing = 0 };
         }
-        while (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 <= now))))
+        while (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.next_level__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 <= now))))
         {
-            float t = (float)global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-            if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 600)))))))
-                global::Managed.Forms.Gallery.Gallery.Globals.take__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++] = 0.85f * voice_level(t * 1.1f, 1.7f);
+            float t = (float)global::Managed.Forms.Gallery.Gallery.Globals.next_level__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+            if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 600)))))))
+                global::Managed.Forms.Gallery.Gallery.Globals.take__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++] = 0.85f * voice_level(t * 1.1f, 1.7f);
             float into = default;
-            int k__1 = voice_turn_at__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(t - (float)global::Managed.Forms.Gallery.Gallery.Globals.call_start__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &into);
+            int k__1 = voice_turn_at__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(t - (float)global::Managed.Forms.Gallery.Gallery.Globals.call_start__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &into);
             voice_turn* tu = &global::Managed.Forms.Gallery.Gallery.Globals.voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1];
-            if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 240))))
+            if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 240))))
             {
-                memmove(global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, unchecked(((ulong)((240 * sizeof(float)))) - ((ulong)(sizeof(float)))));
-                memmove(global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, unchecked(((ulong)((240 * sizeof(byte)))) - (ulong)(1)));
-                global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
+                memmove(global::Managed.Forms.Gallery.Gallery.Globals.call__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, unchecked(((ulong)((240 * sizeof(float)))) - ((ulong)(sizeof(float)))));
+                memmove(global::Managed.Forms.Gallery.Gallery.Globals.call_who__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_who__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, unchecked(((ulong)((240 * sizeof(byte)))) - (ulong)(1)));
+                global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
             }
-            global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2] = (byte)tu->who;
-            global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++] = ((float)(Cond.B(tu->thinking) ? -1.0f : ((float)(Cond.B(((CBool)((int)tu->who == (int)__DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_YOU))) ? ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (float)(0) : 0.8f * voice_level(t * 1.3f, 2))) : voice_level(t * 1.4f, 5)))));
-            global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 += 1.0 / 20.0f;
+            global::Managed.Forms.Gallery.Gallery.Globals.call_who__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2] = (byte)tu->who;
+            global::Managed.Forms.Gallery.Gallery.Globals.call__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++] = ((float)(Cond.B(tu->thinking) ? -1.0f : ((float)(Cond.B(((CBool)((int)tu->who == (int)__DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_YOU))) ? ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.muted__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (float)(0) : 0.8f * voice_level(t * 1.3f, 2))) : voice_level(t * 1.4f, 5)))));
+            global::Managed.Forms.Gallery.Gallery.Globals.next_level__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 += 1.0 / 20.0f;
         }
-        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 - now > 1))))
-            global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S156 /*"Voice messages"*/), (DotCcLiterals.Pointer + DotCcLiterals.S789 /*"Press the microphone to record: the strip scrolls with the level. Cancel throws the take away, send adds it below."*/));
+        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.next_level__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 - now > 1))))
+            global::Managed.Forms.Gallery.Gallery.Globals.next_level__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S159 /*"Voice messages"*/), (DotCcLiterals.Pointer + DotCcLiterals.S806 /*"Press the microphone to record: the strip scrolls with the level. Cancel throws the take away, send adds it below."*/));
         {
-            cui_box __cl527 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
-            cui_column_begin(ui, &__cl527);
-            int cui__scope_1952 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1952) ? 0 : 1)); cui__scope_1952 = 1, cui_box_end(ui))
+            cui_box __cl535 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
+            cui_column_begin(ui, &__cl535);
+            int cui__scope_2056 = 0;
+            for (; Cond.B((Cond.B(cui__scope_2056) ? 0 : 1)); cui__scope_2056 = 1, cui_box_end(ui))
             {
-                for (int k__2 = 0; Cond.B(((CBool)(k__2 < global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); k__2++)
+                for (int k__2 = 0; Cond.B(((CBool)(k__2 < global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); k__2++)
                 {
-                    voice_msg* m__1 = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2];
+                    voice_msg* m__1 = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2];
                     if (Cond.B(m__1->note.playing))
                     {
                         m__1->note.position += dt * ((float)(Cond.B(((CBool)(m__1->note.speed > 0))) ? m__1->note.speed : (float)(1)));
@@ -528,80 +822,80 @@ public static unsafe partial class Gallery
                         cui_request_wakeup(ui, 1.0f / 30.0f);
                     }
                     cui_push_id_int(ui, k__2);
-                    cui_voice_note_opts __cl528 = new cui_voice_note_opts { _ = 0, mine = m__1->mine };
-                    cui_voice_note_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S217 /*"note"*/), &m__1->note, &__cl528);
+                    cui_voice_note_opts __cl536 = new cui_voice_note_opts { _ = 0, mine = m__1->mine };
+                    cui_voice_note_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S220 /*"note"*/), &m__1->note, &__cl536);
                     cui_pop_id(ui);
                 }
-                cui_composer_opts __cl529 = new cui_composer_opts { _ = 0, placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S78 /*"Message"*/), mic = 1, recording = global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, levels = global::Managed.Forms.Gallery.Gallery.Globals.take__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, level_count = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, record_seconds = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 / 20.0f };
-                int ev = cui_chat_composer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1277 /*"composer"*/), global::Managed.Forms.Gallery.Gallery.Globals.draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((256 * sizeof(byte)))), &__cl529);
+                cui_composer_opts __cl537 = new cui_composer_opts { _ = 0, placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S80 /*"Message"*/), mic = 1, recording = global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, levels = global::Managed.Forms.Gallery.Gallery.Globals.take__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, level_count = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, record_seconds = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 / 20.0f };
+                int ev = cui_chat_composer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1305 /*"composer"*/), global::Managed.Forms.Gallery.Gallery.Globals.draft__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((256 * sizeof(byte)))), &__cl537);
                 if (Cond.B(ev & 32))
                 {
-                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-                    global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                    global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
                 }
                 if (Cond.B(ev & 64))
-                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
                 if (Cond.B(ev & 128))
                 {
-                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-                    if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 8))))
+                    global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+                    if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 8))))
                     {
-                        memmove(global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 2, unchecked(((ulong)(sizeof(voice_msg))) * (ulong)(6)));
-                        global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
+                        memmove(global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1, global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 2, unchecked(((ulong)(sizeof(voice_msg))) * (ulong)(6)));
+                        global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
                     }
-                    voice_msg* m__2 = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++];
-                    cui_voice_resample(global::Managed.Forms.Gallery.Gallery.Globals.take__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, m__2->levels, 64);
-                    m__2->note = new cui_voice_note { levels = m__2->levels, count = 64, position = 0, duration = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 / 20.0f, speed = 1, playing = 0 };
+                    voice_msg* m__2 = &global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++];
+                    cui_voice_resample(global::Managed.Forms.Gallery.Gallery.Globals.take__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, m__2->levels, 64);
+                    m__2->note = new cui_voice_note { levels = m__2->levels, count = 64, position = 0, duration = global::Managed.Forms.Gallery.Gallery.Globals.take_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 / 20.0f, speed = 1, playing = 0 };
                     m__2->mine = 1;
-                    for (int k__3 = 0; Cond.B(((CBool)(k__3 < global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); k__3++)
-                        global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3].note.levels = global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3].levels;
+                    for (int k__3 = 0; Cond.B(((CBool)(k__3 < global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); k__3++)
+                        global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3].note.levels = global::Managed.Forms.Gallery.Gallery.Globals.msgs__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3].levels;
                 }
                 if (Cond.B(ev & 1))
-                    global::Managed.Forms.Gallery.Gallery.Globals.draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0] = 0;
-                if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+                    global::Managed.Forms.Gallery.Gallery.Globals.draft__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0] = 0;
+                if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.recording__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
                     cui_request_wakeup(ui, 1.0f / 20.0f);
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1134 /*"Voice session"*/), (DotCcLiterals.Pointer + DotCcLiterals.S19 /*"Both voices on one timeline, with the live transcript. While it thinks there is no sound, so the strip stays flat."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1159 /*"Voice session"*/), (DotCcLiterals.Pointer + DotCcLiterals.S19 /*"Both voices on one timeline, with the live transcript. While it thinks there is no sound, so the strip stays flat."*/));
         float into__1 = default;
-        int k__4 = voice_turn_at__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((float)(now - global::Managed.Forms.Gallery.Gallery.Globals.call_start__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2), &into__1);
+        int k__4 = voice_turn_at__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((float)(now - global::Managed.Forms.Gallery.Gallery.Globals.call_start__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2), &into__1);
         voice_turn* cur = &global::Managed.Forms.Gallery.Gallery.Globals.voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__4], said = ((voice_turn*)(Cond.B(cur->thinking) ? &global::Managed.Forms.Gallery.Gallery.Globals.voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__4 - 1] : cur));
-        cui_voice_state state = (cui_voice_state)(((int)(Cond.B(cur->thinking) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_THINKING) : ((int)(Cond.B(((CBool)((int)cur->who == (int)__DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY))) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_SPEAKING) : ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_MUTED) : (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_LISTENING))))))));
+        cui_voice_state state = (cui_voice_state)(((int)(Cond.B(cur->thinking) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_THINKING) : ((int)(Cond.B(((CBool)((int)cur->who == (int)__DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY))) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_SPEAKING) : ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.muted__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_MUTED) : (int)(__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_LISTENING))))))));
         float reveal = ((float)(Cond.B(cur->thinking) ? (float)(1) : into__1 / cur->seconds * 1.15f));
         int len = (int)strlen(said->text), shown = ((int)(Cond.B(((CBool)(reveal >= 1))) ? len : (int)(len * reveal)));
         byte* spoken = stackalloc byte[128];
-        snprintf(spoken, unchecked((int)(((ulong)((128 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1401 /*"%.*s"*/)).Arg(shown).Arg(said->text).Done();
+        snprintf(spoken, unchecked((int)(((ulong)((128 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1431 /*"%.*s"*/)).Arg(shown).Arg(said->text).Done();
         {
-            cui_card_opts __cl530 = new cui_card_opts { _ = 0, pad = 20, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
-            _ = cui_card_begin(ui, &__cl530);
-            int cui__scope_1990 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1990) ? 0 : 1)); cui__scope_1990 = 1, cui_card_end(ui))
+            cui_card_opts __cl538 = new cui_card_opts { _ = 0, pad = 20, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
+            _ = cui_card_begin(ui, &__cl538);
+            int cui__scope_2094 = 0;
+            for (; Cond.B((Cond.B(cui__scope_2094) ? 0 : 1)); cui__scope_2094 = 1, cui_card_end(ui))
             {
-                cui_voice_session_opts __cl531 = new cui_voice_session_opts { _ = 0, owners = global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, transcript = spoken, upcoming = said->text + shown, speaker = said->who, muted = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                int f = cui_voice_session_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S558 /*"call"*/), state, global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl531);
+                cui_voice_session_opts __cl539 = new cui_voice_session_opts { _ = 0, owners = global::Managed.Forms.Gallery.Gallery.Globals.call_who__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, transcript = spoken, upcoming = said->text + shown, speaker = said->who, muted = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_muted__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                int f = cui_voice_session_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S570 /*"call"*/), state, global::Managed.Forms.Gallery.Gallery.Globals.call__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl539);
                 if (Cond.B(f & 2))
                 {
-                    global::Managed.Forms.Gallery.Gallery.Globals.call_start__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
-                    global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-                    cui_toast_opts __cl532 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S747 /*"A new one starts from the top."*/) };
-                    cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S110 /*"Call ended"*/), &__cl532);
+                    global::Managed.Forms.Gallery.Gallery.Globals.call_start__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
+                    global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+                    cui_toast_opts __cl540 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S762 /*"A new one starts from the top."*/) };
+                    cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S112 /*"Call ended"*/), &__cl540);
                 }
             }
         }
         cui_request_wakeup(ui, 1.0f / 20.0f);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1724 /*"Voice waveform"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1172 /*"The strip on its own: the newest levels scroll in from the right, a finished clip fits the width and seeks."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1761 /*"Voice waveform"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1198 /*"The strip on its own: the newest levels scroll in from the right, a finished clip fits the width and seeks."*/));
         for (int i = 0; Cond.B(((CBool)(i < 160))); i++)
-            global::Managed.Forms.Gallery.Gallery.Globals.clip__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i] = (0.2f + voice_noise(i * 0.22f, 1.3f) * 0.8f) * ((float)(Cond.B(((CBool)(sinf(i * 0.12f + 1) > -0.75f))) ? 1.0f : 0.1f));
+            global::Managed.Forms.Gallery.Gallery.Globals.clip__s258__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i] = (0.2f + voice_noise(i * 0.22f, 1.3f) * 0.8f) * ((float)(Cond.B(((CBool)(sinf(i * 0.12f + 1) > -0.75f))) ? 1.0f : 0.1f));
         {
-            cui_box __cl533 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
-            cui_column_begin(ui, &__cl533);
-            int cui__scope_2000 = 0;
-            for (; Cond.B((Cond.B(cui__scope_2000) ? 0 : 1)); cui__scope_2000 = 1, cui_box_end(ui))
+            cui_box __cl541 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 620 };
+            cui_column_begin(ui, &__cl541);
+            int cui__scope_2104 = 0;
+            for (; Cond.B((Cond.B(cui__scope_2104) ? 0 : 1)); cui__scope_2104 = 1, cui_box_end(ui))
             {
-                cui_voice_wave_opts __cl534 = new cui_voice_wave_opts { _ = 0, owners = global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                _ = cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S915 /*"live"*/), global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl534);
-                cui_voice_wave_opts __cl535 = new cui_voice_wave_opts { _ = 0, progress = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                _ = cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S303 /*"clip"*/), global::Managed.Forms.Gallery.Gallery.Globals.clip__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 160, &__cl535);
+                cui_voice_wave_opts __cl542 = new cui_voice_wave_opts { _ = 0, owners = global::Managed.Forms.Gallery.Gallery.Globals.call_who__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                _ = cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S934 /*"live"*/), global::Managed.Forms.Gallery.Gallery.Globals.call__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.call_n__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl542);
+                cui_voice_wave_opts __cl543 = new cui_voice_wave_opts { _ = 0, progress = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_clip_progress__s259__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                _ = cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S306 /*"clip"*/), global::Managed.Forms.Gallery.Gallery.Globals.clip__s258__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 160, &__cl543);
             }
         }
     }
@@ -617,7 +911,7 @@ public static unsafe partial class Gallery
 
     public static unsafe byte* gallery_more_name(int page)
     {
-        return ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(page >= 0))) && Cond.B(((CBool)(page < gallery_more_count())))))) ? global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].name : (DotCcLiterals.Pointer + DotCcLiterals.S786 /*""*/)));
+        return ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(page >= 0))) && Cond.B(((CBool)(page < gallery_more_count())))))) ? global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].name : (DotCcLiterals.Pointer + DotCcLiterals.S802 /*""*/)));
     }
 
 

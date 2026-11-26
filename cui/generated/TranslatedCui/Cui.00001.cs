@@ -73,6 +73,114 @@ using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe void stbtt_MakeGlyphBitmap(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, int glyph)
+    {
+        stbtt_MakeGlyphBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, 0.0f, 0.0f, glyph);
+    }
+
+
+
+    public static unsafe byte* stbtt_GetCodepointBitmapSubpixel(stbtt_fontinfo* info, float scale_x, float scale_y, float shift_x, float shift_y, int codepoint, int* width, int* height, int* xoff, int* yoff)
+    {
+        return stbtt_GetGlyphBitmapSubpixel(info, scale_x, scale_y, shift_x, shift_y, stbtt_FindGlyphIndex(info, codepoint), width, height, xoff, yoff);
+    }
+
+
+
+    public static unsafe void stbtt_MakeCodepointBitmapSubpixelPrefilter(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int oversample_x, int oversample_y, float* sub_x, float* sub_y, int codepoint)
+    {
+        stbtt_MakeGlyphBitmapSubpixelPrefilter(info, output, out_w, out_h, out_stride, scale_x, scale_y, shift_x, shift_y, oversample_x, oversample_y, sub_x, sub_y, stbtt_FindGlyphIndex(info, codepoint));
+    }
+
+
+
+    public static unsafe void stbtt_MakeCodepointBitmapSubpixel(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int codepoint)
+    {
+        stbtt_MakeGlyphBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, shift_x, shift_y, stbtt_FindGlyphIndex(info, codepoint));
+    }
+
+
+
+    public static unsafe byte* stbtt_GetCodepointBitmap(stbtt_fontinfo* info, float scale_x, float scale_y, int codepoint, int* width, int* height, int* xoff, int* yoff)
+    {
+        return stbtt_GetCodepointBitmapSubpixel(info, scale_x, scale_y, 0.0f, 0.0f, codepoint, width, height, xoff, yoff);
+    }
+
+
+
+    public static unsafe void stbtt_MakeCodepointBitmap(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, int codepoint)
+    {
+        stbtt_MakeCodepointBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, 0.0f, 0.0f, codepoint);
+    }
+
+
+
+    public static unsafe int stbtt_BakeFontBitmap_internal(byte* data, int offset, float pixel_height, byte* pixels, int pw, int ph, int first_char, int num_chars, stbtt_bakedchar* chardata)
+    {
+        float scale = default;
+        int x = default, y = default, bottom_y = default, i = default;
+        stbtt_fontinfo f = default;
+        f.userdata = null;
+        if ((!(((stbtt_InitFont(&f, data, offset)) != 0) )     ))
+            return -1;
+        memset(pixels, 0, (ulong)(pw * ph));
+        x = y = 1;
+        bottom_y = 1;
+        scale = stbtt_ScaleForPixelHeight(&f, pixel_height);
+        for (i = 0; ((i < num_chars)); ++i)
+        {
+            int advance = default, lsb = default, x0 = default, y0 = default, x1 = default, y1 = default, gw = default, gh = default;
+            int g = stbtt_FindGlyphIndex(&f, first_char + i);
+            stbtt_GetGlyphHMetrics(&f, g, &advance, &lsb);
+            stbtt_GetGlyphBitmapBox(&f, g, scale, scale, &x0, &y0, &x1, &y1);
+            gw = x1 - x0;
+            gh = y1 - y0;
+            if (((x + gw + 1 >= pw)))
+                {
+                    y = bottom_y;
+                    x = 1;
+                }
+            if (((y + gh + 1 >= ph)))
+                return -i;
+            __dotcc_assert(((CBool)(x + gw < pw)));
+            __dotcc_assert(((CBool)(y + gh < ph)));
+            stbtt_MakeGlyphBitmap(&f, pixels + x + y * pw, gw, gh, pw, scale, scale, g);
+            chardata[i].x0 = (ushort)((short)x);
+            chardata[i].y0 = (ushort)((short)y);
+            chardata[i].x1 = (ushort)((short)(x + gw));
+            chardata[i].y1 = (ushort)((short)(y + gh));
+            chardata[i].xadvance = scale * advance;
+            chardata[i].xoff = (float)x0;
+            chardata[i].yoff = (float)y0;
+            x = x + gw + 1;
+            if (((y + gh + 1 > bottom_y)))
+                bottom_y = y + gh + 1;
+        }
+        return bottom_y;
+    }
+
+
+
+    public static unsafe void stbtt_GetBakedQuad(stbtt_bakedchar* chardata, int pw, int ph, int char_index, float* xpos, float* ypos, stbtt_aligned_quad* q, int opengl_fillrule)
+    {
+        float d3d_bias = ((float)(((opengl_fillrule) != 0) ? (float)(0) : -0.5f));
+        float ipw = 1.0f / pw, iph = 1.0f / ph;
+        stbtt_bakedchar* b = chardata + char_index;
+        int round_x = (int)floor((double)((*xpos + b->xoff + 0.5f)));
+        int round_y = (int)floor((double)((*ypos + b->yoff + 0.5f)));
+        q->x0 = round_x + d3d_bias;
+        q->y0 = round_y + d3d_bias;
+        q->x1 = round_x + b->x1 - b->x0 + d3d_bias;
+        q->y1 = round_y + b->y1 - b->y0 + d3d_bias;
+        q->s0 = b->x0 * ipw;
+        q->t0 = b->y0 * iph;
+        q->s1 = b->x1 * ipw;
+        q->t1 = b->y1 * iph;
+        *xpos += b->xadvance;
+    }
+
+
+
     public static unsafe void stbrp_init_target(stbrp_context* con, int pw, int ph, stbrp_node* nodes, int num_nodes)
     {
         con->width = pw;
@@ -4169,6 +4277,7 @@ public static unsafe partial class Cui
             ss->content_h = n->content_h;
             ss->view_w = n->rect.w;
             ss->view_h = n->rect.h;
+            ss->laid_y = ss->y;
         }
         for (int c__6 = n->first; ((c__6 >= 0)); c__6 = ui->nodes[c__6].next)
             cui__place(ui, c__6);
@@ -5275,113 +5384,6 @@ public static unsafe partial class Cui
             cui__icon_node(ui, o->icon, 12, fg);
         int t = cui__text_node(ui, text, -1, 1, cui__fs(ui, ui->theme.text_sm), fg, 0);
         ui->nodes[t].line_height = 1.2f;
-        cui__close(ui);
-    }
-
-
-
-    public static unsafe cui_color cui__name_tone(cui_ctx* ui, byte* name)
-    {
-        cui_theme* t = &ui->theme;
-        cui_color fourth = ((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? cui_mix(t->tone_sky, t->tone_violet, 0.5f) : t->tone_amber);
-        cui_color* tones = stackalloc cui_color[]{ t->tone_sky, t->tone_violet, t->tone_teal, fourth, t->tone_rose, t->tone_green, t->tone_orchid };
-        uint h = cui__hash_str(((byte*)((((void*)(name)) != null) ? name : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), 7);
-        return tones[h % (uint)(7)];
-    }
-
-
-
-    public static unsafe int cui__initials(byte* name, byte* @out)
-    {
-        int n = 0;
-        CBool word_start = 1;
-        for (byte* p = name; (((((((void*)(p)) != null) && ((*p) != 0))) && ((n < 8)))); p++)
-        {
-            byte c = (byte)(*p);
-            if (((((((c == 32)) || ((c == 45)))) || ((c == 46)))))
-            {
-                word_start = 1;
-                continue;
-            }
-            if (((unchecked((int)(word_start))) != 0))
-            {
-                uint cp = default;
-                int k = cui__utf8_decode(p, (int)strlen(p), &cp);
-                if (((((((cp < (uint)(128))) && ((cp >= (uint)(97))))) && ((cp <= (uint)(122))))))
-                    cp -= (uint)(32);
-                n += cui__utf8_encode(cp, @out + n);
-                p += k - 1;
-                word_start = 0;
-                if (((((n >= 2)) && ((cp < (uint)(128))))))
-                    break;
-            }
-        }
-        @out[n] = 0;
-        return n;
-    }
-
-
-
-    public static unsafe void cui__paint_avatar_img__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__avatar_paint* p = (cui__avatar_paint*)(data);
-        cui_rect uv = new cui_rect { x = 0, y = 0, w = 1, h = 1 };
-        if (((p->tex) != 0))
-            cui_draw_image(ui, p->tex, n->rect, uv, n->radius, cui__rgba(255, 255, 255, 255));
-    }
-
-
-
-    public static unsafe void cui_avatar_ex(cui_ctx* ui, byte* name, cui_avatar_opts* o)
-    {
-        cui_avatar_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_avatar_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        float size = ((float)(((o->size > 0)) ? o->size : (float)(32)));
-        cui_color tone = cui__name_tone(ui, name);
-        int i = cui__node_new(ui, 0);
-        cui_node* n = &ui->nodes[i];
-        n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size };
-        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size };
-        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
-        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        n->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-        n->radius = new cui_corners { tl = ((float)(((unchecked((int)(o->square))) != 0) ? size * 0.28f : size * 0.5f)), tr = ((float)(((unchecked((int)(o->square))) != 0) ? size * 0.28f : size * 0.5f)), br = ((float)(((unchecked((int)(o->square))) != 0) ? size * 0.28f : size * 0.5f)), bl = ((float)(((unchecked((int)(o->square))) != 0) ? size * 0.28f : size * 0.5f)) };
-        n->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        CBool dark = ((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK));
-        if (((o->image) != 0))
-        {
-            cui__avatar_paint* p = (cui__avatar_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__avatar_paint)))));
-            p->tex = o->image;
-            n->paint = DotCcPointers.cui__paint_avatar_img__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A;
-            n->paint_data = p;
-        }
-        else
-        {
-            n->bg = (((unchecked((int)(dark))) != 0) ? cui__shade(tone, 0.35f, 0.6f) : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], tone, 0.16f));
-            n->border = 1;
-            n->border_color = (((unchecked((int)(dark))) != 0) ? cui__shade(tone, 0.45f, 0.6f) : cui_alpha(tone, 0.28f));
-        }
-        cui__open(ui, i);
-        if ((!(((o->image) != 0) )     ))
-        {
-            byte* ini = stackalloc byte[16];
-            cui__initials(name, ini);
-            int t = cui__text_node(ui, ini, -1, 1, size * 0.38f, (((unchecked((int)(dark))) != 0) ? cui__shade(tone, 0.88f, 0.7f) : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], tone, 0.78f)), 0);
-            ui->nodes[t].line_height = 1.0f;
-        }
-        if ((((void*)(o->status)) != null))
-        {
-            cui_color sc = (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S454 /*"online"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SUCCESS] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S618 /*"busy"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S893 /*"away"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_WARNING] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED])));
-            float ds = ((float)(((8 > size * 0.28f)) ? (float)(8) : size * 0.28f));
-            int dot = cui__absolute(ui, 0, size - ds + 1, size - ds + 1, ds, ds);
-            cui_node* dn = &ui->nodes[dot];
-            dn->bg = sc;
-            dn->radius = new cui_corners { tl = ds * 0.5f, tr = ds * 0.5f, br = ds * 0.5f, bl = ds * 0.5f };
-            dn->border = 2;
-            dn->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
-        }
         cui__close(ui);
     }
 

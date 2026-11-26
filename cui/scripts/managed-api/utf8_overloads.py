@@ -8,7 +8,8 @@ import json
 import re
 from pathlib import Path
 
-INPUTS = ('Ui.Api.cs', 'Ui.Overloads.cs', 'Ui.cs', 'Resources.cs', 'Callbacks.cs')
+INPUTS = ('Ui.Api.cs', 'Ui.Overloads.cs', 'Ui.cs', 'Resources.cs', 'Callbacks.cs',
+          'Ui.Components.cs', 'Ui.CanvasControls.cs', 'Ui.TreeTable.cs', 'Ui.Voice.cs')
 TEXT_TYPES = {
     'string': ('string', 'ReadOnlySpan<byte>', 'TextBuffer'),
     'ReadOnlySpan<string>': ('ReadOnlySpan<string>', 'ReadOnlySpan<ReadOnlyMemory<byte>>', 'ReadOnlySpan<TextBuffer>'),
@@ -34,7 +35,7 @@ def parameters(text):
 def methods(source):
     # Only Ui; other classes in these files have independent ownership rules.
     source = source.split('public sealed unsafe partial class Ui', 1)[1]
-    pattern = r'^    public ([\w?<>]+) (\w+)\(([^\n]*)\)\s*(=>|\{)'
+    pattern = r'^    public ([\w?<>]+) (\w+)\(([^(){};]*)\)\s*(=>|\{)'
     tokens = r'/\*[\s\S]*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[{}]'
     for match in re.finditer(pattern, source, re.M):
         result, name, args, opening = match.groups()

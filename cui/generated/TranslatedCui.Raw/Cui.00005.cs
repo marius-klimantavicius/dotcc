@@ -73,6 +73,85 @@ using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe void cui__paint_text_fade__unit_C3A30574D043E8963F9A62E9F30CF128F196676BF041BE33120F113C68C30DF5(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui__fade_paint* p = (cui__fade_paint*)(data);
+        if (Cond.B(((CBool)(p->fade <= 0.01f))))
+            return;
+        cui_rect r = n->rect;
+        float h = ((float)(Cond.B(((CBool)(r.h < p->line_h * 1.3f))) ? r.h : p->line_h * 1.3f));
+        cui_color clear = p->c;
+        clear.a = 0;
+        cui_draw_rect_gradient(ui, new cui_rect { x = r.x, y = r.y + r.h - h, w = r.w, h = h }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, clear, cui_alpha(p->c, p->fade * 0.82f));
+    }
+
+
+
+    public static unsafe CBool cui_expandable_text_ex(cui_ctx* ui, byte* id_str, byte* text, cui_expandable_text_opts* o)
+    {
+        cui_expandable_text_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_expandable_text_opts))));
+        if (Cond.B((Cond.B(o) ? 0 : 1)))
+            o = &d;
+        int lines = ((int)(Cond.B(((CBool)(o->lines > 0))) ? o->lines : 3));
+        float size = cui__fs(ui, ((float)(Cond.B(((CBool)(o->size > 0))) ? o->size : ui->theme.text_body)));
+        float lh = size * 1.45f;
+        uint id = cui_make_id(ui, id_str);
+        uint clip_id = id ^ 0xC11Fu;
+        cui__et_state* st = (cui__et_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__et_state)))));
+        cui_rect pr = cui__prev_rect(ui, clip_id);
+        int total = lines;
+        if (Cond.B(((CBool)(pr.w > 0))))
+            total = cui__text_wrap(ui, 0, size, text, (int)strlen(text), pr.w, null, 0);
+        CBool expandable = ((CBool)(total > lines));
+        float clamp_h = lines * lh, full_h = total * lh;
+        float target = ((float)(Cond.B(((CBool)(Cond.B(st->open) || Cond.B((Cond.B(expandable) ? 0 : 1))))) ? full_h : clamp_h));
+        if (Cond.B((Cond.B(st->init) ? 0 : 1)))
+        {
+            st->h.x = target;
+            st->init = 1;
+        }
+        cui__spring(ui, &st->h, target, 0.40f, 0.0f);
+        CBool toggled = 0;
+        int col = cui__node_new(ui, id);
+        ui->nodes[col].gap = 6;
+        ui->nodes[col].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        cui__open(ui, col);
+        int clip = cui__node_new(ui, clip_id);
+        cui_node* cn = &ui->nodes[clip];
+        cn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        cn->flags |= unchecked((uint)((16 | 4096)));
+        if (Cond.B(((CBool)(Cond.B(expandable) || Cond.B(((CBool)(pr.w <= 0)))))))
+            cn->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)(((float)(Cond.B(((CBool)(lh > st->h.x))) ? lh : st->h.x)) + ((float)(Cond.B(expandable) ? 2 * (1.0f - ((float)(Cond.B(st->open) ? 1.0f : 0.0f))) : (float)(0)))) };
+        cui__fade_paint* fp = (cui__fade_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__fade_paint)))));
+        float openness = ((float)(Cond.B(((CBool)(full_h > clamp_h))) ? cui__clampf((st->h.x - clamp_h) / (full_h - clamp_h), 0, 1) : (float)(1)));
+        fp->fade = ((float)(Cond.B(expandable) ? 1.0f - openness : (float)(0)));
+        fp->line_h = lh;
+        fp->c = (Cond.B(cui__color_set(o->fade_to)) ? cui_color_of(ui, o->fade_to) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND]);
+        cn->paint = DotCcPointers.cui__paint_text_fade__unit_C3A30574D043E8963F9A62E9F30CF128F196676BF041BE33120F113C68C30DF5;
+        cn->paint_data = fp;
+        cui__open(ui, clip);
+        int t = cui__text_node(ui, text, -1, 0, size, (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]), 1);
+        ui->nodes[t].line_height = 1.45f;
+        ui->nodes[t].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        cui__close(ui);
+        if (Cond.B(expandable))
+        {
+            cui_push_id(ui, id_str);
+            if (Cond.B(cui_link(ui, ((byte*)(Cond.B(st->open) ? (DotCcLiterals.Pointer + DotCcLiterals.S1676 /*"Show less###expand"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S40 /*"Show more###expand"*/))))))
+            {
+                st->open = (Cond.B(st->open) ? 0 : 1);
+                toggled = 1;
+            }
+            cui_pop_id(ui);
+        }
+        cui__close(ui);
+        ui->last_id = id;
+        return toggled;
+    }
+
+
+
     public static unsafe CBool cui_expandable_card_begin(cui_ctx* ui, byte* title, CBool* open, cui_expandable_card_opts* o)
     {
         cui_expandable_card_opts d = default;
@@ -1675,7 +1754,8 @@ public static unsafe partial class Cui
         }
         cui_interact gr = cui__interact(ui, b->id, 1);
         b->focused = ((CBool)(ui->focus == b->id));
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(b->focused) && Cond.B(((CBool)(nrows > 0)))))) && Cond.B(((CBool)(st->edit_row < 0)))))))
+        CBool keys = ((CBool)(Cond.B(b->focused) && Cond.B((Cond.B(cui__keys_covered(ui)) ? 0 : 1))));
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(keys) && Cond.B(((CBool)(nrows > 0)))))) && Cond.B(((CBool)(st->edit_row < 0)))))))
         {
             int c = ((int)(Cond.B(((CBool)(st->cursor < 0))) ? 0 : st->cursor));
             int page = (int)(view_h / b->row_h) - 1;
@@ -1925,6 +2005,8 @@ public static unsafe partial class Cui
         CBool sel = ((CBool)(Cond.B(b->o.selected) && Cond.B(b->o.selected[row])));
         CBool clicked = 0;
         b->row_double = ((CBool)(Cond.B(r.double_clicked) || Cond.B(((CBool)(Cond.B(r.clicked) && Cond.B(((CBool)(ui->click_count >= 2))))))));
+        b->row_pressed = ((CBool)(Cond.B(r.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])));
+        b->row_right = r.right_clicked;
         if (Cond.B(r.clicked))
         {
             clicked = 1;
@@ -2100,7 +2182,7 @@ public static unsafe partial class Cui
             cui_rect cr = cui__prev_rect(ui, cid);
             CBool over = cui__rect_contains(cr, ui->mx, ui->my);
             CBool start = ((CBool)(Cond.B(b->row_double) && Cond.B(over)));
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(start) ? 0 : 1)) && Cond.B(b->focused)))) && Cond.B(((CBool)(st->cursor == b->row)))))) && Cond.B(((CBool)(st->edit_row < 0)))))) && Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER))))))
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(start) ? 0 : 1)) && Cond.B(b->focused)))) && Cond.B(((CBool)(st->cursor == b->row)))))) && Cond.B(((CBool)(st->edit_row < 0)))))) && Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER))))) && Cond.B((Cond.B(cui__keys_covered(ui)) ? 0 : 1))))))
             {
                 start = 1;
                 ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ENTER] = 0;
@@ -2179,6 +2261,36 @@ public static unsafe partial class Cui
         cui__close(ui);
         ui->last_id = b->id;
         ui->building.grid = null;
+    }
+
+
+
+    public static unsafe CBool cui__grid_rows_at(cui_ctx* ui, uint id, cui_rect* view, float* row0_top)
+    {
+        if (Cond.B((Cond.B(cui__has_prev_rect(ui, id)) ? 0 : 1)))
+            return 0;
+        cui_rect r = cui__prev_rect(ui, id);
+        cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, id ^ 0x5C011u, ((ulong)(sizeof(cui_scroll_state)))));
+        *view = new cui_rect { x = r.x, y = r.y + 40.0f, w = r.w, h = ((float)(Cond.B(((CBool)(0.0f > r.h - 40.0f))) ? 0.0f : r.h - 40.0f)) };
+        *row0_top = r.y + 40.0f - ss->y;
+        return 1;
+    }
+
+
+
+    public static unsafe void cui__grid_scroll_by(cui_ctx* ui, uint id, float dy)
+    {
+        cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, id ^ 0x5C011u, ((ulong)(sizeof(cui_scroll_state)))));
+        ss->ty = ((float)(Cond.B(((CBool)(0.0f > ss->ty + dy))) ? 0.0f : ss->ty + dy));
+        ui->animating = 1;
+    }
+
+
+
+    public static unsafe CBool cui__grid_row_pressed(cui_ctx* ui, cui_mouse_button button)
+    {
+        cui_grid_build* b = ui->building.grid;
+        return ((CBool)(Cond.B(((CBool)(Cond.B(b) && Cond.B(b->in_row)))) && Cond.B(((int)(Cond.B(((CBool)((int)button == (int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_RIGHT))) ? (int)((int)(b->row_right)) : (int)((int)(b->row_pressed)))))));
     }
 
 
@@ -2473,9 +2585,11 @@ public static unsafe partial class Cui
         cui__tt_state* st = (cui__tt_state*)(data);
         cui__free(ui, st->rows);
         cui__free(ui, st->sel);
+        cui__free(ui, st->drag);
         st->rows = null;
         st->sel = null;
-        st->row_cap = st->sel_cap = 0;
+        st->drag = null;
+        st->row_cap = st->sel_cap = st->drag_cap = 0;
     }
 
 
@@ -2671,6 +2785,83 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe CBool cui__tt_has_menu(cui_ctx* ui, cui__tt_state* st)
+    {
+        return ((CBool)(Cond.B(st->menu_frame) && Cond.B(((CBool)(ui->frame <= st->menu_frame)))));
+    }
+
+
+
+    public static unsafe void cui__tt_open_menu(cui_ctx* ui, cui__tt_build* b, int node, float x, float y)
+    {
+        uint pid = b->id ^ 0x3E7Eu;
+        cui__close_all_popups(ui);
+        cui__popup_set(ui, pid, 1);
+        cui_popup* p = cui__popup_get(ui, pid, 0);
+        if (Cond.B((Cond.B(p) ? 0 : 1)))
+            return;
+        p->at_mouse = 1;
+        p->mouse.x = x;
+        p->mouse.y = y;
+        b->st->menu_node = node;
+        ui->focus = b->id;
+    }
+
+
+
+    public static unsafe CBool cui__tt_menu_may_open(cui_ctx* ui, cui__tt_state* st)
+    {
+        return ((CBool)(Cond.B(((CBool)(Cond.B(cui__tt_has_menu(ui, st)) && Cond.B((Cond.B(st->pending) ? 0 : 1))))) && Cond.B((Cond.B(st->dragging) ? 0 : 1))));
+    }
+
+
+
+    public static unsafe void cui__tt_menu_press(cui_ctx* ui, cui__tt_build* b, int i)
+    {
+        int node = b->rows[i].node;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(node < 0))) || Cond.B((Cond.B(cui__tt_menu_may_open(ui, b->st)) ? 0 : 1))))))
+            return;
+        if (Cond.B((Cond.B(b->sel[i]) ? 0 : 1)))
+        {
+            for (int k = 0; Cond.B(((CBool)(k < b->nrows))); k++)
+                b->sel[k] = ((CBool)(k == i));
+            b->plain_click = 1;
+            b->vanchor = i;
+        }
+        b->vcursor = i;
+        b->st->cursor = node;
+        cui__tt_open_menu(ui, b, node, ui->mx, ui->my);
+    }
+
+
+
+    public static unsafe void cui__tt_menu_key(cui_ctx* ui, cui__tt_build* b, int cur)
+    {
+        int i = cui__tt_visible(b, cur);
+        int n = cui__tt_node_of(b, i);
+        if (Cond.B(((CBool)(Cond.B((Cond.B(cui__tt_ok(b, n)) ? 0 : 1)) || Cond.B(((CBool)(b->rows[i].node < 0)))))))
+            return;
+        if (Cond.B((Cond.B(b->nodes[n].flags & (uint)(4)) ? 0 : 1)))
+        {
+            for (int k = 0; Cond.B(((CBool)(k < b->count))); k++)
+                b->nodes[k].flags &= ~(uint)4;
+            b->nodes[n].flags |= (uint)(4);
+            b->ev.selection_changed = 1;
+            b->st->anchor = n;
+        }
+        b->st->cursor = n;
+        cui_rect view = default;
+        float row0 = default, x = ui->mx, y = ui->my;
+        if (Cond.B(cui__grid_rows_at(ui, b->id, &view, &row0)))
+        {
+            x = view.x + 12.0f + cui__tt_indent(b, b->rows[i].depth, 0) + 20.0f;
+            y = ((float)(Cond.B(((CBool)(((float)(Cond.B(((CBool)(row0 + (i + 1) * b->o.row_height > view.y))) ? row0 + (i + 1) * b->o.row_height : view.y)) < view.y + view.h))) ? ((float)(Cond.B(((CBool)(row0 + (i + 1) * b->o.row_height > view.y))) ? row0 + (i + 1) * b->o.row_height : view.y)) : view.y + view.h));
+        }
+        cui__tt_open_menu(ui, b, n, x, y);
+    }
+
+
+
     public static unsafe void cui__tt_keys(cui_ctx* ui, cui__tt_build* b)
     {
         cui__tt_state* st = b->st;
@@ -2704,6 +2895,12 @@ public static unsafe partial class Cui
         }
         if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE)))
             b->clear_all = 1;
+        if (Cond.B(((CBool)(Cond.B(cui_shortcut(ui, (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT), __DotCcEnum_6375695F6B6579.CUI_KEY_F10)) && Cond.B(cui__tt_menu_may_open(ui, st))))))
+        {
+            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_F10] = 0;
+            cui__tt_menu_key(ui, b, cur);
+            return;
+        }
         if (Cond.B(ui->mods & ((int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_ALT | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SUPER)))
             return;
         CBool typed = 0;
@@ -2751,6 +2948,347 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe void cui__tt_collect_drag(cui_ctx* ui, cui__tt_build* b)
+    {
+        cui__tt_state* st = b->st;
+        st->drag_n = 0;
+        int n = ((int)(Cond.B(cui__tt_ok(b, b->o.root)) ? b->o.root : -1));
+        for (int guard = 0; Cond.B(((CBool)(Cond.B(((CBool)(n >= 0))) && Cond.B(((CBool)(guard <= b->count)))))); guard++)
+        {
+            CBool sel = ((CBool)((b->nodes[n].flags & (uint)(4)) != (uint)(0)));
+            if (Cond.B(sel))
+            {
+                do
+                {
+                    if (Cond.B(((CBool)(st->drag_n + 1 > st->drag_cap))))
+                    {
+                        int ncap__ = ((int)(Cond.B(st->drag_cap) ? st->drag_cap * 2 : 64));
+                        while (Cond.B(((CBool)(ncap__ < st->drag_n + 1))))
+                            ncap__ *= 2;
+                        st->drag = (int*)(cui__realloc(ui, st->drag, ((ulong)(sizeof(int))) * (ulong)ncap__));
+                        st->drag_cap = ncap__;
+                    }
+                }
+                while (false);
+                st->drag[st->drag_n++] = n;
+            }
+            else
+                if (Cond.B(cui__tt_ok(b, b->nodes[n].first_child)))
+                {
+                    n = b->nodes[n].first_child;
+                    continue;
+                }
+            int up = 0;
+            while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(cui__tt_ok(b, n)) && Cond.B((Cond.B(cui__tt_ok(b, b->nodes[n].next_sibling)) ? 0 : 1))))) && Cond.B(((CBool)(up++ <= b->count)))))))
+                n = b->nodes[n].parent;
+            n = ((int)(Cond.B(((CBool)(Cond.B(cui__tt_ok(b, n)) && Cond.B(((CBool)(up <= b->count)))))) ? b->nodes[n].next_sibling : -1));
+        }
+    }
+
+
+
+    public static unsafe CBool cui__tt_in_drag(cui__tt_build* b, int n)
+    {
+        for (int guard = 0; Cond.B(((CBool)(Cond.B(cui__tt_ok(b, n)) && Cond.B(((CBool)(guard <= b->count)))))); guard++)
+        {
+            if (Cond.B(b->drag_mark[n]))
+                return 1;
+            n = b->nodes[n].parent;
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe void cui__tt_start_drag(cui_ctx* ui, cui__tt_build* b)
+    {
+        cui__tt_state* st = b->st;
+        int n = st->press_node;
+        if (Cond.B((Cond.B(b->nodes[n].flags & (uint)(4)) ? 0 : 1)))
+        {
+            for (int k = 0; Cond.B(((CBool)(k < b->count))); k++)
+                b->nodes[k].flags &= ~(uint)4;
+            b->nodes[n].flags |= (uint)(4);
+            st->anchor = n;
+            b->ev.selection_changed = 1;
+        }
+        st->cursor = n;
+        cui__tt_collect_drag(ui, b);
+        st->dragging = ((CBool)(st->drag_n > 0));
+        st->target = st->hold_node = -1;
+        st->mark = 0;
+        st->icon[0] = 0;
+        ui->focus = b->id;
+    }
+
+
+
+    public static unsafe void cui__tt_find_target(cui__tt_build* b, cui_rect view, float row0, float px, float py)
+    {
+        cui__tt_state* st = b->st;
+        st->target = -1;
+        st->mark = 0;
+        if (Cond.B(((CBool)(Cond.B((Cond.B(cui__rect_contains(view, px, py)) ? 0 : 1)) || Cond.B(((CBool)(b->nrows == 0)))))))
+            return;
+        float rh = b->o.row_height;
+        int i = (int)floorf((py - row0) / rh);
+        if (Cond.B(((CBool)(i < 0))))
+            return;
+        int t = default, where = default, mark = default, mrow = default, mdepth = default;
+        if (Cond.B(((CBool)(i >= b->nrows))))
+        {
+            t = b->o.root;
+            for (int guard = 0; Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(cui__tt_ok(b, t)) && Cond.B(cui__tt_ok(b, b->nodes[t].next_sibling))))) && Cond.B(((CBool)(guard < b->count)))))); guard++)
+                t = b->nodes[t].next_sibling;
+            where = 2;
+            mark = 2;
+            mrow = b->nrows - 1;
+            mdepth = 0;
+        }
+        else
+        {
+            int n = b->rows[i].node;
+            if (Cond.B(((CBool)(n < 0))))
+                return;
+            float f = (py - (row0 + i * rh)) / rh;
+            if (Cond.B(cui__tt_has_kids(b, n)))
+                where = ((int)(Cond.B(((CBool)(f < 0.25f))) ? 0 : ((int)(Cond.B(((CBool)(f > 0.75f))) ? 2 : 1))));
+            else
+                where = ((int)(Cond.B(((CBool)(f < 0.5f))) ? 0 : 2));
+            t = n;
+            mrow = i;
+            mdepth = b->rows[i].depth;
+            mark = ((int)(Cond.B(((CBool)(where == 0))) ? 1 : ((int)(Cond.B(((CBool)(where == 2))) ? 2 : 3))));
+            cui_tree_node* N = &b->nodes[n];
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(where == 2))) && Cond.B(N->flags & (uint)(2))))) && Cond.B((Cond.B(N->flags & (uint)(8)) ? 0 : 1))))) && Cond.B(cui__tt_ok(b, N->first_child))))))
+            {
+                t = N->first_child;
+                where = 0;
+                mdepth++;
+            }
+        }
+        if (Cond.B(((CBool)(Cond.B((Cond.B(cui__tt_ok(b, t)) ? 0 : 1)) || Cond.B(cui__tt_in_drag(b, t))))))
+            return;
+        if (Cond.B(((CBool)(Cond.B(b->o.can_drop) && Cond.B((Cond.B(b->o.can_drop(b->o.user, t, where)) ? 0 : 1))))))
+            return;
+        st->target = t;
+        st->where = where;
+        st->mark = mark;
+        st->mark_row = mrow;
+        st->mark_depth = mdepth;
+    }
+
+
+
+    public static unsafe void cui__tt_edge_scroll(cui_ctx* ui, cui__tt_build* b, cui_rect view)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(ui->mx < view.x))) || Cond.B(((CBool)(ui->mx >= view.x + view.w)))))))
+            return;
+        float top = ui->my - view.y, bottom = view.y + view.h - ui->my;
+        float k = 0;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(top < 28.0f))) && Cond.B(((CBool)(top <= bottom)))))))
+            k = -cui__clampf((28.0f - top) / 28.0f, 0, 1);
+        else
+            if (Cond.B(((CBool)(bottom < 28.0f))))
+                k = cui__clampf((28.0f - bottom) / 28.0f, 0, 1);
+        if (Cond.B(((CBool)(k != 0))))
+            cui__grid_scroll_by(ui, b->id, k * 900.0f * ui->dt);
+    }
+
+
+
+    public static unsafe CBool cui__tt_drag_input(cui_ctx* ui, cui__tt_build* b)
+    {
+        cui__tt_state* st = b->st;
+        uint did = b->id ^ 0x6057u;
+        CBool gone = ((CBool)(ui->frame - st->drag_frame > (ulong)(1)));
+        st->drag_frame = ui->frame;
+        if (Cond.B(((CBool)(Cond.B(gone) || Cond.B(cui_is_disabled(ui))))))
+        {
+            st->pending = st->dragging = 0;
+            st->mark = 0;
+            return 0;
+        }
+        CBool released = ((CBool)(Cond.B(((CBool*)&ui->mreleased)[0]) || Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1))));
+        float px = ((float)(Cond.B(((CBool*)&ui->mreleased)[0]) ? ui->release_x : ui->mx)), py = ((float)(Cond.B(((CBool*)&ui->mreleased)[0]) ? ui->release_y : ui->my));
+        cui_rect view = default;
+        float row0 = default;
+        CBool geo = cui__grid_rows_at(ui, b->id, &view, &row0);
+        if (Cond.B(st->pending))
+        {
+            float dx = px - st->press_x, dy = py - st->press_y;
+            if (Cond.B((Cond.B(cui__tt_ok(b, st->press_node)) ? 0 : 1)))
+                st->pending = 0;
+            else
+                if (Cond.B(((CBool)(Cond.B(geo) && Cond.B(((CBool)(dx * dx + dy * dy > 4.0f * 4.0f)))))))
+                {
+                    st->pending = 0;
+                    cui__tt_start_drag(ui, b);
+                }
+                else
+                    if (Cond.B(released))
+                        st->pending = 0;
+        }
+        cui__spring(ui, &st->lift, ((float)(Cond.B(st->dragging) ? 1.0f : 0.0f)), 0.28f, 0.0f);
+        if (Cond.B((Cond.B(st->dragging) ? 0 : 1)))
+            return 0;
+        int first = ((int)(Cond.B(((CBool)(st->drag_n > 0))) ? st->drag[0] : -1));
+        cui__tt_collect_drag(ui, b);
+        if (Cond.B(((CBool)(st->drag_n == 0))))
+        {
+            st->dragging = 0;
+            return 0;
+        }
+        if (Cond.B(((CBool)(st->drag[0] != first))))
+            st->icon[0] = 0;
+        ui->active = did;
+        if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE)))
+        {
+            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE] = 0;
+            st->dragging = 0;
+            return 0;
+        }
+        b->drag_mark = (CBool*)(cui__frame_alloc(ui, (ulong)b->count + (ulong)(1)));
+        memset(b->drag_mark, 0, (ulong)b->count + (ulong)(1));
+        for (int k = 0; Cond.B(((CBool)(k < st->drag_n))); k++)
+            b->drag_mark[st->drag[k]] = 1;
+        if (Cond.B((Cond.B(geo) ? 0 : 1)))
+            return 0;
+        b->view_w = view.w;
+        cui__tt_find_target(b, view, row0, px, py);
+        if (Cond.B(released))
+        {
+            if (Cond.B(((CBool)(st->target >= 0))))
+            {
+                int* d = (int*)(cui__frame_alloc(ui, 4UL * (ulong)st->drag_n));
+                memcpy(d, st->drag, 4UL * (ulong)st->drag_n);
+                b->ev.dropped = d;
+                b->ev.drop_count = st->drag_n;
+                b->ev.drop_target = st->target;
+                b->ev.drop_where = st->where;
+            }
+            st->dragging = 0;
+            st->mark = 0;
+            return 0;
+        }
+        ui->animating = 1;
+        cui__set_cursor(ui, (cui_cursor)(((int)(Cond.B(((CBool)(st->target >= 0))) ? (int)(__DotCcEnum_6375695F637572736F72.CUI_CURSOR_MOVE) : (int)(__DotCcEnum_6375695F637572736F72.CUI_CURSOR_NOT_ALLOWED)))));
+        cui__tt_edge_scroll(ui, b, view);
+        int hold = ((int)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->target >= 0))) && Cond.B(((CBool)(st->where == 1)))))) && Cond.B((Cond.B(b->nodes[st->target].flags & (uint)(2)) ? 0 : 1))))) ? st->target : -1));
+        if (Cond.B(((CBool)(hold != st->hold_node))))
+        {
+            st->hold_node = hold;
+            st->hold_time = ui->time;
+        }
+        else
+            if (Cond.B(((CBool)(Cond.B(((CBool)(hold >= 0))) && Cond.B(((CBool)(ui->time - st->hold_time >= 0.6)))))))
+            {
+                cui__tt_expand(ui, b, hold);
+                return 1;
+            }
+        return 0;
+    }
+
+
+
+    public static unsafe void cui__tt_drop_mark(cui_ctx* ui, cui__tt_build* b)
+    {
+        cui__tt_state* st = b->st;
+        float rh = b->o.row_height, w = b->view_w;
+        cui_color accent = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT];
+        if (Cond.B(((CBool)(st->mark == 3))))
+        {
+            int m = cui__absolute(ui, 0, 2, 1, ((float)(Cond.B(((CBool)(0.0f > w - 4))) ? 0.0f : w - 4)), rh - 2);
+            cui_node* mn = &ui->nodes[m];
+            mn->radius = new cui_corners { tl = 6.0f, tr = 6.0f, br = 6.0f, bl = 6.0f };
+            mn->bg = cui_alpha(accent, 0.12f);
+            mn->border = 1;
+            mn->border_color = cui_alpha(accent, 0.55f);
+            return;
+        }
+        float x = 12.0f + cui__tt_indent(b, st->mark_depth, 20.0f) + 20.0f * 0.5f;
+        float y = ((float)(Cond.B(((CBool)(st->mark == 1))) ? (float)(0) : rh - 2));
+        int m__1 = cui__absolute(ui, 0, x, y, ((float)(Cond.B(((CBool)(0.0f > w - x - 12.0f))) ? 0.0f : w - x - 12.0f)), 2);
+        ui->nodes[m__1].radius = new cui_corners { tl = 1, tr = 1, br = 1, bl = 1 };
+        ui->nodes[m__1].bg = accent;
+    }
+
+
+
+    public static unsafe void cui__tt_row_drag(cui_ctx* ui, cui__tt_build* b, int i, int node)
+    {
+        cui__tt_state* st = b->st;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(node >= 0))) && Cond.B((Cond.B(st->dragging) ? 0 : 1))))) && Cond.B(cui__grid_row_pressed(ui, __DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_LEFT))))))
+        {
+            st->pending = 1;
+            st->press_node = node;
+            st->press_x = ui->press_x;
+            st->press_y = ui->press_y;
+        }
+        if (Cond.B(((CBool)(Cond.B((Cond.B(st->dragging) ? 0 : 1)) || Cond.B((Cond.B(b->drag_mark) ? 0 : 1))))))
+            return;
+        int row = cui__current(ui);
+        if (Cond.B(((CBool)(row < 0))))
+            return;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(node >= 0))) && Cond.B(cui__tt_in_drag(b, node))))))
+            ui->nodes[row].opacity = 0.45f;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mark != 0))) && Cond.B(((CBool)(st->mark_row == i)))))))
+            cui__tt_drop_mark(ui, b);
+    }
+
+
+
+    public static unsafe void cui__tt_ghost(cui_ctx* ui, cui__tt_build* b)
+    {
+        cui__tt_state* st = b->st;
+        if (Cond.B(((CBool)(Cond.B((Cond.B(st->dragging) ? 0 : 1)) || Cond.B(((CBool)(st->drag_n == 0)))))))
+            return;
+        byte* name = ((byte*)(Cond.B(b->o.label) ? b->o.label(b->o.user, st->drag[0]) : null));
+        int g = cui__float_begin(ui, b->id ^ 0x6057u, 1900, 0, 102, 0);
+        cui_node* n = &ui->nodes[g];
+        n->fx = ui->mx + 14;
+        n->fy = ui->my + 6;
+        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        n->gap = 8;
+        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)30 };
+        n->pad[1] = n->pad[3] = 10;
+        n->radius = new cui_corners { tl = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), tr = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), br = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), bl = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)) };
+        n->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED];
+        n->border = 1;
+        n->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
+        n->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING;
+        n->elevation_alpha = st->lift.x;
+        n->opacity = ((float)(Cond.B(((CBool)(0.001f > ((float)(Cond.B(((CBool)(1.0f < st->lift.x))) ? 1.0f : st->lift.x))))) ? 0.001f : ((float)(Cond.B(((CBool)(1.0f < st->lift.x))) ? 1.0f : st->lift.x)))) * 0.96f;
+        if (Cond.B(st->icon[0]))
+            cui__icon_node(ui, st->icon, 16, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
+        if (Cond.B(name))
+        {
+            int t = cui__text_node(ui, name, cui__display_len(name), 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
+            ui->nodes[t].line_height = 1.3f;
+            ui->nodes[t].max_w = 220;
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(st->drag_n > 1))) || Cond.B((Cond.B(name) ? 0 : 1))))))
+        {
+            byte* num = stackalloc byte[16];
+            snprintf(num, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/)).Arg(st->drag_n).Done();
+            int pill = cui__node_new(ui, 0);
+            cui_node* pn = &ui->nodes[pill];
+            pn->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)20 };
+            pn->pad[1] = pn->pad[3] = 7;
+            pn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+            pn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+            pn->radius = new cui_corners { tl = 10, tr = 10, br = 10, bl = 10 };
+            pn->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED];
+            cui__open(ui, pill);
+            cui__text_node(ui, cui__frame_strdup(ui, num, -1), -1, 1, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
+            cui__close(ui);
+        }
+        cui__float_end(ui);
+    }
+
+
+
     public static unsafe void cui_tree_table_begin_ex(cui_ctx* ui, byte* id_str, cui_grid_column* cols, int ncols, cui_tree_node* nodes, int count, cui_tree_table_opts* o)
     {
         cui_tree_table_opts d = default;
@@ -2775,6 +3313,7 @@ public static unsafe partial class Cui
         if (Cond.B(((CBool)(b->o.row_height <= 0))))
             b->o.row_height = 32;
         b->ev.activated = b->ev.expanded = b->ev.collapsed = -1;
+        b->ev.drop_target = b->ev.drop_where = -1;
         b->ev.load = b->loads;
         b->cur = -1;
         if (Cond.B(((CBool)(Cond.B(o->cursor) && Cond.B(cui__tt_ok(b, *o->cursor))))))
@@ -2786,11 +3325,18 @@ public static unsafe partial class Cui
         if (Cond.B(cui__has_prev_rect(ui, b->id ^ 0x4A3E5u)))
             b->name_w = cui__prev_rect(ui, b->id ^ 0x4A3E5u).w;
         cui__tt_flatten(ui, b);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(ui->focus == b->id))) && Cond.B(((CBool)(b->nrows > 0)))))))
+        CBool reflatten = 0;
+        if (Cond.B(b->o.draggable))
+            reflatten = cui__tt_drag_input(ui, b);
+        else
+            st->dragging = st->pending = 0;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(ui->focus == b->id))) && Cond.B(((CBool)(b->nrows > 0)))))) && Cond.B((Cond.B(cui__keys_covered(ui)) ? 0 : 1))))))
         {
             cui__tt_keys(ui, b);
-            cui__tt_flatten(ui, b);
+            reflatten = 1;
         }
+        if (Cond.B(reflatten))
+            cui__tt_flatten(ui, b);
         b->vcursor = cui__tt_visible(b, st->cursor);
         if (Cond.B(((CBool)(b->vcursor >= 0))))
             st->cursor = cui__tt_node_of(b, b->vcursor);
@@ -2926,6 +3472,10 @@ public static unsafe partial class Cui
             int i = b->next++;
             CBool clicked = cui_data_grid_row(ui, i);
             cui__tt_row r = b->rows[i];
+            if (Cond.B(b->o.draggable))
+                cui__tt_row_drag(ui, b, i, r.node);
+            if (Cond.B(cui__grid_row_pressed(ui, __DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_RIGHT)))
+                cui__tt_menu_press(ui, b, i);
             if (Cond.B(((CBool)(r.node < 0))))
             {
                 b->cur = -1;
@@ -2970,6 +3520,9 @@ public static unsafe partial class Cui
         }
         int n = b->rows[b->cur].node, depth = b->rows[b->cur].depth;
         cui_tree_node* N = &b->nodes[n];
+        cui__tt_state* st = b->st;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(st->dragging) && Cond.B(((CBool)(st->drag_n > 0)))))) && Cond.B(((CBool)(n == st->drag[0])))))) && Cond.B(icon)))) && Cond.B(((CBool)((ulong)(strlen(icon)) < ((ulong)((16 * sizeof(byte)))))))))))
+            memcpy(st->icon, icon, (ulong)(strlen(icon) + 1));
         cui_data_grid_cell(ui);
         int cell = cui__current(ui);
         if (Cond.B(((CBool)(cell < 0))))
@@ -2987,6 +3540,8 @@ public static unsafe partial class Cui
             uint cid = cui__hash(&n, ((ulong)(sizeof(int))), b->id ^ 0xC4E7u);
             cui__tt_chev* cs = (cui__tt_chev*)(cui_state(ui, cid, ((ulong)(sizeof(cui__tt_chev)))));
             cui_interact r = cui__interact(ui, cid, 0);
+            if (Cond.B(r.right_clicked))
+                cui__tt_menu_press(ui, b, b->cur);
             if (Cond.B(r.clicked))
             {
                 if (Cond.B(open))
@@ -3046,11 +3601,13 @@ public static unsafe partial class Cui
         {
             cui_tree_table_events e = default;
             memset(&e, 0, ((ulong)(sizeof(cui_tree_table_events))));
-            e.activated = e.expanded = e.collapsed = -1;
+            e.activated = e.expanded = e.collapsed = e.drop_target = e.drop_where = -1;
             return e;
         }
         cui_data_grid_end(ui);
         cui__tt_state* st = b->st;
+        if (Cond.B(b->o.draggable))
+            cui__tt_ghost(ui, b);
         CBool changed = b->ev.selection_changed;
         CBool* was = (CBool*)(cui__frame_alloc(ui, (ulong)b->nrows + (ulong)(1)));
         int shown_sel = 0;
@@ -3096,9 +3653,35 @@ public static unsafe partial class Cui
             *b->o.cursor = st->cursor;
         if (Cond.B(b->o.sort))
             b->ev.sort_changed = ((CBool)(Cond.B(((CBool)(b->o.sort->column != b->sort_before.column))) || Cond.B(((CBool)((int)((int)(b->o.sort->descending)) != (int)((int)(b->sort_before.descending)))))));
+        cui_popup* menu = cui__popup_get(ui, b->id ^ 0x3E7Eu, 0);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(menu) && Cond.B(menu->open)))) && Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(cui__tt_has_menu(ui, st)) ? 0 : 1)) || Cond.B(((CBool)(cui__tt_find(b, st->menu_node) < 0)))))) || Cond.B(cui_is_disabled(ui)))))))))
+            menu->open = 0;
         cui__tt_slot* slot = cui__tt_slot_get(ui);
         slot->b = null;
         return b->ev;
+    }
+
+
+
+    public static unsafe CBool cui_tree_table_menu_begin(cui_ctx* ui, byte* id_str, int* node)
+    {
+        uint id = cui_make_id(ui, id_str);
+        cui__tt_state* st = (cui__tt_state*)(cui_state(ui, id ^ 0x7EE5u, ((ulong)(sizeof(cui__tt_state)))));
+        if (Cond.B((Cond.B(st->init) ? 0 : 1)))
+            return 0;
+        st->menu_frame = ui->frame + (ulong)(1);
+        if (Cond.B((Cond.B(cui__popup_begin(ui, id ^ 0x3E7Eu, 0, (int)(__DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_BOTTOM_START), 0, 6, 0, 1)) ? 0 : 1)))
+            return 0;
+        if (Cond.B(node))
+            *node = st->menu_node;
+        return 1;
+    }
+
+
+
+    public static unsafe void cui_tree_table_menu_end(cui_ctx* ui)
+    {
+        cui__popup_end(ui);
     }
 
 
@@ -3172,6 +3755,120 @@ public static unsafe partial class Cui
             if (Cond.B(((CBool)(Cond.B(((CBool)(nodes[k].first_child >= 0))) && Cond.B(((CBool)(nodes[k].first_child < count)))))))
                 nodes[k].first_child = cui__tt_sort_list(&s, count, nodes[k].first_child);
         return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(root >= 0))) && Cond.B(((CBool)(root < count)))))) ? cui__tt_sort_list(&s, count, root) : root));
+    }
+
+
+
+    public static unsafe int cui__tt_list_head(cui_tree_node* nodes, int count, int root, int n)
+    {
+        int p = nodes[n].parent;
+        return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(p >= 0))) && Cond.B(((CBool)(p < count)))))) ? nodes[p].first_child : root));
+    }
+
+
+
+    public static unsafe void cui__tt_set_head(cui_tree_node* nodes, int count, int* root, int p, int head)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(p >= 0))) && Cond.B(((CBool)(p < count)))))))
+            nodes[p].first_child = head;
+        else
+            *root = head;
+    }
+
+
+
+    public static unsafe int cui__tt_prev_sibling(cui_tree_node* nodes, int count, int head, int n)
+    {
+        for (int s = head, guard = 0; Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(s >= 0))) && Cond.B(((CBool)(s < count)))))) && Cond.B(((CBool)(guard < count)))))); guard++)
+        {
+            if (Cond.B(((CBool)(nodes[s].next_sibling == n))))
+                return s;
+            s = nodes[s].next_sibling;
+        }
+        return -1;
+    }
+
+
+
+    public static unsafe void cui__tt_unlink(cui_tree_node* nodes, int count, int* root, int n)
+    {
+        int head = cui__tt_list_head(nodes, count, *root, n);
+        if (Cond.B(((CBool)(head == n))))
+            cui__tt_set_head(nodes, count, root, nodes[n].parent, nodes[n].next_sibling);
+        else
+        {
+            int prev = cui__tt_prev_sibling(nodes, count, head, n);
+            if (Cond.B(((CBool)(prev >= 0))))
+                nodes[prev].next_sibling = nodes[n].next_sibling;
+        }
+        nodes[n].parent = -1;
+        nodes[n].next_sibling = -1;
+    }
+
+
+
+    public static unsafe void cui__tt_link(cui_tree_node* nodes, int count, int* root, int n, int t, int where)
+    {
+        if (Cond.B(((CBool)(where == 1))))
+        {
+            nodes[n].parent = t;
+            int last = nodes[t].first_child;
+            for (int guard = 0; Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(last >= 0))) && Cond.B(((CBool)(last < count)))))) && Cond.B(((CBool)(nodes[last].next_sibling >= 0)))))) && Cond.B(((CBool)(nodes[last].next_sibling < count)))))) && Cond.B(((CBool)(guard < count)))))); guard++)
+                last = nodes[last].next_sibling;
+            if (Cond.B(((CBool)(Cond.B(((CBool)(last >= 0))) && Cond.B(((CBool)(last < count)))))))
+                nodes[last].next_sibling = n;
+            else
+                nodes[t].first_child = n;
+            return;
+        }
+        nodes[n].parent = nodes[t].parent;
+        if (Cond.B(((CBool)(where == 2))))
+        {
+            nodes[n].next_sibling = nodes[t].next_sibling;
+            nodes[t].next_sibling = n;
+            return;
+        }
+        int head = cui__tt_list_head(nodes, count, *root, t);
+        nodes[n].next_sibling = t;
+        if (Cond.B(((CBool)(head == t))))
+            cui__tt_set_head(nodes, count, root, nodes[t].parent, n);
+        else
+        {
+            int prev = cui__tt_prev_sibling(nodes, count, head, t);
+            if (Cond.B(((CBool)(prev >= 0))))
+                nodes[prev].next_sibling = n;
+        }
+    }
+
+
+
+    public static unsafe int cui_tree_move(cui_tree_node* nodes, int count, int root, int* move, int move_count, int target, int where)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(nodes) ? 0 : 1)) || Cond.B(((CBool)(count <= 0)))))) || Cond.B((Cond.B(move) ? 0 : 1))))) || Cond.B(((CBool)(move_count <= 0)))))) || Cond.B(((CBool)(target < 0)))))) || Cond.B(((CBool)(target >= count)))))))
+            return root;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(where != 0))) && Cond.B(((CBool)(where != 1)))))) && Cond.B(((CBool)(where != 2)))))))
+            return root;
+        for (int k = 0; Cond.B(((CBool)(k < move_count))); k++)
+        {
+            if (Cond.B(((CBool)(Cond.B(((CBool)(move[k] < 0))) || Cond.B(((CBool)(move[k] >= count)))))))
+                return root;
+            for (int j = 0; Cond.B(((CBool)(j < k))); j++)
+                if (Cond.B(((CBool)(move[j] == move[k]))))
+                    return root;
+        }
+        for (int a = target, guard = 0; Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(a >= 0))) && Cond.B(((CBool)(a < count)))))) && Cond.B(((CBool)(guard <= count)))))); guard++, a = nodes[a].parent)
+            for (int k__1 = 0; Cond.B(((CBool)(k__1 < move_count))); k__1++)
+                if (Cond.B(((CBool)(move[k__1] == a))))
+                    return root;
+        int at = target, at_where = where;
+        for (int k__2 = 0; Cond.B(((CBool)(k__2 < move_count))); k__2++)
+        {
+            cui__tt_unlink(nodes, count, &root, move[k__2]);
+            cui__tt_link(nodes, count, &root, move[k__2], at, at_where);
+            if (Cond.B(((CBool)(at_where == 2))))
+                at = move[k__2];
+        }
+        return root;
     }
 
 
@@ -4128,852 +4825,6 @@ public static unsafe partial class Cui
             ui->nodes[t].line_height = 1.3f;
             cui__close(ui);
         }
-    }
-
-
-
-    public static unsafe CBool cui_json_view_ex(cui_ctx* ui, byte* id_str, byte* json, cui_json_opts* o)
-    {
-        int first = ui->node_count;
-        CBool r = cui__json_view_ex_body(ui, id_str, json, o);
-        do
-        {
-            int f_ = first;
-            if (Cond.B(((CBool)(Cond.B(((CBool)(f_ < ui->node_count))) && Cond.B((Cond.B(ui->nodes[f_].direction) ? 0 : 1))))))
-                ui->nodes[f_].direction = (byte)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_LTR);
-        }
-        while (false);
-        return r;
-    }
-
-
-
-    public static unsafe CBool cui__json_view_ex_body(cui_ctx* ui, byte* id_str, byte* json, cui_json_opts* o)
-    {
-        cui_json_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_json_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        uint id = cui_make_id(ui, id_str);
-        cui__json_state* st = (cui__json_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__json_state)))));
-        cui__jparse p = default;
-        memset(&p, 0, ((ulong)(sizeof(cui__jparse))));
-        p.s = ((byte*)(Cond.B(json) ? json : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)));
-        p.n = (int)strlen(p.s);
-        p.cap = 4096;
-        p.nodes = (cui__jnode*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__jnode))) * (ulong)p.cap));
-        int root = cui__jvalue(&p, -1, 0, 0, -1);
-        if (Cond.B(((CBool)(root >= 0))))
-        {
-            cui__jws(&p);
-            if (Cond.B(((CBool)(p.i < p.n))))
-                _ = cui__jfail(&p, (DotCcLiterals.Pointer + DotCcLiterals.S1364 /*"unexpected text after the value"*/));
-        }
-        CBool ok = ((CBool)(Cond.B(((CBool)(root >= 0))) && Cond.B((Cond.B(p.err) ? 0 : 1))));
-        if (Cond.B(((CBool)(Cond.B(ok) && Cond.B((Cond.B(st->init) ? 0 : 1))))))
-        {
-            int depth = ((int)(Cond.B(((CBool)(o->expand_depth > 0))) ? o->expand_depth : 2));
-            for (int k = 0; Cond.B(((CBool)(Cond.B(((CBool)(k < p.count))) && Cond.B(((CBool)(k < 4096)))))); k++)
-                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(p.nodes[k].type == 4))) || Cond.B(((CBool)(p.nodes[k].type == 5)))))) && Cond.B(((CBool)(p.nodes[k].depth >= depth)))))))
-                    st->collapsed[k >> 3] |= (byte)(1 << (k & 7));
-            st->init = 1;
-        }
-        cui_color* col = stackalloc cui_color[10];
-        cui__syntax_colors(ui, col);
-        int outer = cui__node_new(ui, id);
-        cui_node* on = &ui->nodes[outer];
-        on->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        on->radius = new cui_corners { tl = ui->theme.radius_control, tr = ui->theme.radius_control, br = ui->theme.radius_control, bl = ui->theme.radius_control };
-        on->bg = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], 0.4f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
-        on->border = 1;
-        on->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        on->flags |= (uint)(16);
-        cui__open(ui, outer);
-        cui_box sb = default;
-        memset(&sb, 0, ((ulong)(sizeof(cui_box))));
-        sb.width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        sb.pad = 8;
-        if (Cond.B(((CBool)(o->max_height > 0))))
-            sb.max_height = o->max_height;
-        cui__scroll_begin_ex(ui, id ^ 0x15011u, &sb, 0);
-        ui->nodes[cui__current(ui)].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 };
-        ui->nodes[cui__current(ui)].min_h = 0;
-        if (Cond.B(((CBool)(o->max_height > 0))))
-            ui->nodes[cui__current(ui)].max_h = o->max_height;
-        if (Cond.B(ok))
-        {
-            cui_push_id(ui, id_str);
-            cui__json_rows(ui, id, &p, st, root, col, 1);
-            cui_pop_id(ui);
-        }
-        else
-        {
-            int line = 1, colno = 1;
-            for (int k__1 = 0; Cond.B(((CBool)(Cond.B(((CBool)(k__1 < p.err_at))) && Cond.B(((CBool)(k__1 < p.n)))))); k__1++)
-            {
-                if (Cond.B(((CBool)(p.s[k__1] == 10))))
-                {
-                    line++;
-                    colno = 1;
-                }
-                else
-                    colno++;
-            }
-            int row = cui__node_new(ui, 0);
-            ui->nodes[row].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-            ui->nodes[row].gap = 8;
-            ui->nodes[row].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-            ui->nodes[row].pad[0] = ui->nodes[row].pad[2] = 6;
-            ui->nodes[row].pad[3] = 6;
-            cui__open(ui, row);
-            cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S822 /*""*/), 16, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER]);
-            int t = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S180 /*"Invalid JSON: %s (line %d, column %d)"*/), ((byte*)(Cond.B(p.err) ? p.err : (DotCcLiterals.Pointer + DotCcLiterals.S747 /*"error"*/))), line, colno), -1, 0, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER], 1);
-            ui->nodes[t].line_height = 1.4f;
-            cui__close(ui);
-        }
-        cui__scroll_end_ex(ui);
-        cui__close(ui);
-        ui->last_id = id;
-        return ok;
-    }
-
-
-
-    public static unsafe CBool md_sp(byte c)
-    {
-        return ((CBool)(Cond.B(((CBool)(c == 32))) || Cond.B(((CBool)(c == 9)))));
-    }
-
-
-
-    public static unsafe int md_indent(md_line L, int* bytes)
-    {
-        int col = 0, i = 0;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(i < L.len))) && Cond.B(md_sp(L.s[i]))))))
-        {
-            col = ((int)(Cond.B(((CBool)(L.s[i] == 9))) ? (col / 4 + 1) * 4 : col + 1));
-            i++;
-        }
-        if (Cond.B(bytes))
-            *bytes = i;
-        return col;
-    }
-
-
-
-    public static unsafe CBool md_blank(md_line L)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < L.len))); i++)
-            if (Cond.B((Cond.B(md_sp(L.s[i])) ? 0 : 1)))
-                return 0;
-        return 1;
-    }
-
-
-
-    public static unsafe md_line md_skip(md_line L, int bytes)
-    {
-        if (Cond.B(((CBool)(bytes > L.len))))
-            bytes = L.len;
-        L.s += bytes;
-        L.len -= bytes;
-        L.off += bytes;
-        return L;
-    }
-
-
-
-    public static unsafe md_line md_strip_cols(md_line L, int cols)
-    {
-        int col = 0, i = 0;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(i < L.len))) && Cond.B(((CBool)(col < cols)))))) && Cond.B(md_sp(L.s[i]))))))
-        {
-            col = ((int)(Cond.B(((CBool)(L.s[i] == 9))) ? (col / 4 + 1) * 4 : col + 1));
-            i++;
-        }
-        return md_skip(L, i);
-    }
-
-
-
-    public static unsafe md_line md_trim(md_line L)
-    {
-        int b = default;
-        md_indent(L, &b);
-        L = md_skip(L, b);
-        while (Cond.B(((CBool)(Cond.B(((CBool)(L.len > 0))) && Cond.B(md_sp(L.s[L.len - 1]))))))
-            L.len--;
-        return L;
-    }
-
-
-
-    public static unsafe CBool md_has(md_line L, byte c)
-    {
-        return ((CBool)(Cond.B(((CBool)(L.len > 0))) && Cond.B(((CBool)(memchr(L.s, (int)(c), (ulong)L.len) != (void*)0)))));
-    }
-
-
-
-    public static unsafe CBool md_ws(byte c)
-    {
-        return ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c == 0))) || Cond.B(((CBool)(c == 32)))))) || Cond.B(((CBool)(c == 9)))))) || Cond.B(((CBool)(c == 10)))))) || Cond.B(((CBool)(c == 13)))));
-    }
-
-
-
-    public static unsafe CBool md_punct(byte c)
-    {
-        return ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c >= 33))) && Cond.B(((CBool)(c <= 47)))))) || Cond.B(((CBool)(Cond.B(((CBool)(c >= 58))) && Cond.B(((CBool)(c <= 64))))))))) || Cond.B(((CBool)(Cond.B(((CBool)(c >= 91))) && Cond.B(((CBool)(c <= 96))))))))) || Cond.B(((CBool)(Cond.B(((CBool)(c >= 123))) && Cond.B(((CBool)(c <= 126))))))));
-    }
-
-
-
-    public static unsafe CBool md_url_lead(byte c)
-    {
-        return ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(md_ws(c)) || Cond.B(((CBool)(c == 40)))))) || Cond.B(((CBool)(c == 42)))))) || Cond.B(((CBool)(c == 95)))))) || Cond.B(((CBool)(c == 126)))))) || Cond.B(((CBool)(c == 34)))))) || Cond.B(((CBool)(c == 39)))));
-    }
-
-
-
-    public static unsafe md_tok* md_add(md_toks* T, int kind, byte* p, int len)
-    {
-        if (Cond.B(((CBool)(T->n >= T->cap))))
-            return null;
-        md_tok* t = &T->t[T->n++];
-        memset(t, 0, ((ulong)(sizeof(md_tok))));
-        t->kind = (byte)kind;
-        t->p = p;
-        t->len = len;
-        t->link = -1;
-        return t;
-    }
-
-
-
-    public static unsafe int md_link_dest(byte* s, int n, int at, byte** url, int* ulen, int* end)
-    {
-        if (Cond.B(((CBool)(at >= n))))
-            return -1;
-        if (Cond.B(((CBool)(s[at] != 40))))
-            return 0;
-        int j = at + 1;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(md_ws((byte)s[j]))))))
-            j++;
-        if (Cond.B(((CBool)(j >= n))))
-            return -1;
-        int us = j, ue = default;
-        if (Cond.B(((CBool)(s[j] == 60))))
-        {
-            us = ++j;
-            while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] != 62)))))) && Cond.B(((CBool)(s[j] != 10)))))))
-            {
-                if (Cond.B(((CBool)(Cond.B(((CBool)(s[j] == 92))) && Cond.B(((CBool)(j + 1 < n)))))))
-                    j++;
-                j++;
-            }
-            if (Cond.B(((CBool)(j >= n))))
-                return -1;
-            if (Cond.B(((CBool)(s[j] != 62))))
-                return 0;
-            ue = j++;
-        }
-        else
-        {
-            int depth = 0;
-            while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B((Cond.B(md_ws((byte)s[j])) ? 0 : 1))))))
-            {
-                if (Cond.B(((CBool)(Cond.B(((CBool)(s[j] == 92))) && Cond.B(((CBool)(j + 1 < n)))))))
-                {
-                    j += 2;
-                    continue;
-                }
-                if (Cond.B(((CBool)(s[j] == 40))))
-                {
-                    if (Cond.B(((CBool)(++depth > 32))))
-                        return 0;
-                }
-                else
-                    if (Cond.B(((CBool)(s[j] == 41))))
-                    {
-                        if (Cond.B(((CBool)(depth == 0))))
-                            break;
-                        depth--;
-                    }
-                j++;
-            }
-            if (Cond.B(((CBool)(j >= n))))
-                return -1;
-            ue = j;
-        }
-        while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(md_ws((byte)s[j]))))))
-            j++;
-        if (Cond.B(((CBool)(j >= n))))
-            return -1;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(s[j] == 34))) || Cond.B(((CBool)(s[j] == 39)))))) || Cond.B(((CBool)(s[j] == 40)))))))
-        {
-            byte q = (byte)(((int)(Cond.B(((CBool)(s[j] == 40))) ? 41 : (int)(s[j]))));
-            j++;
-            while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] != q)))))))
-            {
-                if (Cond.B(((CBool)(Cond.B(((CBool)(s[j] == 92))) && Cond.B(((CBool)(j + 1 < n)))))))
-                    j++;
-                j++;
-            }
-            if (Cond.B(((CBool)(j >= n))))
-                return -1;
-            j++;
-            while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(md_ws((byte)s[j]))))))
-                j++;
-            if (Cond.B(((CBool)(j >= n))))
-                return -1;
-        }
-        if (Cond.B(((CBool)(s[j] != 41))))
-            return 0;
-        *url = s + us;
-        *ulen = ue - us;
-        *end = j + 1;
-        return 1;
-    }
-
-
-
-    public static unsafe int md_autolink(byte* s, int n, int i)
-    {
-        int j = i + 1, k = 0;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(j >= n))) || Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(s[j] >= 97))) && Cond.B(((CBool)(s[j] <= 122)))))) || Cond.B(((CBool)(Cond.B(((CBool)(s[j] >= 65))) && Cond.B(((CBool)(s[j] <= 90))))))))) ? 0 : 1))))))
-            return -1;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(k < 32)))))) && Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(s[j] >= 97))) && Cond.B(((CBool)(s[j] <= 122)))))) || Cond.B(((CBool)(Cond.B(((CBool)(s[j] >= 65))) && Cond.B(((CBool)(s[j] <= 90))))))))) || Cond.B(((CBool)(Cond.B(((CBool)(s[j] >= 48))) && Cond.B(((CBool)(s[j] <= 57))))))))) || Cond.B(((CBool)(s[j] == 43)))))) || Cond.B(((CBool)(s[j] == 46)))))) || Cond.B(((CBool)(s[j] == 45))))))))))
-        {
-            j++;
-            k++;
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(k < 2))) || Cond.B(((CBool)(j >= n)))))) || Cond.B(((CBool)(s[j] != 58)))))))
-            return -1;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] != 62)))))) && Cond.B(((CBool)(s[j] != 60)))))) && Cond.B((Cond.B(md_ws((byte)s[j])) ? 0 : 1))))))
-            j++;
-        return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] == 62)))))) ? j : -1));
-    }
-
-
-
-    public static unsafe int md_br_tag(byte* s, int n, int i)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(i + 3 >= n))) || Cond.B(((CBool)(Cond.B(((CBool)(s[i + 1] != 98))) && Cond.B(((CBool)(s[i + 1] != 66))))))))) || Cond.B(((CBool)(Cond.B(((CBool)(s[i + 2] != 114))) && Cond.B(((CBool)(s[i + 2] != 82))))))))))
-            return -1;
-        int j = i + 3;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] == 32)))))))
-            j++;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] == 47)))))))
-            j++;
-        return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(j < n))) && Cond.B(((CBool)(s[j] == 62)))))) ? j + 1 : -1));
-    }
-
-
-
-    public static unsafe int md_bare_url(byte* s, int n, int i, CBool* www)
-    {
-        int pre = 0;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(n - i > 8))) && Cond.B((Cond.B(strncmp(s + i, (DotCcLiterals.Pointer + DotCcLiterals.S450 /*"https://"*/), (ulong)(8))) ? 0 : 1))))))
-            pre = 8;
-        else
-            if (Cond.B(((CBool)(Cond.B(((CBool)(n - i > 7))) && Cond.B((Cond.B(strncmp(s + i, (DotCcLiterals.Pointer + DotCcLiterals.S692 /*"http://"*/), (ulong)(7))) ? 0 : 1))))))
-                pre = 7;
-            else
-                if (Cond.B(((CBool)(Cond.B(((CBool)(n - i > 4))) && Cond.B((Cond.B(strncmp(s + i, (DotCcLiterals.Pointer + DotCcLiterals.S817 /*"www."*/), (ulong)(4))) ? 0 : 1))))))
-                {
-                    pre = 4;
-                    *www = 1;
-                }
-        if (Cond.B((Cond.B(pre) ? 0 : 1)))
-            return i;
-        int e = i + pre;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(e < n))) && Cond.B((Cond.B(md_ws((byte)s[e])) ? 0 : 1))))) && Cond.B(((CBool)(s[e] != 60)))))))
-            e++;
-        while (Cond.B(((CBool)(Cond.B(((CBool)(e > i + pre))) && Cond.B(strchr((DotCcLiterals.Pointer + DotCcLiterals.S95 /*"?!.,:*_~'\";"*/), (int)(s[e - 1])))))))
-            e--;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(e > i + pre))) && Cond.B(((CBool)(s[e - 1] == 41)))))))
-        {
-            int open = 0, close = 0;
-            for (int k = i; Cond.B(((CBool)(k < e))); k++)
-            {
-                if (Cond.B(((CBool)(s[k] == 40))))
-                    open++;
-                else
-                    if (Cond.B(((CBool)(s[k] == 41))))
-                        close++;
-            }
-            if (Cond.B(((CBool)(close > open))))
-                e--;
-        }
-        return ((int)(Cond.B(((CBool)(e > i + pre))) ? e : i));
-    }
-
-
-
-    public static unsafe void md_emit(md_run* runs, int* nr, byte* p, int len, int style, int link)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(len <= 0))) && Cond.B((Cond.B(style & 16) ? 0 : 1))))))
-            return;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(*nr > 0))) && Cond.B((Cond.B(style & 16) ? 0 : 1))))))
-        {
-            md_run* q = &runs[*nr - 1];
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(q->style == style))) && Cond.B(((CBool)(q->link == link)))))) && Cond.B(((CBool)(q->p + q->len == p)))))))
-            {
-                q->len += len;
-                return;
-            }
-        }
-        md_run* r = &runs[(*nr)++];
-        r->p = p;
-        r->len = len;
-        r->style = (byte)style;
-        r->link = link;
-    }
-
-
-
-    public static unsafe md_inline md_parse_inline__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F(cui_ctx* ui, byte* s, int n, CBool tail)
-    {
-        md_inline @out = default;
-        memset(&@out, 0, ((ulong)(sizeof(md_inline))));
-        if (Cond.B(((CBool)(n <= 0))))
-            return @out;
-        int specials = 0;
-        for (int i = 0; Cond.B(((CBool)(i < n))); i++)
-        {
-            byte c = s[i];
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c == 42))) || Cond.B(((CBool)(c == 95)))))) || Cond.B(((CBool)(c == 126)))))) || Cond.B(((CBool)(c == 96)))))) || Cond.B(((CBool)(c == 91)))))) || Cond.B(((CBool)(c == 93)))))) || Cond.B(((CBool)(c == 33)))))) || Cond.B(((CBool)(c == 92)))))) || Cond.B(((CBool)(c == 60)))))) || Cond.B(((CBool)(c == 38)))))) || Cond.B(((CBool)(c == 10)))))))
-                specials++;
-            else
-                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c == 104))) || Cond.B(((CBool)(c == 119)))))) && Cond.B(((CBool)(Cond.B(((CBool)(i == 0))) || Cond.B(md_url_lead((byte)s[i - 1])))))))))
-                    specials++;
-        }
-        md_toks T = default;
-        T.cap = specials * 2 + 2;
-        T.n = 0;
-        T.t = (md_tok*)(cui__frame_alloc(ui, ((ulong)(sizeof(md_tok))) * (ulong)T.cap));
-        int link_cap = specials + 1, nl = 0;
-        md_link* links = (md_link*)(cui__frame_alloc(ui, ((ulong)(sizeof(md_link))) * (ulong)link_cap));
-        int* stack = stackalloc int[32];
-        int nb = 0;
-        int* no_tick = stackalloc int[33];
-        for (int k = 0; Cond.B(((CBool)(k <= 32))); k++)
-            no_tick[k] = n + 1;
-        int i__1 = 0, ts = 0;
-        while (Cond.B(((CBool)(i__1 < n))))
-        {
-            byte c__1 = (byte)s[i__1];
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 92))) && Cond.B(((CBool)(i__1 + 1 < n)))))) && Cond.B(md_punct((byte)s[i__1 + 1]))))))
-            {
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                md_add(&T, 0, s + i__1 + 1, 1);
-                i__1 += 2;
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(c__1 == 10))))
-            {
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                md_add(&T, 3, s + i__1, 0);
-                i__1++;
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(c__1 == 96))))
-            {
-                int k__1 = 0;
-                while (Cond.B(((CBool)(Cond.B(((CBool)(i__1 + k__1 < n))) && Cond.B(((CBool)(s[i__1 + k__1] == 96)))))))
-                    k__1++;
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                int close = -1;
-                if (Cond.B(((CBool)(Cond.B(((CBool)(k__1 <= 32))) && Cond.B(((CBool)(i__1 + k__1 < no_tick[k__1])))))))
-                {
-                    int j = i__1 + k__1;
-                    while (Cond.B(((CBool)(j < n))))
-                    {
-                        if (Cond.B(((CBool)(s[j] != 96))))
-                        {
-                            j++;
-                            continue;
-                        }
-                        int m = j;
-                        while (Cond.B(((CBool)(Cond.B(((CBool)(m < n))) && Cond.B(((CBool)(s[m] == 96)))))))
-                            m++;
-                        if (Cond.B(((CBool)(m - j == k__1))))
-                        {
-                            close = j;
-                            break;
-                        }
-                        j = m;
-                    }
-                    if (Cond.B(((CBool)(close < 0))))
-                        no_tick[k__1] = i__1 + k__1;
-                }
-                int cs = i__1 + k__1, ce = ((int)(Cond.B(((CBool)(close >= 0))) ? close : n));
-                if (Cond.B(((CBool)(Cond.B(((CBool)(close >= 0))) || Cond.B(((CBool)(Cond.B(tail) && Cond.B(((CBool)(k__1 <= 32))))))))))
-                {
-                    CBool all_sp = 1;
-                    for (int q = cs; Cond.B(((CBool)(q < ce))); q++)
-                        if (Cond.B(((CBool)(s[q] != 32))))
-                        {
-                            all_sp = 0;
-                            break;
-                        }
-                    if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(close >= 0))) && Cond.B(((CBool)(ce - cs >= 2)))))) && Cond.B(((CBool)(s[cs] == 32)))))) && Cond.B(((CBool)(s[ce - 1] == 32)))))) && Cond.B((Cond.B(all_sp) ? 0 : 1))))))
-                    {
-                        cs++;
-                        ce--;
-                    }
-                    md_add(&T, 2, s + cs, ce - cs);
-                    i__1 = ((int)(Cond.B(((CBool)(close >= 0))) ? close + k__1 : n));
-                }
-                else
-                {
-                    md_add(&T, 0, s + i__1, k__1);
-                    i__1 += k__1;
-                }
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 42))) || Cond.B(((CBool)(c__1 == 95)))))) || Cond.B(((CBool)(c__1 == 126)))))))
-            {
-                int k__2 = 0;
-                while (Cond.B(((CBool)(Cond.B(((CBool)(i__1 + k__2 < n))) && Cond.B(((CBool)(s[i__1 + k__2] == (byte)c__1)))))))
-                    k__2++;
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                md_tok* t = md_add(&T, 1, s + i__1, k__2);
-                if (Cond.B(t))
-                {
-                    byte before = (byte)(((int)(Cond.B(((CBool)(i__1 > 0))) ? (int)((byte)s[i__1 - 1]) : 0))), after = (byte)(((int)(Cond.B(((CBool)(i__1 + k__2 < n))) ? (int)((byte)s[i__1 + k__2]) : 0)));
-                    CBool lf = ((CBool)(Cond.B((Cond.B(md_ws(after)) ? 0 : 1)) && Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(md_punct(after)) ? 0 : 1)) || Cond.B(md_ws(before))))) || Cond.B(md_punct(before)))))));
-                    CBool rf = ((CBool)(Cond.B((Cond.B(md_ws(before)) ? 0 : 1)) && Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(md_punct(before)) ? 0 : 1)) || Cond.B(md_ws(after))))) || Cond.B(md_punct(after)))))));
-                    t->ch = c__1;
-                    t->count = t->orig = (short)((int)(Cond.B(((CBool)(k__2 < 127))) ? k__2 : 127));
-                    if (Cond.B(((CBool)(c__1 == 95))))
-                    {
-                        t->can_open = (byte)(((CBool)(Cond.B(lf) && Cond.B(((CBool)(Cond.B((Cond.B(rf) ? 0 : 1)) || Cond.B(md_punct(before))))))));
-                        t->can_close = (byte)(((CBool)(Cond.B(rf) && Cond.B(((CBool)(Cond.B((Cond.B(lf) ? 0 : 1)) || Cond.B(md_punct(after))))))));
-                    }
-                    else
-                    {
-                        t->can_open = (byte)(int)(lf);
-                        t->can_close = (byte)(int)(rf);
-                    }
-                    if (Cond.B(((CBool)(Cond.B(((CBool)(k__2 > 64))) || Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 126))) && Cond.B(((CBool)(k__2 != 2))))))))))
-                        t->can_open = t->can_close = 0;
-                    if (Cond.B(((CBool)(Cond.B(tail) && Cond.B(((CBool)(i__1 + k__2 >= n)))))))
-                    {
-                        t->hidden = 1;
-                        t->can_open = t->can_close = 0;
-                    }
-                }
-                i__1 += k__2;
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 91))) || Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 33))) && Cond.B(((CBool)(i__1 + 1 < n)))))) && Cond.B(((CBool)(s[i__1 + 1] == 91))))))))))
-            {
-                int k__3 = ((int)(Cond.B(((CBool)(c__1 == 33))) ? 2 : 1));
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                md_tok* t__1 = md_add(&T, 4, s + i__1, k__3);
-                if (Cond.B(t__1))
-                {
-                    t__1->image = (byte)(((CBool)(c__1 == 33)));
-                    if (Cond.B(((CBool)(nb < 32))))
-                        stack[nb++] = T.n - 1;
-                    else
-                        t__1->kind = 0;
-                }
-                i__1 += k__3;
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(c__1 == 93))))
-            {
-                do
-                {
-                    if (Cond.B(((CBool)(i__1 > ts))))
-                        md_add(&T, 0, s + ts, i__1 - ts);
-                }
-                while (false);
-                byte* url = null;
-                int ulen = 0, end = i__1 + 1;
-                int st = md_link_dest(s, n, i__1 + 1, &url, &ulen, &end);
-                int ob = ((int)(Cond.B(((CBool)(nb > 0))) ? stack[nb - 1] : -1));
-                CBool pending = ((CBool)(Cond.B(tail) && Cond.B(((CBool)(st < 0)))));
-                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(ob >= 0))) && Cond.B(((CBool)(nl < link_cap)))))) && Cond.B(((CBool)(Cond.B(((CBool)(st == 1))) || Cond.B(pending))))))))
-                {
-                    md_link* L = &links[nl];
-                    L->url = url;
-                    L->len = ulen;
-                    L->pending = ((CBool)(st != 1));
-                    T.t[ob].link = nl;
-                    md_tok* t__2 = md_add(&T, 5, s + i__1, 0);
-                    if (Cond.B(t__2))
-                        t__2->link = nl;
-                    nl++;
-                    CBool image = T.t[ob].image;
-                    nb--;
-                    if (Cond.B((Cond.B(image) ? 0 : 1)))
-                    {
-                        int keep = 0;
-                        for (int q__1 = 0; Cond.B(((CBool)(q__1 < nb))); q__1++)
-                            if (Cond.B(T.t[stack[q__1]].image))
-                                stack[keep++] = stack[q__1];
-                        nb = keep;
-                    }
-                    i__1 = ((int)(Cond.B(((CBool)(st == 1))) ? end : n));
-                }
-                else
-                {
-                    if (Cond.B(((CBool)(ob >= 0))))
-                        nb--;
-                    md_add(&T, 0, s + i__1, 1);
-                    i__1++;
-                }
-                ts = i__1;
-                continue;
-            }
-            if (Cond.B(((CBool)(c__1 == 60))))
-            {
-                int e = md_br_tag(s, n, i__1);
-                if (Cond.B(((CBool)(e > 0))))
-                {
-                    do
-                    {
-                        if (Cond.B(((CBool)(i__1 > ts))))
-                            md_add(&T, 0, s + ts, i__1 - ts);
-                    }
-                    while (false);
-                    md_add(&T, 3, s + i__1, 0);
-                    i__1 = e;
-                    ts = i__1;
-                    continue;
-                }
-                e = md_autolink(s, n, i__1);
-                if (Cond.B(((CBool)(Cond.B(((CBool)(e > 0))) && Cond.B(((CBool)(nl < link_cap)))))))
-                {
-                    do
-                    {
-                        if (Cond.B(((CBool)(i__1 > ts))))
-                            md_add(&T, 0, s + ts, i__1 - ts);
-                    }
-                    while (false);
-                    md_tok* t__3 = md_add(&T, 6, s + i__1 + 1, e - i__1 - 1);
-                    if (Cond.B(t__3))
-                    {
-                        links[nl].url = s + i__1 + 1;
-                        links[nl].len = e - i__1 - 1;
-                        links[nl].autolink = 1;
-                        t__3->link = nl++;
-                    }
-                    i__1 = e + 1;
-                    ts = i__1;
-                    continue;
-                }
-            }
-            if (Cond.B(((CBool)(c__1 == 38))))
-            {
-                int hit = -1;
-                for (int k__4 = 0; Cond.B(((CBool)(k__4 < unchecked((int)(((ulong)((6 * (2 * sizeof(byte*))))) / ((ulong)((2 * sizeof(byte*))))))))); k__4++)
-                {
-                    int el = (int)strlen((global::Managed.Forms.Cui.Globals.ent__s0__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F + k__4 * 2)[0]);
-                    if (Cond.B(((CBool)(Cond.B(((CBool)(n - i__1 >= el))) && Cond.B((Cond.B(strncmp(s + i__1, (global::Managed.Forms.Cui.Globals.ent__s0__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F + k__4 * 2)[0], (ulong)el)) ? 0 : 1))))))
-                    {
-                        hit = k__4;
-                        break;
-                    }
-                }
-                if (Cond.B(((CBool)(hit >= 0))))
-                {
-                    do
-                    {
-                        if (Cond.B(((CBool)(i__1 > ts))))
-                            md_add(&T, 0, s + ts, i__1 - ts);
-                    }
-                    while (false);
-                    md_add(&T, 0, (global::Managed.Forms.Cui.Globals.ent__s0__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F + hit * 2)[1], (int)strlen((global::Managed.Forms.Cui.Globals.ent__s0__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F + hit * 2)[1]));
-                    i__1 += (int)strlen((global::Managed.Forms.Cui.Globals.ent__s0__unit_E3DFDD21E4F3B6BB9D02DEC690C530D4B14FFCAD9479C5142FDC573B6688BC5F + hit * 2)[0]);
-                    ts = i__1;
-                    continue;
-                }
-            }
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c__1 == 104))) || Cond.B(((CBool)(c__1 == 119)))))) && Cond.B(((CBool)(Cond.B(((CBool)(i__1 == 0))) || Cond.B(md_url_lead((byte)s[i__1 - 1])))))))))
-            {
-                CBool www = 0;
-                int e__1 = md_bare_url(s, n, i__1, &www);
-                if (Cond.B(((CBool)(Cond.B(((CBool)(e__1 > i__1))) && Cond.B(((CBool)(nl < link_cap)))))))
-                {
-                    do
-                    {
-                        if (Cond.B(((CBool)(i__1 > ts))))
-                            md_add(&T, 0, s + ts, i__1 - ts);
-                    }
-                    while (false);
-                    md_tok* t__4 = md_add(&T, 6, s + i__1, e__1 - i__1);
-                    if (Cond.B(t__4))
-                    {
-                        links[nl].url = s + i__1;
-                        links[nl].len = e__1 - i__1;
-                        links[nl].www = www;
-                        links[nl].autolink = 1;
-                        t__4->link = nl++;
-                    }
-                    i__1 = e__1;
-                    ts = i__1;
-                    continue;
-                }
-            }
-            i__1++;
-        }
-        do
-        {
-            if (Cond.B(((CBool)(i__1 > ts))))
-                md_add(&T, 0, s + ts, i__1 - ts);
-        }
-        while (false);
-        if (Cond.B(tail))
-            for (int q__2 = 0; Cond.B(((CBool)(q__2 < nb))); q__2++)
-                T.t[stack[q__2]].hidden = 1;
-        int* dl = (int*)(cui__frame_alloc(ui, 4UL * (ulong)(T.n + 1)));
-        int nd = 0;
-        for (int k__5 = 0; Cond.B(((CBool)(k__5 < T.n))); k__5++)
-            if (Cond.B(((CBool)(Cond.B(((CBool)(T.t[k__5].kind == 1))) && Cond.B(((CBool)(Cond.B(T.t[k__5].can_open) || Cond.B(T.t[k__5].can_close))))))))
-                dl[nd++] = k__5;
-        for (int ci = 0; Cond.B(((CBool)(ci < nd))); ci++)
-        {
-            md_tok* C = &T.t[dl[ci]];
-            if (Cond.B((Cond.B(C->can_close) ? 0 : 1)))
-                continue;
-            while (Cond.B(((CBool)(C->count > 0))))
-            {
-                int found = -1;
-                for (int oi = ci - 1; Cond.B(((CBool)(Cond.B(((CBool)(oi >= 0))) && Cond.B(((CBool)(ci - oi <= 64)))))); oi--)
-                {
-                    md_tok* O = &T.t[dl[oi]];
-                    if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(O->ch != C->ch))) || Cond.B((Cond.B(O->can_open) ? 0 : 1))))) || Cond.B(((CBool)(O->count <= 0)))))))
-                        continue;
-                    if (Cond.B(((CBool)(C->ch == 126))))
-                    {
-                        if (Cond.B(((CBool)(Cond.B(((CBool)(O->count < 2))) || Cond.B(((CBool)(C->count < 2)))))))
-                            continue;
-                    }
-                    else
-                        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(O->can_close) || Cond.B(C->can_open)))) && Cond.B(((CBool)((O->orig + C->orig) % 3 == 0)))))) && Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(O->orig % 3 == 0))) && Cond.B(((CBool)(C->orig % 3 == 0)))))) ? 0 : 1))))))
-                            continue;
-                    found = oi;
-                    break;
-                }
-                if (Cond.B(((CBool)(found < 0))))
-                    break;
-                md_tok* O__1 = &T.t[dl[found]];
-                int use = ((int)(Cond.B(((CBool)(C->ch == 126))) ? 2 : ((int)(Cond.B(((CBool)(Cond.B(((CBool)(O__1->count >= 2))) && Cond.B(((CBool)(C->count >= 2)))))) ? 2 : 1))));
-                int st__1 = ((int)(Cond.B(((CBool)(C->ch == 126))) ? 2 : ((int)(Cond.B(((CBool)(use == 2))) ? 0 : 1))));
-                O__1->post[st__1]++;
-                C->pre[st__1]++;
-                O__1->count = (short)(O__1->count - use);
-                C->count = (short)(C->count - use);
-                for (int k__6 = found + 1; Cond.B(((CBool)(k__6 < ci))); k__6++)
-                    T.t[dl[k__6]].can_open = T.t[dl[k__6]].can_close = 0;
-            }
-        }
-        if (Cond.B(tail))
-        {
-            for (int k__7 = 0; Cond.B(((CBool)(k__7 < nd))); k__7++)
-            {
-                md_tok* O__2 = &T.t[dl[k__7]];
-                if (Cond.B(((CBool)(Cond.B((Cond.B(O__2->can_open) ? 0 : 1)) || Cond.B(((CBool)(O__2->count <= 0)))))))
-                    continue;
-                if (Cond.B(((CBool)(O__2->ch == 126))))
-                {
-                    if (Cond.B(((CBool)(O__2->count >= 2))))
-                        O__2->post[2]++;
-                }
-                else
-                {
-                    if (Cond.B(((CBool)(O__2->count >= 2))))
-                        O__2->post[0]++;
-                    if (Cond.B(((CBool)(O__2->count % 2 == 1))))
-                        O__2->post[1]++;
-                }
-                O__2->count = 0;
-            }
-        }
-        md_run* runs = (md_run*)(cui__frame_alloc(ui, ((ulong)(sizeof(md_run))) * (ulong)(T.n + 1)));
-        int nr = 0;
-        int* cnt = stackalloc int[]{ 0, 0, 0 };
-        int cur = -1;
-        for (int k__8 = 0; Cond.B(((CBool)(k__8 < T.n))); k__8++)
-        {
-            md_tok* t__5 = &T.t[k__8];
-            for (int q__3 = 0; Cond.B(((CBool)(q__3 < 3))); q__3++)
-                cnt[q__3] -= t__5->pre[q__3];
-            int style = ((int)(Cond.B(((CBool)(cnt[0] > 0))) ? 1 : 0)) | ((int)(Cond.B(((CBool)(cnt[1] > 0))) ? 2 : 0)) | ((int)(Cond.B(((CBool)(cnt[2] > 0))) ? 4 : 0));
-            switch ((int)t__5->kind)
-            {
-                case 0:
-                    md_emit(runs, &nr, t__5->p, t__5->len, style, cur);
-                    break;
-                case 1:
-                    if (Cond.B(((CBool)(Cond.B((Cond.B(t__5->hidden) ? 0 : 1)) && Cond.B(((CBool)(t__5->count > 0)))))))
-                        md_emit(runs, &nr, t__5->p, t__5->count, style, cur);
-                    break;
-                case 2:
-                    md_emit(runs, &nr, t__5->p, t__5->len, style | 8, cur);
-                    break;
-                case 3:
-                    md_emit(runs, &nr, t__5->p, 0, 16, -1);
-                    break;
-                case 4:
-                    if (Cond.B(((CBool)(t__5->link >= 0))))
-                        cur = t__5->link;
-                    else
-                        if (Cond.B((Cond.B(t__5->hidden) ? 0 : 1)))
-                            md_emit(runs, &nr, t__5->p, t__5->len, style, cur);
-                    break;
-                case 5:
-                    cur = -1;
-                    break;
-                case 6:
-                    md_emit(runs, &nr, t__5->p, t__5->len, style, ((int)(Cond.B(((CBool)(cur >= 0))) ? cur : t__5->link)));
-                    break;
-                default:
-                    break;
-            }
-            for (int q__4 = 0; Cond.B(((CBool)(q__4 < 3))); q__4++)
-                cnt[q__4] += t__5->post[q__4];
-        }
-        @out.runs = runs;
-        @out.nruns = nr;
-        @out.links = links;
-        @out.nlinks = nl;
-        return @out;
     }
 
 

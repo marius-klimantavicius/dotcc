@@ -1,12 +1,12 @@
 {
   "source": {
     "upstream": "https://github.com/yappologistic/CUI",
-    "version": "1.4.0",
-    "revision": "56c9bc2c985b21bacb79d34c842980071c52800a",
-    "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/56c9bc2c985b21bacb79d34c842980071c52800a",
-    "archive": "cui-56c9bc2c985b21bacb79d34c842980071c52800a.tar.gz",
-    "sha256": "54e2a7f2d6813495412f0e65fb42f320dcbf113756a607796b830eaa1eef3bfa",
-    "directory": "CUI-56c9bc2c985b21bacb79d34c842980071c52800a",
+    "version": "1.5.0",
+    "revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+    "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+    "archive": "cui-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3.tar.gz",
+    "sha256": "c03f673f9ab6e01ad8f8a7c5e0877775a96c514beb95653934ddf1a2502cc221",
+    "directory": "CUI-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
     "required": [
       "CMakeLists.txt",
       "include/cui/cui.h",
@@ -48,12 +48,12 @@
   ],
   "sha256": {
     "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
-    "examples/gallery_more.c": "e919c2b0828eb1d7c074e5c6b0ef8723220685ccaf55b7551d6a359b3f3aa42d",
+    "examples/gallery_more.c": "a711b144919200a76386c8067f381452f4b557a9b6b3ea0f74c05ce144d15795",
     "examples/gallery_ui.h": "82b030ab36290bad74e68e5d9e34147298a580de2911cf691554c1be1d309bf7",
     "examples/gallery_more.h": "04225c16a2712518b6bf517a0880b0caffc337b7b16f23b8a647c9c32792de0c"
   },
   "translation_sha256": {
     "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
-    "examples/gallery_more.c": "2698b61db8c6fef0d2e9796e683f63ab57a674b4b5c687def14c1f87191b55d2"
+    "examples/gallery_more.c": "bc97e746ecc29097084ec38c25c3f77cdb49368d156f8534458b64d8db66ad68"
   }
 }

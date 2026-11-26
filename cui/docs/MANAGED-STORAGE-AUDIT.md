@@ -1,7 +1,7 @@
 # Managed CUI storage audit
 
 The later [scoped UTF-8 audit](UTF8-STORAGE-AUDIT.md) replaces the conservative
-stable-string policy below for 206 audited scalar-input entrypoints. Retained
+stable-string policy below for 233 audited native entrypoints. Retained
 arrays, option pointees, node titles, dock icons and Markdown chat text keep
 their existing storage.
 
@@ -31,9 +31,23 @@ The complete converted-site inventory is below; `reviewed.json` additionally
 records hashes of 216 definitions and the public header, so a different native
 revision cannot pass the optional native-evidence check silently.
 
+### CUI 1.5.0
+
+The evidence binds the staged CUI 1.5.0 source at revision
+`f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3`. Four audited definitions changed.
+The data grid uses constant scroll IDs and records row press state, the API
+explorer uses a numeric scroll ID for row reveal, and the month calendar uses
+the item release state. The changes preserve the lifetime of options and
+scalar text in those calls.
+
+The tree table marshals its mutable rows and labels into frame storage, keeps
+the cursor in an owned state lease and reads back node changes after the
+builder closes. The veil copies its paint labels and writes reveal state during
+begin. Voice waveform samples and radial gauge band labels use frame storage.
+
 ### Upstream refresh through 56c9bc2
 
-The current evidence uses the staged translation source. The data grid now
+The evidence for this revision used the staged translation source. The data grid
 clamps its vertical offset before choosing rows, and the local scrollbar
 continues to use the frame-owned grid builder and its existing state leases.
 Dialogs, chart paint and file-browser places store copied values in native

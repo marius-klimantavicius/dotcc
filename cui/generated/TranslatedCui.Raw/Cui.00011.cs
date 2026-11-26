@@ -73,6 +73,985 @@ using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe byte stbi__get_marker(stbi__jpeg* j)
+    {
+        byte x = default;
+        if (Cond.B(((CBool)(j->marker != 0xff))))
+        {
+            x = j->marker;
+            j->marker = 0xff;
+            return x;
+        }
+        x = stbi__get8(j->s);
+        if (Cond.B(((CBool)(x != 0xff))))
+            return 0xff;
+        while (Cond.B(((CBool)(x == 0xff))))
+            x = stbi__get8(j->s);
+        return x;
+    }
+
+
+
+    public static unsafe void stbi__jpeg_reset(stbi__jpeg* j)
+    {
+        j->code_bits = 0;
+        j->code_buffer = 0;
+        j->nomore = 0;
+        ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[0].dc_pred = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[1].dc_pred = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[2].dc_pred = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[3].dc_pred = 0;
+        j->marker = 0xff;
+        j->todo = ((int)(Cond.B(j->restart_interval) ? j->restart_interval : 0x7fffffff));
+        j->eob_run = 0;
+    }
+
+
+
+    public static unsafe int stbi__parse_entropy_coded_data(stbi__jpeg* z)
+    {
+        stbi__jpeg_reset(z);
+        if (Cond.B((Cond.B(z->progressive) ? 0 : 1)))
+        {
+            if (Cond.B(((CBool)(z->scan_n == 1))))
+            {
+                int i = default, j = default;
+                short* data = stackalloc short[64];
+                int n = z->order[0];
+                int w = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].x + 7 >> 3;
+                int h = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].y + 7 >> 3;
+                for (j = 0; Cond.B(((CBool)(j < h))); ++j)
+                {
+                    for (i = 0; Cond.B(((CBool)(i < w))); ++i)
+                    {
+                        int ha = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].ha;
+                        if (Cond.B((Cond.B(stbi__jpeg_decode_block__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(z, data, (stbi__huffman*)&z->huff_dc + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].hd, (stbi__huffman*)&z->huff_ac + ha, z->fast_ac + ha * 512, n, z->dequant + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].tq * 64)) ? 0 : 1)))
+                            return 0;
+                        z->idct_block_kernel(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].data + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].w2 * j * 8 + i * 8, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].w2, data);
+                        if (Cond.B(((CBool)(--z->todo <= 0))))
+                        {
+                            if (Cond.B(((CBool)(z->code_bits < 24))))
+                                stbi__grow_buffer_unsafe(z);
+                            if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(z->marker >= 0xd0))) && Cond.B(((CBool)(z->marker <= 0xd7)))))) ? 0 : 1)))
+                                return 1;
+                            stbi__jpeg_reset(z);
+                        }
+                    }
+                }
+                return 1;
+            }
+            else
+            {
+                int i__1 = default, j__1 = default, k = default, x = default, y = default;
+                short* data__1 = stackalloc short[64];
+                for (j__1 = 0; Cond.B(((CBool)(j__1 < z->img_mcu_y))); ++j__1)
+                {
+                    for (i__1 = 0; Cond.B(((CBool)(i__1 < z->img_mcu_x))); ++i__1)
+                    {
+                        for (k = 0; Cond.B(((CBool)(k < z->scan_n))); ++k)
+                        {
+                            int n__1 = z->order[k];
+                            for (y = 0; Cond.B(((CBool)(y < ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].v))); ++y)
+                            {
+                                for (x = 0; Cond.B(((CBool)(x < ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].h))); ++x)
+                                {
+                                    int x2 = (i__1 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].h + x) * 8;
+                                    int y2 = (j__1 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].v + y) * 8;
+                                    int ha__1 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].ha;
+                                    if (Cond.B((Cond.B(stbi__jpeg_decode_block__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(z, data__1, (stbi__huffman*)&z->huff_dc + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].hd, (stbi__huffman*)&z->huff_ac + ha__1, z->fast_ac + ha__1 * 512, n__1, z->dequant + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].tq * 64)) ? 0 : 1)))
+                                        return 0;
+                                    z->idct_block_kernel(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].data + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].w2 * y2 + x2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__1].w2, data__1);
+                                }
+                            }
+                        }
+                        if (Cond.B(((CBool)(--z->todo <= 0))))
+                        {
+                            if (Cond.B(((CBool)(z->code_bits < 24))))
+                                stbi__grow_buffer_unsafe(z);
+                            if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(z->marker >= 0xd0))) && Cond.B(((CBool)(z->marker <= 0xd7)))))) ? 0 : 1)))
+                                return 1;
+                            stbi__jpeg_reset(z);
+                        }
+                    }
+                }
+                return 1;
+            }
+        }
+        else
+        {
+            if (Cond.B(((CBool)(z->scan_n == 1))))
+            {
+                int i__2 = default, j__2 = default;
+                int n__2 = z->order[0];
+                int w__1 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].x + 7 >> 3;
+                int h__1 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].y + 7 >> 3;
+                for (j__2 = 0; Cond.B(((CBool)(j__2 < h__1))); ++j__2)
+                {
+                    for (i__2 = 0; Cond.B(((CBool)(i__2 < w__1))); ++i__2)
+                    {
+                        short* data__2 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].coeff + 64 * (i__2 + j__2 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].coeff_w);
+                        if (Cond.B(((CBool)(z->spec_start == 0))))
+                        {
+                            if (Cond.B((Cond.B(stbi__jpeg_decode_block_prog_dc(z, data__2, &((stbi__huffman*)&z->huff_dc)[((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].hd], n__2)) ? 0 : 1)))
+                                return 0;
+                        }
+                        else
+                        {
+                            int ha__2 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__2].ha;
+                            if (Cond.B((Cond.B(stbi__jpeg_decode_block_prog_ac__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(z, data__2, &((stbi__huffman*)&z->huff_ac)[ha__2], z->fast_ac + ha__2 * 512)) ? 0 : 1)))
+                                return 0;
+                        }
+                        if (Cond.B(((CBool)(--z->todo <= 0))))
+                        {
+                            if (Cond.B(((CBool)(z->code_bits < 24))))
+                                stbi__grow_buffer_unsafe(z);
+                            if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(z->marker >= 0xd0))) && Cond.B(((CBool)(z->marker <= 0xd7)))))) ? 0 : 1)))
+                                return 1;
+                            stbi__jpeg_reset(z);
+                        }
+                    }
+                }
+                return 1;
+            }
+            else
+            {
+                int i__3 = default, j__3 = default, k__1 = default, x__1 = default, y__1 = default;
+                for (j__3 = 0; Cond.B(((CBool)(j__3 < z->img_mcu_y))); ++j__3)
+                {
+                    for (i__3 = 0; Cond.B(((CBool)(i__3 < z->img_mcu_x))); ++i__3)
+                    {
+                        for (k__1 = 0; Cond.B(((CBool)(k__1 < z->scan_n))); ++k__1)
+                        {
+                            int n__3 = z->order[k__1];
+                            for (y__1 = 0; Cond.B(((CBool)(y__1 < ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].v))); ++y__1)
+                            {
+                                for (x__1 = 0; Cond.B(((CBool)(x__1 < ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].h))); ++x__1)
+                                {
+                                    int x2__1 = i__3 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].h + x__1;
+                                    int y2__1 = j__3 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].v + y__1;
+                                    short* data__3 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].coeff + 64 * (x2__1 + y2__1 * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].coeff_w);
+                                    if (Cond.B((Cond.B(stbi__jpeg_decode_block_prog_dc(z, data__3, &((stbi__huffman*)&z->huff_dc)[((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n__3].hd], n__3)) ? 0 : 1)))
+                                        return 0;
+                                }
+                            }
+                        }
+                        if (Cond.B(((CBool)(--z->todo <= 0))))
+                        {
+                            if (Cond.B(((CBool)(z->code_bits < 24))))
+                                stbi__grow_buffer_unsafe(z);
+                            if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(z->marker >= 0xd0))) && Cond.B(((CBool)(z->marker <= 0xd7)))))) ? 0 : 1)))
+                                return 1;
+                            stbi__jpeg_reset(z);
+                        }
+                    }
+                }
+                return 1;
+            }
+        }
+    }
+
+
+
+    public static unsafe void stbi__jpeg_dequantize(short* data, ushort* dequant)
+    {
+        int i = default;
+        for (i = 0; Cond.B(((CBool)(i < 64))); ++i)
+            data[i] *= (short)(dequant[i]);
+    }
+
+
+
+    public static unsafe void stbi__jpeg_finish(stbi__jpeg* z)
+    {
+        if (Cond.B(z->progressive))
+        {
+            int i = default, j = default, n = default;
+            for (n = 0; Cond.B(((CBool)(n < z->s->img_n))); ++n)
+            {
+                int w = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].x + 7 >> 3;
+                int h = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].y + 7 >> 3;
+                for (j = 0; Cond.B(((CBool)(j < h))); ++j)
+                {
+                    for (i = 0; Cond.B(((CBool)(i < w))); ++i)
+                    {
+                        short* data = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].coeff + 64 * (i + j * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].coeff_w);
+                        stbi__jpeg_dequantize(data, z->dequant + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].tq * 64);
+                        z->idct_block_kernel(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].data + ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].w2 * j * 8 + i * 8, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[n].w2, data);
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    public static unsafe int stbi__process_marker__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* z, int m)
+    {
+    byte* __dotcc_array_storage0 = null;
+        int L = default;
+        switch (m)
+        {
+            case 0xff:
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S625 /*"expected marker"*/));
+            case 0xDD:
+                if (Cond.B(((CBool)(stbi__get16be(z->s) != 4))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S569 /*"bad DRI len"*/));
+                z->restart_interval = stbi__get16be(z->s);
+                return 1;
+            case 0xDB:
+                L = stbi__get16be(z->s) - 2;
+                while (Cond.B(((CBool)(L > 0))))
+                {
+                    int q = stbi__get8(z->s);
+                    int p = q >> 4, sixteen = ((CBool)(p != 0));
+                    int t = q & 15, i = default;
+                    if (Cond.B(((CBool)(Cond.B(((CBool)(p != 0))) && Cond.B(((CBool)(p != 1)))))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1448 /*"bad DQT type"*/));
+                    if (Cond.B(((CBool)(t > 3))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S792 /*"bad DQT table"*/));
+                    for (i = 0; Cond.B(((CBool)(i < 64))); ++i)
+                        (z->dequant + t * 64)[global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i]] = (ushort)((int)(Cond.B(sixteen) ? stbi__get16be(z->s) : (int)(stbi__get8(z->s))));
+                    L -= ((int)(Cond.B(sixteen) ? 129 : 65));
+                }
+                return ((CBool)(L == 0));
+            case 0xC4:
+                L = stbi__get16be(z->s) - 2;
+                while (Cond.B(((CBool)(L > 0))))
+                {
+                    byte* v = default;
+                    if (__dotcc_array_storage0 == null)
+                    {
+                        byte* __dotcc_array_storage0_new = stackalloc byte[checked(sizeof(int) * 16)];
+                        __dotcc_array_storage0 = __dotcc_array_storage0_new;
+                    }
+                    int* sizes = (int*)__dotcc_array_storage0;
+                    new global::System.Span<byte>((void*)sizes, checked(sizeof(int) * 16)).Clear();
+                    int i__1 = default, n = 0;
+                    int q__1 = stbi__get8(z->s);
+                    int tc = q__1 >> 4;
+                    int th = q__1 & 15;
+                    if (Cond.B(((CBool)(Cond.B(((CBool)(tc > 1))) || Cond.B(((CBool)(th > 3)))))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S404 /*"bad DHT header"*/));
+                    for (i__1 = 0; Cond.B(((CBool)(i__1 < 16))); ++i__1)
+                    {
+                        sizes[i__1] = stbi__get8(z->s);
+                        n += sizes[i__1];
+                    }
+                    if (Cond.B(((CBool)(n > 256))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S404 /*"bad DHT header"*/));
+                    L -= 17;
+                    if (Cond.B(((CBool)(tc == 0))))
+                    {
+                        if (Cond.B((Cond.B(stbi__build_huffman((stbi__huffman*)&z->huff_dc + th, sizes)) ? 0 : 1)))
+                            return 0;
+                        v = ((stbi__huffman*)&z->huff_dc)[th].values;
+                    }
+                    else
+                    {
+                        if (Cond.B((Cond.B(stbi__build_huffman((stbi__huffman*)&z->huff_ac + th, sizes)) ? 0 : 1)))
+                            return 0;
+                        v = ((stbi__huffman*)&z->huff_ac)[th].values;
+                    }
+                    for (i__1 = 0; Cond.B(((CBool)(i__1 < n))); ++i__1)
+                        v[i__1] = stbi__get8(z->s);
+                    if (Cond.B(((CBool)(tc != 0))))
+                        stbi__build_fast_ac(z->fast_ac + th * 512, (stbi__huffman*)&z->huff_ac + th);
+                    L -= n;
+                }
+                return ((CBool)(L == 0));
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(m >= 0xE0))) && Cond.B(((CBool)(m <= 0xEF)))))) || Cond.B(((CBool)(m == 0xFE)))))))
+        {
+            L = stbi__get16be(z->s);
+            if (Cond.B(((CBool)(L < 2))))
+            {
+                if (Cond.B(((CBool)(m == 0xFE))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S594 /*"bad COM len"*/));
+                else
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S91 /*"bad APP len"*/));
+            }
+            L -= 2;
+            if (Cond.B(((CBool)(Cond.B(((CBool)(m == 0xE0))) && Cond.B(((CBool)(L >= 5)))))))
+            {
+                int ok = 1;
+                int i__2 = default;
+                for (i__2 = 0; Cond.B(((CBool)(i__2 < 5))); ++i__2)
+                    if (Cond.B(((CBool)(stbi__get8(z->s) != global::Managed.Forms.Cui.Globals.tag__s0__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i__2]))))
+                        ok = 0;
+                L -= 5;
+                if (Cond.B(ok))
+                    z->jfif = 1;
+            }
+            else
+                if (Cond.B(((CBool)(Cond.B(((CBool)(m == 0xEE))) && Cond.B(((CBool)(L >= 12)))))))
+                {
+                    int ok__1 = 1;
+                    int i__3 = default;
+                    for (i__3 = 0; Cond.B(((CBool)(i__3 < 6))); ++i__3)
+                        if (Cond.B(((CBool)(stbi__get8(z->s) != global::Managed.Forms.Cui.Globals.tag__s1__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i__3]))))
+                            ok__1 = 0;
+                    L -= 6;
+                    if (Cond.B(ok__1))
+                    {
+                        stbi__get8(z->s);
+                        stbi__get16be(z->s);
+                        stbi__get16be(z->s);
+                        z->app14_color_transform = stbi__get8(z->s);
+                        L -= 6;
+                    }
+                }
+            stbi__skip(z->s, L);
+            return 1;
+        }
+        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S267 /*"unknown marker"*/));
+    }
+
+
+
+    public static unsafe int stbi__process_scan_header(stbi__jpeg* z)
+    {
+        int i = default;
+        int Ls = stbi__get16be(z->s);
+        z->scan_n = stbi__get8(z->s);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->scan_n < 1))) || Cond.B(((CBool)(z->scan_n > 4)))))) || Cond.B(((CBool)(z->scan_n > (int)z->s->img_n)))))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S297 /*"bad SOS component count"*/));
+        if (Cond.B(((CBool)(Ls != 6 + 2 * z->scan_n))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S676 /*"bad SOS len"*/));
+        for (i = 0; Cond.B(((CBool)(i < z->scan_n))); ++i)
+        {
+            int id = stbi__get8(z->s), which = default;
+            int q = stbi__get8(z->s);
+            for (which = 0; Cond.B(((CBool)(which < z->s->img_n))); ++which)
+                if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].id == id))))
+                    break;
+            if (Cond.B(((CBool)(which == z->s->img_n))))
+                return 0;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].hd = q >> 4;
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].hd > 3))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1591 /*"bad DC huff"*/));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].ha = q & 15;
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].ha > 3))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S316 /*"bad AC huff"*/));
+            z->order[i] = which;
+        }
+        {
+            int aa = default;
+            z->spec_start = stbi__get8(z->s);
+            z->spec_end = stbi__get8(z->s);
+            aa = stbi__get8(z->s);
+            z->succ_high = aa >> 4;
+            z->succ_low = aa & 15;
+            if (Cond.B(z->progressive))
+            {
+                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->spec_start > 63))) || Cond.B(((CBool)(z->spec_end > 63)))))) || Cond.B(((CBool)(z->spec_start > z->spec_end)))))) || Cond.B(((CBool)(z->succ_high > 13)))))) || Cond.B(((CBool)(z->succ_low > 13)))))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+            }
+            else
+            {
+                if (Cond.B(((CBool)(z->spec_start != 0))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+                if (Cond.B(((CBool)(Cond.B(((CBool)(z->succ_high != 0))) || Cond.B(((CBool)(z->succ_low != 0)))))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+                z->spec_end = 63;
+            }
+        }
+        return 1;
+    }
+
+
+
+    public static unsafe int stbi__free_jpeg_components(stbi__jpeg* z, int ncomp, int why)
+    {
+        int i = default;
+        for (i = 0; Cond.B(((CBool)(i < ncomp))); ++i)
+        {
+            if (Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data))
+            {
+                free(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data);
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data = null;
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].data = null;
+            }
+            if (Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff))
+            {
+                free(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff);
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff = null;
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff = null;
+            }
+            if (Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf))
+            {
+                free(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf);
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf = null;
+            }
+        }
+        return why;
+    }
+
+
+
+    public static unsafe int stbi__process_frame_header__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* z, int scan)
+    {
+        stbi__context* s = z->s;
+        int Lf = default, p = default, i = default, q = default, h_max = 1, v_max = 1, c = default;
+        Lf = stbi__get16be(s);
+        if (Cond.B(((CBool)(Lf < 11))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1402 /*"bad SOF len"*/));
+        p = stbi__get8(s);
+        if (Cond.B(((CBool)(p != 8))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1378 /*"only 8-bit"*/));
+        s->img_y = (uint)(stbi__get16be(s));
+        if (Cond.B(((CBool)(s->img_y == (uint)(0)))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1120 /*"no header height"*/));
+        s->img_x = (uint)(stbi__get16be(s));
+        if (Cond.B(((CBool)(s->img_x == (uint)(0)))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S653 /*"0 width"*/));
+        if (Cond.B(((CBool)(s->img_y > unchecked((uint)((1 << 24)))))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+        if (Cond.B(((CBool)(s->img_x > unchecked((uint)((1 << 24)))))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+        c = stbi__get8(s);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c != 3))) && Cond.B(((CBool)(c != 1)))))) && Cond.B(((CBool)(c != 4)))))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S997 /*"bad component count"*/));
+        s->img_n = c;
+        for (i = 0; Cond.B(((CBool)(i < c))); ++i)
+        {
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].data = null;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf = null;
+        }
+        if (Cond.B(((CBool)(Lf != 8 + 3 * s->img_n))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1402 /*"bad SOF len"*/));
+        z->rgb = 0;
+        for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
+        {
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].id = stbi__get8(s);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(s->img_n == 3))) && Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].id == global::Managed.Forms.Cui.Globals.rgb__s2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i])))))))
+                ++z->rgb;
+            q = stbi__get8(s);
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h = q >> 4;
+            if (Cond.B(((CBool)(Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h) ? 0 : 1)) || Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h > 4)))))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1471 /*"bad H"*/));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v = q & 15;
+            if (Cond.B(((CBool)(Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v) ? 0 : 1)) || Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v > 4)))))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S741 /*"bad V"*/));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].tq = stbi__get8(s);
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].tq > 3))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1238 /*"bad TQ"*/));
+        }
+        if (Cond.B(((CBool)(scan != 0))))
+            return 1;
+        if (Cond.B((Cond.B(stbi__mad3sizes_valid((int)(s->img_x), (int)(s->img_y), s->img_n, 0)) ? 0 : 1)))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+        for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
+        {
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h > h_max))))
+                h_max = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h;
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v > v_max))))
+                v_max = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v;
+        }
+        for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
+        {
+            if (Cond.B(((CBool)(h_max % ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h != 0))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1471 /*"bad H"*/));
+            if (Cond.B(((CBool)(v_max % ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v != 0))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S741 /*"bad V"*/));
+        }
+        z->img_h_max = h_max;
+        z->img_v_max = v_max;
+        z->img_mcu_w = h_max * 8;
+        z->img_mcu_h = v_max * 8;
+        z->img_mcu_x = (int)((s->img_x + (uint)(z->img_mcu_w) - (uint)(1)) / (uint)(z->img_mcu_w));
+        z->img_mcu_y = (int)((s->img_y + (uint)(z->img_mcu_h) - (uint)(1)) / (uint)(z->img_mcu_h));
+        for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
+        {
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].x = (int)((s->img_x * (uint)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h) + (uint)(h_max) - (uint)(1)) / (uint)(h_max));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].y = (int)((s->img_y * (uint)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v) + (uint)(v_max) - (uint)(1)) / (uint)(v_max));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2 = z->img_mcu_x * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h * 8;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2 = z->img_mcu_y * ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v * 8;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff = null;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff = null;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf = null;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data = stbi__malloc_mad2(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2, 15);
+            if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data == (void*)0))))
+                return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/)));
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].data = (byte*)((ulong)((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data + (ulong)(15) & unchecked((ulong)(~15)));
+            if (Cond.B(z->progressive))
+            {
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff_w = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2 / 8;
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff_h = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2 / 8;
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff = stbi__malloc_mad3(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2, (int)(2UL), 15);
+                if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff == (void*)0))))
+                    return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/)));
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff = (short*)((ulong)((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff + (ulong)(15) & unchecked((ulong)(~15)));
+            }
+        }
+        return 1;
+    }
+
+
+
+    public static unsafe int stbi__decode_jpeg_header(stbi__jpeg* z, int scan)
+    {
+        int m = default;
+        z->jfif = 0;
+        z->app14_color_transform = -1;
+        z->marker = 0xff;
+        m = stbi__get_marker(z);
+        if (Cond.B((Cond.B(((CBool)(m == 0xd8))) ? 0 : 1)))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S531 /*"no SOI"*/));
+        if (Cond.B(((CBool)(scan == 1))))
+            return 1;
+        m = stbi__get_marker(z);
+        while (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(m == 0xc0))) || Cond.B(((CBool)(m == 0xc1)))))) || Cond.B(((CBool)(m == 0xc2)))))) ? 0 : 1)))
+        {
+            if (Cond.B((Cond.B(stbi__process_marker__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(z, m)) ? 0 : 1)))
+                return 0;
+            m = stbi__get_marker(z);
+            while (Cond.B(((CBool)(m == 0xff))))
+            {
+                if (Cond.B(stbi__at_eof(z->s)))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"no SOF"*/));
+                m = stbi__get_marker(z);
+            }
+        }
+        z->progressive = ((CBool)(m == 0xc2));
+        if (Cond.B((Cond.B(stbi__process_frame_header__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(z, scan)) ? 0 : 1)))
+            return 0;
+        return 1;
+    }
+
+
+
+    public static unsafe byte stbi__skip_jpeg_junk_at_end(stbi__jpeg* j)
+    {
+        while (Cond.B((Cond.B(stbi__at_eof(j->s)) ? 0 : 1)))
+        {
+            byte x = stbi__get8(j->s);
+            while (Cond.B(((CBool)(x == 0xff))))
+            {
+                if (Cond.B(stbi__at_eof(j->s)))
+                    return 0xff;
+                x = stbi__get8(j->s);
+                if (Cond.B(((CBool)(Cond.B(((CBool)(x != 0x00))) && Cond.B(((CBool)(x != 0xff)))))))
+                {
+                    return x;
+                }
+            }
+        }
+        return 0xff;
+    }
+
+
+
+    public static unsafe int stbi__decode_jpeg_image(stbi__jpeg* j)
+    {
+        int m = default;
+        for (m = 0; Cond.B(((CBool)(m < 4))); m++)
+        {
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[m].raw_data = null;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[m].raw_coeff = null;
+        }
+        j->restart_interval = 0;
+        if (Cond.B((Cond.B(stbi__decode_jpeg_header(j, 0)) ? 0 : 1)))
+            return 0;
+        m = stbi__get_marker(j);
+        while (Cond.B((Cond.B(((CBool)(m == 0xd9))) ? 0 : 1)))
+        {
+            if (Cond.B(((CBool)(m == 0xda))))
+            {
+                if (Cond.B((Cond.B(stbi__process_scan_header(j)) ? 0 : 1)))
+                    return 0;
+                if (Cond.B((Cond.B(stbi__parse_entropy_coded_data(j)) ? 0 : 1)))
+                    return 0;
+                if (Cond.B(((CBool)(j->marker == 0xff))))
+                {
+                    j->marker = stbi__skip_jpeg_junk_at_end(j);
+                }
+                m = stbi__get_marker(j);
+                if (Cond.B(((CBool)(Cond.B(((CBool)(m >= 0xd0))) && Cond.B(((CBool)(m <= 0xd7)))))))
+                    m = stbi__get_marker(j);
+            }
+            else
+                if (Cond.B(((CBool)(m == 0xdc))))
+                {
+                    int Ld = stbi__get16be(j->s);
+                    uint NL = (uint)(stbi__get16be(j->s));
+                    if (Cond.B(((CBool)(Ld != 4))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S922 /*"bad DNL len"*/));
+                    if (Cond.B(((CBool)(NL != j->s->img_y))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S557 /*"bad DNL height"*/));
+                    m = stbi__get_marker(j);
+                }
+                else
+                {
+                    if (Cond.B((Cond.B(stbi__process_marker__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, m)) ? 0 : 1)))
+                        return 1;
+                    m = stbi__get_marker(j);
+                }
+        }
+        if (Cond.B(j->progressive))
+            stbi__jpeg_finish(j);
+        return 1;
+    }
+
+
+
+    public static unsafe byte* resample_row_1__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* in_near, byte* in_far, int w, int hs)
+    {
+        ;
+        ;
+        ;
+        ;
+        return in_near;
+    }
+
+
+
+    public static unsafe byte* stbi__resample_row_v_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* in_near, byte* in_far, int w, int hs)
+    {
+        int i = default;
+        ;
+        for (i = 0; Cond.B(((CBool)(i < w))); ++i)
+            @out[i] = (byte)(3 * in_near[i] + in_far[i] + 2 >> 2);
+        return @out;
+    }
+
+
+
+    public static unsafe byte* stbi__resample_row_h_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* in_near, byte* in_far, int w, int hs)
+    {
+        int i = default;
+        byte* input = in_near;
+        if (Cond.B(((CBool)(w == 1))))
+        {
+            @out[0] = @out[1] = input[0];
+            return @out;
+        }
+        @out[0] = input[0];
+        @out[1] = (byte)(input[0] * 3 + input[1] + 2 >> 2);
+        for (i = 1; Cond.B(((CBool)(i < w - 1))); ++i)
+        {
+            int n = 3 * input[i] + 2;
+            @out[i * 2 + 0] = (byte)(n + input[i - 1] >> 2);
+            @out[i * 2 + 1] = (byte)(n + input[i + 1] >> 2);
+        }
+        @out[i * 2 + 0] = (byte)(input[w - 2] * 3 + input[w - 1] + 2 >> 2);
+        @out[i * 2 + 1] = input[w - 1];
+        ;
+        ;
+        return @out;
+    }
+
+
+
+    public static unsafe byte* stbi__resample_row_hv_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* in_near, byte* in_far, int w, int hs)
+    {
+        int i = default, t0 = default, t1 = default;
+        if (Cond.B(((CBool)(w == 1))))
+        {
+            @out[0] = @out[1] = (byte)(3 * in_near[0] + in_far[0] + 2 >> 2);
+            return @out;
+        }
+        t1 = 3 * in_near[0] + in_far[0];
+        @out[0] = (byte)(t1 + 2 >> 2);
+        for (i = 1; Cond.B(((CBool)(i < w))); ++i)
+        {
+            t0 = t1;
+            t1 = 3 * in_near[i] + in_far[i];
+            @out[i * 2 - 1] = (byte)(3 * t0 + t1 + 8 >> 4);
+            @out[i * 2] = (byte)(3 * t1 + t0 + 8 >> 4);
+        }
+        @out[w * 2 - 1] = (byte)(t1 + 2 >> 2);
+        ;
+        return @out;
+    }
+
+
+
+    public static unsafe byte* stbi__resample_row_generic__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* in_near, byte* in_far, int w, int hs)
+    {
+        int i = default, j = default;
+        ;
+        for (i = 0; Cond.B(((CBool)(i < w))); ++i)
+            for (j = 0; Cond.B(((CBool)(j < hs))); ++j)
+                @out[i * hs + j] = in_near[i];
+        return @out;
+    }
+
+
+
+    public static unsafe void stbi__YCbCr_to_RGB_row__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, byte* y, byte* pcb, byte* pcr, int count, int step)
+    {
+        int i = default;
+        for (i = 0; Cond.B(((CBool)(i < count))); ++i)
+        {
+            int y_fixed = (y[i] << 20) + (1 << 19);
+            int r = default, g = default, b = default;
+            int cr = pcr[i] - 128;
+            int cb = pcb[i] - 128;
+            r = y_fixed + cr * (unchecked((int)(1.40200f * 4096.0f + 0.5f)) << 8);
+            g = (int)((uint)((y_fixed + cr * -(unchecked((int)(0.71414f * 4096.0f + 0.5f)) << 8))) + ((uint)((cb * -(unchecked((int)(0.34414f * 4096.0f + 0.5f)) << 8))) & 0xffff0000u));
+            b = y_fixed + cb * (unchecked((int)(1.77200f * 4096.0f + 0.5f)) << 8);
+            r >>= 20;
+            g >>= 20;
+            b >>= 20;
+            if (Cond.B(((CBool)((uint)r > (uint)(255)))))
+            {
+                if (Cond.B(((CBool)(r < 0))))
+                    r = 0;
+                else
+                    r = 255;
+            }
+            if (Cond.B(((CBool)((uint)g > (uint)(255)))))
+            {
+                if (Cond.B(((CBool)(g < 0))))
+                    g = 0;
+                else
+                    g = 255;
+            }
+            if (Cond.B(((CBool)((uint)b > (uint)(255)))))
+            {
+                if (Cond.B(((CBool)(b < 0))))
+                    b = 0;
+                else
+                    b = 255;
+            }
+            @out[0] = (byte)r;
+            @out[1] = (byte)g;
+            @out[2] = (byte)b;
+            @out[3] = 255;
+            @out += step;
+        }
+    }
+
+
+
+    public static unsafe void stbi__setup_jpeg(stbi__jpeg* j)
+    {
+        j->idct_block_kernel = DotCcPointers.stbi__idct_block__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+        j->YCbCr_to_RGB_kernel = DotCcPointers.stbi__YCbCr_to_RGB_row__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+        j->resample_row_hv_2_kernel = DotCcPointers.stbi__resample_row_hv_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+    }
+
+
+
+    public static unsafe void stbi__cleanup_jpeg(stbi__jpeg* j)
+    {
+        stbi__free_jpeg_components(j, j->s->img_n, 0);
+    }
+
+
+
+    public static unsafe byte stbi__blinn_8x8(byte x, byte y)
+    {
+        uint t = (uint)(x * y + 128);
+        return (byte)(t + (t >> 8) >> 8);
+    }
+
+
+
+    public static unsafe byte* load_jpeg_image(stbi__jpeg* z, int* out_x, int* out_y, int* comp, int req_comp)
+    {
+        int n = default, decode_n = default, is_rgb = default;
+        z->s->img_n = 0;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(req_comp < 0))) || Cond.B(((CBool)(req_comp > 4)))))))
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1382 /*"bad req_comp"*/))) ? null : null));
+        if (Cond.B((Cond.B(stbi__decode_jpeg_image(z)) ? 0 : 1)))
+        {
+            stbi__cleanup_jpeg(z);
+            return null;
+        }
+        n = ((int)(Cond.B(req_comp) ? req_comp : ((int)(Cond.B(((CBool)(z->s->img_n >= 3))) ? 3 : 1))));
+        is_rgb = ((CBool)(Cond.B(((CBool)(z->s->img_n == 3))) && Cond.B(((CBool)(Cond.B(((CBool)(z->rgb == 3))) || Cond.B(((CBool)(Cond.B(((CBool)(z->app14_color_transform == 0))) && Cond.B((Cond.B(z->jfif) ? 0 : 1))))))))));
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->s->img_n == 3))) && Cond.B(((CBool)(n < 3)))))) && Cond.B((Cond.B(is_rgb) ? 0 : 1))))))
+            decode_n = 1;
+        else
+            decode_n = z->s->img_n;
+        if (Cond.B(((CBool)(decode_n <= 0))))
+        {
+            stbi__cleanup_jpeg(z);
+            return null;
+        }
+        {
+            int k = default;
+            uint i = default, j = default;
+            byte* output = default;
+            byte** coutput = stackalloc byte*[]{ null, null, null, null };
+            stbi__resample* res_comp = stackalloc stbi__resample[4];
+            for (k = 0; Cond.B(((CBool)(k < decode_n))); ++k)
+            {
+                stbi__resample* r = &res_comp[k];
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].linebuf = (byte*)stbi__malloc(z->s->img_x + (uint)(3));
+                if (Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].linebuf) ? 0 : 1)))
+                {
+                    stbi__cleanup_jpeg(z);
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+                }
+                r->hs = z->img_h_max / ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].h;
+                r->vs = z->img_v_max / ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].v;
+                r->ystep = r->vs >> 1;
+                r->w_lores = (int)((z->s->img_x + (uint)(r->hs) - (uint)(1)) / (uint)(r->hs));
+                r->ypos = 0;
+                r->line0 = r->line1 = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].data;
+                if (Cond.B(((CBool)(Cond.B(((CBool)(r->hs == 1))) && Cond.B(((CBool)(r->vs == 1)))))))
+                    r->resample = DotCcPointers.resample_row_1__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+                else
+                    if (Cond.B(((CBool)(Cond.B(((CBool)(r->hs == 1))) && Cond.B(((CBool)(r->vs == 2)))))))
+                        r->resample = DotCcPointers.stbi__resample_row_v_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+                    else
+                        if (Cond.B(((CBool)(Cond.B(((CBool)(r->hs == 2))) && Cond.B(((CBool)(r->vs == 1)))))))
+                            r->resample = DotCcPointers.stbi__resample_row_h_2__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+                        else
+                            if (Cond.B(((CBool)(Cond.B(((CBool)(r->hs == 2))) && Cond.B(((CBool)(r->vs == 2)))))))
+                                r->resample = z->resample_row_hv_2_kernel;
+                            else
+                                r->resample = DotCcPointers.stbi__resample_row_generic__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+            }
+            output = (byte*)stbi__malloc_mad3(n, (int)(z->s->img_x), (int)(z->s->img_y), 1);
+            if (Cond.B((Cond.B(output) ? 0 : 1)))
+            {
+                stbi__cleanup_jpeg(z);
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+            }
+            for (j = 0; Cond.B(((CBool)(j < z->s->img_y))); ++j)
+            {
+                byte* @out = output + (uint)(n) * z->s->img_x * j;
+                for (k = 0; Cond.B(((CBool)(k < decode_n))); ++k)
+                {
+                    stbi__resample* r__1 = &res_comp[k];
+                    int y_bot = ((CBool)(r__1->ystep >= r__1->vs >> 1));
+                    coutput[k] = r__1->resample(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].linebuf, ((byte*)(Cond.B(y_bot) ? r__1->line1 : r__1->line0)), ((byte*)(Cond.B(y_bot) ? r__1->line0 : r__1->line1)), r__1->w_lores, r__1->hs);
+                    if (Cond.B(((CBool)(++r__1->ystep >= r__1->vs))))
+                    {
+                        r__1->ystep = 0;
+                        r__1->line0 = r__1->line1;
+                        if (Cond.B(((CBool)(++r__1->ypos < ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].y))))
+                            r__1->line1 += ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].w2;
+                    }
+                }
+                if (Cond.B(((CBool)(n >= 3))))
+                {
+                    byte* y = coutput[0];
+                    if (Cond.B(((CBool)(z->s->img_n == 3))))
+                    {
+                        if (Cond.B(is_rgb))
+                        {
+                            for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                            {
+                                @out[0] = y[i];
+                                @out[1] = coutput[1][i];
+                                @out[2] = coutput[2][i];
+                                @out[3] = 255;
+                                @out += n;
+                            }
+                        }
+                        else
+                        {
+                            z->YCbCr_to_RGB_kernel(@out, y, coutput[1], coutput[2], (int)(z->s->img_x), n);
+                        }
+                    }
+                    else
+                        if (Cond.B(((CBool)(z->s->img_n == 4))))
+                        {
+                            if (Cond.B(((CBool)(z->app14_color_transform == 0))))
+                            {
+                                for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                {
+                                    byte m = coutput[3][i];
+                                    @out[0] = stbi__blinn_8x8(coutput[0][i], m);
+                                    @out[1] = stbi__blinn_8x8(coutput[1][i], m);
+                                    @out[2] = stbi__blinn_8x8(coutput[2][i], m);
+                                    @out[3] = 255;
+                                    @out += n;
+                                }
+                            }
+                            else
+                                if (Cond.B(((CBool)(z->app14_color_transform == 2))))
+                                {
+                                    z->YCbCr_to_RGB_kernel(@out, y, coutput[1], coutput[2], (int)(z->s->img_x), n);
+                                    for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                    {
+                                        byte m__1 = coutput[3][i];
+                                        @out[0] = stbi__blinn_8x8((byte)(255 - @out[0]), m__1);
+                                        @out[1] = stbi__blinn_8x8((byte)(255 - @out[1]), m__1);
+                                        @out[2] = stbi__blinn_8x8((byte)(255 - @out[2]), m__1);
+                                        @out += n;
+                                    }
+                                }
+                                else
+                                {
+                                    z->YCbCr_to_RGB_kernel(@out, y, coutput[1], coutput[2], (int)(z->s->img_x), n);
+                                }
+                        }
+                        else
+                            for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                            {
+                                @out[0] = @out[1] = @out[2] = y[i];
+                                @out[3] = 255;
+                                @out += n;
+                            }
+                }
+                else
+                {
+                    if (Cond.B(is_rgb))
+                    {
+                        if (Cond.B(((CBool)(n == 1))))
+                            for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                *@out++ = stbi__compute_y(coutput[0][i], coutput[1][i], coutput[2][i]);
+                        else
+                        {
+                            for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i, @out += 2)
+                            {
+                                @out[0] = stbi__compute_y(coutput[0][i], coutput[1][i], coutput[2][i]);
+                                @out[1] = 255;
+                            }
+                        }
+                    }
+                    else
+                        if (Cond.B(((CBool)(Cond.B(((CBool)(z->s->img_n == 4))) && Cond.B(((CBool)(z->app14_color_transform == 0)))))))
+                        {
+                            for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                            {
+                                byte m__2 = coutput[3][i];
+                                byte r__2 = stbi__blinn_8x8(coutput[0][i], m__2);
+                                byte g = stbi__blinn_8x8(coutput[1][i], m__2);
+                                byte b = stbi__blinn_8x8(coutput[2][i], m__2);
+                                @out[0] = stbi__compute_y(r__2, g, b);
+                                @out[1] = 255;
+                                @out += n;
+                            }
+                        }
+                        else
+                            if (Cond.B(((CBool)(Cond.B(((CBool)(z->s->img_n == 4))) && Cond.B(((CBool)(z->app14_color_transform == 2)))))))
+                            {
+                                for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                {
+                                    @out[0] = stbi__blinn_8x8((byte)(255 - coutput[0][i]), coutput[3][i]);
+                                    @out[1] = 255;
+                                    @out += n;
+                                }
+                            }
+                            else
+                            {
+                                byte* y__1 = coutput[0];
+                                if (Cond.B(((CBool)(n == 1))))
+                                    for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                        @out[i] = y__1[i];
+                                else
+                                    for (i = 0; Cond.B(((CBool)(i < z->s->img_x))); ++i)
+                                    {
+                                        *@out++ = y__1[i];
+                                        *@out++ = 255;
+                                    }
+                            }
+                }
+            }
+            stbi__cleanup_jpeg(z);
+            *out_x = (int)(z->s->img_x);
+            *out_y = (int)(z->s->img_y);
+            if (Cond.B(comp))
+                *comp = ((int)(Cond.B(((CBool)(z->s->img_n >= 3))) ? 3 : 1));
+            return output;
+        }
+    }
+
+
+
     public static unsafe void* stbi__jpeg_load(stbi__context* s, int* x, int* y, int* comp, int req_comp, stbi__result_info* ri)
     {
         byte* result = default;
@@ -4089,1219 +5068,6 @@ public static unsafe partial class Cui
         b->prev = reg->cur;
         reg->cur = b;
         return 1;
-    }
-
-
-
-    public static unsafe void cui__ne_card_list_add(cui_ctx* ui, cui__ne_build* b, int idx, CBool raise)
-    {
-        if (Cond.B(((CBool)(b->card_n >= b->card_cap))))
-        {
-            int nc = ((int)(Cond.B(b->card_cap) ? b->card_cap * 2 : 32));
-            int* nv = (int*)(cui__frame_alloc(ui, 4UL * (ulong)nc));
-            CBool* nr = (CBool*)(cui__frame_alloc(ui, 1UL * (ulong)nc));
-            if (Cond.B(b->card_n))
-            {
-                memcpy(nv, b->cards, 4UL * (ulong)b->card_n);
-                memcpy(nr, b->raise, 1UL * (ulong)b->card_n);
-            }
-            b->cards = nv;
-            b->raise = nr;
-            b->card_cap = nc;
-        }
-        b->cards[b->card_n] = idx;
-        b->raise[b->card_n] = raise;
-        b->card_n++;
-    }
-
-
-
-    public static unsafe void cui_node_editor_end(cui_ctx* ui)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B((Cond.B(b) ? 0 : 1)))
-            return;
-        cui__ne_state* st = b->st;
-        if (Cond.B(b->in_node))
-            cui_node_end(ui);
-        cui_pop_id(ui);
-        int ov = cui__absolute(ui, 0, 0, 0, 0, 0);
-        ui->nodes[ov].paint = DotCcPointers.cui__paint_ne_overlay__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D;
-        ui->nodes[ov].paint_data = b;
-        int mm = -1;
-        if (Cond.B(((CBool)(Cond.B(b->minimap) && Cond.B(st->mm_valid)))))
-        {
-            mm = cui__absolute(ui, cui__ne_minimap_id(b->id), st->mm_rect.x - b->r.x, st->mm_rect.y - b->r.y, st->mm_rect.w, st->mm_rect.h);
-            cui__mark_interactive(ui, mm, 0);
-        }
-        cui_node* en = &ui->nodes[b->editor_node];
-        int total = 0;
-        for (int c = en->abs_first; Cond.B(((CBool)(c >= 0))); c = ui->nodes[c].next)
-            total++;
-        int* order = (int*)(cui__frame_alloc(ui, 4UL * (ulong)(total + 1)));
-        int on = 0;
-        for (int pass = 0; Cond.B(((CBool)(pass < 3))); pass++)
-            for (int c__1 = en->abs_first; Cond.B(((CBool)(c__1 >= 0))); c__1 = ui->nodes[c__1].next)
-            {
-                int kind = 0;
-                if (Cond.B(((CBool)(Cond.B(((CBool)(c__1 == ov))) || Cond.B(((CBool)(c__1 == mm)))))))
-                    kind = 2;
-                else
-                    for (int k = 0; Cond.B(((CBool)(k < b->card_n))); k++)
-                        if (Cond.B(((CBool)(b->cards[k] == c__1))))
-                        {
-                            kind = ((int)(Cond.B(b->raise[k]) ? 1 : 0));
-                            break;
-                        }
-                if (Cond.B(((CBool)(kind == pass))))
-                    order[on++] = c__1;
-            }
-        for (int k__1 = 0; Cond.B(((CBool)(k__1 < on))); k__1++)
-            ui->nodes[order[k__1]].next = ((int)(Cond.B(((CBool)(k__1 + 1 < on))) ? order[k__1 + 1] : -1));
-        en->abs_first = ((int)(Cond.B(on) ? order[0] : -1));
-        en->abs_last = ((int)(Cond.B(on) ? order[on - 1] : -1));
-        cui__close(ui);
-        cui__ne_set* cur = &((cui__ne_set*)&st->set)[st->cur];
-        for (int i = st->sel.n - 1; Cond.B(((CBool)(i >= 0))); i--)
-            if (Cond.B((Cond.B(cui__ne_find_node(cur->nodes, cur->node_n, st->sel.v[i])) ? 0 : 1)))
-                st->sel.v[i] = st->sel.v[--st->sel.n];
-        if (Cond.B(st->link_selected))
-        {
-            CBool found = 0;
-            for (int i__1 = 0; Cond.B(((CBool)(i__1 < cur->link_n))); i__1++)
-                if (Cond.B(((CBool)(cur->links[i__1].id == st->sel_link))))
-                    found = 1;
-            if (Cond.B((Cond.B(found) ? 0 : 1)))
-                st->link_selected = 0;
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 6))) && Cond.B((Cond.B(cui__ne_find_pin(cur->pins, cur->pin_n, st->wire_pin)) ? 0 : 1))))))
-            st->mode = 0;
-        b->pins = cur->pins;
-        b->pin_n = cur->pin_n;
-        b->links = cur->links;
-        b->link_n = cur->link_n;
-        b->nodes = cur->nodes;
-        b->node_n = cur->node_n;
-        b->rows = st->rows;
-        cui__ne_reg* reg = cui__ne_registry(ui);
-        reg->cur = b->prev;
-        reg->last = b->id;
-        reg->last_frame = ui->frame;
-        ui->last_id = b->id;
-        ui->last_node = b->editor_node;
-    }
-
-
-
-    public static unsafe CBool cui_node_begin_ex(cui_ctx* ui, int node_id, float* x, float* y, byte* title, cui_node_opts* o)
-    {
-        cui_node_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_node_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B(b->in_node)))) || Cond.B((Cond.B(x) ? 0 : 1))))) || Cond.B((Cond.B(y) ? 0 : 1))))))
-        {
-            cui__open(ui, cui__node_new(ui, 0));
-            cui_push_id_int(ui, node_id);
-            if (Cond.B(b))
-                b->inert++;
-            return 0;
-        }
-        cui__ne_state* st = b->st;
-        float z = b->z;
-        CBool selected = cui__ne_has(&st->sel, node_id);
-        if (Cond.B(((CBool)(Cond.B(selected) && Cond.B(((CBool)(Cond.B(((CBool)(st->move_dx != 0))) || Cond.B(((CBool)(st->move_dy != 0))))))))))
-        {
-            *x += st->move_dx;
-            *y += st->move_dy;
-        }
-        uint cid = cui__ne_card_id(b->id, node_id);
-        cui_interact r = cui__interact(ui, cid, 1 | 2);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))) && Cond.B((Cond.B(b->consumed) ? 0 : 1))))) && Cond.B(((CBool)(st->mode == 0)))))))
-        {
-            b->consumed = 1;
-            CBool toggle = ((CBool)((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0)), add = ((CBool)((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0));
-            st->press_was_sel = selected;
-            st->press_mod = ((CBool)(Cond.B(toggle) || Cond.B(add)));
-            if (Cond.B(((CBool)(Cond.B(toggle) && Cond.B(selected)))))
-                cui__ne_remove(&st->sel, node_id);
-            else
-                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(toggle) || Cond.B(add)))) && Cond.B((Cond.B(selected) ? 0 : 1))))))
-                    cui__ne_push(ui, &st->sel, node_id);
-                else
-                    if (Cond.B((Cond.B(selected) ? 0 : 1)))
-                        cui__ne_select_only(ui, st, node_id);
-            st->link_selected = 0;
-            selected = cui__ne_has(&st->sel, node_id);
-            if (Cond.B(selected))
-            {
-                st->mode = 2;
-                st->press_node = node_id;
-                st->press_x = st->last_x = ui->mx;
-                st->press_y = st->last_y = ui->my;
-            }
-        }
-        if (Cond.B(((CBool)(Cond.B(r.focus_visible) && Cond.B(((CBool)(Cond.B((Cond.B(st->kb_has) ? 0 : 1)) || Cond.B(((CBool)(st->kb_node != node_id))))))))))
-        {
-            if (Cond.B((Cond.B(selected) ? 0 : 1)))
-            {
-                cui__ne_select_only(ui, st, node_id);
-                selected = 1;
-            }
-        }
-        if (Cond.B(r.focused))
-        {
-            st->kb_has = 1;
-            st->kb_node = node_id;
-        }
-        else
-            if (Cond.B(((CBool)(Cond.B(st->kb_has) && Cond.B(((CBool)(st->kb_node == node_id)))))))
-                st->kb_has = 0;
-        float* hover = (float*)(cui_state(ui, cid ^ 0x51u, 4UL));
-        cui__tween(ui, hover, ((float)(Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool)(st->mode == 0)))))) ? 1.0f : 0.0f)), 0.14f);
-        float* focus = (float*)(cui_state(ui, cid ^ 0x52u, 4UL));
-        cui__tween(ui, focus, ((float)(Cond.B(r.focus_visible) ? 1.0f : 0.0f)), 0.14f);
-        if (Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool)(st->mode == 0)))))))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        float w = ((float)(Cond.B(((CBool)(o->width > 0))) ? o->width : 184.0f));
-        b->in_node = 1;
-        b->node_id = node_id;
-        b->nx = *x;
-        b->ny = *y;
-        b->nw = w;
-        b->card_id = cid;
-        b->node_selected = selected;
-        b->row_y = 34.0f + 6.0f;
-        b->row_first = st->row_n;
-        b->content_index = 0;
-        cui_vec2 s = cui__ne_screen(b, *x, *y);
-        b->card_sx = s.x;
-        b->card_sy = s.y;
-        int cn = cui__absolute(ui, cid, s.x - b->r.x, s.y - b->r.y, w * z, 0);
-        b->card_node = cn;
-        cui__ne_card* cp = (cui__ne_card*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__ne_card)))));
-        memset(cp, 0, ((ulong)(sizeof(cui__ne_card))));
-        cp->b = b;
-        cp->title = ((byte*)(Cond.B(title) ? title : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)));
-        cp->title_len = ((int)(Cond.B(title) ? cui__display_len(title) : 0));
-        cp->icon = o->icon;
-        cp->selected = selected;
-        cp->hover = *hover;
-        cp->focus = *focus;
-        cp->lift = ((float)(Cond.B(((CBool)(Cond.B(selected) && Cond.B(((CBool)(st->lift.x > 0.01f)))))) ? st->lift.x : (float)(0)));
-        cp->row_first = st->row_n;
-        b->card_paint = cp;
-        ui->nodes[cn].paint = DotCcPointers.cui__paint_ne_card__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D;
-        ui->nodes[cn].paint_data = cp;
-        ui->nodes[cn].radius = new cui_corners { tl = ui->theme.radius_control * z, tr = ui->theme.radius_control * z, br = ui->theme.radius_control * z, bl = ui->theme.radius_control * z };
-        cui__mark_interactive(ui, cn, 1);
-        cui__ne_card_list_add(ui, b, cn, selected);
-        cui__open(ui, cn);
-        cui_push_id_int(ui, node_id);
-        ui->last_id = cid;
-        return selected;
-    }
-
-
-
-    public static unsafe void cui_node_end(cui_ctx* ui)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B(((CBool)(b->inert > 0)))))) || Cond.B((Cond.B(b->in_node) ? 0 : 1))))))
-        {
-            if (Cond.B(((CBool)(Cond.B(b) && Cond.B(((CBool)(b->inert > 0)))))))
-                b->inert--;
-            cui_pop_id(ui);
-            cui__close(ui);
-            return;
-        }
-        if (Cond.B(b->in_content))
-            cui_node_content_end(ui);
-        cui_pop_id(ui);
-        cui__ne_state* st = b->st;
-        float h = b->row_y + 8.0f;
-        if (Cond.B(((CBool)(st->row_n == b->row_first))))
-            h = 34.0f + 2;
-        ui->nodes[b->card_node].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)(h * b->z) };
-        b->card_paint->row_n = st->row_n - b->row_first;
-        cui__ne_set* cur = &((cui__ne_set*)&st->set)[st->cur];
-        do
-        {
-            if (Cond.B(((CBool)(cur->node_n + 1 > cur->node_cap))))
-            {
-                int ncap__ = ((int)(Cond.B(cur->node_cap) ? cur->node_cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap__ < cur->node_n + 1))))
-                    ncap__ *= 2;
-                cur->nodes = (cui__ne_node*)(cui__realloc(ui, cur->nodes, ((ulong)(sizeof(cui__ne_node))) * (ulong)ncap__));
-                cur->node_cap = ncap__;
-            }
-        }
-        while (false);
-        cui__ne_node* nd = &cur->nodes[cur->node_n++];
-        nd->id = b->node_id;
-        nd->x = b->nx;
-        nd->y = b->ny;
-        nd->w = b->nw;
-        nd->h = h;
-        cui__close(ui);
-        b->in_node = 0;
-        ui->last_node = b->card_node;
-        ui->last_id = b->card_id;
-    }
-
-
-
-    public static unsafe CBool cui__ne_pin_row(cui_ctx* ui, int pin, byte* label, cui_pin_opts* o, int kind)
-    {
-        cui_pin_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_pin_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B((Cond.B(b->in_node) ? 0 : 1))))) || Cond.B(b->in_content)))) || Cond.B(b->inert)))))
-            return 0;
-        cui__ne_state* st = b->st;
-        cui__ne_set* cur = &((cui__ne_set*)&st->set)[st->cur], prev = &((cui__ne_set*)&st->set)[st->cur ^ 1];
-        float z = b->z;
-        CBool connected = 0;
-        for (int i = 0; Cond.B(((CBool)(i < prev->link_n))); i++)
-        {
-            cui__ne_link* l = &prev->links[i];
-            if (Cond.B(((CBool)(Cond.B(((CBool)(((int)(Cond.B(((CBool)(kind == 0))) ? l->to : l->from)) == pin))) && Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 6))) && Cond.B(st->wire_detached)))) && Cond.B(((CBool)(l->id == st->wire_link)))))) ? 0 : 1))))))
-                connected = 1;
-        }
-        float cy = b->row_y + 26.0f * 0.5f;
-        float cx = ((float)(Cond.B(((CBool)(kind == 0))) ? (float)(0) : b->nw));
-        uint pid = cui__ne_pin_id(b->id, pin);
-        cui_interact r = cui__interact(ui, pid, 2 | 4);
-        float hs = ((float)(Cond.B(((CBool)(14.0f > 18.0f * z))) ? 14.0f : 18.0f * z));
-        int hn = cui__absolute(ui, pid, cx * z - hs * 0.5f, cy * z - hs * 0.5f, hs, hs);
-        cui__mark_interactive(ui, hn, 0);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))) && Cond.B((Cond.B(b->consumed) ? 0 : 1))))) && Cond.B(((CBool)(st->mode == 0)))))))
-        {
-            b->consumed = 1;
-            st->wire_detached = 0;
-            st->wire_orig = pin;
-            st->wire_pin = pin;
-            st->wire_kind = kind;
-            st->wire_type = o->type;
-            st->wire_node = b->node_id;
-            if (Cond.B(((CBool)(kind == 0))))
-            {
-                for (int i__1 = 0; Cond.B(((CBool)(i__1 < prev->link_n))); i__1++)
-                {
-                    cui__ne_link* l__1 = &prev->links[i__1];
-                    if (Cond.B(((CBool)(l__1->to != pin))))
-                        continue;
-                    cui__ne_pin* src = cui__ne_find_pin(prev->pins, prev->pin_n, l__1->from);
-                    if (Cond.B((Cond.B(src) ? 0 : 1)))
-                        continue;
-                    st->wire_detached = 1;
-                    st->wire_link = l__1->id;
-                    st->wire_pin = src->pin;
-                    st->wire_kind = 1;
-                    st->wire_type = src->type;
-                    st->wire_node = src->node;
-                    break;
-                }
-            }
-            st->mode = 6;
-            st->has_target = 0;
-            st->press_x = st->last_x = ui->mx;
-            st->press_y = st->last_y = ui->my;
-        }
-        float* hover = (float*)(cui_state(ui, pid ^ 1u, 4UL));
-        CBool lit = ((CBool)(Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool)(st->mode == 0)))))) || Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 6))) && Cond.B(st->has_target)))) && Cond.B(((CBool)(st->target_pin == pin))))))));
-        cui__tween(ui, hover, ((float)(Cond.B(lit) ? 1.0f : 0.0f)), 0.14f);
-        if (Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool)(st->mode == 0)))))))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        do
-        {
-            if (Cond.B(((CBool)(cur->pin_n + 1 > cur->pin_cap))))
-            {
-                int ncap__ = ((int)(Cond.B(cur->pin_cap) ? cur->pin_cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap__ < cur->pin_n + 1))))
-                    ncap__ *= 2;
-                cur->pins = (cui__ne_pin*)(cui__realloc(ui, cur->pins, ((ulong)(sizeof(cui__ne_pin))) * (ulong)ncap__));
-                cur->pin_cap = ncap__;
-            }
-        }
-        while (false);
-        cui__ne_pin* p = &cur->pins[cur->pin_n++];
-        p->pin = pin;
-        p->node = b->node_id;
-        p->kind = kind;
-        p->type = o->type;
-        p->x = b->nx + cx;
-        p->y = b->ny + cy;
-        do
-        {
-            if (Cond.B(((CBool)(st->row_n + 1 > st->row_cap))))
-            {
-                int ncap____1 = ((int)(Cond.B(st->row_cap) ? st->row_cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap____1 < st->row_n + 1))))
-                    ncap____1 *= 2;
-                st->rows = (cui__ne_row*)(cui__realloc(ui, st->rows, ((ulong)(sizeof(cui__ne_row))) * (ulong)ncap____1));
-                st->row_cap = ncap____1;
-            }
-        }
-        while (false);
-        cui__ne_row* row = &st->rows[st->row_n++];
-        memset(row, 0, ((ulong)(sizeof(cui__ne_row))));
-        row->kind = kind;
-        row->pin = pin;
-        row->type = o->type;
-        row->connected = connected;
-        row->label = ((byte*)(Cond.B(label) ? label : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)));
-        row->label_len = ((int)(Cond.B(label) ? cui__display_len(label) : 0));
-        row->y = b->row_y;
-        row->h = 26.0f;
-        row->hover = *hover;
-        b->row_y += 26.0f;
-        ui->last_id = pid;
-        return connected;
-    }
-
-
-
-    public static unsafe CBool cui_node_input_ex(cui_ctx* ui, int pin, byte* label, cui_pin_opts* o)
-    {
-        return cui__ne_pin_row(ui, pin, label, o, 0);
-    }
-
-
-
-    public static unsafe CBool cui_node_output_ex(cui_ctx* ui, int pin, byte* label, cui_pin_opts* o)
-    {
-        return cui__ne_pin_row(ui, pin, label, o, 1);
-    }
-
-
-
-    public static unsafe void cui_node_content_begin(cui_ctx* ui)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B((Cond.B(b->in_node) ? 0 : 1))))) || Cond.B(b->in_content)))) || Cond.B(b->inert)))))
-        {
-            cui__open(ui, cui__node_new(ui, 0));
-            if (Cond.B(b))
-                b->inert_content++;
-            return;
-        }
-        float z = b->z;
-        int k = b->content_index++;
-        uint id = cui__hash(&k, ((ulong)(sizeof(int))), b->card_id ^ 0xC0E7u);
-        float inner = b->nw - 2 * 14.0f;
-        float fx = 14.0f * z, fy = (b->row_y + 3) * z;
-        float ph = ((float)(Cond.B(cui__has_prev_rect(ui, id)) ? cui__prev_rect(ui, id).h : (float)(30)));
-        int cn = cui__absolute(ui, id, fx, fy, inner, 0);
-        cui_node* n = &ui->nodes[cn];
-        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 };
-        n->gap = 6;
-        if (Cond.B(((CBool)(fabsf(z - 1) > 0.0001f))))
-        {
-            n->scale = z;
-            n->tx = inner * 0.5f * (z - 1);
-            n->ty = ph * 0.5f * (z - 1);
-        }
-        b->content_node = cn;
-        b->content_id = id;
-        b->c_sx = b->card_sx + fx;
-        b->c_sy = b->card_sy + fy;
-        b->saved_pointer = cui_mouse_pos(ui);
-        if (Cond.B((Cond.B(ui->building.screen_pointer) ? 0 : 1)))
-            ui->building.screen_pointer = &b->saved_pointer;
-        b->saved_pmx = ui->pmx;
-        b->saved_pmy = ui->pmy;
-        ui->mx = b->c_sx + (ui->mx - b->c_sx) / z;
-        ui->my = b->c_sy + (ui->my - b->c_sy) / z;
-        ui->pmx = b->c_sx + (ui->pmx - b->c_sx) / z;
-        ui->pmy = b->c_sy + (ui->pmy - b->c_sy) / z;
-        b->in_content = 1;
-        cui__open(ui, cn);
-        cui_push_id_int(ui, 0x7000 + k);
-    }
-
-
-
-    public static unsafe void cui_node_content_end(cui_ctx* ui)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B(((CBool)(b->inert_content > 0)))))) || Cond.B((Cond.B(b->in_content) ? 0 : 1))))))
-        {
-            if (Cond.B(((CBool)(Cond.B(b) && Cond.B(((CBool)(b->inert_content > 0)))))))
-                b->inert_content--;
-            cui__close(ui);
-            return;
-        }
-        cui_pop_id(ui);
-        cui__close(ui);
-        if (Cond.B(((CBool)(ui->building.screen_pointer == &b->saved_pointer))))
-            ui->building.screen_pointer = null;
-        ui->mx = b->saved_pointer.x;
-        ui->my = b->saved_pointer.y;
-        ui->pmx = b->saved_pmx;
-        ui->pmy = b->saved_pmy;
-        b->in_content = 0;
-        cui__ne_state* st = b->st;
-        float ph = ((float)(Cond.B(cui__has_prev_rect(ui, b->content_id)) ? cui__prev_rect(ui, b->content_id).h : (float)(30)));
-        do
-        {
-            if (Cond.B(((CBool)(st->row_n + 1 > st->row_cap))))
-            {
-                int ncap__ = ((int)(Cond.B(st->row_cap) ? st->row_cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap__ < st->row_n + 1))))
-                    ncap__ *= 2;
-                st->rows = (cui__ne_row*)(cui__realloc(ui, st->rows, ((ulong)(sizeof(cui__ne_row))) * (ulong)ncap__));
-                st->row_cap = ncap__;
-            }
-        }
-        while (false);
-        cui__ne_row* row = &st->rows[st->row_n++];
-        memset(row, 0, ((ulong)(sizeof(cui__ne_row))));
-        row->kind = 2;
-        row->y = b->row_y;
-        row->h = ph + 6;
-        b->row_y += ph + 6;
-    }
-
-
-
-    public static unsafe CBool cui_node_link(cui_ctx* ui, int link_id, int from_pin, int to_pin)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B((Cond.B(b) ? 0 : 1)))
-            return 0;
-        cui__ne_state* st = b->st;
-        cui__ne_set* cur = &((cui__ne_set*)&st->set)[st->cur];
-        do
-        {
-            if (Cond.B(((CBool)(cur->link_n + 1 > cur->link_cap))))
-            {
-                int ncap__ = ((int)(Cond.B(cur->link_cap) ? cur->link_cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap__ < cur->link_n + 1))))
-                    ncap__ *= 2;
-                cur->links = (cui__ne_link*)(cui__realloc(ui, cur->links, ((ulong)(sizeof(cui__ne_link))) * (ulong)ncap__));
-                cur->link_cap = ncap__;
-            }
-        }
-        while (false);
-        cui__ne_link* l = &cur->links[cur->link_n++];
-        l->id = link_id;
-        l->from = from_pin;
-        l->to = to_pin;
-        return ((CBool)(Cond.B(st->link_selected) && Cond.B(((CBool)(st->sel_link == link_id)))));
-    }
-
-
-
-    public static unsafe cui__ne_state* cui__ne_events(cui_ctx* ui)
-    {
-        cui__ne_build* b = cui__ne_cur(ui);
-        if (Cond.B(b))
-            return b->st;
-        cui__ne_reg* reg = cui__ne_registry(ui);
-        if (Cond.B(((CBool)(Cond.B(reg->last) && Cond.B(((CBool)(reg->last_frame == ui->frame)))))))
-            return (cui__ne_state*)(cui_state(ui, reg->last, ((ulong)(sizeof(cui__ne_state)))));
-        return null;
-    }
-
-
-
-    public static unsafe CBool cui_node_link_created(cui_ctx* ui, int* from_pin, int* to_pin)
-    {
-        cui__ne_state* st = cui__ne_events(ui);
-        if (Cond.B(((CBool)(Cond.B((Cond.B(st) ? 0 : 1)) || Cond.B(((CBool)(st->ev_new_read + 2 > st->ev_new.n)))))))
-            return 0;
-        if (Cond.B(from_pin))
-            *from_pin = st->ev_new.v[st->ev_new_read];
-        if (Cond.B(to_pin))
-            *to_pin = st->ev_new.v[st->ev_new_read + 1];
-        st->ev_new_read += 2;
-        return 1;
-    }
-
-
-
-    public static unsafe CBool cui_node_link_removed(cui_ctx* ui, int* link_id)
-    {
-        cui__ne_state* st = cui__ne_events(ui);
-        if (Cond.B(((CBool)(Cond.B((Cond.B(st) ? 0 : 1)) || Cond.B(((CBool)(st->ev_rm_read >= st->ev_rm.n)))))))
-            return 0;
-        if (Cond.B(link_id))
-            *link_id = st->ev_rm.v[st->ev_rm_read];
-        st->ev_rm_read++;
-        return 1;
-    }
-
-
-
-    public static unsafe CBool cui_node_deleted(cui_ctx* ui, int* node_id)
-    {
-        cui__ne_state* st = cui__ne_events(ui);
-        if (Cond.B(((CBool)(Cond.B((Cond.B(st) ? 0 : 1)) || Cond.B(((CBool)(st->ev_del_read >= st->ev_del.n)))))))
-            return 0;
-        if (Cond.B(node_id))
-            *node_id = st->ev_del.v[st->ev_del_read];
-        st->ev_del_read++;
-        return 1;
-    }
-
-
-
-    public static unsafe int cui__fl_depth_lb(cui_flame_span* s, int n, int d)
-    {
-        int lo = 0, hi = n;
-        while (Cond.B(((CBool)(lo < hi))))
-        {
-            int m = lo + (hi - lo) / 2;
-            if (Cond.B(((CBool)(s[m].depth < d))))
-                lo = m + 1;
-            else
-                hi = m;
-        }
-        return lo;
-    }
-
-
-
-    public static unsafe int cui__fl_end_gt(cui_flame_span* s, int lo, int hi, double t)
-    {
-        while (Cond.B(((CBool)(lo < hi))))
-        {
-            int m = lo + (hi - lo) / 2;
-            if (Cond.B(((CBool)(s[m].end <= t))))
-                lo = m + 1;
-            else
-                hi = m;
-        }
-        return lo;
-    }
-
-
-
-    public static unsafe int cui__fl_start_le(cui_flame_span* s, int lo, int hi, double t)
-    {
-        int a = lo, b = hi;
-        while (Cond.B(((CBool)(a < b))))
-        {
-            int m = a + (b - a) / 2;
-            if (Cond.B(((CBool)(s[m].start <= t))))
-                a = m + 1;
-            else
-                b = m;
-        }
-        return a - 1;
-    }
-
-
-
-    public static unsafe void cui__fl_row(cui_flame_span* s, int n, int d, int* lo, int* hi)
-    {
-        *lo = cui__fl_depth_lb(s, n, d);
-        *hi = cui__fl_depth_lb(s, n, d + 1);
-    }
-
-
-
-    public static unsafe int cui__fl_parent(cui_flame_span* s, int n, int i)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(i < 0))) || Cond.B(((CBool)(i >= n)))))) || Cond.B(((CBool)(s[i].depth <= 0)))))))
-            return -1;
-        int lo = default, hi = default;
-        cui__fl_row(s, n, s[i].depth - 1, &lo, &hi);
-        int k = cui__fl_start_le(s, lo, hi, s[i].start);
-        return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(k >= lo))) && Cond.B(((CBool)(s[k].end >= s[i].end)))))) ? k : -1));
-    }
-
-
-
-    public static unsafe int cui__fl_first_child(cui_flame_span* s, int n, int i)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(i < 0))) || Cond.B(((CBool)(i >= n)))))))
-            return -1;
-        int lo = default, hi = default;
-        cui__fl_row(s, n, s[i].depth + 1, &lo, &hi);
-        int k = cui__fl_end_gt(s, lo, hi, s[i].start);
-        return ((int)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(k < hi))) && Cond.B(((CBool)(s[k].start >= s[i].start)))))) && Cond.B(((CBool)(s[k].start < s[i].end)))))) ? k : -1));
-    }
-
-
-
-    public static unsafe uint cui__fl_name_key(byte* name, uint color_key)
-    {
-        return ((uint)(Cond.B(color_key) ? color_key : cui__hash_str(((byte*)(Cond.B(name) ? name : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), 0xF1A3u)));
-    }
-
-
-
-    public static unsafe uint cui__fl_key(cui_flame_span* sp)
-    {
-        return cui__fl_name_key(sp->name, sp->color_key);
-    }
-
-
-
-    public static unsafe cui_color cui__fl_fill__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773(cui_ctx* ui, uint key, CBool hover)
-    {
-        cui_color tone = ((cui_color*)&ui->theme.colors)[unchecked((uint)((int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SERIES_1)) + key % (uint)(6)];
-        float k = ((float*)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? global::Managed.Forms.Cui.Globals.dark__s1__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773 : global::Managed.Forms.Cui.Globals.light__s0__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773))[key / (uint)(6) % (uint)(3)] + ((float)(Cond.B(hover) ? 0.12f : 0.0f));
-        return cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], tone, k);
-    }
-
-
-
-    public static unsafe cui_color cui__fl_fg(cui_ctx* ui, uint key, cui_color fill)
-    {
-        cui_color tone = ((cui_color*)&ui->theme.colors)[unchecked((uint)((int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SERIES_1)) + key % (uint)(6)];
-        return cui__legible(cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], tone, 0.3f), fill, 4.5f);
-    }
-
-
-
-    public static unsafe byte* cui__fl_dur(cui_ctx* ui, double s)
-    {
-        byte* u = (DotCcLiterals.Pointer + DotCcLiterals.S258 /*"s"*/);
-        double v = s;
-        if (Cond.B(((CBool)(s < 1e-6))))
-        {
-            v = s * 1e9;
-            u = (DotCcLiterals.Pointer + DotCcLiterals.S1666 /*"ns"*/);
-        }
-        else
-            if (Cond.B(((CBool)(s < 1e-3))))
-            {
-                v = s * 1e6;
-                u = (DotCcLiterals.Pointer + DotCcLiterals.S1393 /*"µs"*/);
-            }
-            else
-                if (Cond.B(((CBool)(s < 1))))
-                {
-                    v = s * 1e3;
-                    u = (DotCcLiterals.Pointer + DotCcLiterals.S1099 /*"ms"*/);
-                }
-                else
-                    if (Cond.B(((CBool)(s >= 86400))))
-                    {
-                        v = s / 86400;
-                        u = (DotCcLiterals.Pointer + DotCcLiterals.S461 /*"d"*/);
-                    }
-                    else
-                        if (Cond.B(((CBool)(s >= 3600))))
-                        {
-                            v = s / 3600;
-                            u = (DotCcLiterals.Pointer + DotCcLiterals.S1033 /*"h"*/);
-                        }
-                        else
-                            if (Cond.B(((CBool)(s >= 60))))
-                            {
-                                v = s / 60;
-                                u = (DotCcLiterals.Pointer + DotCcLiterals.S877 /*"min"*/);
-                            }
-        int dec = ((int)(Cond.B(((CBool)(v >= 100))) ? 0 : ((int)(Cond.B(((CBool)(v >= 10))) ? 1 : 2))));
-        return cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S970 /*"%.*f %s"*/), dec, v, u);
-    }
-
-
-
-    public static unsafe double cui__fl_nice(double raw)
-    {
-        if (Cond.B((Cond.B(((CBool)(raw > 0))) ? 0 : 1)))
-            return 1;
-        double p = pow(10.0, floor(log10(raw)));
-        double m = raw / p;
-        return ((int)(Cond.B(((CBool)(m <= 1))) ? 1 : ((int)(Cond.B(((CBool)(m <= 2))) ? 2 : ((int)(Cond.B(((CBool)(m <= 5))) ? 5 : 10)))))) * p;
-    }
-
-
-
-    public static unsafe double cui__fl_step(double raw)
-    {
-        if (Cond.B((Cond.B(((CBool)(raw > 20))) ? 0 : 1)))
-            return cui__fl_nice(raw);
-        for (int i = 0; Cond.B(((CBool)(i < unchecked((int)(((ulong)((13 * sizeof(double)))) / ((ulong)(sizeof(double)))))))); i++)
-            if (Cond.B(((CBool)(raw <= global::Managed.Forms.Cui.Globals.clock_steps__s2__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[i]))))
-                return global::Managed.Forms.Cui.Globals.clock_steps__s2__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[i];
-        return cui__fl_nice(raw / 86400) * 86400;
-    }
-
-
-
-    public static unsafe byte* cui__fl_tick(cui_ctx* ui, double t, double step)
-    {
-        if (Cond.B(((CBool)(step < 1))))
-        {
-            double unit = ((double)(Cond.B(((CBool)(step >= 0.1))) ? (double)(1) : ((double)(Cond.B(((CBool)(step >= 1e-5))) ? 1e-3 : ((double)(Cond.B(((CBool)(step >= 1e-8))) ? 1e-6 : 1e-9))))));
-            byte* name = ((byte*)(Cond.B(((CBool)(step >= 0.1))) ? (DotCcLiterals.Pointer + DotCcLiterals.S258 /*"s"*/) : ((byte*)(Cond.B(((CBool)(step >= 1e-5))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1099 /*"ms"*/) : ((byte*)(Cond.B(((CBool)(step >= 1e-8))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1393 /*"µs"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1666 /*"ns"*/)))))));
-            int d = (int)ceil(-log10(step / unit) - 1e-9);
-            double v = ((double)(Cond.B(((CBool)(fabs(t) < 1e-12))) ? (double)(0) : t / unit));
-            return cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S970 /*"%.*f %s"*/), ((int)(Cond.B(((CBool)(((int)(Cond.B(((CBool)(d > 0))) ? d : 0)) < 3))) ? ((int)(Cond.B(((CBool)(d > 0))) ? d : 0)) : 3)), v, name);
-        }
-        int last = ((int)(Cond.B(((CBool)(step >= 86400))) ? 0 : ((int)(Cond.B(((CBool)(step >= 3600))) ? 1 : ((int)(Cond.B(((CBool)(step >= 60))) ? 2 : 3))))));
-        long n = llround(fabs(t) / global::Managed.Forms.Cui.Globals.parts__s3__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[last].s);
-        if (Cond.B(((CBool)(n == 0))))
-            return cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S687 /*"0 %s"*/), global::Managed.Forms.Cui.Globals.parts__s3__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[last].name);
-        byte* buf = stackalloc byte[64];
-        int len = snprintf(buf, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/)).Arg(((byte*)(Cond.B(((CBool)(t < 0))) ? (DotCcLiterals.Pointer + DotCcLiterals.S233 /*"-"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)))).Done();
-        CBool first = 1;
-        for (int i = 0; Cond.B(((CBool)(i <= last))); i++)
-        {
-            long per = llround(global::Managed.Forms.Cui.Globals.parts__s3__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[i].s / global::Managed.Forms.Cui.Globals.parts__s3__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[last].s), v__1 = n / per;
-            n %= per;
-            if (Cond.B((Cond.B(v__1) ? 0 : 1)))
-                continue;
-            len += snprintf(buf + len, (int)(((ulong)((64 * sizeof(byte)))) - (ulong)len), (DotCcLiterals.Pointer + DotCcLiterals.S1332 /*"%s%lld %s"*/)).Arg(((byte*)(Cond.B(first) ? (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S900 /*" "*/)))).Arg(v__1).Arg(global::Managed.Forms.Cui.Globals.parts__s3__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773[i].name).Done();
-            first = 0;
-        }
-        return cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/), buf);
-    }
-
-
-
-    public static unsafe double cui__fl_ruler_step(cui_ctx* ui, float pw, double t0, double t1, double origin)
-    {
-        double range = t1 - t0;
-        float k = (float)(pw / range);
-        float fs = cui__fs(ui, ui->theme.text_xs);
-        float min_px = 72;
-        double step = cui__fl_step(range * min_px / pw);
-        for (int guard = 0; Cond.B(((CBool)(guard < 12))); guard++)
-        {
-            double first = ceil((t0 - origin) / step - 1e-9), last = floor((t1 - origin) / step + 1e-9);
-            float lw = 0;
-            CBool many = ((CBool)(Cond.B((Cond.B(((CBool)(last - first <= 200))) ? 0 : 1)) || Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(fabs(first) < 4e15))) && Cond.B(((CBool)(fabs(last) < 4e15)))))) ? 0 : 1))));
-            for (long i = 0, n = ((long)(Cond.B(((CBool)(Cond.B(many) || Cond.B(((CBool)(last < first)))))) ? (long)(-1) : (long)(last - first))); Cond.B(((CBool)(i <= n))); i++)
-                lw = fmaxf(lw, cui__text_width(ui, 0, fs, cui__fl_tick(ui, (first + (double)i) * step, step), -1, 1));
-            if (Cond.B(((CBool)(Cond.B((Cond.B(many) ? 0 : 1)) && Cond.B(((CBool)((float)(step * k) >= lw + 16)))))))
-                break;
-            step = cui__fl_step(step * 1.01);
-        }
-        return step;
-    }
-
-
-
-    public static unsafe float cui__fl_tick_x(float px0, double k, double t0, double origin, double q, double step)
-    {
-        return px0 + (float)((q * step - (t0 - origin)) * k);
-    }
-
-
-
-    public static unsafe double cui__fl_ruler(cui_ctx* ui, cui_rect rr, float px0, float pw, double t0, double t1, double origin, float grid_h)
-    {
-        float k = (float)(pw / (t1 - t0));
-        float fs = cui__fs(ui, ui->theme.text_xs);
-        double step = cui__fl_ruler_step(ui, pw, t0, t1, origin);
-        double first = ceil((t0 - origin) / step - 1e-9);
-        double last = floor((t1 - origin) / step + 1e-9);
-        float fh = cui__font_line_height(ui, 0, fs);
-        cui_color grid = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_SUBTLE], ((float)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? 0.8f : 1.0f)));
-        long ticks = ((long)(Cond.B((Cond.B(((CBool)(last >= first))) ? 0 : 1)) ? (long)(0) : ((long)(Cond.B(((CBool)(last - first >= 400))) ? (long)(400) : (long)(last - first) + 1))));
-        for (long i = 0; Cond.B(((CBool)(i < ticks))); i++)
-        {
-            double q = first + (double)i;
-            float x = floorf(cui__fl_tick_x(px0, k, t0, origin, q, step));
-            if (Cond.B(((CBool)(grid_h > 0))))
-                cui_draw_rect(ui, new cui_rect { x = x, y = rr.y + rr.h + 1, w = 1, h = grid_h }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, grid);
-            cui_draw_rect(ui, new cui_rect { x = x, y = rr.y + rr.h - 5, w = 1, h = 5 }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG]);
-            byte* lbl = cui__fl_tick(ui, q * step, step);
-            float lw = cui__text_width(ui, 0, fs, lbl, -1, 1);
-            if (Cond.B(((CBool)(x + 4 + lw <= rr.x + rr.w - 6))))
-                cui__draw_text_line(ui, 0, fs, x + 4, rr.y + (rr.h - 4 - fh) * 0.5f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], lbl, -1, 1);
-        }
-        return step;
-    }
-
-
-
-    public static unsafe void cui__fl_push(cui_ctx* ui, cui__fl_paint* p, cui__fl_item* it)
-    {
-        if (Cond.B(((CBool)(p->n >= p->cap))))
-        {
-            int nc = ((int)(Cond.B(p->cap) ? p->cap * 2 : 256));
-            cui__fl_item* nv = (cui__fl_item*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__fl_item))) * (ulong)nc));
-            if (Cond.B(p->n))
-                memcpy(nv, p->items, ((ulong)(sizeof(cui__fl_item))) * (ulong)p->n);
-            p->items = nv;
-            p->cap = nc;
-        }
-        p->items[p->n++] = *it;
-    }
-
-
-
-    public static unsafe void cui__fl_bar(cui_ctx* ui, cui__fl_paint* p, cui__fl_item* it, float px0, float k, float body_y, cui_rect body, CBool selected)
-    {
-        float x0 = px0 + (float)((it->s - p->t0) * k), x1 = px0 + (float)((it->e - p->t0) * k);
-        float y = body_y + it->row * p->row_h - p->scroll, h = p->row_h - 1;
-        if (Cond.B(((CBool)(Cond.B(selected) && Cond.B(((CBool)(x1 - x0 < 3)))))))
-        {
-            float c = (x0 + x1) * 0.5f;
-            x0 = c - 1.5f;
-            x1 = c + 1.5f;
-        }
-        float lim0 = body.x - 4, lim1 = body.x + body.w + 4;
-        if (Cond.B(((CBool)(x0 < lim0))))
-            x0 = lim0;
-        if (Cond.B(((CBool)(x1 > lim1))))
-            x1 = lim1;
-        float w = x1 - x0;
-        if (Cond.B(((CBool)(w >= 2))))
-            w -= 1;
-        if (Cond.B(((CBool)(w <= 0))))
-            return;
-        cui_rect br = new cui_rect { x = x0, y = y, w = w, h = h };
-        float rad = ((float)(Cond.B(((CBool)(3.0f < ((float)(Cond.B(((CBool)(w < h))) ? w : h)) * 0.5f))) ? 3.0f : ((float)(Cond.B(((CBool)(w < h))) ? w : h)) * 0.5f));
-        if (Cond.B(selected))
-        {
-            cui_draw_rect_border(ui, br, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, it->fill, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT], 1.5f);
-        }
-        else
-        {
-            cui_draw_rect(ui, br, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, it->fill);
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(it->label_len > 0))) && Cond.B(((CBool)(it->kind != 2)))))))
-        {
-            float vx0 = ((float)(Cond.B(((CBool)(x0 > body.x + 1))) ? x0 : body.x + 1)), vx1 = ((float)(Cond.B(((CBool)(x0 + w < body.x + body.w - 1))) ? x0 + w : body.x + body.w - 1));
-            float avail = vx1 - vx0 - 12;
-            if (Cond.B(((CBool)(avail >= 40.0f - 12))))
-            {
-                float fs = cui__fs(ui, ui->theme.text_xs);
-                float fh = cui__font_line_height(ui, 0, fs);
-                cui__draw_text_ellipsis(ui, 0, fs, vx0 + 6, y + (h - fh) * 0.5f, avail, it->fg, it->label, it->label_len, 0);
-            }
-        }
-    }
-
-
-
-    public static unsafe void cui__paint_flame__unit_323FBD11100B064FB85C6E888F7F422FED0E6B4BA9B222907EB3CC54A68B7773(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__fl_paint* p = (cui__fl_paint*)(data);
-        cui__fl_state* st = p->st;
-        cui_rect r = n->rect;
-        if (Cond.B(p->sid))
-        {
-            cui_rect clip = ((cui_rect*)&ui->dl.clip_stack)[ui->dl.clip_depth - 1];
-            float s = ui->scale;
-            cui_rect cp = new cui_rect { x = clip.x / s, y = clip.y / s, w = clip.w / s, h = clip.h / s };
-            cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, p->sid, ((ulong)(sizeof(cui_scroll_state)))));
-            ss->view_w = r.w;
-            ss->view_h = r.h;
-            ss->content_w = r.w + 1e6f;
-            ss->content_h = r.h + 1e6f;
-            cui__paint_add_hit(ui, p->sid, cui__rect_intersect(r, cp), unchecked((uint)(4 | 8)));
-        }
-        float rad = ui->theme.radius_panel;
-        float px0 = r.x + 8.0f, pw = ((float)(Cond.B(((CBool)(1.0f > r.w - 2 * 8.0f))) ? 1.0f : r.w - 2 * 8.0f));
-        double range = p->t1 - p->t0;
-        float k = ((float)(Cond.B(((CBool)(range > 0))) ? (float)(pw / range) : (float)(0)));
-        float body_y = r.y + 24.0f + 1 + 4.0f;
-        cui_rect body = new cui_rect { x = r.x + 1, y = r.y + 24.0f + 1, w = ((float)(Cond.B(((CBool)(0.0f > r.w - 2))) ? 0.0f : r.w - 2)), h = ((float)(Cond.B(((CBool)(0.0f > r.h - 24.0f - 2))) ? 0.0f : r.h - 24.0f - 2)) };
-        float view_h = r.h - 24.0f - 1 - 2 * 4.0f;
-        st->valid = ((CBool)(Cond.B((Cond.B(p->empty) ? 0 : 1)) && Cond.B(((CBool)(k > 0)))));
-        st->plot_x = px0;
-        st->plot_w = pw;
-        st->body_y = body_y;
-        st->row_h = p->row_h;
-        st->scroll = p->scroll;
-        st->body = body;
-        st->t0 = p->t0;
-        st->t1 = p->t1;
-        cui_push_clip(ui, cui__rect_inset(r, 1));
-        cui_corners rc = new cui_corners { tl = rad - 1, tr = rad - 1, br = 0, bl = 0 };
-        cui_draw_rect(ui, new cui_rect { x = r.x, y = r.y, w = r.w, h = 24.0f }, rc, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
-        cui_draw_rect(ui, new cui_rect { x = r.x, y = r.y + 24.0f, w = r.w, h = 1 }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER]);
-        if (Cond.B(((CBool)(k > 0))))
-            cui__fl_ruler(ui, new cui_rect { x = r.x, y = r.y, w = r.w, h = 24.0f }, px0, pw, p->t0, p->t1, p->origin, r.h - 24.0f - 2);
-        cui_push_clip(ui, body);
-        for (int i = 0; Cond.B(((CBool)(i < p->n))); i++)
-            cui__fl_bar(ui, p, &p->items[i], px0, k, body_y, body, 0);
-        if (Cond.B(p->has_sel))
-            cui__fl_bar(ui, p, &p->sel, px0, k, body_y, body, 1);
-        if (Cond.B(p->empty))
-        {
-            byte* msg = (DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"No spans"*/);
-            float lw = cui__text_width(ui, 0, cui__fs(ui, ui->theme.text_sm), msg, -1, 0);
-            float lh = cui__font_line_height(ui, 0, cui__fs(ui, ui->theme.text_sm));
-            cui__draw_text_line(ui, 0, cui__fs(ui, ui->theme.text_sm), body.x + (body.w - lw) * 0.5f, body.y + (body.h - lh) * 0.5f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], msg, -1, 0);
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(p->content_h > view_h + 0.5f))) && Cond.B(((CBool)(view_h > 8)))))))
-        {
-            float th = ((float)(Cond.B(((CBool)(16.0f > view_h * view_h / p->content_h))) ? 16.0f : view_h * view_h / p->content_h));
-            float ty = body.y + 4.0f + (view_h - th) * (p->scroll / (p->content_h - view_h));
-            cui_draw_rect(ui, new cui_rect { x = body.x + body.w - 5, y = ty, w = 3, h = th }, new cui_corners { tl = 1.5f, tr = 1.5f, br = 1.5f, bl = 1.5f }, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0.4f));
-        }
-        cui_pop_clip(ui);
-        if (Cond.B(((CBool)(p->focus > 0.01f))))
-            cui_draw_rect_border(ui, cui__rect_inset(r, 1), new cui_corners { tl = rad - 1, tr = rad - 1, br = rad - 1, bl = rad - 1 }, cui__rgba(0, 0, 0, 0), cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOCUS_RING], p->focus), 2);
-        cui_pop_clip(ui);
-    }
-
-
-
-    public static unsafe int cui__fl_hit(cui__fl_ctx* c, cui_flame_view* v, float mx, float my)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(c->n == 0))) || Cond.B(((CBool)(c->plot_w <= 0)))))))
-            return -1;
-        float yy = my - c->body_y + v->scroll;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(yy < 0))) || Cond.B(((CBool)(mx < c->plot_x - 1)))))) || Cond.B(((CBool)(mx > c->plot_x + c->plot_w + 1)))))))
-            return -1;
-        int d = (int)floorf(yy / c->row_h);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(d >= c->rows))) || Cond.B(((CBool)(yy - d * c->row_h > c->row_h - 1)))))))
-            return -1;
-        int lo = default, hi = default;
-        cui__fl_row(c->s, c->n, d, &lo, &hi);
-        if (Cond.B(((CBool)(lo >= hi))))
-            return -1;
-        double range = v->end - v->start;
-        double t = v->start + (double)(mx - c->plot_x) / c->plot_w * range;
-        double tol = range / c->plot_w;
-        int k = cui__fl_start_le(c->s, lo, hi, t);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(k >= lo))) && Cond.B(((CBool)(c->s[k].end >= t)))))))
-            return k;
-        int best = -1;
-        double bd = tol;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(k >= lo))) && Cond.B(((CBool)(t - c->s[k].end <= bd)))))))
-        {
-            bd = t - c->s[k].end;
-            best = k;
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(k + 1 < hi))) && Cond.B(((CBool)(c->s[k + 1].start - t <= bd)))))))
-            best = k + 1;
-        return best;
-    }
-
-
-
-    public static unsafe void cui__fl_clamp(cui__fl_ctx* c, cui_flame_view* v, double min_range)
-    {
-        double ext = c->dmax - c->dmin;
-        double range = v->end - v->start;
-        if (Cond.B((Cond.B(((CBool)(range > 0))) ? 0 : 1)))
-            range = ext;
-        range = ((double)(Cond.B(((CBool)(range > min_range))) ? range : min_range));
-        if (Cond.B(((CBool)(range > ext))))
-            range = ext;
-        double s = v->start;
-        if (Cond.B(((CBool)(s < c->dmin))))
-            s = c->dmin;
-        if (Cond.B(((CBool)(s + range > c->dmax))))
-            s = c->dmax - range;
-        v->start = s;
-        v->end = s + range;
-    }
-
-
-
-    public static unsafe void cui__fl_clamp_scroll(cui__fl_ctx* c, cui_flame_view* v)
-    {
-        float max_s = ((float)(Cond.B(((CBool)(0.0f > c->rows * c->row_h - c->body_h))) ? 0.0f : c->rows * c->row_h - c->body_h));
-        if (Cond.B((Cond.B(((CBool)(v->scroll >= 0))) ? 0 : 1)))
-            v->scroll = 0;
-        if (Cond.B(((CBool)(v->scroll > max_s))))
-            v->scroll = max_s;
-    }
-
-
-
-    public static unsafe void cui__fl_animate_to(cui__fl_state* st, cui_flame_view* v, double s, double e)
-    {
-        st->a0 = v->start;
-        st->a1 = v->end;
-        st->b0 = s;
-        st->b1 = e;
-        st->anim.x = 0;
-        st->anim.v = 0;
-        st->anim_on = 1;
-    }
-
-
-
-    public static unsafe void cui__fl_lerp(cui__fl_state* st, double p, double* s, double* e)
-    {
-        double r0 = st->a1 - st->a0, r1 = st->b1 - st->b0;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(((CBool)(r0 > 0))) ? 0 : 1)) || Cond.B((Cond.B(((CBool)(r1 > 0))) ? 0 : 1))))) || Cond.B(((CBool)(fabs(r1 - r0) < 1e-6 * r0)))))))
-        {
-            *s = st->a0 + (st->b0 - st->a0) * p;
-            *e = st->a1 + (st->b1 - st->a1) * p;
-            return;
-        }
-        double fx = (st->a0 * r1 - st->b0 * r0) / (r1 - r0);
-        double u = (fx - st->a0) / r0;
-        double r = exp(log(r0) + (log(r1) - log(r0)) * p);
-        *s = fx - u * r;
-        *e = *s + r;
-    }
-
-
-
-    public static unsafe void cui__fl_zoom_span(cui__fl_ctx* c, cui__fl_state* st, cui_flame_view* v, int i, double min_range)
-    {
-        cui_flame_span* sp = &c->s[i];
-        double d = ((double)(Cond.B(((CBool)(sp->end - sp->start > min_range))) ? sp->end - sp->start : min_range));
-        cui_flame_view t = new cui_flame_view { start = sp->start - d * 0.05, end = sp->start + d * 1.05, scroll = v->scroll };
-        cui__fl_clamp(c, &t, min_range);
-        cui__fl_animate_to(st, v, t.start, t.end);
-    }
-
-
-
-    public static unsafe void cui__fl_reveal(cui__fl_ctx* c, cui_flame_view* v, int i, double min_range)
-    {
-        cui_flame_span* sp = &c->s[i];
-        double range = v->end - v->start;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(sp->end < v->start))) || Cond.B(((CBool)(sp->start > v->end)))))))
-        {
-            double mid = (sp->start + sp->end) * 0.5;
-            v->start = mid - range * 0.5;
-            v->end = mid + range * 0.5;
-            cui__fl_clamp(c, v, min_range);
-        }
-        float top = sp->depth * c->row_h;
-        if (Cond.B(((CBool)(top < v->scroll))))
-            v->scroll = top;
-        if (Cond.B(((CBool)(top + c->row_h > v->scroll + c->body_h))))
-            v->scroll = top + c->row_h - c->body_h;
-        cui__fl_clamp_scroll(c, v);
-    }
-
-
-
-    public static unsafe void cui__flf_extent(cui__flf* f)
-    {
-        cui__fl_ctx* c = &f->c;
-        cui_flame_span* spans = f->spans;
-        int count = f->count;
-        memset(c, 0, ((ulong)(sizeof(cui__fl_ctx))));
-        c->s = spans;
-        c->n = count;
-        c->row_h = ((float)(Cond.B(((CBool)(f->o->row_height > 0))) ? f->o->row_height : 20.0f));
-        c->dmin = 0;
-        c->dmax = 0;
-        CBool any = 0;
-        for (int lo = cui__fl_depth_lb(spans, count, 0); Cond.B(((CBool)(lo < count))); )
-        {
-            int dd = spans[lo].depth;
-            int hi = cui__fl_depth_lb(spans, count, dd + 1);
-            if (Cond.B(((CBool)(hi <= lo))))
-                break;
-            double a = spans[lo].start, b = spans[hi - 1].end;
-            if (Cond.B(((CBool)(Cond.B((Cond.B(any) ? 0 : 1)) || Cond.B(((CBool)(a < c->dmin)))))))
-                c->dmin = a;
-            if (Cond.B(((CBool)(Cond.B((Cond.B(any) ? 0 : 1)) || Cond.B(((CBool)(b > c->dmax)))))))
-                c->dmax = b;
-            any = 1;
-            c->rows = dd + 1;
-            lo = hi;
-        }
-        if (Cond.B(((CBool)(c->rows > 100000))))
-            c->rows = 100000;
-        f->has_data = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(any) && Cond.B(((CBool)(c->dmax >= c->dmin)))))) && Cond.B(isfinite(c->dmin))))) && Cond.B(isfinite(c->dmax))));
-        if (Cond.B(((CBool)(Cond.B(f->has_data) && Cond.B(((CBool)(c->dmax - c->dmin < f->min_range)))))))
-        {
-            double m = (c->dmin + c->dmax) * 0.5;
-            c->dmin = m - f->min_range * 0.5;
-            c->dmax = m + f->min_range * 0.5;
-        }
-        f->has_rect = cui__has_prev_rect(f->ui, f->id);
-        f->R = cui__prev_rect(f->ui, f->id);
-        cui_rect R = f->R;
-        c->plot_x = R.x + 8.0f;
-        c->plot_w = ((float)(Cond.B(f->has_rect) ? ((float)(Cond.B(((CBool)(1.0f > R.w - 2 * 8.0f))) ? 1.0f : R.w - 2 * 8.0f)) : (float)(600)));
-        c->body_y = R.y + 24.0f + 1 + 4.0f;
-        c->body_h = ((float)(Cond.B(f->has_rect) ? ((float)(Cond.B(((CBool)(1.0f > R.h - 24.0f - 1 - 2 * 4.0f))) ? 1.0f : R.h - 24.0f - 1 - 2 * 4.0f)) : (float)(200)));
-    }
-
-
-
-    public static unsafe void cui__flf_wheel(cui__flf* f)
-    {
-        cui_ctx* ui = f->ui;
-        cui_flame_view* v = f->v;
-        if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(ui->scroll_target == f->sid))) && Cond.B(((CBool)(ui->hot_layer == ui->current_layer)))))) && Cond.B(((CBool)(Cond.B(((CBool)(ui->scroll_dx != 0))) || Cond.B(((CBool)(ui->scroll_dy != 0))))))))) ? 0 : 1)))
-            return;
-        double range = f->range;
-        CBool pan = ((CBool)(Cond.B(((CBool)(ui->scroll_dx != 0))) || Cond.B(ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT)));
-        if (Cond.B(pan))
-        {
-            float dl = ((float)(Cond.B(((CBool)(ui->scroll_dx != 0))) ? ui->scroll_dx : ui->scroll_dy));
-            double dt = (double)dl * 40.0 / f->c.plot_w * range;
-            v->start -= dt;
-            v->end -= dt;
-        }
-        else
-        {
-            double z = pow(1.12, (double)ui->scroll_dy);
-            double nr = ((double)(Cond.B(((CBool)(range / z > f->min_range))) ? range / z : f->min_range));
-            nr = ((double)(Cond.B(((CBool)(nr < f->c.dmax - f->c.dmin))) ? nr : f->c.dmax - f->c.dmin));
-            double u = (double)(f->mx - f->c.plot_x) / f->c.plot_w;
-            double tm = v->start + u * range;
-            v->start = tm - u * nr;
-            v->end = v->start + nr;
-        }
-        ui->scroll_dx = ui->scroll_dy = 0;
-        f->user_moved = 1;
-    }
-
-
-
-    public static unsafe void cui__flf_pointer(cui__flf* f)
-    {
-        cui_ctx* ui = f->ui;
-        cui__fl_state* st = f->st;
-        cui_flame_view* v = f->v;
-        float mx = f->mx, my = f->my;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(f->bi.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))) && Cond.B(((CBool)(st->mode == 0)))))))
-        {
-            st->mode = 1;
-            st->press_x = st->last_x = mx;
-            st->press_y = st->last_y = my;
-            st->press_hit = cui__fl_hit(&f->c, v, mx, my);
-            st->press_double = f->bi.double_clicked;
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 1))) && Cond.B(((CBool*)&ui->mdown)[0])))))
-        {
-            float dx = mx - st->press_x, dy = my - st->press_y;
-            if (Cond.B(((CBool)(dx * dx + dy * dy > 3.0f * 3.0f))))
-                st->mode = 2;
-        }
-        if (Cond.B(((CBool)(st->mode == 2))))
-        {
-            double dt = (double)(mx - st->last_x) / f->c.plot_w * (v->end - v->start);
-            v->start -= dt;
-            v->end -= dt;
-            v->scroll -= my - st->last_y;
-            st->last_x = mx;
-            st->last_y = my;
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_MOVE);
-            f->user_moved = 1;
-            if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-                st->mode = 0;
-        }
-        else
-            if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 1))) && Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1))))))
-            {
-                st->mode = 0;
-                int h = st->press_hit;
-                CBool in_rows = ((CBool)(st->press_y >= f->c.body_y - 4.0f));
-                if (Cond.B(((CBool)(Cond.B(in_rows) && Cond.B(((CBool)(h != *f->sel)))))))
-                    *f->sel = h;
-                if (Cond.B(st->press_double))
-                {
-                    if (Cond.B(((CBool)(h >= 0))))
-                    {
-                        cui__fl_zoom_span(&f->c, st, v, h, f->min_range);
-                        f->res->zoomed = h;
-                    }
-                    else
-                        cui__fl_animate_to(st, v, f->c.dmin, f->c.dmax);
-                }
-            }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode != 0))) && Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1))))))
-            st->mode = 0;
     }
 
 

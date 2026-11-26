@@ -73,6 +73,1175 @@ using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe ulong cui__tm_copy_line(cui_terminal_buffer* t, int li, uint c0, uint c1, byte* @out, ulong cap)
+    {
+        cui_terminal_line* L = cui__tm_line(t, li);
+        byte* s = t->text + L->offset;
+        ulong n = 0;
+        uint col = 0;
+        for (uint i = 0; ((i < L->len)); )
+        {
+            if ((((byte)s[i] == 0x1b)))
+            {
+                uint j = i + (uint)(1);
+                while (((((j < L->len)) && (!((((((((byte)s[j] >= 0x40)) && (((byte)s[j] <= 0x7e)))) && ((j > i + (uint)(1))))) )     ))))
+                    j++;
+                i = j + (uint)(1);
+                continue;
+            }
+            uint e = i + (uint)(1);
+            while (((((e < L->len)) && ((((byte)s[e] & 0xC0) == 0x80)))))
+                e++;
+            if (((((((col >= c0)) && ((col < c1)))) && ((n + (e - i) < cap)))))
+            {
+                memcpy(@out + n, s + i, (ulong)((e - i)));
+                n += e - i;
+            }
+            col++;
+            i = e;
+        }
+        return n;
+    }
+
+
+
+    public static unsafe cui_terminal_result cui_terminal_ex(cui_ctx* ui, byte* id_str, cui_terminal_buffer* t, cui_terminal_opts* o)
+    {
+        int first = ui->node_count;
+        cui_terminal_result r = cui__terminal_ex_body(ui, id_str, t, o);
+        do
+        {
+            int f_ = first;
+            if (((((f_ < ui->node_count)) && (!(((ui->nodes[f_].direction) != 0) )     ))))
+                ui->nodes[f_].direction = (byte)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_LTR);
+        }
+        while (false);
+        return r;
+    }
+
+
+
+    public static unsafe cui_terminal_result cui__terminal_ex_body(cui_ctx* ui, byte* id_str, cui_terminal_buffer* t, cui_terminal_opts* o)
+    {
+        cui_terminal_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_terminal_opts))));
+        if ((!((((void*)(o)) != null) )     ))
+            o = &d;
+        cui_terminal_result res = new cui_terminal_result { command = null, interrupt = 0 };
+        uint id = cui_make_id(ui, ((byte*)((((void*)(id_str)) != null) ? id_str : (DotCcLiterals.Pointer + DotCcLiterals.S87 /*"terminal"*/))));
+        uint vid = id ^ 0x7E2Du, wid = id ^ 0x7E2Eu;
+        uint fid = cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S1695 /*"#term-input"*/), id);
+        cui__tm_state* st = (cui__tm_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__tm_state)))));
+        if ((!(((unchecked((int)(st->init))) != 0) )     ))
+        {
+            st->follow = 1;
+            st->init = 1;
+        }
+        float size = cui__fs(ui, ((float)(((o->size > 0)) ? o->size : (float)(13))));
+        float cw = cui__text_width(ui, 3, size, (DotCcLiterals.Pointer + DotCcLiterals.S1556 /*"0"*/), 1, 1);
+        if (((cw <= 0)))
+            cw = size * 0.6f;
+        float lh = ceilf(size * 1.45f);
+        cui_rect pr = cui__prev_rect(ui, vid);
+        float vw = ((float)(((pr.w > 0)) ? pr.w : (float)(600))), vh = ((float)(((pr.h > 0)) ? pr.h : ((float)(((o->height > 0)) ? o->height : (float)(320))) - 40));
+        int cols = ((int)(((8 > (int)((vw - 20) / cw))) ? 8 : (int)((vw - 20) / cw)));
+        double rows_total = 0;
+        CBool ok = ((CBool)((((void*)(t)) != null) && ((t->line_cap) != 0)));
+        if (((unchecked((int)(ok))) != 0))
+            for (int i = 0; ((i < t->count)); i++)
+                rows_total += cui__tm_rows(cui__tm_line(t, i)->cols, cols);
+        double page = (vh - 12) / lh, maxtop = ((double)(((0.0 > rows_total - page)) ? 0.0 : rows_total - page));
+        cui_interact vr = cui__interact(ui, vid, 2);
+        if (((((ui->scroll_target == wid)) && ((ui->scroll_dy != 0)))))
+        {
+            st->top -= ui->scroll_dy * 3;
+            st->follow = ((CBool)(st->top >= maxtop - 0.5));
+            ui->scroll_dy = 0;
+        }
+        if (((unchecked((int)(st->follow))) != 0))
+            st->top = maxtop;
+        st->top = ((double)(((((double)(((st->top > 0)) ? st->top : (double)(0))) < maxtop)) ? ((double)(((st->top > 0)) ? st->top : (double)(0))) : maxtop));
+        if (((st->top >= maxtop - 0.01)))
+            st->follow = 1;
+        cui__tm_pos at = new cui__tm_pos { line = 0, col = 0 };
+        CBool at_ok = 0;
+        if (((((unchecked((int)(ok))) != 0) && ((pr.w > 0)))))
+        {
+            double rr = st->top + (ui->my - pr.y - 6) / lh;
+            if (((rr < 0)))
+                rr = 0;
+            double row = 0;
+            int li = 0;
+            while (((li < t->count - 1)))
+            {
+                int nr = cui__tm_rows(cui__tm_line(t, li)->cols, cols);
+                if (((row + nr > rr)))
+                    break;
+                row += nr;
+                li++;
+            }
+            int sub = (int)(rr - row);
+            long cc = (long)floorf((ui->mx - pr.x - 10) / cw + 0.5f);
+            cc = ((long)(((((long)(((cc > 0)) ? cc : (long)(0))) < cols)) ? ((long)(((cc > 0)) ? cc : (long)(0))) : (long)(cols)));
+            uint col = (uint)(sub * cols + cc);
+            col = ((uint)(((col < cui__tm_line(t, li)->cols)) ? col : cui__tm_line(t, li)->cols));
+            at = new cui__tm_pos { line = t->total - (ulong)t->count + (ulong)li, col = col };
+            at_ok = 1;
+        }
+        if (((((((unchecked((int)(vr.active))) != 0) && ((unchecked((int)(((CBool*)&ui->mpressed)[0]))) != 0))) && ((unchecked((int)(at_ok))) != 0))))
+        {
+            st->a = st->b = at;
+            st->selecting = 1;
+            st->has_sel = 0;
+            st->press_x = ui->mx;
+            st->press_y = ui->my;
+        }
+        if (((((((unchecked((int)(st->selecting))) != 0) && ((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0))) && ((unchecked((int)(at_ok))) != 0))))
+        {
+            st->b = at;
+            if (((fabsf(ui->mx - st->press_x) + fabsf(ui->my - st->press_y) > 3)))
+                st->has_sel = 1;
+            if (((ui->my < pr.y)))
+            {
+                st->top = ((double)(((0.0 > st->top - 0.5)) ? 0.0 : st->top - 0.5));
+                st->follow = 0;
+                ui->animating = 1;
+            }
+            if (((ui->my > pr.y + pr.h)))
+            {
+                st->top = ((double)(((maxtop < st->top + 0.5)) ? maxtop : st->top + 0.5));
+                ui->animating = 1;
+            }
+        }
+        if (((((unchecked((int)(st->selecting))) != 0) && (!(((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0) )     ))))
+        {
+            st->selecting = 0;
+            ui->focus = ((uint)(((unchecked((int)(o->no_input))) != 0) ? vid : fid));
+        }
+        if (((unchecked((int)(vr.hovered))) != 0))
+            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_TEXT);
+        cui__tm_pos s0 = st->a, s1 = st->b;
+        if (((((s1.line < s0.line)) || ((((s1.line == s0.line)) && ((s1.col < s0.col)))))))
+        {
+            cui__tm_pos tmp = s0;
+            s0 = s1;
+            s1 = tmp;
+        }
+        CBool ours = ((CBool)(((ui->focus == fid)) || ((ui->focus == vid))));
+        CBool field_sel = 0;
+        if (((ui->focus == fid)))
+        {
+            cui_edit_state* e = (cui_edit_state*)(cui_state(ui, fid, ((ulong)(sizeof(cui_edit_state)))));
+            field_sel = ((CBool)(e->cursor != e->anchor));
+        }
+        if (((((((((unchecked((int)(ours))) != 0) && (!(((unchecked((int)(field_sel))) != 0) )     ))) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_C)))) != 0))) && ((ui->mods & ((int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL)) != 0))))
+        {
+            if (((((unchecked((int)(st->has_sel))) != 0) && ((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0))))
+            {
+                if (((((unchecked((int)(ok))) != 0) && (((void*)(ui->platform.set_clipboard)) != null))))
+                {
+                    ulong cap = unchecked((ulong)(256 * 1024)), n = 0;
+                    byte* buf = (byte*)(cui__alloc(ui, cap));
+                    if ((((void*)(buf)) != null))
+                    {
+                        ulong first_no = t->total - (ulong)t->count;
+                        for (ulong no = ((ulong)(((s0.line > first_no)) ? s0.line : first_no)); ((((no <= s1.line)) && ((no < t->total)))); no++)
+                        {
+                            int li__1 = (int)(no - first_no);
+                            uint c0 = ((uint)(((no == s0.line)) ? s0.col : (uint)(0))), c1 = ((uint)(((no == s1.line)) ? s1.col : 0xFFFFFFFFu));
+                            n += cui__tm_copy_line(t, li__1, c0, c1, buf + n, cap - n - (ulong)(2));
+                            if (((((no != s1.line)) && ((n < cap - (ulong)(2))))))
+                                buf[n++] = 10;
+                        }
+                        buf[n] = 0;
+                        ui->platform.set_clipboard(ui->platform.user, buf);
+                        cui__free(ui, buf);
+                    }
+                }
+                st->has_sel = 0;
+                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_C] = 0;
+            }
+            else
+                if (((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0))
+                {
+                    res.interrupt = 1;
+                    if (((unchecked((int)(ok))) != 0))
+                        cui_terminal_write(t, (DotCcLiterals.Pointer + DotCcLiterals.S38 /*"^C\n"*/), 3);
+                    st->input[0] = 0;
+                    ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_C] = 0;
+                }
+        }
+        if (((((((((unchecked((int)(ours))) != 0) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_L)))) != 0))) && ((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0))) && ((unchecked((int)(ok))) != 0))))
+        {
+            cui_terminal_clear(t);
+            st->top = 0;
+            st->follow = 1;
+            st->has_sel = 0;
+        }
+        if (((((ui->focus == fid)) && ((st->hn > 0)))))
+        {
+            int dir = ((int)(((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0) ? -1 : ((int)(((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0) ? 1 : 0))));
+            if (((dir) != 0))
+            {
+                if ((!(((unchecked((int)(st->browsing))) != 0) )     ))
+                {
+                    st->hpos = st->hn;
+                    st->browsing = 1;
+                }
+                st->hpos = ((int)(((((int)(((st->hpos + dir > 0)) ? st->hpos + dir : 0)) < st->hn)) ? ((int)(((st->hpos + dir > 0)) ? st->hpos + dir : 0)) : st->hn));
+                snprintf(st->input, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/)).Arg(((byte*)(((st->hpos < st->hn)) ? st->hist + st->hpos * 256 : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)))).Done();
+                ui->tf_select_all = 0;
+                cui_edit_state* e__1 = (cui_edit_state*)(cui_state(ui, fid, ((ulong)(sizeof(cui_edit_state)))));
+                e__1->cursor = e__1->anchor = (int)strlen(st->input);
+                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_UP] = ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_DOWN] = 0;
+            }
+        }
+        float h = ((float)(((o->height > 0)) ? o->height : (float)(320)));
+        int col__1 = cui__node_new(ui, id);
+        cui_node* cn = &ui->nodes[col__1];
+        cn->w = ((((int)o->width.kind) != 0) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
+        cn->h = (((o->height < 0)) ? new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h });
+        cn->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
+        cn->gap = 0;
+        cn->bg = ((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], 0.5f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE]);
+        cn->border = 1;
+        cn->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
+        cn->radius = new cui_corners { tl = ui->theme.radius_control, tr = ui->theme.radius_control, br = ui->theme.radius_control, bl = ui->theme.radius_control };
+        cn->flags |= (uint)(16);
+        cui__open(ui, col__1);
+        int v = cui__leaf(ui, vid, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
+        ui->nodes[v].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
+        cui__mark_interactive(ui, v, 0);
+        cui__tm_paint* p = (cui__tm_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__tm_paint)))));
+        memset(p, 0, ((ulong)(sizeof(cui__tm_paint))));
+        p->t = ((cui_terminal_buffer*)(((unchecked((int)(ok))) != 0) ? t : null));
+        p->top = st->top;
+        p->cols = cols;
+        p->cw = cw;
+        p->lh = lh;
+        p->size = size;
+        p->has_sel = st->has_sel;
+        p->s0 = s0;
+        p->s1 = s1;
+        p->fg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND];
+        p->sel = cui_alpha(cui__emphasis(ui), ((float)((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? 0.3f : 0.18f)));
+        p->bar = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG];
+        p->bar_t = ((int)(((((unchecked((int)(vr.hovered))) != 0) || (!(((unchecked((int)(st->follow))) != 0) )     ))) ? 1 : 0));
+        p->rows_total = rows_total;
+        p->wheel = wid;
+        ui->nodes[v].paint = DotCcPointers.cui__paint_terminal__unit_705BE326FC312C01F622A910F448754D201B3179540C7A6E2F6057200B3EDE8A;
+        ui->nodes[v].paint_data = p;
+        if ((!(((unchecked((int)(o->no_input))) != 0) )     ))
+        {
+            int line = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)1 });
+            ui->nodes[line].bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_SUBTLE];
+            int row__1 = cui__node_new(ui, 0);
+            cui_node* rn = &ui->nodes[row__1];
+            rn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+            rn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+            rn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+            rn->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)34 };
+            rn->pad[1] = rn->pad[3] = 10;
+            rn->gap = 0;
+            cui__open(ui, row__1);
+            byte* prompt = ((byte*)((((void*)(o->prompt)) != null) ? o->prompt : (DotCcLiterals.Pointer + DotCcLiterals.S1199 /*"$ "*/)));
+            int pt = cui__text_node(ui, prompt, -1, 3, size, ((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT]), 0);
+            ui->nodes[pt].flags |= (uint)(256);
+            cui_input_opts io = default;
+            memset(&io, 0, ((ulong)(sizeof(cui_input_opts))));
+            io.width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+            ui->tf_override = 1;
+            ui->tf_font = 3;
+            ui->tf_size = size;
+            int f = cui__text_field(ui, fid, st->input, ((ulong)((1024 * sizeof(byte)))), &io, 0, 1, null);
+            if (((f & 1) != 0))
+                st->browsing = 0;
+            if (((f & 2) != 0))
+            {
+                if (((unchecked((int)(ok))) != 0))
+                {
+                    cui_terminal_write(t, (DotCcLiterals.Pointer + DotCcLiterals.S1431 /*"\u001B[2m"*/), 4);
+                    cui_terminal_write(t, prompt, -1);
+                    cui_terminal_write(t, (DotCcLiterals.Pointer + DotCcLiterals.S1116 /*"\u001B[0m"*/), 4);
+                    cui_terminal_write(t, st->input, -1);
+                    cui_terminal_write(t, (DotCcLiterals.Pointer + DotCcLiterals.S107 /*"\n"*/), 1);
+                }
+                if (((((st->input[0]) != 0) && ((((st->hn == 0)) || ((strcmp(st->hist + (st->hn - 1) * 256, st->input)) != 0))))))
+                {
+                    if (((st->hn == 32)))
+                    {
+                        memmove(st->hist + 0 * 256, st->hist + 1 * 256, unchecked(((ulong)((256 * sizeof(byte)))) * (ulong)(31)));
+                        st->hn--;
+                    }
+                    ulong n__1 = (ulong)(strlen(st->input)), cap__1 = unchecked(((ulong)((256 * sizeof(byte)))) - (ulong)(1));
+                    if (((n__1 > cap__1)))
+                    {
+                        n__1 = cap__1;
+                        while (((((n__1 > (ulong)(0))) && ((((byte)st->input[n__1] & 0xC0) == 0x80)))))
+                            n__1--;
+                    }
+                    memcpy(st->hist + st->hn * 256, st->input, n__1);
+                    (st->hist + st->hn++ * 256)[n__1] = 0;
+                }
+                res.command = cui__frame_strdup(ui, st->input, -1);
+                st->input[0] = 0;
+                st->browsing = 0;
+                st->follow = 1;
+                cui_edit_state* e__2 = (cui_edit_state*)(cui_state(ui, fid, ((ulong)(sizeof(cui_edit_state)))));
+                e__2->cursor = e__2->anchor = 0;
+            }
+            cui__close(ui);
+        }
+        cui__close(ui);
+        ui->last_id = ((uint)(((unchecked((int)(o->no_input))) != 0) ? vid : fid));
+        return res;
+    }
+
+
+
+    public static unsafe ushort cui__be16(byte* p)
+    {
+        return (ushort)(p[0] << 8 | p[1]);
+    }
+
+
+
+    public static unsafe uint cui__be32(byte* p)
+    {
+        return (uint)p[0] << 24 | (uint)p[1] << 16 | (uint)p[2] << 8 | p[3];
+    }
+
+
+
+    public static unsafe int cui__t16(byte* t, uint len, ulong off)
+    {
+        return ((int)((((((void*)(t)) != null) && ((off + (ulong)(2) <= len)))) ? (int)(cui__be16(t + off)) : 0));
+    }
+
+
+
+    public static unsafe uint cui__t32(byte* t, uint len, ulong off)
+    {
+        return ((uint)((((((void*)(t)) != null) && ((off + (ulong)(4) <= len)))) ? cui__be32(t + off) : (uint)(0)));
+    }
+
+
+
+    public static unsafe cui__emoji* cui__em(cui_ctx* ui)
+    {
+        if ((!((((void*)(ui->emoji)) != null) )     ))
+        {
+            ui->emoji = (cui__emoji*)(cui__alloc(ui, ((ulong)(sizeof(cui__emoji)))));
+            if ((((void*)(ui->emoji)) != null))
+            {
+                memset(ui->emoji, 0, ((ulong)(sizeof(cui__emoji))));
+                ui->emoji_hook = DotCcPointers.cui__emoji_hook__unit_16CCF276A1B5089C2CF3FFFCBBAAD597E3D7A1DFBD4D84E3D06543A471134D79;
+            }
+        }
+        return ui->emoji;
+    }
+
+
+
+    public static unsafe CBool cui__em_read(cui__emoji* e, uint off, void* dst, uint n)
+    {
+        if ((((ulong)off + n > e->size)))
+            return 0;
+        if ((((void*)(e->mem)) != null))
+        {
+            memcpy(dst, e->mem + off, (ulong)(n));
+            return 1;
+        }
+        if ((((!((((void*)(e->file)) != null) )     ) || ((fseek(e->file, (long)off, 0)) != 0))))
+            return 0;
+        return ((CBool)((uint)(fread(dst, 1, (int)(n), e->file)) == n));
+    }
+
+
+
+    public static unsafe byte* cui__em_table(cui_ctx* ui, cui__emoji* e, uint off, uint len)
+    {
+        if ((((!(((len) != 0) )     ) || ((len > 64u << 20)))))
+            return null;
+        byte* t = (byte*)(cui__alloc(ui, len));
+        if ((((((void*)(t)) != null) && (!(((unchecked((int)(cui__em_read(e, off, t, len)))) != 0) )     ))))
+        {
+            cui__free(ui, t);
+            t = null;
+        }
+        return t;
+    }
+
+
+
+    public static unsafe void cui__em_close_font(cui_ctx* ui, cui__emoji* e)
+    {
+        cui__free(ui, e->cmap);
+        cui__free(ui, e->gsub);
+        cui__free(ui, e->cblc);
+        cui__free(ui, e->colr);
+        cui__free(ui, e->cpal);
+        cui__free(ui, e->tt);
+        if (((unchecked((int)(e->owned))) != 0))
+            cui__free(ui, e->mem);
+        if ((((void*)(e->file)) != null))
+            fclose(e->file);
+        e->cmap = e->gsub = e->cblc = e->colr = e->cpal = null;
+        e->tt = null;
+        e->mem = null;
+        e->file = null;
+        e->owned = e->loaded = e->mono_font = 0;
+        e->sbix_n = 0;
+        e->sbix = e->cbdt = 0;
+        e->size = 0;
+        for (int i = 0; ((i < e->nslots)); i++)
+            ((cui__em_slot*)&e->slots)[i].state = 0;
+        e->avail_font = 0;
+    }
+
+
+
+    public static unsafe void cui__emoji_drop_texture(cui_ctx* ui)
+    {
+        cui__emoji* e = ui->emoji;
+        if ((!((((void*)(e)) != null) )     ))
+            return;
+        if (((((e->tex) != 0) && (((void*)(ui->renderer.texture_destroy)) != null))))
+            ui->renderer.texture_destroy(ui->renderer.user, e->tex);
+        e->tex = 0;
+        for (int i = 0; ((i < e->nslots)); i++)
+            ((cui__em_slot*)&e->slots)[i].state = 0;
+    }
+
+
+
+    public static unsafe void cui__emoji_frame(cui_ctx* ui)
+    {
+        cui__emoji* e = ui->emoji;
+        if ((((((((void*)(e)) != null) && ((e->tex) != 0))) && ((ui->frame - e->last_draw > (ulong)(600))))))
+            cui__emoji_drop_texture(ui);
+    }
+
+
+
+    public static unsafe void cui__emoji_shutdown(cui_ctx* ui)
+    {
+        cui__emoji* e = ui->emoji;
+        if ((!((((void*)(e)) != null) )     ))
+            return;
+        cui__emoji_drop_texture(ui);
+        cui__em_close_font(ui, e);
+        cui__free(ui, e->data);
+        cui__free(ui, e->recs);
+        cui__free(ui, e->avail);
+        cui__free(ui, e);
+        ui->emoji = null;
+    }
+
+
+
+    public static unsafe void cui__emoji_hook__unit_16CCF276A1B5089C2CF3FFFCBBAAD597E3D7A1DFBD4D84E3D06543A471134D79(cui_ctx* ui, int what)
+    {
+        if (((what == 0)))
+            cui__emoji_frame(ui);
+        else
+            if (((what == 1)))
+                cui__emoji_drop_texture(ui);
+            else
+                cui__emoji_shutdown(ui);
+    }
+
+
+
+    public static unsafe CBool cui__em_open(cui_ctx* ui, cui__emoji* e)
+    {
+    byte* __dotcc_array_storage0 = null;
+    byte* __dotcc_array_storage1 = null;
+        byte* h = stackalloc byte[12];
+        if ((!(((unchecked((int)(cui__em_read(e, 0, h, 12)))) != 0) )     ))
+            return 0;
+        e->@base = 0;
+        if ((!(((memcmp(h, (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/), (ulong)(4))) != 0) )     ))
+        {
+            byte* o = stackalloc byte[4];
+            if ((!(((unchecked((int)(cui__em_read(e, 12, o, 4)))) != 0) )     ))
+                return 0;
+            e->@base = cui__be32(o);
+            if ((!(((unchecked((int)(cui__em_read(e, e->@base, h, 12)))) != 0) )     ))
+                return 0;
+        }
+        int n = cui__be16(h + 4);
+        if (((((n <= 0)) || ((n > 200)))))
+            return 0;
+        byte* dir = stackalloc byte[3200];
+        if ((!(((unchecked((int)(cui__em_read(e, e->@base + (uint)(12), dir, (uint)n * (uint)(16))))) != 0) )     ))
+            return 0;
+        uint cmap = 0, cmap_l = 0, gsub = 0, gsub_l = 0, cblc = 0, cblc_l = 0, colr = 0, colr_l = 0, cpal = 0, cpal_l = 0, maxp = 0;
+        CBool glyf = 0, cff = 0;
+        for (int i = 0; ((i < n)); i++)
+        {
+            byte* r = dir + i * 16;
+            uint off = cui__be32(r + 8), len = cui__be32(r + 12);
+            if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S945 /*"cmap"*/), (ulong)(4))) != 0) )     ))
+            {
+                cmap = off;
+                cmap_l = len;
+            }
+            else
+                if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S1566 /*"GSUB"*/), (ulong)(4))) != 0) )     ))
+                {
+                    gsub = off;
+                    gsub_l = len;
+                }
+                else
+                    if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S773 /*"CBLC"*/), (ulong)(4))) != 0) )     ))
+                    {
+                        cblc = off;
+                        cblc_l = len;
+                    }
+                    else
+                        if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S615 /*"CBDT"*/), (ulong)(4))) != 0) )     ))
+                            e->cbdt = off;
+                        else
+                            if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S1687 /*"sbix"*/), (ulong)(4))) != 0) )     ))
+                                e->sbix = off;
+                            else
+                                if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S1240 /*"COLR"*/), (ulong)(4))) != 0) )     ))
+                                {
+                                    colr = off;
+                                    colr_l = len;
+                                }
+                                else
+                                    if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S912 /*"CPAL"*/), (ulong)(4))) != 0) )     ))
+                                    {
+                                        cpal = off;
+                                        cpal_l = len;
+                                    }
+                                    else
+                                        if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S573 /*"maxp"*/), (ulong)(4))) != 0) )     ))
+                                            maxp = off;
+                                        else
+                                            if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S944 /*"glyf"*/), (ulong)(4))) != 0) )     ))
+                                                glyf = 1;
+                                            else
+                                                if ((!(((memcmp(r, (DotCcLiterals.Pointer + DotCcLiterals.S1682 /*"CFF "*/), (ulong)(4))) != 0) )     ))
+                                                    cff = 1;
+        }
+        if ((!(((cmap) != 0) )     ))
+            return 0;
+        byte* mp = stackalloc byte[6];
+        if (((((maxp) != 0) && ((unchecked((int)(cui__em_read(e, maxp, mp, 6)))) != 0))))
+            e->num_glyphs = cui__be16(mp + 4);
+        e->cmap = cui__em_table(ui, e, cmap, cmap_l);
+        e->cmap_len = cmap_l;
+        if ((!((((void*)(e->cmap)) != null) )     ))
+            return 0;
+        int nsub = cui__t16(e->cmap, cmap_l, (ulong)2);
+        for (int pass = 0; ((((pass < 2)) && (!(((e->cmap_fmt) != 0) )     ))); pass++)
+            for (int i__1 = 0; ((i__1 < nsub)); i__1++)
+            {
+                uint rec = (uint)(4) + (uint)i__1 * (uint)(8);
+                ushort pid = (ushort)(cui__t16(e->cmap, cmap_l, (ulong)rec)), eid = (ushort)(cui__t16(e->cmap, cmap_l, (ulong)(rec + (uint)(2))));
+                uint off__1 = cui__t32(e->cmap, cmap_l, (ulong)(rec + (uint)(4)));
+                ushort fmt = (ushort)(cui__t16(e->cmap, cmap_l, (ulong)off__1));
+                CBool uni = ((CBool)(((pid == 0)) || ((((pid == 3)) && ((((eid == 10)) || ((eid == 1))))))));
+                if (((((unchecked((int)(uni))) != 0) && ((fmt == ((int)(((pass == 0)) ? 12 : 4)))))))
+                {
+                    e->cmap_fmt = fmt;
+                    e->cmap_sub = off__1;
+                    break;
+                }
+            }
+        if ((!(((e->cmap_fmt) != 0) )     ))
+            return 0;
+        if (((gsub) != 0))
+        {
+            e->gsub = cui__em_table(ui, e, gsub, gsub_l);
+            e->gsub_len = ((uint)((((void*)(e->gsub)) != null) ? gsub_l : (uint)(0)));
+        }
+        if (((((cblc) != 0) && ((e->cbdt) != 0))))
+        {
+            e->cblc = cui__em_table(ui, e, cblc, cblc_l);
+            e->cblc_len = ((uint)((((void*)(e->cblc)) != null) ? cblc_l : (uint)(0)));
+        }
+        if (((((e->sbix) != 0) && ((e->num_glyphs) != 0))))
+        {
+            byte* sh = stackalloc byte[8];
+            if (((unchecked((int)(cui__em_read(e, e->sbix, sh, 8)))) != 0))
+            {
+                int ns = (int)((uint)(((cui__be32(sh + 4) < 16u)) ? cui__be32(sh + 4) : 16u));
+                for (int i__2 = 0; ((i__2 < ns)); i__2++)
+                {
+                    if (__dotcc_array_storage0 == null)
+                    {
+                        byte* __dotcc_array_storage0_new = stackalloc byte[checked(sizeof(byte) * 4)];
+                        __dotcc_array_storage0 = __dotcc_array_storage0_new;
+                    }
+                    byte* so = (byte*)__dotcc_array_storage0;
+                    new global::System.Span<byte>((void*)so, checked(sizeof(byte) * 4)).Clear();
+                    if (__dotcc_array_storage1 == null)
+                    {
+                        byte* __dotcc_array_storage1_new = stackalloc byte[checked(sizeof(byte) * 2)];
+                        __dotcc_array_storage1 = __dotcc_array_storage1_new;
+                    }
+                    byte* sp = (byte*)__dotcc_array_storage1;
+                    new global::System.Span<byte>((void*)sp, checked(sizeof(byte) * 2)).Clear();
+                    if ((!(((unchecked((int)(cui__em_read(e, e->sbix + (uint)(8) + (uint)i__2 * (uint)(4), so, 4)))) != 0) )     ))
+                        break;
+                    uint st = e->sbix + cui__be32(so);
+                    if ((!(((unchecked((int)(cui__em_read(e, st, sp, 2)))) != 0) )     ))
+                        break;
+                    e->sbix_strike[e->sbix_n] = st;
+                    e->sbix_ppem[e->sbix_n] = cui__be16(sp);
+                    e->sbix_n++;
+                }
+            }
+        }
+        if (((((colr) != 0) && ((cpal) != 0))))
+        {
+            e->colr = cui__em_table(ui, e, colr, colr_l);
+            e->colr_len = ((uint)((((void*)(e->colr)) != null) ? colr_l : (uint)(0)));
+            e->cpal = cui__em_table(ui, e, cpal, cpal_l);
+            e->cpal_len = ((uint)((((void*)(e->cpal)) != null) ? cpal_l : (uint)(0)));
+            if ((((((void*)(e->colr)) != null) && ((cui__t16(e->colr, e->colr_len, (ulong)2) == 0)))))
+            {
+                cui__free(ui, e->colr);
+                cui__free(ui, e->cpal);
+                e->colr = e->cpal = null;
+            }
+        }
+        CBool outlines = ((CBool)(((((((unchecked((int)(glyf))) != 0) || ((unchecked((int)(cff))) != 0))) && (!((((void*)(e->cblc)) != null) )     ))) && (!(((e->sbix_n) != 0) )     )));
+        if (((unchecked((int)(outlines))) != 0))
+        {
+            if ((!((((void*)(e->mem)) != null) )     ))
+            {
+                if (((e->size > 96u << 20)))
+                    return 0;
+                byte* m = (byte*)(cui__alloc(ui, e->size));
+                if ((((!((((void*)(m)) != null) )     ) || (!(((unchecked((int)(cui__em_read(e, 0, m, (uint)e->size)))) != 0) )     ))))
+                {
+                    cui__free(ui, m);
+                    return 0;
+                }
+                e->mem = m;
+                e->owned = 1;
+                fclose(e->file);
+                e->file = null;
+            }
+            e->tt = cui__tt_open(ui, e->mem, (int)e->@base);
+            if ((!((((void*)(e->tt)) != null) )     ))
+                return 0;
+            e->mono_font = ((((void*)(e->colr)) != null) ? 0 : 1);
+        }
+        if ((((((!((((void*)(e->cblc)) != null) )     ) && (!(((e->sbix_n) != 0) )     ))) && (!((((void*)(e->tt)) != null) )     ))))
+            return 0;
+        e->loaded = 1;
+        return 1;
+    }
+
+
+
+    public static unsafe CBool cui_emoji_font_load_memory(cui_ctx* ui, void* data, ulong size, CBool copy)
+    {
+        cui__emoji* e = cui__em(ui);
+        if ((((((((!((((void*)(e)) != null) )     ) || (!(((data) != null) )     ))) || ((size < (ulong)(12))))) || ((size > (ulong)(0x7FFFFFFF))))))
+            return 0;
+        cui__em_close_font(ui, e);
+        e->mem = (byte*)data;
+        e->size = size;
+        if (((unchecked((int)(copy))) != 0))
+        {
+            e->mem = (byte*)(cui__alloc(ui, size));
+            if ((!((((void*)(e->mem)) != null) )     ))
+                return 0;
+            memcpy(e->mem, data, size);
+            e->owned = 1;
+        }
+        if ((!(((unchecked((int)(cui__em_open(ui, e)))) != 0) )     ))
+        {
+            cui__em_close_font(ui, e);
+            return 0;
+        }
+        ui->settle_frames = ((int)(((ui->settle_frames > 2)) ? ui->settle_frames : 2));
+        return 1;
+    }
+
+
+
+    public static unsafe CBool cui_emoji_font_load_file(cui_ctx* ui, byte* path)
+    {
+        cui__emoji* e = cui__em(ui);
+        if ((((!((((void*)(e)) != null) )     ) || (!((((void*)(path)) != null) )     ))))
+            return 0;
+        FILE* f = ((FILE*)(fopen(path, (DotCcLiterals.Pointer + DotCcLiterals.S1633 /*"rb"*/))));
+        if ((!((((void*)(f)) != null) )     ))
+            return 0;
+        if (((fseek(f, (long)(0), 2)) != 0))
+        {
+            fclose(f);
+            return 0;
+        }
+        long n = ftell(f);
+        if (((((n < 12)) || ((n > 0x7FFFFFFF)))))
+        {
+            fclose(f);
+            return 0;
+        }
+        cui__em_close_font(ui, e);
+        e->file = f;
+        e->size = (ulong)n;
+        if ((!(((unchecked((int)(cui__em_open(ui, e)))) != 0) )     ))
+        {
+            cui__em_close_font(ui, e);
+            return 0;
+        }
+        ui->settle_frames = ((int)(((ui->settle_frames > 2)) ? ui->settle_frames : 2));
+        return 1;
+    }
+
+
+
+    public static unsafe CBool cui_emoji_font_load_system(cui_ctx* ui)
+    {
+        cui__emoji* e = cui__em(ui);
+        if ((!((((void*)(e)) != null) )     ))
+            return 0;
+        e->tried_system = 1;
+        if (((cui_host_is_windows()) != 0))
+        {
+            byte* p = stackalloc byte[300];
+            byte* win = getenv((DotCcLiterals.Pointer + DotCcLiterals.S1416 /*"WINDIR"*/));
+            int n = snprintf(p, unchecked((int)(((ulong)((300 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S727 /*"%s\\Fonts\\seguiemj.ttf"*/)).Arg(((byte*)((((((void*)(win)) != null) && ((*win) != 0))) ? win : (DotCcLiterals.Pointer + DotCcLiterals.S681 /*"C:\\Windows"*/)))).Done();
+            if (((((n < 0)) || (((ulong)n >= ((ulong)((300 * sizeof(byte)))))))))
+                return 0;
+            return cui_emoji_font_load_file(ui, p);
+        }
+        for (ulong i = 0; ((i < ((ulong)((9 * sizeof(byte*)))) / ((ulong)(sizeof(byte*))))); i++)
+            if (((unchecked((int)(cui_emoji_font_load_file(ui, global::Managed.Forms.Cui.Globals.paths__s0__unit_16CCF276A1B5089C2CF3FFFCBBAAD597E3D7A1DFBD4D84E3D06543A471134D79[i])))) != 0))
+                return 1;
+        return 0;
+    }
+
+
+
+    public static unsafe int cui__em_cmap(cui__emoji* e, uint cp)
+    {
+        byte* t = e->cmap;
+        uint L = e->cmap_len, s = e->cmap_sub;
+        if (((e->cmap_fmt == 12)))
+        {
+            uint n = cui__t32(t, L, (ulong)(s + (uint)(12))), lo = 0, hi = n;
+            while (((lo < hi)))
+            {
+                uint mid = (lo + hi) / (uint)(2), g = s + (uint)(16) + mid * (uint)(12);
+                uint a = cui__t32(t, L, (ulong)g), b = cui__t32(t, L, (ulong)(g + (uint)(4)));
+                if (((cp < a)))
+                    hi = mid;
+                else
+                    if (((cp > b)))
+                        lo = mid + (uint)(1);
+                    else
+                        return (int)(cui__t32(t, L, (ulong)(g + (uint)(8))) + (cp - a));
+            }
+            return 0;
+        }
+        if (((cp > (uint)(0xFFFF))))
+            return 0;
+        uint seg2 = (uint)(cui__t16(t, L, (ulong)(s + (uint)(6))));
+        uint ends = s + (uint)(14), starts = ends + seg2 + (uint)(2), deltas = starts + seg2, ranges = deltas + seg2;
+        uint lo__1 = 0, hi__1 = seg2 / (uint)(2);
+        while (((lo__1 < hi__1)))
+        {
+            uint mid__1 = (lo__1 + hi__1) / (uint)(2);
+            uint end = (uint)(cui__t16(t, L, (ulong)(ends + mid__1 * (uint)(2)))), start = (uint)(cui__t16(t, L, (ulong)(starts + mid__1 * (uint)(2))));
+            if (((cp > end)))
+                lo__1 = mid__1 + (uint)(1);
+            else
+                if (((cp < start)))
+                    hi__1 = mid__1;
+                else
+                {
+                    uint ro = (uint)(cui__t16(t, L, (ulong)(ranges + mid__1 * (uint)(2))));
+                    ushort delta = (ushort)(cui__t16(t, L, (ulong)(deltas + mid__1 * (uint)(2))));
+                    if ((!(((ro) != 0) )     ))
+                        return (ushort)(cp + delta);
+                    uint gi = (uint)(cui__t16(t, L, (ulong)(ranges + mid__1 * (uint)(2) + ro + (cp - start) * (uint)(2))));
+                    return ((int)(((gi) != 0) ? (int)((ushort)(gi + delta)) : 0));
+                }
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe int cui__em_coverage(byte* t, uint L, uint off, int gid)
+    {
+        ushort fmt = (ushort)(cui__t16(t, L, (ulong)off)), n = (ushort)(cui__t16(t, L, (ulong)(off + (uint)(2))));
+        int lo = 0, hi = n;
+        while (((lo < hi)))
+        {
+            int mid = (lo + hi) / 2;
+            if (((fmt == 1)))
+            {
+                int g = cui__t16(t, L, (ulong)(off + (uint)(4) + (uint)mid * (uint)(2)));
+                if (((gid < g)))
+                    hi = mid;
+                else
+                    if (((gid > g)))
+                        lo = mid + 1;
+                    else
+                        return mid;
+            }
+            else
+                if (((fmt == 2)))
+                {
+                    uint r = off + (uint)(4) + (uint)mid * (uint)(6);
+                    int a = cui__t16(t, L, (ulong)r), b = cui__t16(t, L, (ulong)(r + (uint)(2)));
+                    if (((gid < a)))
+                        hi = mid;
+                    else
+                        if (((gid > b)))
+                            lo = mid + 1;
+                        else
+                            return cui__t16(t, L, (ulong)(r + (uint)(4))) + gid - a;
+                }
+                else
+                    return -1;
+        }
+        return -1;
+    }
+
+
+
+    public static unsafe int cui__em_liga(byte* t, uint L, uint sub, int* g, int n, int i, int* @out)
+    {
+        if (((cui__t16(t, L, (ulong)sub) != 1)))
+            return 0;
+        int ci = cui__em_coverage(t, L, sub + (uint)(cui__t16(t, L, (ulong)(sub + (uint)(2)))), g[i]);
+        if (((((ci < 0)) || ((ci >= cui__t16(t, L, (ulong)(sub + (uint)(4))))))))
+            return 0;
+        uint set = sub + (uint)(cui__t16(t, L, (ulong)(sub + (uint)(6) + (uint)ci * (uint)(2))));
+        int nl = cui__t16(t, L, (ulong)set);
+        for (int k = 0; ((k < nl)); k++)
+        {
+            uint lig = set + (uint)(cui__t16(t, L, (ulong)(set + (uint)(2) + (uint)k * (uint)(2))));
+            int comp = cui__t16(t, L, (ulong)(lig + (uint)(2)));
+            if (((((comp < 1)) || ((i + comp > n)))))
+                continue;
+            CBool match = 1;
+            for (int c = 1; ((((c < comp)) && ((unchecked((int)(match))) != 0))); c++)
+                match = ((CBool)(g[i + c] == (int)cui__t16(t, L, (ulong)(lig + (uint)(4) + (uint)(c - 1) * (uint)(2)))));
+            if (((unchecked((int)(match))) != 0))
+            {
+                *@out = cui__t16(t, L, (ulong)lig);
+                return comp;
+            }
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe int cui__em_gsub(cui__emoji* e, int* g, int n)
+    {
+        byte* t = e->gsub;
+        uint L = e->gsub_len;
+        if ((((!((((void*)(t)) != null) )     ) || ((n < 2)))))
+            return n;
+        uint list = (uint)(cui__t16(t, L, (ulong)8));
+        int nlook = cui__t16(t, L, (ulong)list);
+        for (int li = 0; ((((li < nlook)) && ((n > 1)))); li++)
+        {
+            uint look = list + (uint)(cui__t16(t, L, (ulong)(list + (uint)(2) + (uint)li * (uint)(2))));
+            int type = cui__t16(t, L, (ulong)look), nsub = cui__t16(t, L, (ulong)(look + (uint)(4)));
+            if (((((type != 4)) && ((type != 7)))))
+                continue;
+            for (int i = 0; ((i < n)); i++)
+            {
+                for (int si = 0; ((si < nsub)); si++)
+                {
+                    uint sub = look + (uint)(cui__t16(t, L, (ulong)(look + (uint)(6) + (uint)si * (uint)(2))));
+                    if (((type == 7)))
+                    {
+                        if (((cui__t16(t, L, (ulong)(sub + (uint)(2))) != 4)))
+                            continue;
+                        sub += cui__t32(t, L, (ulong)(sub + (uint)(4)));
+                    }
+                    int rep = 0, took = cui__em_liga(t, L, sub, g, n, i, &rep);
+                    if (((took > 0)))
+                    {
+                        g[i] = rep;
+                        memmove(g + i + 1, g + i + took, 4UL * (ulong)(n - i - took));
+                        n -= took - 1;
+                        break;
+                    }
+                }
+            }
+        }
+        return n;
+    }
+
+
+
+    public static unsafe int cui__utf8_cps(byte* s, int len, uint* cps, int cap)
+    {
+        int n = 0;
+        for (int i = 0; ((((i < len)) && ((n < cap)))); )
+        {
+            byte c = (byte)s[i];
+            uint cp = default;
+            int k = default;
+            if (((c < 0x80)))
+            {
+                cp = c;
+                k = 1;
+            }
+            else
+                if ((((c & 0xE0) == 0xC0)))
+                {
+                    cp = (uint)(c & 0x1F);
+                    k = 2;
+                }
+                else
+                    if ((((c & 0xF0) == 0xE0)))
+                    {
+                        cp = (uint)(c & 0x0F);
+                        k = 3;
+                    }
+                    else
+                    {
+                        cp = (uint)(c & 0x07);
+                        k = 4;
+                    }
+            if (((i + k > len)))
+                break;
+            for (int j = 1; ((j < k)); j++)
+                cp = cp << 6 | (uint)(((byte)s[i + j] & 0x3F));
+            cps[n++] = cp;
+            i += k;
+        }
+        return n;
+    }
+
+
+
+    public static unsafe int cui__em_glyph(cui__emoji* e, byte* utf8, int len)
+    {
+    byte* __dotcc_array_storage2 = null;
+        uint* cps = stackalloc uint[24];
+        int n = cui__utf8_cps(utf8, len, cps, 24);
+        if ((!(((n) != 0) )     ))
+            return 0;
+        int* g = stackalloc int[24];
+        for (int pass = 0; ((pass < 2)); pass++)
+        {
+            int m = 0;
+            CBool missing = 0;
+            for (int i = 0; ((i < n)); i++)
+            {
+                if (((((pass == 1)) && ((cps[i] == (uint)(0xFE0F))))))
+                    continue;
+                g[m] = cui__em_cmap(e, cps[i]);
+                missing |= (CBool)(((CBool)(((g[m] == 0)) && ((cps[i] != (uint)(0xFE0F))))));
+                m++;
+            }
+            if (((unchecked((int)(missing))) != 0))
+                return 0;
+            if (((((((m == 2)) && ((cps[n - 1] == (uint)(0xFE0F))))) && ((pass == 0)))))
+            {
+                if (__dotcc_array_storage2 == null)
+                {
+                    byte* __dotcc_array_storage2_new = stackalloc byte[checked(sizeof(int) * 2)];
+                    __dotcc_array_storage2 = __dotcc_array_storage2_new;
+                }
+                int* one = (int*)__dotcc_array_storage2;
+                new global::System.Span<byte>((void*)one, checked(sizeof(int) * 2)).Clear();
+                one[0] = g[0];
+                one[1] = g[1];
+                if (((cui__em_gsub(e, one, 2) == 1)))
+                    return one[0];
+                return g[0];
+            }
+            m = cui__em_gsub(e, g, m);
+            if (((((m == 1)) && ((g[0]) != 0))))
+                return g[0];
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe CBool cui__em_png(cui_ctx* ui, cui__emoji* e, int gid, int px, byte** data, uint* len)
+    {
+    byte* __dotcc_array_storage3 = null;
+    byte* __dotcc_array_storage4 = null;
+    byte* __dotcc_array_storage5 = null;
+        if ((((void*)(e->cblc)) != null))
+        {
+            byte* t = e->cblc;
+            uint L = e->cblc_len;
+            int ns = (int)cui__t32(t, L, (ulong)4), best = -1, best_ppem = 0;
+            for (int i = 0; ((((i < ns)) && ((i < 64)))); i++)
+            {
+                uint bs = (uint)(8) + (uint)i * (uint)(48);
+                int s = cui__t16(t, L, (ulong)(bs + (uint)(40))), en = cui__t16(t, L, (ulong)(bs + (uint)(42))), ppem = t[((uint)(((bs + (uint)(44) < L - (uint)(1))) ? bs + (uint)(44) : L - (uint)(1)))];
+                if (((((gid < s)) || ((gid > en)))))
+                    continue;
+                CBool better = ((CBool)(((best < 0)) || ((((int)(((best_ppem < px)) ? ((CBool)(ppem > best_ppem)) : ((CBool)(((ppem >= px)) && ((ppem < best_ppem))))))) != 0)));
+                if (((unchecked((int)(better))) != 0))
+                {
+                    best = i;
+                    best_ppem = ppem;
+                }
+            }
+            if (((best >= 0)))
+            {
+                uint bs__1 = (uint)(8) + (uint)best * (uint)(48), arr = cui__t32(t, L, (ulong)bs__1), nsub = cui__t32(t, L, (ulong)(bs__1 + (uint)(8)));
+                for (uint k = 0; ((((k < nsub)) && ((k < (uint)(4096))))); k++)
+                {
+                    uint ent = arr + k * (uint)(8);
+                    int first = cui__t16(t, L, (ulong)ent), last = cui__t16(t, L, (ulong)(ent + (uint)(2)));
+                    if (((((gid < first)) || ((gid > last)))))
+                        continue;
+                    uint st = arr + cui__t32(t, L, (ulong)(ent + (uint)(4)));
+                    int ifmt = cui__t16(t, L, (ulong)st), imgfmt = cui__t16(t, L, (ulong)(st + (uint)(2)));
+                    uint @base = cui__t32(t, L, (ulong)(st + (uint)(4))), o0 = 0, o1 = 0;
+                    int rel = gid - first;
+                    CBool found = 1;
+                    if (((ifmt == 1)))
+                    {
+                        o0 = cui__t32(t, L, (ulong)(st + (uint)(8) + (uint)rel * (uint)(4)));
+                        o1 = cui__t32(t, L, (ulong)(st + (uint)(12) + (uint)rel * (uint)(4)));
+                    }
+                    else
+                        if (((ifmt == 3)))
+                        {
+                            o0 = (uint)(cui__t16(t, L, (ulong)(st + (uint)(8) + (uint)rel * (uint)(2))));
+                            o1 = (uint)(cui__t16(t, L, (ulong)(st + (uint)(10) + (uint)rel * (uint)(2))));
+                        }
+                        else
+                            if (((ifmt == 2)))
+                            {
+                                uint sz = cui__t32(t, L, (ulong)(st + (uint)(8)));
+                                o0 = sz * (uint)rel;
+                                o1 = o0 + sz;
+                            }
+                            else
+                                if (((((ifmt == 4)) || ((ifmt == 5)))))
+                                {
+                                    found = 0;
+                                    uint ng = cui__t32(t, L, (ulong)(st + (uint)(((int)(((ifmt == 4)) ? 8 : 20)))));
+                                    for (uint q = 0; ((((q < ng)) && ((q < (uint)(65536))))); q++)
+                                    {
+                                        if (((ifmt == 4)))
+                                        {
+                                            if (((cui__t16(t, L, (ulong)(st + (uint)(12) + q * (uint)(4))) == gid)))
+                                            {
+                                                o0 = (uint)(cui__t16(t, L, (ulong)(st + (uint)(14) + q * (uint)(4))));
+                                                o1 = (uint)(cui__t16(t, L, (ulong)(st + (uint)(18) + q * (uint)(4))));
+                                                found = 1;
+                                                break;
+                                            }
+                                        }
+                                        else
+                                            if (((cui__t16(t, L, (ulong)(st + (uint)(24) + q * (uint)(2))) == gid)))
+                                            {
+                                                uint sz__1 = cui__t32(t, L, (ulong)(st + (uint)(8)));
+                                                o0 = sz__1 * q;
+                                                o1 = o0 + sz__1;
+                                                found = 1;
+                                                break;
+                                            }
+                                    }
+                                }
+                                else
+                                    found = 0;
+                    if ((((((!(((unchecked((int)(found))) != 0) )     ) || ((o1 <= o0)))) || ((o1 - o0 > 8u << 20)))))
+                        return 0;
+                    uint at = e->cbdt + @base + o0, skip = ((uint)(((imgfmt == 17)) ? (uint)(5) : ((uint)(((imgfmt == 18)) ? (uint)(8) : ((uint)(((imgfmt == 19)) ? (uint)(0) : 0xFFFFFFFFu))))));
+                    if (((skip == 0xFFFFFFFFu)))
+                        return 0;
+                    if (__dotcc_array_storage3 == null)
+                    {
+                        byte* __dotcc_array_storage3_new = stackalloc byte[checked(sizeof(byte) * 4)];
+                        __dotcc_array_storage3 = __dotcc_array_storage3_new;
+                    }
+                    byte* dl = (byte*)__dotcc_array_storage3;
+                    new global::System.Span<byte>((void*)dl, checked(sizeof(byte) * 4)).Clear();
+                    if ((!(((unchecked((int)(cui__em_read(e, at + skip, dl, 4)))) != 0) )     ))
+                        return 0;
+                    uint n = cui__be32(dl);
+                    if (((((n == (uint)(0))) || ((n > o1 - o0)))))
+                        return 0;
+                    *data = (byte*)(cui__alloc(ui, n));
+                    if ((((!((((void*)(*data)) != null) )     ) || (!(((unchecked((int)(cui__em_read(e, at + skip + (uint)(4), *data, n)))) != 0) )     ))))
+                    {
+                        cui__free(ui, *data);
+                        *data = null;
+                        return 0;
+                    }
+                    *len = n;
+                    return 1;
+                }
+            }
+        }
+        if (((((e->sbix_n) != 0) && ((gid < e->num_glyphs)))))
+        {
+            int best__1 = 0;
+            for (int i__1 = 1; ((i__1 < e->sbix_n)); i__1++)
+            {
+                int a = e->sbix_ppem[best__1], b = e->sbix_ppem[i__1];
+                if (((((int)(((a < px)) ? ((CBool)(b > a)) : ((CBool)(((b >= px)) && ((b < a))))))) != 0))
+                    best__1 = i__1;
+            }
+            for (int hop = 0; ((hop < 2)); hop++)
+            {
+                if (__dotcc_array_storage4 == null)
+                {
+                    byte* __dotcc_array_storage4_new = stackalloc byte[checked(sizeof(byte) * 8)];
+                    __dotcc_array_storage4 = __dotcc_array_storage4_new;
+                }
+                byte* o = (byte*)__dotcc_array_storage4;
+                new global::System.Span<byte>((void*)o, checked(sizeof(byte) * 8)).Clear();
+                if ((!(((unchecked((int)(cui__em_read(e, e->sbix_strike[best__1] + (uint)(4) + (uint)gid * (uint)(4), o, 8)))) != 0) )     ))
+                    return 0;
+                uint a__1 = cui__be32(o), b__1 = cui__be32(o + 4);
+                if (((((b__1 <= a__1 + (uint)(8))) || ((b__1 - a__1 > 8u << 20)))))
+                    return 0;
+                if (__dotcc_array_storage5 == null)
+                {
+                    byte* __dotcc_array_storage5_new = stackalloc byte[checked(sizeof(byte) * 10)];
+                    __dotcc_array_storage5 = __dotcc_array_storage5_new;
+                }
+                byte* gh = (byte*)__dotcc_array_storage5;
+                new global::System.Span<byte>((void*)gh, checked(sizeof(byte) * 10)).Clear();
+                uint at__1 = e->sbix_strike[best__1] + a__1;
+                if ((!(((unchecked((int)(cui__em_read(e, at__1, gh, 10)))) != 0) )     ))
+                    return 0;
+                if ((!(((memcmp(gh + 4, (DotCcLiterals.Pointer + DotCcLiterals.S520 /*"dupe"*/), (ulong)(4))) != 0) )     ))
+                {
+                    gid = cui__be16(gh + 8);
+                    continue;
+                }
+                if (((memcmp(gh + 4, (DotCcLiterals.Pointer + DotCcLiterals.S1043 /*"png "*/), (ulong)(4))) != 0))
+                    return 0;
+                uint n__1 = b__1 - a__1 - (uint)(8);
+                *data = (byte*)(cui__alloc(ui, n__1));
+                if ((((!((((void*)(*data)) != null) )     ) || (!(((unchecked((int)(cui__em_read(e, at__1 + (uint)(8), *data, n__1)))) != 0) )     ))))
+                {
+                    cui__free(ui, *data);
+                    *data = null;
+                    return 0;
+                }
+                *len = n__1;
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+
+
     public static unsafe void cui__em_resample(cui_ctx* ui, byte* src, int sw, int sh, byte* dst, int dstride, int dx, int dy, int dw, int dh)
     {
     byte* __dotcc_array_storage6 = null;
@@ -1306,7 +2475,8 @@ public static unsafe partial class Cui
         if (((unchecked((int)(ti.focus_visible))) != 0))
             cui__focus_ring(ui, b, 1);
         cui__em_tab_paint* tp = (cui__em_tab_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__em_tab_paint)))));
-        memset(tp, 0, ((ulong)(sizeof(cui__em_tab_paint))));
+        if ((!((((void*)(tp)) != null) )     ))
+            return b;
         tp->s = s;
         tp->len = (int)strlen(s);
         tp->alpha = 1;
@@ -3946,1129 +5116,6 @@ public static unsafe partial class Cui
         fclose(f);
         free(png);
         return 1;
-    }
-
-
-
-    public static unsafe int stbi_write_png_to_func(delegate*<void*, void*, int, void> func, void* context, int x, int y, int comp, void* data, int stride_bytes)
-    {
-        int len = default;
-        byte* png = stbi_write_png_to_mem__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51((byte*)data, stride_bytes, x, y, comp, &len);
-        if (((png == (void*)0)))
-            return 0;
-        func(context, png, len);
-        free(png);
-        return 1;
-    }
-
-
-
-    public static unsafe void stbiw__jpg_writeBits(stbi__write_context* s, int* bitBufP, int* bitCntP, ushort* bs)
-    {
-        int bitBuf = *bitBufP, bitCnt = *bitCntP;
-        bitCnt += bs[1];
-        bitBuf |= bs[0] << 24 - bitCnt;
-        while (((bitCnt >= 8)))
-        {
-            byte c = (byte)(bitBuf >> 16 & 255);
-            stbiw__putc(s, c);
-            if (((c == 255)))
-            {
-                stbiw__putc(s, 0);
-            }
-            bitBuf <<= 8;
-            bitCnt -= 8;
-        }
-        *bitBufP = bitBuf;
-        *bitCntP = bitCnt;
-    }
-
-
-
-    public static unsafe void stbiw__jpg_DCT(float* d0p, float* d1p, float* d2p, float* d3p, float* d4p, float* d5p, float* d6p, float* d7p)
-    {
-        float d0 = *d0p, d1 = *d1p, d2 = *d2p, d3 = *d3p, d4 = *d4p, d5 = *d5p, d6 = *d6p, d7 = *d7p;
-        float z1 = default, z2 = default, z3 = default, z4 = default, z5 = default, z11 = default, z13 = default;
-        float tmp0 = d0 + d7;
-        float tmp7 = d0 - d7;
-        float tmp1 = d1 + d6;
-        float tmp6 = d1 - d6;
-        float tmp2 = d2 + d5;
-        float tmp5 = d2 - d5;
-        float tmp3 = d3 + d4;
-        float tmp4 = d3 - d4;
-        float tmp10 = tmp0 + tmp3;
-        float tmp13 = tmp0 - tmp3;
-        float tmp11 = tmp1 + tmp2;
-        float tmp12 = tmp1 - tmp2;
-        d0 = tmp10 + tmp11;
-        d4 = tmp10 - tmp11;
-        z1 = (tmp12 + tmp13) * 0.707106781f;
-        d2 = tmp13 + z1;
-        d6 = tmp13 - z1;
-        tmp10 = tmp4 + tmp5;
-        tmp11 = tmp5 + tmp6;
-        tmp12 = tmp6 + tmp7;
-        z5 = (tmp10 - tmp12) * 0.382683433f;
-        z2 = tmp10 * 0.541196100f + z5;
-        z4 = tmp12 * 1.306562965f + z5;
-        z3 = tmp11 * 0.707106781f;
-        z11 = tmp7 + z3;
-        z13 = tmp7 - z3;
-        *d5p = z13 + z2;
-        *d3p = z13 - z2;
-        *d1p = z11 + z4;
-        *d7p = z11 - z4;
-        *d0p = d0;
-        *d2p = d2;
-        *d4p = d4;
-        *d6p = d6;
-    }
-
-
-
-    public static unsafe void stbiw__jpg_calcBits(int val, ushort* bits)
-    {
-        int tmp1 = ((int)(((val < 0)) ? -val : val));
-        val = ((int)(((val < 0)) ? val - 1 : val));
-        bits[1] = 1;
-        while (((tmp1 >>= 1) != 0))
-        {
-            ++bits[1];
-        }
-        bits[0] = (ushort)(val & (1 << (int)(bits[1])) - 1);
-    }
-
-
-
-    public static unsafe int stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(stbi__write_context* s, int* bitBuf, int* bitCnt, float* CDU, int du_stride, float* fdtbl, int DC, ushort* HTDC, ushort* HTAC)
-    {
-    byte* __dotcc_array_storage11 = null;
-        ushort* EOB = stackalloc ushort[]{ (HTAC + 0x00 * 2)[0], (HTAC + 0x00 * 2)[1] };
-        ushort* M16zeroes = stackalloc ushort[]{ (HTAC + 0xF0 * 2)[0], (HTAC + 0xF0 * 2)[1] };
-        int dataOff = default, i = default, j = default, n = default, diff = default, end0pos = default, x = default, y = default;
-        int* DU = stackalloc int[64];
-        for (dataOff = 0, n = du_stride * 8; ((dataOff < n)); dataOff += du_stride)
-        {
-            stbiw__jpg_DCT(&CDU[dataOff], &CDU[dataOff + 1], &CDU[dataOff + 2], &CDU[dataOff + 3], &CDU[dataOff + 4], &CDU[dataOff + 5], &CDU[dataOff + 6], &CDU[dataOff + 7]);
-        }
-        for (dataOff = 0; ((dataOff < 8)); ++dataOff)
-        {
-            stbiw__jpg_DCT(&CDU[dataOff], &CDU[dataOff + du_stride], &CDU[dataOff + du_stride * 2], &CDU[dataOff + du_stride * 3], &CDU[dataOff + du_stride * 4], &CDU[dataOff + du_stride * 5], &CDU[dataOff + du_stride * 6], &CDU[dataOff + du_stride * 7]);
-        }
-        for (y = 0, j = 0; ((y < 8)); ++y)
-        {
-            for (x = 0; ((x < 8)); ++x, ++j)
-            {
-                float v = default;
-                i = y * du_stride + x;
-                v = CDU[i] * fdtbl[j];
-                DU[global::Managed.Forms.Cui.Globals.stbiw__jpg_ZigZag__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[j]] = (int)((float)(((v < 0)) ? v - 0.5f : v + 0.5f));
-            }
-        }
-        diff = DU[0] - DC;
-        if (((diff == 0)))
-        {
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, HTDC + 0 * 2);
-        }
-        else
-        {
-            ushort* bits = stackalloc ushort[2];
-            stbiw__jpg_calcBits(diff, bits);
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, HTDC + bits[1] * 2);
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, bits);
-        }
-        end0pos = 63;
-        for (; ((((end0pos > 0)) && ((DU[end0pos] == 0)))); --end0pos)
-        {
-        }
-        if (((end0pos == 0)))
-        {
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, EOB);
-            return DU[0];
-        }
-        for (i = 1; ((i <= end0pos)); ++i)
-        {
-            int startpos = i;
-            int nrzeroes = default;
-            if (__dotcc_array_storage11 == null)
-            {
-                byte* __dotcc_array_storage11_new = stackalloc byte[checked(sizeof(ushort) * 2)];
-                __dotcc_array_storage11 = __dotcc_array_storage11_new;
-            }
-            ushort* bits__1 = (ushort*)__dotcc_array_storage11;
-            new global::System.Span<byte>((void*)bits__1, checked(sizeof(ushort) * 2)).Clear();
-            for (; ((((DU[i] == 0)) && ((i <= end0pos)))); ++i)
-            {
-            }
-            nrzeroes = i - startpos;
-            if (((nrzeroes >= 16)))
-            {
-                int lng = nrzeroes >> 4;
-                int nrmarker = default;
-                for (nrmarker = 1; ((nrmarker <= lng)); ++nrmarker)
-                    stbiw__jpg_writeBits(s, bitBuf, bitCnt, M16zeroes);
-                nrzeroes &= 15;
-            }
-            stbiw__jpg_calcBits(DU[i], bits__1);
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, HTAC + ((nrzeroes << 4) + bits__1[1]) * 2);
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, bits__1);
-        }
-        if (((end0pos != 63)))
-        {
-            stbiw__jpg_writeBits(s, bitBuf, bitCnt, EOB);
-        }
-        return DU[0];
-    }
-
-
-
-    public static unsafe int stbi_write_jpg_core__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(stbi__write_context* s, int width, int height, int comp, void* data, int quality)
-    {
-    byte* __dotcc_array_storage12 = null;
-    byte* __dotcc_array_storage13 = null;
-    byte* __dotcc_array_storage14 = null;
-    byte* __dotcc_array_storage15 = null;
-    byte* __dotcc_array_storage16 = null;
-    byte* __dotcc_array_storage17 = null;
-    byte* __dotcc_array_storage18 = null;
-    byte* __dotcc_array_storage19 = null;
-        int row = default, col = default, i = default, k = default, subsample = default;
-        float* fdtbl_Y = stackalloc float[64];
-        float* fdtbl_UV = stackalloc float[64];
-        byte* YTable = stackalloc byte[64];
-        byte* UVTable = stackalloc byte[64];
-        if ((((((((((!(((data) != null) )     ) || (!(((width) != 0) )     ))) || (!(((height) != 0) )     ))) || ((comp > 4)))) || ((comp < 1)))))
-        {
-            return 0;
-        }
-        quality = ((int)(((quality) != 0) ? quality : 90));
-        subsample = ((int)(((quality <= 90)) ? 1 : 0));
-        quality = ((int)(((quality < 1)) ? 1 : ((int)(((quality > 100)) ? 100 : quality))));
-        quality = ((int)(((quality < 50)) ? 5000 / quality : 200 - quality * 2));
-        for (i = 0; ((i < 64)); ++i)
-        {
-            int uvti = default, yti = (global::Managed.Forms.Cui.Globals.YQT__s19__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[i] * quality + 50) / 100;
-            YTable[global::Managed.Forms.Cui.Globals.stbiw__jpg_ZigZag__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[i]] = (byte)((int)(((yti < 1)) ? 1 : ((int)(((yti > 255)) ? 255 : yti))));
-            uvti = (global::Managed.Forms.Cui.Globals.UVQT__s20__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[i] * quality + 50) / 100;
-            UVTable[global::Managed.Forms.Cui.Globals.stbiw__jpg_ZigZag__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[i]] = (byte)((int)(((uvti < 1)) ? 1 : ((int)(((uvti > 255)) ? 255 : uvti))));
-        }
-        for (row = 0, k = 0; ((row < 8)); ++row)
-        {
-            for (col = 0; ((col < 8)); ++col, ++k)
-            {
-                fdtbl_Y[k] = 1 / (YTable[global::Managed.Forms.Cui.Globals.stbiw__jpg_ZigZag__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[k]] * global::Managed.Forms.Cui.Globals.aasf__s21__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[row] * global::Managed.Forms.Cui.Globals.aasf__s21__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[col]);
-                fdtbl_UV[k] = 1 / (UVTable[global::Managed.Forms.Cui.Globals.stbiw__jpg_ZigZag__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[k]] * global::Managed.Forms.Cui.Globals.aasf__s21__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[row] * global::Managed.Forms.Cui.Globals.aasf__s21__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51[col]);
-            }
-        }
-        {
-            byte* head1 = stackalloc byte[]{ 0xFF, 0xC0, 0, 0x11, 8, (byte)(height >> 8), (byte)(height & 0xff), (byte)(width >> 8), (byte)(width & 0xff), 3, 1, (byte)((int)(((subsample) != 0) ? 0x22 : 0x11)), 0, 2, 0x11, 1, 3, 0x11, 1, 0xFF, 0xC4, 0x01, 0xA2, 0 };
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.head0__s22__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((25 * sizeof(byte)))))));
-            s->func(s->context, (void*)YTable, unchecked((int)(((ulong)((64 * sizeof(byte)))))));
-            stbiw__putc(s, 1);
-            s->func(s->context, UVTable, unchecked((int)(((ulong)((64 * sizeof(byte)))))));
-            s->func(s->context, (void*)head1, unchecked((int)(((ulong)((24 * sizeof(byte)))))));
-            s->func(s->context, (void*)(global::Managed.Forms.Cui.Globals.std_dc_luminance_nrcodes__s7__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51 + 1), unchecked((int)(unchecked(((ulong)((17 * sizeof(byte)))) - (ulong)(1)))));
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.std_dc_luminance_values__s8__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((12 * sizeof(byte)))))));
-            stbiw__putc(s, 0x10);
-            s->func(s->context, (void*)(global::Managed.Forms.Cui.Globals.std_ac_luminance_nrcodes__s9__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51 + 1), unchecked((int)(unchecked(((ulong)((17 * sizeof(byte)))) - (ulong)(1)))));
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.std_ac_luminance_values__s10__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((162 * sizeof(byte)))))));
-            stbiw__putc(s, 1);
-            s->func(s->context, (void*)(global::Managed.Forms.Cui.Globals.std_dc_chrominance_nrcodes__s11__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51 + 1), unchecked((int)(unchecked(((ulong)((17 * sizeof(byte)))) - (ulong)(1)))));
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.std_dc_chrominance_values__s12__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((12 * sizeof(byte)))))));
-            stbiw__putc(s, 0x11);
-            s->func(s->context, (void*)(global::Managed.Forms.Cui.Globals.std_ac_chrominance_nrcodes__s13__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51 + 1), unchecked((int)(unchecked(((ulong)((17 * sizeof(byte)))) - (ulong)(1)))));
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.std_ac_chrominance_values__s14__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((162 * sizeof(byte)))))));
-            s->func(s->context, (void*)global::Managed.Forms.Cui.Globals.head2__s23__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, unchecked((int)(((ulong)((14 * sizeof(byte)))))));
-        }
-        {
-            int DCY = 0, DCU = 0, DCV = 0;
-            int bitBuf = 0, bitCnt = 0;
-            int ofsG = ((int)(((comp > 2)) ? 1 : 0)), ofsB = ((int)(((comp > 2)) ? 2 : 0));
-            byte* dataR = (byte*)data;
-            byte* dataG = dataR + ofsG;
-            byte* dataB = dataR + ofsB;
-            int x = default, y = default, pos = default;
-            if (((subsample) != 0))
-            {
-                for (y = 0; ((y < height)); y += 16)
-                {
-                    for (x = 0; ((x < width)); x += 16)
-                    {
-                        if (__dotcc_array_storage12 == null)
-                        {
-                            byte* __dotcc_array_storage12_new = stackalloc byte[checked(sizeof(float) * 256)];
-                            __dotcc_array_storage12 = __dotcc_array_storage12_new;
-                        }
-                        float* Y = (float*)__dotcc_array_storage12;
-                        new global::System.Span<byte>((void*)Y, checked(sizeof(float) * 256)).Clear();
-                        if (__dotcc_array_storage13 == null)
-                        {
-                            byte* __dotcc_array_storage13_new = stackalloc byte[checked(sizeof(float) * 256)];
-                            __dotcc_array_storage13 = __dotcc_array_storage13_new;
-                        }
-                        float* U = (float*)__dotcc_array_storage13;
-                        new global::System.Span<byte>((void*)U, checked(sizeof(float) * 256)).Clear();
-                        if (__dotcc_array_storage14 == null)
-                        {
-                            byte* __dotcc_array_storage14_new = stackalloc byte[checked(sizeof(float) * 256)];
-                            __dotcc_array_storage14 = __dotcc_array_storage14_new;
-                        }
-                        float* V = (float*)__dotcc_array_storage14;
-                        new global::System.Span<byte>((void*)V, checked(sizeof(float) * 256)).Clear();
-                        for (row = y, pos = 0; ((row < y + 16)); ++row)
-                        {
-                            int clamped_row = ((int)(((row < height)) ? row : height - 1));
-                            int base_p = ((int)(((global::Managed.Forms.Cui.Globals.stbi__flip_vertically_on_write__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51) != 0) ? height - 1 - clamped_row : clamped_row)) * width * comp;
-                            for (col = x; ((col < x + 16)); ++col, ++pos)
-                            {
-                                int p = base_p + ((int)(((col < width)) ? col : width - 1)) * comp;
-                                float r = dataR[p], g = dataG[p], b = dataB[p];
-                                Y[pos] = +0.29900f * r + 0.58700f * g + 0.11400f * b - 128;
-                                U[pos] = -0.16874f * r - 0.33126f * g + 0.50000f * b;
-                                V[pos] = +0.50000f * r - 0.41869f * g - 0.08131f * b;
-                            }
-                        }
-                        DCY = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, Y + 0, 16, fdtbl_Y, DCY, global::Managed.Forms.Cui.Globals.YDC_HT__s15__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.YAC_HT__s17__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        DCY = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, Y + 8, 16, fdtbl_Y, DCY, global::Managed.Forms.Cui.Globals.YDC_HT__s15__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.YAC_HT__s17__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        DCY = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, Y + 128, 16, fdtbl_Y, DCY, global::Managed.Forms.Cui.Globals.YDC_HT__s15__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.YAC_HT__s17__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        DCY = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, Y + 136, 16, fdtbl_Y, DCY, global::Managed.Forms.Cui.Globals.YDC_HT__s15__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.YAC_HT__s17__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        {
-                            if (__dotcc_array_storage15 == null)
-                            {
-                                byte* __dotcc_array_storage15_new = stackalloc byte[checked(sizeof(float) * 64)];
-                                __dotcc_array_storage15 = __dotcc_array_storage15_new;
-                            }
-                            float* subU = (float*)__dotcc_array_storage15;
-                            new global::System.Span<byte>((void*)subU, checked(sizeof(float) * 64)).Clear();
-                            if (__dotcc_array_storage16 == null)
-                            {
-                                byte* __dotcc_array_storage16_new = stackalloc byte[checked(sizeof(float) * 64)];
-                                __dotcc_array_storage16 = __dotcc_array_storage16_new;
-                            }
-                            float* subV = (float*)__dotcc_array_storage16;
-                            new global::System.Span<byte>((void*)subV, checked(sizeof(float) * 64)).Clear();
-                            int yy = default, xx = default;
-                            for (yy = 0, pos = 0; ((yy < 8)); ++yy)
-                            {
-                                for (xx = 0; ((xx < 8)); ++xx, ++pos)
-                                {
-                                    int j = yy * 32 + xx * 2;
-                                    subU[pos] = (U[j + 0] + U[j + 1] + U[j + 16] + U[j + 17]) * 0.25f;
-                                    subV[pos] = (V[j + 0] + V[j + 1] + V[j + 16] + V[j + 17]) * 0.25f;
-                                }
-                            }
-                            DCU = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, subU, 8, fdtbl_UV, DCU, global::Managed.Forms.Cui.Globals.UVDC_HT__s16__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.UVAC_HT__s18__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                            DCV = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, subV, 8, fdtbl_UV, DCV, global::Managed.Forms.Cui.Globals.UVDC_HT__s16__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.UVAC_HT__s18__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        }
-                    }
-                }
-            }
-            else
-            {
-                for (y = 0; ((y < height)); y += 8)
-                {
-                    for (x = 0; ((x < width)); x += 8)
-                    {
-                        if (__dotcc_array_storage17 == null)
-                        {
-                            byte* __dotcc_array_storage17_new = stackalloc byte[checked(sizeof(float) * 64)];
-                            __dotcc_array_storage17 = __dotcc_array_storage17_new;
-                        }
-                        float* Y__1 = (float*)__dotcc_array_storage17;
-                        new global::System.Span<byte>((void*)Y__1, checked(sizeof(float) * 64)).Clear();
-                        if (__dotcc_array_storage18 == null)
-                        {
-                            byte* __dotcc_array_storage18_new = stackalloc byte[checked(sizeof(float) * 64)];
-                            __dotcc_array_storage18 = __dotcc_array_storage18_new;
-                        }
-                        float* U__1 = (float*)__dotcc_array_storage18;
-                        new global::System.Span<byte>((void*)U__1, checked(sizeof(float) * 64)).Clear();
-                        if (__dotcc_array_storage19 == null)
-                        {
-                            byte* __dotcc_array_storage19_new = stackalloc byte[checked(sizeof(float) * 64)];
-                            __dotcc_array_storage19 = __dotcc_array_storage19_new;
-                        }
-                        float* V__1 = (float*)__dotcc_array_storage19;
-                        new global::System.Span<byte>((void*)V__1, checked(sizeof(float) * 64)).Clear();
-                        for (row = y, pos = 0; ((row < y + 8)); ++row)
-                        {
-                            int clamped_row__1 = ((int)(((row < height)) ? row : height - 1));
-                            int base_p__1 = ((int)(((global::Managed.Forms.Cui.Globals.stbi__flip_vertically_on_write__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51) != 0) ? height - 1 - clamped_row__1 : clamped_row__1)) * width * comp;
-                            for (col = x; ((col < x + 8)); ++col, ++pos)
-                            {
-                                int p__1 = base_p__1 + ((int)(((col < width)) ? col : width - 1)) * comp;
-                                float r__1 = dataR[p__1], g__1 = dataG[p__1], b__1 = dataB[p__1];
-                                Y__1[pos] = +0.29900f * r__1 + 0.58700f * g__1 + 0.11400f * b__1 - 128;
-                                U__1[pos] = -0.16874f * r__1 - 0.33126f * g__1 + 0.50000f * b__1;
-                                V__1[pos] = +0.50000f * r__1 - 0.41869f * g__1 - 0.08131f * b__1;
-                            }
-                        }
-                        DCY = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, Y__1, 8, fdtbl_Y, DCY, global::Managed.Forms.Cui.Globals.YDC_HT__s15__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.YAC_HT__s17__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        DCU = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, U__1, 8, fdtbl_UV, DCU, global::Managed.Forms.Cui.Globals.UVDC_HT__s16__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.UVAC_HT__s18__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                        DCV = stbiw__jpg_processDU__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(s, &bitBuf, &bitCnt, V__1, 8, fdtbl_UV, DCV, global::Managed.Forms.Cui.Globals.UVDC_HT__s16__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51, global::Managed.Forms.Cui.Globals.UVAC_HT__s18__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-                    }
-                }
-            }
-            stbiw__jpg_writeBits(s, &bitBuf, &bitCnt, global::Managed.Forms.Cui.Globals.fillBits__s24__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51);
-        }
-        stbiw__putc(s, 0xFF);
-        stbiw__putc(s, 0xD9);
-        return 1;
-    }
-
-
-
-    public static unsafe int stbi_write_jpg_to_func(delegate*<void*, void*, int, void> func, void* context, int x, int y, int comp, void* data, int quality)
-    {
-        stbi__write_context s = new stbi__write_context {  };
-        stbi__start_write_callbacks(&s, func, context);
-        return stbi_write_jpg_core__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(&s, x, y, comp, (void*)data, quality);
-    }
-
-
-
-    public static unsafe int stbi_write_jpg(byte* filename, int x, int y, int comp, void* data, int quality)
-    {
-        stbi__write_context s = new stbi__write_context {  };
-        if (((stbi__start_write_file(&s, filename)) != 0))
-        {
-            int r = stbi_write_jpg_core__unit_F578DA3DD0A9DE5DED1DBCAC43FBEAB91A3D59513B112A00B75100F974645F51(&s, x, y, comp, data, quality);
-            stbi__end_write_file(&s);
-            return r;
-        }
-        else
-            return 0;
-    }
-
-
-
-    public static unsafe CBool cui_write_png(byte* path, void* rgba, int width, int height, int stride)
-    {
-        return ((CBool)(stbi_write_png(path, width, height, 4, rgba, stride) != 0));
-    }
-
-
-
-    public static unsafe uint cui__gl_shader__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(cui_gl_renderer* r, uint type, byte* src)
-    {
-        byte* prefix = ((byte*)(((unchecked((int)(r->es))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S378 /*"#version 300 es\nprecision highp float;\nprecision highp int;\n"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1255 /*"#version 330 core\n"*/)));
-        byte** srcs = stackalloc byte*[]{ prefix, src };
-        uint s = r->gl.CreateShader(type);
-        r->gl.ShaderSource(s, 2, srcs, null);
-        r->gl.CompileShader(s);
-        int ok = 0;
-        r->gl.GetShaderiv(s, 0x8B81, &ok);
-        if ((!(((ok) != 0) )     ))
-        {
-            byte* log = stackalloc byte[1024];
-            r->gl.GetShaderInfoLog(s, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), null, log);
-            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S1171 /*"cui: shader compile failed: %s\n"*/)).Arg(log).Done();
-            r->gl.DeleteShader(s);
-            return 0;
-        }
-        return s;
-    }
-
-
-
-    public static unsafe cui_gl_renderer* cui_gl_create(delegate*<byte*, void*> loader)
-    {
-        if ((!((((void*)(loader)) != null) )     ))
-            return null;
-        cui_gl_renderer* r = (cui_gl_renderer*)(calloc((ulong)(1), ((ulong)(sizeof(cui_gl_renderer)))));
-        if ((!((((void*)(r)) != null) )     ))
-            return null;
-        byte* missing = null;
-        do
-        {
-            *(void**)(&r->gl.Enable) = loader((DotCcLiterals.Pointer + DotCcLiterals.S737 /*"glEnable"*/));
-            if ((!((((void*)(r->gl.Enable)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S737 /*"glEnable"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Disable) = loader((DotCcLiterals.Pointer + DotCcLiterals.S143 /*"glDisable"*/));
-            if ((!((((void*)(r->gl.Disable)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S143 /*"glDisable"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BlendFunc) = loader((DotCcLiterals.Pointer + DotCcLiterals.S661 /*"glBlendFunc"*/));
-            if ((!((((void*)(r->gl.BlendFunc)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S661 /*"glBlendFunc"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BlendEquation) = loader((DotCcLiterals.Pointer + DotCcLiterals.S967 /*"glBlendEquation"*/));
-            if ((!((((void*)(r->gl.BlendEquation)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S967 /*"glBlendEquation"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Viewport) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"glViewport"*/));
-            if ((!((((void*)(r->gl.Viewport)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"glViewport"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Scissor) = loader((DotCcLiterals.Pointer + DotCcLiterals.S796 /*"glScissor"*/));
-            if ((!((((void*)(r->gl.Scissor)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S796 /*"glScissor"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.ClearColor) = loader((DotCcLiterals.Pointer + DotCcLiterals.S195 /*"glClearColor"*/));
-            if ((!((((void*)(r->gl.ClearColor)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S195 /*"glClearColor"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Clear) = loader((DotCcLiterals.Pointer + DotCcLiterals.S941 /*"glClear"*/));
-            if ((!((((void*)(r->gl.Clear)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S941 /*"glClear"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GenTextures) = loader((DotCcLiterals.Pointer + DotCcLiterals.S390 /*"glGenTextures"*/));
-            if ((!((((void*)(r->gl.GenTextures)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S390 /*"glGenTextures"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DeleteTextures) = loader((DotCcLiterals.Pointer + DotCcLiterals.S414 /*"glDeleteTextures"*/));
-            if ((!((((void*)(r->gl.DeleteTextures)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S414 /*"glDeleteTextures"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BindTexture) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1396 /*"glBindTexture"*/));
-            if ((!((((void*)(r->gl.BindTexture)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1396 /*"glBindTexture"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.TexParameteri) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1634 /*"glTexParameteri"*/));
-            if ((!((((void*)(r->gl.TexParameteri)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1634 /*"glTexParameteri"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.TexImage2D) = loader((DotCcLiterals.Pointer + DotCcLiterals.S833 /*"glTexImage2D"*/));
-            if ((!((((void*)(r->gl.TexImage2D)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S833 /*"glTexImage2D"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.TexSubImage2D) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1543 /*"glTexSubImage2D"*/));
-            if ((!((((void*)(r->gl.TexSubImage2D)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1543 /*"glTexSubImage2D"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.PixelStorei) = loader((DotCcLiterals.Pointer + DotCcLiterals.S777 /*"glPixelStorei"*/));
-            if ((!((((void*)(r->gl.PixelStorei)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S777 /*"glPixelStorei"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.ActiveTexture) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1408 /*"glActiveTexture"*/));
-            if ((!((((void*)(r->gl.ActiveTexture)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1408 /*"glActiveTexture"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DrawElements) = loader((DotCcLiterals.Pointer + DotCcLiterals.S728 /*"glDrawElements"*/));
-            if ((!((((void*)(r->gl.DrawElements)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S728 /*"glDrawElements"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetString) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1491 /*"glGetString"*/));
-            if ((!((((void*)(r->gl.GetString)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1491 /*"glGetString"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GenBuffers) = loader((DotCcLiterals.Pointer + DotCcLiterals.S554 /*"glGenBuffers"*/));
-            if ((!((((void*)(r->gl.GenBuffers)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S554 /*"glGenBuffers"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DeleteBuffers) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1487 /*"glDeleteBuffers"*/));
-            if ((!((((void*)(r->gl.DeleteBuffers)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1487 /*"glDeleteBuffers"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BindBuffer) = loader((DotCcLiterals.Pointer + DotCcLiterals.S46 /*"glBindBuffer"*/));
-            if ((!((((void*)(r->gl.BindBuffer)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S46 /*"glBindBuffer"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BufferData) = loader((DotCcLiterals.Pointer + DotCcLiterals.S983 /*"glBufferData"*/));
-            if ((!((((void*)(r->gl.BufferData)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S983 /*"glBufferData"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GenVertexArrays) = loader((DotCcLiterals.Pointer + DotCcLiterals.S689 /*"glGenVertexArrays"*/));
-            if ((!((((void*)(r->gl.GenVertexArrays)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S689 /*"glGenVertexArrays"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DeleteVertexArrays) = loader((DotCcLiterals.Pointer + DotCcLiterals.S996 /*"glDeleteVertexArrays"*/));
-            if ((!((((void*)(r->gl.DeleteVertexArrays)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S996 /*"glDeleteVertexArrays"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BindVertexArray) = loader((DotCcLiterals.Pointer + DotCcLiterals.S683 /*"glBindVertexArray"*/));
-            if ((!((((void*)(r->gl.BindVertexArray)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S683 /*"glBindVertexArray"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.EnableVertexAttribArray) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1532 /*"glEnableVertexAttribArray"*/));
-            if ((!((((void*)(r->gl.EnableVertexAttribArray)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1532 /*"glEnableVertexAttribArray"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.VertexAttribPointer) = loader((DotCcLiterals.Pointer + DotCcLiterals.S800 /*"glVertexAttribPointer"*/));
-            if ((!((((void*)(r->gl.VertexAttribPointer)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S800 /*"glVertexAttribPointer"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.CreateShader) = loader((DotCcLiterals.Pointer + DotCcLiterals.S441 /*"glCreateShader"*/));
-            if ((!((((void*)(r->gl.CreateShader)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S441 /*"glCreateShader"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.ShaderSource) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1738 /*"glShaderSource"*/));
-            if ((!((((void*)(r->gl.ShaderSource)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1738 /*"glShaderSource"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.CompileShader) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1138 /*"glCompileShader"*/));
-            if ((!((((void*)(r->gl.CompileShader)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1138 /*"glCompileShader"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetShaderiv) = loader((DotCcLiterals.Pointer + DotCcLiterals.S260 /*"glGetShaderiv"*/));
-            if ((!((((void*)(r->gl.GetShaderiv)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S260 /*"glGetShaderiv"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetShaderInfoLog) = loader((DotCcLiterals.Pointer + DotCcLiterals.S285 /*"glGetShaderInfoLog"*/));
-            if ((!((((void*)(r->gl.GetShaderInfoLog)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S285 /*"glGetShaderInfoLog"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DeleteShader) = loader((DotCcLiterals.Pointer + DotCcLiterals.S972 /*"glDeleteShader"*/));
-            if ((!((((void*)(r->gl.DeleteShader)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S972 /*"glDeleteShader"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.CreateProgram) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1068 /*"glCreateProgram"*/));
-            if ((!((((void*)(r->gl.CreateProgram)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1068 /*"glCreateProgram"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.AttachShader) = loader((DotCcLiterals.Pointer + DotCcLiterals.S657 /*"glAttachShader"*/));
-            if ((!((((void*)(r->gl.AttachShader)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S657 /*"glAttachShader"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.LinkProgram) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1104 /*"glLinkProgram"*/));
-            if ((!((((void*)(r->gl.LinkProgram)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1104 /*"glLinkProgram"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetProgramiv) = loader((DotCcLiterals.Pointer + DotCcLiterals.S617 /*"glGetProgramiv"*/));
-            if ((!((((void*)(r->gl.GetProgramiv)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S617 /*"glGetProgramiv"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetProgramInfoLog) = loader((DotCcLiterals.Pointer + DotCcLiterals.S115 /*"glGetProgramInfoLog"*/));
-            if ((!((((void*)(r->gl.GetProgramInfoLog)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S115 /*"glGetProgramInfoLog"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.DeleteProgram) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1311 /*"glDeleteProgram"*/));
-            if ((!((((void*)(r->gl.DeleteProgram)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1311 /*"glDeleteProgram"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.UseProgram) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1451 /*"glUseProgram"*/));
-            if ((!((((void*)(r->gl.UseProgram)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1451 /*"glUseProgram"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.GetUniformLocation) = loader((DotCcLiterals.Pointer + DotCcLiterals.S183 /*"glGetUniformLocation"*/));
-            if ((!((((void*)(r->gl.GetUniformLocation)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S183 /*"glGetUniformLocation"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Uniform1i) = loader((DotCcLiterals.Pointer + DotCcLiterals.S778 /*"glUniform1i"*/));
-            if ((!((((void*)(r->gl.Uniform1i)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S778 /*"glUniform1i"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Uniform2f) = loader((DotCcLiterals.Pointer + DotCcLiterals.S953 /*"glUniform2f"*/));
-            if ((!((((void*)(r->gl.Uniform2f)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S953 /*"glUniform2f"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.BindAttribLocation) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1318 /*"glBindAttribLocation"*/));
-            if ((!((((void*)(r->gl.BindAttribLocation)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1318 /*"glBindAttribLocation"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.ReadPixels) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1038 /*"glReadPixels"*/));
-            if ((!((((void*)(r->gl.ReadPixels)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1038 /*"glReadPixels"*/);
-            }
-        }
-        while (false);
-        do
-        {
-            *(void**)(&r->gl.Finish) = loader((DotCcLiterals.Pointer + DotCcLiterals.S1078 /*"glFinish"*/));
-            if ((!((((void*)(r->gl.Finish)) != null) )     ))
-            {
-                missing = (DotCcLiterals.Pointer + DotCcLiterals.S1078 /*"glFinish"*/);
-            }
-        }
-        while (false);
-        if ((((void*)(missing)) != null))
-        {
-            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S581 /*"cui: OpenGL function %s not available\n"*/)).Arg(missing).Done();
-            free(r);
-            return null;
-        }
-        byte* ver = (byte*)r->gl.GetString(0x1F02);
-        byte* rend = (byte*)r->gl.GetString(0x1F01);
-        if ((((void*)(rend)) != null))
-        {
-            for (ulong i = 0; ((i < ((ulong)((8 * sizeof(byte*)))) / ((ulong)(sizeof(byte*))))); i++)
-                if ((((void*)(strstr(rend, global::Managed.Forms.Cui.Globals.soft__s0__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323[i]))) != null))
-                    r->software = 1;
-        }
-        r->es = ((CBool)((((void*)(ver)) != null) && ((strstr(ver, (DotCcLiterals.Pointer + DotCcLiterals.S329 /*"OpenGL ES"*/)) != (void*)0))));
-        if ((((((void*)(ver)) != null) && (!(((unchecked((int)(r->es))) != 0) )     ))))
-        {
-            int major = 0, minor = 0;
-            if (((((sscanf(ver, (DotCcLiterals.Pointer + DotCcLiterals.S287 /*"%d.%d"*/)).Read(&major).Read(&minor).Done() == 2)) && ((((major < 3)) || ((((major == 3)) && ((minor < 3)))))))))
-            {
-                fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S451 /*"cui: OpenGL 3.3 required, have %s\n"*/)).Arg(ver).Done();
-                free(r);
-                return null;
-            }
-        }
-        uint vs = cui__gl_shader__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(r, 0x8B31, (byte*)global::Managed.Forms.Cui.Globals.cui__vs_src__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323);
-        uint fs = cui__gl_shader__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(r, 0x8B30, (byte*)global::Managed.Forms.Cui.Globals.cui__fs_src__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323);
-        if ((((!(((vs) != 0) )     ) || (!(((fs) != 0) )     ))))
-        {
-            free(r);
-            return null;
-        }
-        r->program = r->gl.CreateProgram();
-        r->gl.AttachShader(r->program, vs);
-        r->gl.AttachShader(r->program, fs);
-        for (int i__1 = 0; ((i__1 < 8)); i__1++)
-            r->gl.BindAttribLocation(r->program, (uint)i__1, global::Managed.Forms.Cui.Globals.attrs__s1__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323[i__1]);
-        r->gl.LinkProgram(r->program);
-        r->gl.DeleteShader(vs);
-        r->gl.DeleteShader(fs);
-        int ok = 0;
-        r->gl.GetProgramiv(r->program, 0x8B82, &ok);
-        if ((!(((ok) != 0) )     ))
-        {
-            byte* log = stackalloc byte[1024];
-            r->gl.GetProgramInfoLog(r->program, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), null, log);
-            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S627 /*"cui: program link failed: %s\n"*/)).Arg(log).Done();
-            r->gl.DeleteProgram(r->program);
-            free(r);
-            return null;
-        }
-        r->u_viewport = r->gl.GetUniformLocation(r->program, (DotCcLiterals.Pointer + DotCcLiterals.S1316 /*"u_viewport"*/));
-        r->u_tex = r->gl.GetUniformLocation(r->program, (DotCcLiterals.Pointer + DotCcLiterals.S214 /*"u_tex"*/));
-        r->gl.GenVertexArrays(1, &r->vao);
-        r->gl.GenBuffers(1, &r->vbo);
-        r->gl.GenBuffers(1, &r->ebo);
-        r->gl.BindVertexArray(r->vao);
-        r->gl.BindBuffer(0x8892, r->vbo);
-        r->gl.BindBuffer(0x8893, r->ebo);
-        int stride = unchecked((int)((ulong)(sizeof(cui_vertex))));
-        do
-        {
-            r->gl.EnableVertexAttribArray(0);
-            r->gl.VertexAttribPointer(0, 2, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E78.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(1);
-            r->gl.VertexAttribPointer(1, 2, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E75.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(2);
-            r->gl.VertexAttribPointer(2, 2, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E6C78.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(3);
-            r->gl.VertexAttribPointer(3, 2, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E6877.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(4);
-            r->gl.VertexAttribPointer(4, 4, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E725F746C.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(5);
-            r->gl.VertexAttribPointer(5, 2, 0x1406, 0, stride, (void*)__DotccOffset_6375695F7665727465782E626F72646572.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(6);
-            r->gl.VertexAttribPointer(6, 4, 0x1401, 1, stride, (void*)__DotccOffset_6375695F7665727465782E636F6C6F72.Value);
-        }
-        while (false);
-        do
-        {
-            r->gl.EnableVertexAttribArray(7);
-            r->gl.VertexAttribPointer(7, 4, 0x1401, 1, stride, (void*)__DotccOffset_6375695F7665727465782E626F726465725F636F6C6F72.Value);
-        }
-        while (false);
-        r->gl.BindVertexArray(0);
-        return r;
-    }
-
-
-
-    public static unsafe void cui_gl_destroy(cui_gl_renderer* r)
-    {
-        if ((!((((void*)(r)) != null) )     ))
-            return;
-        for (int i = 0; ((i < r->tex_count)); i++)
-            if (((r->tex[i].id) != 0))
-                r->gl.DeleteTextures(1, &r->tex[i].id);
-        free(r->tex);
-        r->gl.DeleteBuffers(1, &r->vbo);
-        r->gl.DeleteBuffers(1, &r->ebo);
-        r->gl.DeleteVertexArrays(1, &r->vao);
-        r->gl.DeleteProgram(r->program);
-        free(r);
-    }
-
-
-
-    public static unsafe ulong cui__gl_tex_create__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(void* user, int w, int h, cui_texture_format fmt, void* pixels)
-    {
-        cui_gl_renderer* r = (cui_gl_renderer*)(user);
-        int slot = -1;
-        for (int i = 0; ((i < r->tex_count)); i++)
-            if ((!(((r->tex[i].id) != 0) )     ))
-            {
-                slot = i;
-                break;
-            }
-        if (((slot < 0)))
-        {
-            if (((r->tex_count == r->tex_cap)))
-            {
-                r->tex_cap = ((int)(((r->tex_cap) != 0) ? r->tex_cap * 2 : 16));
-                void* n = realloc(r->tex, ((ulong)(sizeof(__AnonF40EEEED6724B97AFB19B3074E097F115FD5BAD0D8331EE49300B7CDC4A81625))) * (ulong)r->tex_cap);
-                if ((!(((n) != null) )     ))
-                    return 0;
-                r->tex = (__AnonF40EEEED6724B97AFB19B3074E097F115FD5BAD0D8331EE49300B7CDC4A81625*)(n);
-            }
-            slot = r->tex_count++;
-        }
-        uint id = 0;
-        r->gl.GenTextures(1, &id);
-        r->gl.BindTexture(0x0DE1, id);
-        r->gl.TexParameteri(0x0DE1, 0x2801, 0x2601);
-        r->gl.TexParameteri(0x0DE1, 0x2800, 0x2601);
-        r->gl.TexParameteri(0x0DE1, 0x2802, 0x812F);
-        r->gl.TexParameteri(0x0DE1, 0x2803, 0x812F);
-        r->gl.PixelStorei(0x0CF5, 1);
-        r->gl.PixelStorei(0x0CF2, 0);
-        if ((((int)fmt == (int)__DotCcEnum_6375695F746578747572655F666F726D6174.CUI_TEXTURE_R8)))
-            r->gl.TexImage2D(0x0DE1, 0, 0x8229, w, h, 0, 0x1903, 0x1401, pixels);
-        else
-            r->gl.TexImage2D(0x0DE1, 0, 0x8058, w, h, 0, 0x1908, 0x1401, pixels);
-        r->tex[slot].id = id;
-        r->tex[slot].fmt = fmt;
-        r->tex[slot].w = w;
-        r->tex[slot].h = h;
-        return (ulong)(slot + 1);
-    }
-
-
-
-    public static unsafe void cui__gl_tex_update__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(void* user, ulong tex, int x, int y, int w, int h, void* pixels, int stride)
-    {
-        cui_gl_renderer* r = (cui_gl_renderer*)(user);
-        int slot = (int)tex - 1;
-        if (((((((slot < 0)) || ((slot >= r->tex_count)))) || (!(((r->tex[slot].id) != 0) )     ))))
-            return;
-        int bpp = (int)r->tex[slot].fmt;
-        r->gl.BindTexture(0x0DE1, r->tex[slot].id);
-        r->gl.PixelStorei(0x0CF5, 1);
-        r->gl.PixelStorei(0x0CF2, stride / bpp);
-        r->gl.TexSubImage2D(0x0DE1, 0, x, y, w, h, (uint)(((int)((((int)r->tex[slot].fmt == (int)__DotCcEnum_6375695F746578747572655F666F726D6174.CUI_TEXTURE_R8)) ? 0x1903 : 0x1908))), 0x1401, pixels);
-        r->gl.PixelStorei(0x0CF2, 0);
-    }
-
-
-
-    public static unsafe void cui__gl_tex_destroy__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323(void* user, ulong tex)
-    {
-        cui_gl_renderer* r = (cui_gl_renderer*)(user);
-        int slot = (int)tex - 1;
-        if (((((((slot < 0)) || ((slot >= r->tex_count)))) || (!(((r->tex[slot].id) != 0) )     ))))
-            return;
-        r->gl.DeleteTextures(1, &r->tex[slot].id);
-        r->tex[slot].id = 0;
-    }
-
-
-
-    public static unsafe CBool cui_gl_is_software(cui_gl_renderer* r)
-    {
-        return ((CBool)((((void*)(r)) != null) && ((unchecked((int)(r->software))) != 0)));
-    }
-
-
-
-    public static unsafe cui_renderer_iface cui_gl_iface(cui_gl_renderer* r)
-    {
-        cui_renderer_iface i = default;
-        memset(&i, 0, ((ulong)(sizeof(cui_renderer_iface))));
-        i.user = r;
-        i.texture_create = DotCcPointers.cui__gl_tex_create__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323;
-        i.texture_update = DotCcPointers.cui__gl_tex_update__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323;
-        i.texture_destroy = DotCcPointers.cui__gl_tex_destroy__unit_9E1956B911AE517F91A8DC8114440AE056F6EEA1E6BCA8CE03D1F07D796BA323;
-        return i;
-    }
-
-
-
-    public static unsafe void cui_gl_render(cui_gl_renderer* r, cui_draw_data* dd, CBool clear)
-    {
-        if ((((!((((void*)(r)) != null) )     ) || (!((((void*)(dd)) != null) )     ))))
-            return;
-        int W = dd->width_px, H = dd->height_px;
-        r->gl.Viewport(0, 0, W, H);
-        if (((unchecked((int)(clear))) != 0))
-        {
-            r->gl.ClearColor(dd->clear_color.r / 255.0f, dd->clear_color.g / 255.0f, dd->clear_color.b / 255.0f, 1.0f);
-            r->gl.Clear(0x4000);
-        }
-        if (((dd->index_count == 0)))
-            return;
-        r->gl.Enable(0x0BE2);
-        r->gl.BlendEquation(0x8006);
-        r->gl.BlendFunc(1, 0x0303);
-        r->gl.Disable(0x0B71);
-        r->gl.Disable(0x0B44);
-        r->gl.Enable(0x0C11);
-        r->gl.UseProgram(r->program);
-        r->gl.Uniform2f(r->u_viewport, (float)W, (float)H);
-        r->gl.Uniform1i(r->u_tex, 0);
-        r->gl.ActiveTexture(0x84C0);
-        r->gl.BindVertexArray(r->vao);
-        r->gl.BindBuffer(0x8892, r->vbo);
-        r->gl.BufferData(0x8892, (long)(((ulong)(sizeof(cui_vertex))) * (ulong)dd->vertex_count), dd->vertices, 0x88E0);
-        r->gl.BindBuffer(0x8893, r->ebo);
-        r->gl.BufferData(0x8893, (long)(((ulong)(sizeof(uint))) * (ulong)dd->index_count), dd->indices, 0x88E0);
-        uint bound = unchecked((uint)(-1));
-        for (int i = 0; ((i < dd->command_count)); i++)
-        {
-            cui_draw_cmd* c = &dd->commands[i];
-            if ((!(((c->index_count) != 0) )     ))
-                continue;
-            int x0 = (int)floorf(c->clip.x), y0 = (int)floorf(c->clip.y);
-            int x1 = (int)ceilf(c->clip.x + c->clip.w), y1 = (int)ceilf(c->clip.y + c->clip.h);
-            if (((((x1 <= x0)) || ((y1 <= y0)))))
-                continue;
-            r->gl.Scissor(x0, H - y1, x1 - x0, y1 - y0);
-            ulong t = ((ulong)(((c->texture) != 0) ? c->texture : dd->font_atlas));
-            int slot = (int)t - 1;
-            uint tid = ((uint)(((((slot >= 0)) && ((slot < r->tex_count)))) ? r->tex[slot].id : (uint)(0)));
-            if (((tid != bound)))
-            {
-                r->gl.BindTexture(0x0DE1, tid);
-                bound = tid;
-            }
-            r->gl.DrawElements(0x0004, (int)c->index_count, 0x1405, (void*)(ulong)(c->index_offset * ((ulong)(sizeof(uint)))));
-        }
-        r->gl.Disable(0x0C11);
-        r->gl.BindVertexArray(0);
-        r->gl.UseProgram(0);
     }
 
 

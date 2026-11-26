@@ -442,6 +442,8 @@ public sealed partial class GalleryDemo
 
         Section(ui, "Undo toast", "A draining line shows how long Undo stays.");
         if (ui.Button("Archive 3 conversations", new ButtonOpts { Icon = Icons.Archive })) ui.Toast("3 conversations archived", new ToastOpts { Action = "Undo", ShowTimer = true });
+
+        DrawVeils(ui);
     }
 
     private static readonly TocItem[] aToc =
@@ -986,13 +988,13 @@ public sealed partial class GalleryDemo
 
     private readonly GanttTask[] aGanttTasks =
     [
-        new GanttTask { Name = "Research", Owner = "Maya Okafor", Start = 0, End = 5, Progress = 1, Tone = Tone.Teal, DependsOn = -1 },
-        new GanttTask { Name = "Wireframes", Owner = "Aiko Tanaka", Start = 4, End = 10, Progress = 1, Tone = Tone.Teal, DependsOn = 0 },
-        new GanttTask { Name = "Design system", Owner = "Rosa Delgado", Start = 8, End = 17, Progress = .7f, Tone = Tone.Teal, DependsOn = 1 },
-        new GanttTask { Name = "Core engine", Owner = "Jonas Berg", Start = 6, End = 20, Progress = .55f, Tone = Tone.Info, DependsOn = 0 },
-        new GanttTask { Name = "Platform backends", Owner = "Daniel Mensah", Start = 14, End = 26, Progress = .2f, Tone = Tone.Teal, DependsOn = 3 },
-        new GanttTask { Name = "Beta", Start = 27, End = 27, Tone = Tone.Warning, DependsOn = 4, Milestone = true },
-        new GanttTask { Name = "Docs and launch", Owner = "Priya Nair", Start = 28, End = 36, Tone = Tone.Success, DependsOn = 5 }
+        new GanttTask { Name = "Research", Owner = "Maya Okafor", Start = 0, End = 5, Progress = 1, DependsOn = -1 },
+        new GanttTask { Name = "Wireframes", Owner = "Aiko Tanaka", Start = 4, End = 10, Progress = 1, DependsOn = 0 },
+        new GanttTask { Name = "Design system", Owner = "Rosa Delgado", Start = 8, End = 17, Progress = .7f, DependsOn = 1 },
+        new GanttTask { Name = "Core engine", Owner = "Jonas Berg", Start = 6, End = 20, Progress = .55f, DependsOn = 0 },
+        new GanttTask { Name = "Platform backends", Owner = "Daniel Mensah", Start = 14, End = 26, Progress = .2f, DependsOn = 3 },
+        new GanttTask { Name = "Beta", Start = 27, End = 27, DependsOn = 4, Milestone = true },
+        new GanttTask { Name = "Docs and launch", Owner = "Priya Nair", Start = 28, End = 36, DependsOn = 5 }
     ];
 
     private Date aCalendarMonth;
@@ -1076,7 +1078,7 @@ public sealed partial class GalleryDemo
         var monday = todayDays - ((todayDays + 3) % 7 + 7) % 7;
         var ev = ui.WeekCalendar("week", ui.DateFromDays(monday), aWeekEvents, aWeekEvents.Length, new WeekOpts { StartHour = 8, EndHour = 19, Height = Size.Px(420) });
         if (ev >= 0) ui.Toast(aWeekEvents[ev].Title!, new ToastOpts { Description = aWeekEvents[ev].Detail });
-        Section(ui, "Gantt", "Drag bars to reschedule, pull either end to change the length. Arrows follow dependencies.");
+        Section(ui, "Gantt", "Drag bars to reschedule, pull either end to change the length. Curves follow dependencies.");
         var origin = ui.DateFromDays(monday - 7);
         var task = ui.Gantt("plan", aGanttTasks, aGanttTasks.Length, origin, 42, new GanttOpts { Today = 7 + (todayDays - monday) });
         if (task >= 0)

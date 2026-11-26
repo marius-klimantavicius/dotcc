@@ -2,10 +2,9 @@
 
 Namespace `Cui.Managed`, project `src/ManagedCui/ManagedCui.csproj`. The wrapper references only the matching generated `Managed.Forms.Cui` core; it never references the translated gallery. Select raw with `-p:CuiVariant=Raw`, or override `CuiProject` with an ordinary project path.
 
-The current source refresh is CUI 1.4.0 with stable logical source identities;
-see [current qualification](UPSTREAM-1.4.md). `ApplicationOptions.AppId` safely
-forwards the Linux desktop-file ID during creation; the GLFW bridge copies
-the encoded text. Null/empty preserves defaults and embedded NUL is rejected.
+The current source pin is CUI 1.5.0. `ApplicationOptions.AppId` forwards the Linux
+desktop-file ID during creation. The GLFW bridge copies the encoded text.
+Null and empty values use the default. Embedded NUL is rejected.
 
 ## Frozen naming and data contract
 

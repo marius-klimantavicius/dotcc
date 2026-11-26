@@ -1,16 +1,16 @@
 # Scoped UTF-8 input storage
 
-The safe wrapper uses call-scoped marshalling for **206 audited native entrypoints**
-through CUI revision `56c9bc2c985b21bacb79d34c842980071c52800a`, including their
+The safe wrapper uses call-scoped marshalling for **233 audited native entrypoints**
+through CUI revision `f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3`, including their
 string, byte-span and `TextBuffer` overloads. Convenience overloads forward to
 these implementations. `Text(ReadOnlySpan<char>)` uses the same scoped encoder.
-All direct scalar text arguments are classified: the three retained paths below,
-collections and option pointees keep their stable storage policy. This audit
+The retained arguments below, collections and option pointees keep their
+stable storage policy. This audit
 supersedes the blanket stable-string policy in earlier storage/UTF-8 documentation
 only for the listed arguments.
 
 The complete argument inventory, reasons and native definition hashes are in
-[`utf8-lifetimes.json`](../scripts/managed-api/utf8-lifetimes.json). Sixty-one supporting
+[`utf8-lifetimes.json`](../scripts/managed-api/utf8-lifetimes.json). Sixty-seven supporting
 definitions bind the copy, hashing, rendering, shaping and arena behavior used
 in the review. The source is the pinned CUI profile with the committed source
 adaptations. `generate.py --check --native-root "$CUI_STAGED_SOURCE"` validates these
@@ -55,7 +55,7 @@ managed filesystem and clipboard bridges used by the translated APIs.
   path into an owned managed string. Copy-button clipboard submission reaches a
   host bridge that also decodes into an owned string before forwarding it.
 
-Three direct scalar paths still need stable wrapper copies:
+The wrapper uses stable copies for these direct scalar arguments.
 
 * `NodeBegin.title`: `cui_node_begin_ex` assigns it to deferred card paint data.
 * `DockItem.icon`: `cui_dock_item_ex` saves it in deferred paint data. Its label
@@ -64,12 +64,13 @@ Three direct scalar paths still need stable wrapper copies:
   inline segments can retain slices of the original source in paint records.
   `md_parse_inline` → `md_seg_add` → `md_inline_emit` preserves those pointers.
   Plain chat text uses scoped storage; its text node copies immediately.
+* `NodePin.label` and both `RatioSlider` labels are held in deferred paint data.
+* The `ToolbarButton` and `ToolbarPrimary` icons can be used when toolbar end
+  builds the overflow menu. Native overflow labels are copied during the item call.
 
-This is not a blanket lifetime guarantee for every CUI API: node pin helpers,
-wheel-picker arrays and retained option/record fields have separate policies.
 The overload generator rejects scalar arguments passed through `Utf8` or
-`Utf8Required` unless listed in `retained_scalars`. New paths require a retention
-review, rather than assuming that a name such as `id` or `label` establishes safety.
+`Utf8Required` unless listed in `retained_scalars`. Review how each new native
+call consumes or retains its input.
 
 ## Marshalling rules
 
@@ -113,8 +114,8 @@ overflow/growth policy and fatal allocation-failure path. Those contracts need
 review before sharing its storage.
 
 This change removes wrapper arena allocations from the audited scalar paths.
-It keeps the existing allocator for retained arrays, option pointees and the
-three retained scalar paths, with its limits and diagnostics intact.
+It uses the existing allocator for retained arrays, option pointees and
+the retained scalar arguments.
 
 ## Validation
 

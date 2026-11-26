@@ -33,7 +33,7 @@ def layout_values(path):
 
 def compare(expected, actual, maximum=0, layout=True, native_layout=False):
     rows = []
-    for page in range(27):
+    for page in range(reference.PAGE_COUNT):
         stem = f'page-{page:02}'
         a, b = (expected / (stem + '.rgba')).read_bytes(), (actual / (stem + '.rgba')).read_bytes()
         if len(a) != 1240 * 820 * 4 or len(b) != len(a):
@@ -95,7 +95,7 @@ def main():
         raise RuntimeError('The native reference must use the same validated frozen wall-clock fixture.')
     fixture = native / 'files-fixture'
     report = dict(status='running', windows='unrun', variants=[], nativeReport=str(native / 'report.json'),
-                  comparison='Full-window RGBA, ordered main text and every node id/parent/rectangle/font: wrapper vs translated exact. Full-window adapted-native RGBA within established GL channel rounding bound 1; text exact. Original-layout captures exclude managed-only additions via IncludeManagedExamples=false; all 27 upstream pages still compare without masks. Default-gallery OS input also tests the editable code example.',
+                  comparison=f'Full-window RGBA, ordered main text and every node id/parent/rectangle/font: wrapper vs translated exact. Full-window adapted-native RGBA within established GL channel rounding bound 1; text exact. Original-layout captures exclude managed-only additions via IncludeManagedExamples=false; all {reference.PAGE_COUNT} upstream pages still compare without masks. Default-gallery OS input also tests the editable code example.',
                   captureOnly=args.capture_only, palettes=args.palettes)
     try:
         with reference.display(work, env, args.xvfb) as (runtime, display):

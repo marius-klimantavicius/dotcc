@@ -1,6 +1,6 @@
 {
-  "native_revision": "56c9bc2c985b21bacb79d34c842980071c52800a",
-  "policy": "All direct scalar text arguments use scoped UTF-8 except the explicitly retained paths below. Collections and option pointees retain stable storage.",
+  "native_revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+  "policy": "Audited scalar text arguments use scoped UTF-8 except the explicitly retained paths below. Collections and option pointees retain stable storage.",
   "entries": [
     {
       "method": "ActivityRings",
@@ -810,7 +810,7 @@
       ],
       "file": "cui_devpanels.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "02b8a3f0a74500460bac0a787c7ea6af70ea7d36351349f693876b6df47ec128"
+      "sha256": "f81035d42409f4f942637f4378a1830a881ff4df87018463f960bf8c6c07bf72"
     },
     {
       "method": "AvatarUpload",
@@ -965,7 +965,7 @@
       ],
       "file": "cui_grid.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "1557cd6c279c9bd294b150f289f30e322fc829a961f6312bd7115be31680cd99"
+      "sha256": "22527f55d60de08cdde6115cc9fe2ca9a3c20b5942580bf33c14d9bb3d052b70"
     },
     {
       "method": "DockBegin",
@@ -1137,7 +1137,7 @@
       ],
       "file": "cui_month.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "e1ae4d15fd462f7b0573dfe1adaa6eb14818c320e8d8620ed14de3053c1767d9"
+      "sha256": "5b67614d2025f710b22914ca1db0ffcadbe09d74f47358121bdbefafc44553a5"
     },
     {
       "method": "MultiSelect",
@@ -2075,6 +2075,283 @@
       "symbol": "cui_code_editor_ex",
       "file": "cui_editor.c",
       "sha256": "411bd685fef8de779b4eb499f6fdbbab045676e3f91027cee0ab2282e9d0a046"
+    },
+    {
+      "method": "AspectPicker",
+      "symbol": "cui_aspect_picker_ex",
+      "params": [
+        "label"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "444c9d99f07f49086d7cf4a407fab2d80f48a56189f433ff2d2d183dccdc6434"
+    },
+    {
+      "method": "CanvasControls",
+      "symbol": "cui_canvas_controls_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "3c3ff056414d630b7add47d2a0f304b36900ad65b0f6d021d7c83a4273bf4d75"
+    },
+    {
+      "method": "FormatBar",
+      "symbol": "cui_format_bar_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The toolbar hashes the ID before opening its build scope.",
+      "sha256": "58136a2c63f8c5532049d169ea4771e820daee75f362f7acab4d0d03fa820fe9"
+    },
+    {
+      "method": "GradientSlider",
+      "symbol": "cui_gradient_slider_ex",
+      "params": [
+        "label"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "85e9d0a660327f81abc3531cf40c2eb61b0c6291304b7bc7c4dbc3c0ad2a8551"
+    },
+    {
+      "method": "LiveCursors",
+      "symbol": "cui_live_cursors_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "c43120020f2fdb471eb5557c695f25bf15dbd5e99e2f50b0d5185b523fab25fb"
+    },
+    {
+      "method": "OptionAction",
+      "symbol": "cui_option_action_ex",
+      "params": [
+        "label",
+        "display"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "f170df7dc9f866dfe9577f85184b488e2ac4310ee5034dc056974b05c00da947"
+    },
+    {
+      "method": "PaletteStrip",
+      "symbol": "cui_palette_strip_ex",
+      "params": [
+        "label",
+        "display"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "3b3afc4d7e9a8f740e08a9545e69d8e2e87fad9451e8f616d5016ae6db8de436"
+    },
+    {
+      "method": "PatternMeter",
+      "symbol": "cui_pattern_meter_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_charts.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "6dda711fd77767258af299b6e4211e47498928a4123e6e3ed64740b03bc709bb"
+    },
+    {
+      "method": "PresencePill",
+      "symbol": "cui_presence_pill_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "95b42666ef081e11ccddb8330da7458c9eaf603bfcd64a8e2ed2d66901be6a9c"
+    },
+    {
+      "method": "ResultCard",
+      "symbol": "cui_result_card_ex",
+      "params": [
+        "id",
+        "title"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The ID is hashed and the title is copied into a native text node.",
+      "sha256": "98390d3acfc1c3825041b3e7009ddfa3b3591ccd7aa27d28ae51aba97f97d7f0"
+    },
+    {
+      "method": "SeedField",
+      "symbol": "cui_seed_field_ex",
+      "params": [
+        "label",
+        "display"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "0d906fb8403b6b10f23101f01bb1e11b7487be1a33d7d6f2b95c48424c11745d"
+    },
+    {
+      "method": "SelectionBar",
+      "symbol": "cui_selection_bar_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "1d5531e5bc5ed5901d9b69000497ad70c0244c78885bc1e4941af42808a91ad8"
+    },
+    {
+      "method": "SelectionRing",
+      "symbol": "cui_selection_ring_ex",
+      "params": [
+        "name"
+      ],
+      "file": "cui_canvas.c",
+      "reason": "The paint record stores a native frame copy of the name.",
+      "sha256": "ac0049f44454aa013e3a9c5598e531a2304d2a921d1dd6cce5d37ba49f6943e3"
+    },
+    {
+      "method": "SetClipboardText",
+      "symbol": "cui_set_clipboard_text",
+      "params": [
+        "text"
+      ],
+      "file": "cui_core.c",
+      "reason": "The platform clipboard callback synchronously decodes text to an owned string.",
+      "sha256": "65eed2fb2cd2e26691d414854c1e7cf32972fe74672410ce74f876de0c6d5c2b"
+    },
+    {
+      "method": "StatusSpinner",
+      "symbol": "cui_status_spinner_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_loading.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "a3881efea907f5c7aaf369dd50d17c02d3db5ac73b65b85a5ce1468c53cd3844"
+    },
+    {
+      "method": "StatusTag",
+      "symbol": "cui_status_tag_ex",
+      "params": [
+        "label"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The label is hashed for input and copied into the native tag text node.",
+      "sha256": "c3eec1c12a5b4fefd970d4e61f184290c8515207727da6d201b326b21e70bde8"
+    },
+    {
+      "method": "StepSlider",
+      "symbol": "cui_step_slider_ex",
+      "params": [
+        "label"
+      ],
+      "file": "cui_creative.c",
+      "reason": "The well label and display value are copied into native text nodes during construction.",
+      "sha256": "85535e513adb484ae1a3244faa70363c5ab2dd7c243715ce8fe5b13ca9f86741"
+    },
+    {
+      "method": "ToolbarBegin",
+      "symbol": "cui_toolbar_begin",
+      "params": [
+        "id"
+      ],
+      "file": "cui_chrome.c",
+      "reason": "The ID is hashed before the scope opens. The builder keeps the numeric ID.",
+      "sha256": "2998dbf97cad721553d35a4bb7c2469c6ca87942134b96bb048d44ddc20fa0f4"
+    },
+    {
+      "method": "ToolbarCycle",
+      "symbol": "cui_toolbar_cycle_ex",
+      "params": [
+        "id",
+        "tooltip"
+      ],
+      "file": "cui_chrome.c",
+      "reason": "Native tooltip storage and the overflow label own the copies they use. The ID is hashed synchronously.",
+      "sha256": "b73da57684be4791887d65af6dd29947407adacef7183e334e5b79c747b262e3"
+    },
+    {
+      "method": "ToolbarPrimary",
+      "symbol": "cui_toolbar_primary_ex",
+      "params": [
+        "tooltip"
+      ],
+      "file": "cui_chrome.c",
+      "reason": "The overflow builder copies the label. The button tooltip uses native-owned text.",
+      "sha256": "3a9a480a1d3752af381ea9d25bd6f2d6d0f5e290455fe4594155faa90f422a3f"
+    },
+    {
+      "method": "ToolbarRadio",
+      "symbol": "cui_toolbar_radio_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_chrome.c",
+      "reason": "The segmented control synchronously hashes the ID. Overflow entries use indices and item labels.",
+      "sha256": "eb5b449cb2b160fafdac5303f4839ba2a3dc4779e2377f9f9321da950c67cf93"
+    },
+    {
+      "method": "TreeTable",
+      "symbol": "cui_tree_table_begin_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_treetable.c",
+      "reason": "The tree and forwarded data grid hash the ID before returning from begin.",
+      "sha256": "62dfec8847a30730caaf06d6e42854977c77b98e3618714d620f2c749742e51e"
+    },
+    {
+      "method": "TreeTableMenuBegin",
+      "symbol": "cui_tree_table_menu_begin",
+      "params": [
+        "id"
+      ],
+      "file": "cui_treetable.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "e2afdcab139587f7c84cb4dbfbad3c9d2de6f924efc91456d8661eb9af8b6fbd"
+    },
+    {
+      "method": "VeilBegin",
+      "symbol": "cui_veil_begin_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_disclosure.c",
+      "reason": "The ID is hashed. The veil build and paint records store the numeric ID.",
+      "sha256": "cd3c9ef36f401cc62e145f585e90b3a7b03f9a587ded888809f3047668aa0635"
+    },
+    {
+      "method": "VoiceNote",
+      "symbol": "cui_voice_note_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_voice.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "58d98d15796dc2c360fe4c83786be75d1348f05e189d425ec96cada3170b8310"
+    },
+    {
+      "method": "VoiceSession",
+      "symbol": "cui_voice_session_ex",
+      "params": [
+        "id",
+        "transcript",
+        "upcoming"
+      ],
+      "file": "cui_voice.c",
+      "reason": "The ID is hashed. The transcript helper formats both text inputs into native frame storage.",
+      "sha256": "36736a0bdf49054f9dbaa5e24bd97ebb7e7d38453ab238ed92238b13b67da3cd"
+    },
+    {
+      "method": "VoiceWave",
+      "symbol": "cui_voice_wave_ex",
+      "params": [
+        "id"
+      ],
+      "file": "cui_voice.c",
+      "reason": "The native ID is hashed during the call.",
+      "sha256": "a90c2be775439709cfac4b01921f40fbf0f0936d8fdfcc9f7b0aac84d6e39ea4"
     }
   ],
   "helpers": [
@@ -2382,6 +2659,42 @@
       "symbol": "cui__edf_build_bar",
       "file": "cui_editor.c",
       "sha256": "17ee2d36d53e09d5c431636e9082f9a7267c127e11c4d10a8e3a42c25134d2bd"
+    },
+    {
+      "symbol": "cui__tool_overflow",
+      "file": "cui_chrome.c",
+      "reason": "Copies overflow labels and retains the icon until toolbar end.",
+      "sha256": "e7467bf040fab4ff1ff2448b7776af47acb636fcfdac458bac6b33e7baf50f6e"
+    },
+    {
+      "symbol": "cui__well_begin",
+      "file": "cui_creative.c",
+      "reason": "The well copies label and value text into native nodes.",
+      "sha256": "194af1beff014d12ab2d6b950caf76c0b8e96d0b330b4e4e71846322ca2b247a"
+    },
+    {
+      "symbol": "cui__vs_transcript",
+      "file": "cui_voice.c",
+      "reason": "Formats transcript parts into native-owned storage and stores only numeric style offsets.",
+      "sha256": "0067c04cb32257704be540fc0431d490f45e8d50f070d6df21f97ff282b7c274"
+    },
+    {
+      "symbol": "cui__ne_pin_row",
+      "file": "cui_nodes.c",
+      "reason": "Stores the label in the deferred node card row.",
+      "sha256": "297b469dd945fdd007b6d1e4bf63ef4df14582bf3cc39090b6116667fe664c26"
+    },
+    {
+      "symbol": "cui_ratio_slider_ex",
+      "file": "cui_creative.c",
+      "reason": "Stores both input labels in the deferred paint record.",
+      "sha256": "010035db8150f11be3db30619ea43756b878d426094a0b67abbab6bedac2fe2d"
+    },
+    {
+      "symbol": "cui_toolbar_button_ex",
+      "file": "cui_chrome.c",
+      "reason": "Forwards the icon to the overflow builder.",
+      "sha256": "c49dcbfb5c69cfda2e272c6aaeec8107802483059cceff513e5ca07a0b8bcf0c"
     }
   ],
   "native_source_form": "Pinned upstream with the CUI translation profile adaptations",
@@ -2401,6 +2714,31 @@
       "param": "text",
       "condition": "opts.Markdown",
       "reason": "Markdown heading/inline paint segments retain source slices. Plain chat text uses scoped storage."
+    },
+    {
+      "method": "NodePin",
+      "param": "label",
+      "reason": "The node editor stores the label in a row consumed by deferred card paint."
+    },
+    {
+      "method": "RatioSlider",
+      "param": "first",
+      "reason": "The ratio slider stores both labels in its deferred paint record."
+    },
+    {
+      "method": "RatioSlider",
+      "param": "second",
+      "reason": "The ratio slider stores both labels in its deferred paint record."
+    },
+    {
+      "method": "ToolbarButton",
+      "param": "icon",
+      "reason": "The toolbar may retain the icon until it builds its overflow menu at end."
+    },
+    {
+      "method": "ToolbarPrimary",
+      "param": "icon",
+      "reason": "The toolbar may retain the icon until it builds its overflow menu at end."
     }
   ],
   "managed_evidence": [

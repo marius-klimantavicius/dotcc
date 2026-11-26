@@ -143,7 +143,7 @@ public sealed partial class GalleryDemo
 
     private readonly TextBuffer bDraft = new TextBuffer(512);
     private readonly State<int> bModel = new State<int>(), bVote = new State<int>(), bRemoved = new State<int>(-1);
-    private int bOrbState = 1, bAttachmentCount = 2;
+    private int bAttachmentCount = 2;
     private bool bBusy;
     private double bStarted = -1;
     private readonly string[] bAttachments = ["quarterly-report.pdf", "metrics.csv"];
@@ -168,7 +168,6 @@ public sealed partial class GalleryDemo
     ];
 
     private readonly PlanStep[] bPlanSteps = new PlanStep[5];
-    private static readonly string[] bVoiceStates = ["Idle", "Listening", "Thinking", "Speaking"];
 
     private static readonly PromptSuggestion[] bSuggestions =
     [
@@ -252,14 +251,6 @@ public sealed partial class GalleryDemo
             bPlanSteps[3] = new PlanStep { Title = "Draft the summary", Status = bBusy ? TaskStatus.Pending : TaskStatus.Running };
             bPlanSteps[4] = new PlanStep { Title = "Check the citations", Status = TaskStatus.Pending };
             ui.AgentPlan("plan", bPlanSteps, 5, new AgentPlanOpts { Title = "Research plan" });
-            Section(ui, "Voice", "Idle, listening, thinking and speaking.");
-            using (ui.ColumnBegin(new Box { Align = Align.Center, Gap = 12, Width = Size.Fill }))
-            {
-                var level = .35f + .35f * MathF.Sin((float)now * 5.1f) * MathF.Sin((float)now * 1.7f);
-                if (ui.VoiceOrb("orb", (VoiceState)bOrbState, level, new VoiceOrbOpts { Size = 170 })) bOrbState = bOrbState == 1 ? 0 : 1;
-                ui.Segmented("orb-state", bVoiceStates, 4, ref bOrbState, new SegmentedOpts { Size = ControlSize.Sm });
-            }
-
             Section(ui, "Suggestions", "Ways to start.");
             var suggestion = ui.PromptSuggestions("sugg", bSuggestions, 4, new PromptSuggestionsOpts { Columns = 1 });
             if (suggestion >= 0) bDraft.Set(bSuggestions[suggestion].Title + ": ");
@@ -411,6 +402,7 @@ public sealed partial class GalleryDemo
 
         ui.FilePicker("open", ref bOpenFileDialog, bChosenFile, new FilePickerOpts { List = bFileList });
         ui.FilePicker("save", ref bSaveFileDialog, bChosenFile, new FilePickerOpts { List = bFileList, Save = true, Name = "untitled.txt" });
+        DrawProjectTree(ui);
         if (bTerminal is null)
         {
             bTerminal = Own(new TerminalBuffer(64 * 1024, 1024));
@@ -1028,7 +1020,7 @@ public sealed partial class GalleryDemo
 
     private static readonly GaugeBand[] bGaugeBands =
     [
-        new GaugeBand { To = 60, Tone = Tone.Success }, new GaugeBand { To = 85, Tone = Tone.Warning }, new GaugeBand { To = 100, Tone = Tone.Danger }
+        new GaugeBand { To = 60, Tone = Tone.Success, Name = "Normal" }, new GaugeBand { To = 85, Tone = Tone.Warning, Name = "Busy" }, new GaugeBand { To = 100, Tone = Tone.Danger, Name = "Overloaded" }
     ];
 
     private readonly Candle[] bCandles = new Candle[2000];
@@ -1154,7 +1146,7 @@ public sealed partial class GalleryDemo
         {
             ui.RadialGauge("cpu", 64, 0, 100, new RadialGaugeOpts { Unit = "%", Label = "CPU", Bands = bGaugeBands, Size = 180 });
             ui.RadialGauge("temp", 71, 20, 100, new RadialGaugeOpts { Unit = "C", Label = "GPU temperature", ShowTarget = true, Target = 85, Size = 180 });
-            ui.RadialGauge("mem", .62f * 32, 0, 32, new RadialGaugeOpts { Format = "%.1f", Unit = "GB", Label = "Memory", NoNeedle = true, Ticks = -1, Size = 150 });
+            ui.RadialGauge("mem", .62f * 32, 0, 32, new RadialGaugeOpts { Format = "%.1f", Unit = "GB", Label = "Memory", Style = GaugeStyle.Ring, Detail = "of 32 GB", Size = 150 });
         }
 
         using (ui.CardBegin(new CardOpts { Pad = 18, Width = Size.Fill, Gap = 10 }))

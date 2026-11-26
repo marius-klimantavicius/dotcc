@@ -407,6 +407,55 @@ public sealed partial class GalleryDemo
         }
     }
 
+    private double uploadStarted = -1;
+    private int uploadRuns;
+
+    private static readonly SpinnerStyle[] ditherSpinners =
+    [
+        SpinnerStyle.Comet, SpinnerStyle.DotMatrix, SpinnerStyle.FillDrain, SpinnerStyle.Radar,
+        SpinnerStyle.Ripple, SpinnerStyle.Transfer, SpinnerStyle.Orbit, SpinnerStyle.Bounce,
+        SpinnerStyle.Scan, SpinnerStyle.Pulse, SpinnerStyle.Spiral, SpinnerStyle.Plasma
+    ];
+
+    private void DrawDitherSpinners(Ui ui)
+    {
+        ui.Heading("Dither spinners", 4);
+        using (ui.RowBegin(new Box { Gap = 20, Wrap = true, Align = Align.Center }))
+            foreach (var style in ditherSpinners) ui.Spinner(40, style);
+
+        using (ui.RowBegin(new Box { Gap = 10, Wrap = true, Align = Align.Center }))
+        {
+            using (ui.RowBegin(new Box { Gap = 8, Align = Align.Center, PadX = 14, PadY = 8, Radius = 10, Bg = Color.Foreground }))
+            {
+                ui.Spinner(14, SpinnerStyle.Comet, Color.Background);
+                ui.Text("Saving…", new TextOpts { Font = Font.Medium, Color = Color.Background });
+            }
+
+            var pill = new Box { Gap = 8, Align = Align.Center, PadX = 11, PadY = 6, Radius = 999, Border = 1, Bg = Color.Surface };
+            using (ui.RowBegin(pill))
+            {
+                ui.Spinner(14, SpinnerStyle.Orbit);
+                ui.Text("Syncing 24 files", new TextOpts { Color = Color.TextSecondary });
+            }
+            using (ui.RowBegin(pill))
+            {
+                ui.Spinner(14, SpinnerStyle.Ripple);
+                ui.Text("Connecting", new TextOpts { Color = Color.TextSecondary });
+            }
+        }
+
+        var status = uploadStarted < 0 ? Status.Idle : ui.Time() - uploadStarted < 2 ? Status.Busy : uploadRuns % 2 == 1 ? Status.Success : Status.Error;
+        using var row = ui.RowBegin(new Box { Gap = 10, Align = Align.Center });
+        if (ui.Button("Upload", new ButtonOpts { Size = ControlSize.Sm, Disabled = status == Status.Busy }))
+        {
+            uploadStarted = ui.Time();
+            uploadRuns++;
+        }
+        ui.StatusSpinner("upload", status, 18);
+        ui.Text(status switch { Status.Busy => "Uploading", Status.Success => "Uploaded", Status.Error => "Upload failed", _ => "" },
+            new TextOpts { Color = Color.TextSecondary });
+    }
+
     private void DrawFeedback(Ui ui)
     {
         Section(ui, "Alerts", "Color only when something succeeded, needs attention or failed.");
@@ -425,6 +474,8 @@ public sealed partial class GalleryDemo
                 ui.Heading("Progress", 4);
                 ui.Progress(0.68f, new ProgressOpts { Label = "Uploading assets", ShowValue = true });
                 ui.Progress(0, new ProgressOpts { Label = "Indexing", Indeterminate = true });
+                ui.Progress(.42f, new ProgressOpts { Label = "Exporting clip.mp4", ShowValue = true, Dither = true });
+                ui.Progress(0, new ProgressOpts { Label = "Syncing library", Indeterminate = true, Dither = true });
                 ui.Meter("Storage", 18.4f, 20, "GB");
                 using var row = ui.RowBegin(new Box { Gap = 16, Wrap = true });
                 ui.Spinner(16);
@@ -446,7 +497,21 @@ public sealed partial class GalleryDemo
                 ui.Skeleton(Size.Fill, 88);
                 ui.Skeleton(Size.Percent(90), 12);
                 ui.Skeleton(Size.Percent(60), 12);
+                using (ui.SkeletonGroupBegin(dither: true, gap: 10))
+                {
+                    using (ui.RowBegin(new Box { Gap = 12, Align = Align.Center, Width = Size.Fill }))
+                    {
+                        ui.Skeleton(Size.Px(32), 32);
+                        using var column = ui.ColumnBegin(new Box { Gap = 8, Width = Size.Fill });
+                        ui.Skeleton(Size.Percent(60), 8);
+                        ui.Skeleton(Size.Percent(40), 8);
+                    }
+                    ui.Skeleton(Size.Fill, 8);
+                }
             }
+
+            using (ui.CardBegin(new CardOpts { Gap = 14 }))
+                DrawDitherSpinners(ui);
         }
 
         using (ui.BoxBegin(new Box { Dir = Dir.Grid, Columns = 2, MinColumnWidth = 260, Gap = 16 }))
@@ -690,6 +755,16 @@ public sealed partial class GalleryDemo
 
     private static readonly string[] weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
 
+    private static readonly string[] requestHours =
+        ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"];
+    private static readonly Series[] requestSeries =
+    [
+        new Series { Name = "API", Values = new float[] { 22, 19, 17, 21, 30, 38, 41, 37, 34, 39, 33, 26 }, Color = Color.Series(3) },
+        new Series { Name = "Web", Values = new float[] { 18, 15, 13, 16, 24, 33, 36, 40, 38, 42, 35, 28 }, Color = Color.Series(0) }
+    ];
+    private static readonly MeterPart[] storageParts = [new("Photos", 81), new("Video", 58), new("Apps", 41), new("Docs", 32)];
+    private bool grayscaleStorage;
+
     private void DrawCharts(Ui ui)
     {
         Section(ui, "Line chart", "Hover to inspect values. The crosshair glides between points.");
@@ -710,6 +785,18 @@ public sealed partial class GalleryDemo
                 using var card = ui.CardBegin(new CardOpts { Align = Align.Center });
                 ui.DonutChart("platforms", platformShares, platformLabels, 4, new ChartOpts { Height = 180, Format = "%.0f%%" });
             }
+        }
+
+        Section(ui, "Dither area chart", "Fills made of dots that thin out toward the base; stacked bands keep their own color.");
+        using (ui.CardBegin())
+            ui.LineChart("requests", requestSeries, requestSeries.Length,
+                new ChartOpts { Labels = requestHours, Dither = true, Stacked = true, Smooth = true, Height = 220, Format = "%.0fk" });
+
+        Section(ui, "Pattern meter", "Each part has a color and a density, so it reads in grayscale too. Hover a part or a legend entry.");
+        using (ui.CardBegin(new CardOpts { Gap = 24 }))
+        {
+            ui.PatternMeter("storage", storageParts, new(256, "Storage", "GB", grayscaleStorage));
+            ui.Checkbox("Grayscale", ref grayscaleStorage);
         }
 
         Section(ui, "Stacked bars and gauges", null);

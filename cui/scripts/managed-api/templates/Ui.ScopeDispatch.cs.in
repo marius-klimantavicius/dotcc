@@ -26,6 +26,7 @@ internal enum ScopeKind
     KanbanColumn,
     Menu,
     Node,
+    NodeContent,
     NodeEditor,
     Popover,
     Reasoning,
@@ -39,6 +40,11 @@ internal enum ScopeKind
     Tree,
     UserMenu,
     VirtualList,
+    SkeletonGroup,
+    Veil,
+    Toolbar,
+    ToolbarGroup,
+    TreeTableMenu,
 }
 
 public sealed unsafe partial class Ui
@@ -49,6 +55,11 @@ public sealed unsafe partial class Ui
         {
             case ScopeKind.Id: Raw.cui_pop_id(_ctx); break;
             case ScopeKind.Disabled: Raw.cui_pop_disabled(_ctx); break;
+            case ScopeKind.SkeletonGroup: Raw.cui_skeleton_group_end(_ctx); break;
+            case ScopeKind.Veil: Raw.cui_veil_end(_ctx); break;
+            case ScopeKind.Toolbar: Raw.cui_toolbar_end(_ctx); break;
+            case ScopeKind.ToolbarGroup: Raw.cui_toolbar_group_end(_ctx); break;
+            case ScopeKind.TreeTableMenu: Raw.cui_tree_table_menu_end(_ctx); break;
             case ScopeKind.Accordion: Raw.cui_accordion_end(_ctx); break;
             case ScopeKind.Box: Raw.cui_box_end(_ctx); break;
             case ScopeKind.ButtonGroup: Raw.cui_button_group_end(_ctx); break;
@@ -72,6 +83,7 @@ public sealed unsafe partial class Ui
                 break;
             case ScopeKind.Menu: Raw.cui_menu_end(_ctx); break;
             case ScopeKind.NodeEditor: Raw.cui_node_editor_end(_ctx); break;
+            case ScopeKind.NodeContent: Raw.cui_node_content_end(_ctx); break;
             case ScopeKind.Node: Raw.cui_node_end(_ctx); break;
             case ScopeKind.Popover: Raw.cui_popover_end(_ctx); break;
             case ScopeKind.Reasoning: Raw.cui_reasoning_end(_ctx); break;

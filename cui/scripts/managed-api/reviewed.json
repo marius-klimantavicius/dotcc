@@ -2,16 +2,16 @@
   "schema": 1,
   "policy": "Stack for synchronous singleton arguments; frame/owned storage for retained pointees and state. No blanket pointer heuristic. See MANAGED-STORAGE-AUDIT.md.",
   "reviewed_outputs": {
-    "Types.cs": "635bf864ac87403c9fcccffd29aa9f67901d508d8f753010aff4534c5929a4c2",
+    "Types.cs": "ac4589f1514bffe80e446226ab0f2211151d1158efef749bc55f8a63302f7407",
     "Ui.Api.cs": "4e4887da43b5b20561f723a7cd602ed4066b059d3977ce992450d1c3aee04079",
-    "Ui.Marshalling.cs": "59ee488031a695cff720935e2c46533a9de7a04498aee4d47bf5ac9ba2aa7ea5",
-    "Ui.ScopeDispatch.cs": "a270d36256fcedde52614b253fb53566c83be46c8844e2cb44789d9d16644bc2",
-    "Ui.Utf8.g.cs": "db3aa01c54660977ec7b492a077257f233bdcd51d7072436f8c2f8c05f516db3"
+    "Ui.Marshalling.cs": "6d05d4bf314a3f54929fd6d988a5ff923814c2587c55bddb873f20ba2142eb07",
+    "Ui.ScopeDispatch.cs": "6b545da55221ad2a4cb1adffcba32e14fc6104c64281f7a5533335bdc9f76c57",
+    "Ui.Utf8.g.cs": "a3f149b603264ae57436cdda38631ce7e58240da7d073d22ec72f688f01d7467"
   },
-  "native_revision": "56c9bc2c985b21bacb79d34c842980071c52800a",
-  "native_version": "1.4.0",
+  "native_revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+  "native_version": "1.5.0",
   "native_source_form": "Pinned upstream with the CUI translation profile adaptations",
-  "native_header_sha256": "1fa7045db7ee9d434a033807e12b24183a71714e48da4bded9aea49ae16ddf42",
+  "native_header_sha256": "d238107b3340ae3d614012ecd0fe673c22d6e5f497652a9276a56501e12593cc",
   "native_evidence": [
     {
       "symbol": "cui__apply_box",
@@ -216,7 +216,7 @@
     {
       "symbol": "cui_api_explorer_ex",
       "file": "cui_devpanels.c",
-      "sha256": "02b8a3f0a74500460bac0a787c7ea6af70ea7d36351349f693876b6df47ec128"
+      "sha256": "f81035d42409f4f942637f4378a1830a881ff4df87018463f960bf8c6c07bf72"
     },
     {
       "symbol": "cui_avatar_ex",
@@ -411,12 +411,12 @@
     {
       "symbol": "cui_data_grid_begin_ex",
       "file": "cui_grid.c",
-      "sha256": "1557cd6c279c9bd294b150f289f30e322fc829a961f6312bd7115be31680cd99"
+      "sha256": "22527f55d60de08cdde6115cc9fe2ca9a3c20b5942580bf33c14d9bb3d052b70"
     },
     {
       "symbol": "cui_data_grid_row",
       "file": "cui_grid.c",
-      "sha256": "353a2e56c1800225acd05a50e2066a61225e16cfb799e9ced32365336f318c70"
+      "sha256": "3f16b1d8a562045c9d6e8b6ffef1e3d3054b215610d47d7f374bfd083e70ce27"
     },
     {
       "symbol": "cui_date_picker_ex",
@@ -651,7 +651,7 @@
     {
       "symbol": "cui_month_calendar_ex",
       "file": "cui_month.c",
-      "sha256": "e1ae4d15fd462f7b0573dfe1adaa6eb14818c320e8d8620ed14de3053c1767d9"
+      "sha256": "5b67614d2025f710b22914ca1db0ffcadbe09d74f47358121bdbefafc44553a5"
     },
     {
       "symbol": "cui_multi_select_ex",

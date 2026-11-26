@@ -3982,4 +3982,611 @@ public sealed unsafe partial class Ui
             return FromNative(cui_canvas(_ctx, __idPointer, ToNative(width), ToNative(height), &CanvasThunk, &user, (ulong)sizeof(CanvasUser)));
         }
     }
+    public void StatusSpinner(ReadOnlySpan<byte> id, Status status, float size) => StatusSpinnerUtf8Core(new Utf8Argument(id), status, size);
+    public void StatusSpinner(TextBuffer id, Status status, float size) => StatusSpinnerUtf8Core(new Utf8Argument(id), status, size);
+    private void StatusSpinnerUtf8Core(Utf8Argument id, Status status, float size)
+    {
+        CheckFrame();
+        var opts = new cui_status_spinner_opts { size = size };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_status_spinner_ex(_ctx, name, (cui_status)CheckEnum(status), &opts);
+    }
+    public int PatternMeter(ReadOnlySpan<byte> id, ReadOnlySpan<MeterPart> parts, PatternMeterOpts options) => PatternMeterUtf8Core(new Utf8Argument(id), parts, options);
+    public int PatternMeter(TextBuffer id, ReadOnlySpan<MeterPart> parts, PatternMeterOpts options) => PatternMeterUtf8Core(new Utf8Argument(id), parts, options);
+    private int PatternMeterUtf8Core(Utf8Argument id, ReadOnlySpan<MeterPart> parts, PatternMeterOpts options)
+    {
+        CheckFrame();
+        var native = (cui_meter_part*)_arena.Allocate(checked(parts.Length * sizeof(cui_meter_part)));
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var part = parts[i];
+            native[i] = new cui_meter_part { name = Utf8Required(part.Name), value = part.Value, color = ToNative(part.Color), density = part.Density };
+        }
+        var opts = new cui_pattern_meter_opts
+        {
+            total = options.Total, label = Utf8(options.Label), unit = Utf8(options.Unit), grayscale = options.Grayscale
+        };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            return cui_pattern_meter_ex(_ctx, name, native, parts.Length, &opts);
+    }
+    public UiScope VeilBegin(ReadOnlySpan<byte> id, ref bool revealed, VeilOpts options = default) => VeilBeginUtf8Core(new Utf8Argument(id), ref revealed, options);
+    public UiScope VeilBegin(TextBuffer id, ref bool revealed, VeilOpts options = default) => VeilBeginUtf8Core(new Utf8Argument(id), ref revealed, options);
+    private UiScope VeilBeginUtf8Core(Utf8Argument id, ref bool revealed, VeilOpts options = default)
+    {
+        CheckFrame();
+        CheckBegin();
+        CBool value = revealed;
+        var opts = new cui_veil_opts
+        {
+            label = Utf8(options.Label), hint = Utf8(options.Hint), toggle = options.Toggle,
+            radius = options.Radius, color = ToNative(options.Color)
+        };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        bool changed;
+        fixed (byte* name = utf8.Bytes)
+            changed = cui_veil_begin_ex(_ctx, name, &value, &opts) != 0;
+        revealed = value != 0;
+        return TrackScope(ScopeKind.Veil, true, changed ? 1 : 0);
+    }
+    public bool StatusTag(ReadOnlySpan<byte> label, TagStatus status, ControlSize size = default, bool removable = false) => StatusTagUtf8Core(new Utf8Argument(label), status, size, removable);
+    public bool StatusTag(TextBuffer label, TagStatus status, ControlSize size = default, bool removable = false) => StatusTagUtf8Core(new Utf8Argument(label), status, size, removable);
+    private bool StatusTagUtf8Core(Utf8Argument label, TagStatus status, ControlSize size = default, bool removable = false)
+    {
+        CheckFrame();
+        var opts = new cui_status_tag_opts { size = (cui_control_size)CheckEnum(size), removable = removable };
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+            return cui_status_tag_ex(_ctx, text, (cui_tag_status)CheckEnum(status), &opts) != 0;
+    }
+    public bool RatioSlider(string first, ReadOnlySpan<byte> second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(string first, TextBuffer second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(ReadOnlySpan<byte> first, string second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(ReadOnlySpan<byte> first, ReadOnlySpan<byte> second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(ReadOnlySpan<byte> first, TextBuffer second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(TextBuffer first, string second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(TextBuffer first, ReadOnlySpan<byte> second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    public bool RatioSlider(TextBuffer first, TextBuffer second, ref float ratio, Tone tone = default) => RatioSliderUtf8Core(new Utf8Argument(first), new Utf8Argument(second), ref ratio, tone);
+    private bool RatioSliderUtf8Core(Utf8Argument first, Utf8Argument second, ref float ratio, Tone tone = default)
+    {
+        CheckFrame();
+        var opts = new cui_ratio_slider_opts { tone = (cui_tone)CheckEnum(tone) };
+        fixed (float* value = &ratio)
+            return cui_ratio_slider_ex(_ctx, Utf8Required(first), Utf8Required(second), value, &opts) != 0;
+    }
+    public WellActions GradientSlider(ReadOnlySpan<byte> label, ref float value, float min, float max, GradientTrack track = default, Color color = default, float step = 0, bool swatch = false, WellTool tool = default) => GradientSliderUtf8Core(new Utf8Argument(label), ref value, min, max, track, color, step, swatch, tool);
+    public WellActions GradientSlider(TextBuffer label, ref float value, float min, float max, GradientTrack track = default, Color color = default, float step = 0, bool swatch = false, WellTool tool = default) => GradientSliderUtf8Core(new Utf8Argument(label), ref value, min, max, track, color, step, swatch, tool);
+    private WellActions GradientSliderUtf8Core(Utf8Argument label, ref float value, float min, float max, GradientTrack track = default, Color color = default, float step = 0, bool swatch = false, WellTool tool = default)
+    {
+        CheckFrame();
+        var opts = new cui_gradient_slider_opts
+        {
+            track = (cui_gradient_track)CheckEnum(track), color = ToNative(color), step = step, swatch = swatch,
+            tool = Utf8(tool.Icon), tool_tooltip = Utf8(tool.Tooltip), tool_on = tool.On
+        };
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+        fixed (float* pointer = &value)
+            return (WellActions)cui_gradient_slider_ex(_ctx, text, pointer, min, max, &opts);
+    }
+    public WellActions StepSlider(ReadOnlySpan<byte> label, ref int value, int min, int max, StepSliderOpts options = default) => StepSliderUtf8Core(new Utf8Argument(label), ref value, min, max, options);
+    public WellActions StepSlider(TextBuffer label, ref int value, int min, int max, StepSliderOpts options = default) => StepSliderUtf8Core(new Utf8Argument(label), ref value, min, max, options);
+    private WellActions StepSliderUtf8Core(Utf8Argument label, ref int value, int min, int max, StepSliderOpts options = default)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+        fixed (int* pointer = &value)
+        {
+            var opts = new cui_step_slider_opts
+            {
+                tool = Utf8(options.Tool.Icon), tool_tooltip = Utf8(options.Tool.Tooltip),
+                tool_on = options.Tool.On, value = Utf8(options.Display)
+            };
+            return (WellActions)cui_step_slider_ex(_ctx, text, pointer, min, max, &opts);
+        }
+    }
+    public WellActions PaletteStrip(string label, Span<Color> colors, Span<bool> locked, ref uint seed, ReadOnlySpan<byte> display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(string label, Span<Color> colors, Span<bool> locked, ref uint seed, TextBuffer display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(ReadOnlySpan<byte> label, Span<Color> colors, Span<bool> locked, ref uint seed, string display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(ReadOnlySpan<byte> label, Span<Color> colors, Span<bool> locked, ref uint seed, ReadOnlySpan<byte> display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(ReadOnlySpan<byte> label, Span<Color> colors, Span<bool> locked, ref uint seed, TextBuffer display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(TextBuffer label, Span<Color> colors, Span<bool> locked, ref uint seed, string display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(TextBuffer label, Span<Color> colors, Span<bool> locked, ref uint seed, ReadOnlySpan<byte> display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    public WellActions PaletteStrip(TextBuffer label, Span<Color> colors, Span<bool> locked, ref uint seed, TextBuffer display) => PaletteStripUtf8Core(new Utf8Argument(label), colors, locked, ref seed, new Utf8Argument(display));
+    private WellActions PaletteStripUtf8Core(Utf8Argument label, Span<Color> colors, Span<bool> locked, ref uint seed, Utf8Argument display)
+    {
+        CheckFrame();
+        CheckLength(colors.Length, locked.Length, nameof(locked));
+        var values = (cui_color*)_arena.Allocate(checked(colors.Length * sizeof(cui_color)));
+        for (var i = 0; i < colors.Length; i++) values[i] = ToNative(colors[i]);
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        using var valueText = new ScopedUtf8(display, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes, displayText = valueText.Bytes)
+        fixed (uint* seedPointer = &seed)
+        fixed (bool* lockedPointer = locked)
+        {
+            var opts = new cui_palette_strip_opts { seed = seedPointer, value = displayText };
+            var actions = (WellActions)cui_palette_strip_ex(_ctx, text, values, (CBool*)lockedPointer, colors.Length, &opts);
+            if (actions != WellActions.None)
+                for (var i = 0; i < colors.Length; i++) colors[i] = FromNative(values[i], colors[i]);
+            return actions;
+        }
+    }
+    public bool AspectPicker(ReadOnlySpan<byte> label, ref int index, bool custom = false) => AspectPickerUtf8Core(new Utf8Argument(label), ref index, custom);
+    public bool AspectPicker(TextBuffer label, ref int index, bool custom = false) => AspectPickerUtf8Core(new Utf8Argument(label), ref index, custom);
+    private bool AspectPickerUtf8Core(Utf8Argument label, ref int index, bool custom = false)
+    {
+        CheckFrame();
+        var opts = new cui_aspect_picker_opts { custom = custom };
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+        fixed (int* pointer = &index)
+            return cui_aspect_picker_ex(_ctx, text, pointer, &opts) != 0;
+    }
+    public WellActions OptionAction(string label, ReadOnlySpan<string> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<string> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(string label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<string> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<string> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<string> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(ReadOnlySpan<byte> label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<string> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<string> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<string> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, string display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, ReadOnlySpan<byte> display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    public WellActions OptionAction(TextBuffer label, ReadOnlySpan<TextBuffer> items, ref int index, WellTool tool, TextBuffer display) => OptionActionUtf8Core(new Utf8Argument(label), new Utf8Arguments(items), ref index, tool, new Utf8Argument(display));
+    private WellActions OptionActionUtf8Core(Utf8Argument label, Utf8Arguments items, ref int index, WellTool tool, Utf8Argument display)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        using var valueText = new ScopedUtf8(display, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes, displayText = valueText.Bytes)
+        fixed (int* pointer = &index)
+        {
+            var opts = new cui_option_action_opts { tooltip = Utf8(tool.Tooltip), value = displayText, action_on = tool.On };
+            return (WellActions)cui_option_action_ex(_ctx, text, Strings(items), items.Length, pointer, Utf8(tool.Icon), &opts);
+        }
+    }
+    public WellActions SeedField(string label, ref uint seed, ref bool locked, ReadOnlySpan<byte> display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(string label, ref uint seed, ref bool locked, TextBuffer display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(ReadOnlySpan<byte> label, ref uint seed, ref bool locked, string display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(ReadOnlySpan<byte> label, ref uint seed, ref bool locked, ReadOnlySpan<byte> display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(ReadOnlySpan<byte> label, ref uint seed, ref bool locked, TextBuffer display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(TextBuffer label, ref uint seed, ref bool locked, string display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(TextBuffer label, ref uint seed, ref bool locked, ReadOnlySpan<byte> display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    public WellActions SeedField(TextBuffer label, ref uint seed, ref bool locked, TextBuffer display) => SeedFieldUtf8Core(new Utf8Argument(label), ref seed, ref locked, new Utf8Argument(display));
+    private WellActions SeedFieldUtf8Core(Utf8Argument label, ref uint seed, ref bool locked, Utf8Argument display)
+    {
+        CheckFrame();
+        CBool nativeLocked = locked;
+        using var utf8 = new ScopedUtf8(label, stackalloc byte[256]);
+        using var valueText = new ScopedUtf8(display, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes, displayText = valueText.Bytes)
+        fixed (uint* pointer = &seed)
+        {
+            var opts = new cui_seed_field_opts { value = displayText };
+            var actions = (WellActions)cui_seed_field_ex(_ctx, text, pointer, &nativeLocked, &opts);
+            locked = nativeLocked != 0;
+            return actions;
+        }
+    }
+    public UiScope ToolbarBegin(ReadOnlySpan<byte> id, ToolbarStyle style) => ToolbarBeginUtf8Core(new Utf8Argument(id), style);
+    public UiScope ToolbarBegin(TextBuffer id, ToolbarStyle style) => ToolbarBeginUtf8Core(new Utf8Argument(id), style);
+    private UiScope ToolbarBeginUtf8Core(Utf8Argument id, ToolbarStyle style)
+    {
+        CheckFrame();
+        CheckBegin();
+        var opts = new cui_toolbar_opts { style = (cui_toolbar_style)CheckEnum(style) };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_toolbar_begin(_ctx, name, &opts);
+        return TrackScope(ScopeKind.Toolbar, true, 0);
+    }
+    public bool ToolbarButton(ReadOnlySpan<byte> icon, ToolbarButtonOpts options = default) => ToolbarButtonUtf8Core(new Utf8Argument(icon), options);
+    public bool ToolbarButton(TextBuffer icon, ToolbarButtonOpts options = default) => ToolbarButtonUtf8Core(new Utf8Argument(icon), options);
+    private bool ToolbarButtonUtf8Core(Utf8Argument icon, ToolbarButtonOpts options = default)
+    {
+        CheckFrame();
+        RequireScope(ScopeKind.Toolbar);
+        return ToolbarButtonCore(Utf8Required(icon), options);
+    }
+    public bool ToolbarPrimary(string icon, ReadOnlySpan<byte> tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(string icon, TextBuffer tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(ReadOnlySpan<byte> icon, string tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(ReadOnlySpan<byte> icon, ReadOnlySpan<byte> tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(ReadOnlySpan<byte> icon, TextBuffer tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(TextBuffer icon, string tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(TextBuffer icon, ReadOnlySpan<byte> tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    public bool ToolbarPrimary(TextBuffer icon, TextBuffer tooltip) => ToolbarPrimaryUtf8Core(new Utf8Argument(icon), new Utf8Argument(tooltip));
+    private bool ToolbarPrimaryUtf8Core(Utf8Argument icon, Utf8Argument tooltip)
+    {
+        CheckFrame();
+        RequireScope(ScopeKind.Toolbar);
+        using var utf8 = new ScopedUtf8(tooltip, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+        {
+            var opts = new cui_tool_opts { tooltip = text };
+            return cui_toolbar_primary_ex(_ctx, Utf8Required(icon), &opts) != 0;
+        }
+    }
+    public bool ToolbarRadio(string id, ReadOnlySpan<string> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<string> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(string id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<string> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<string> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<string> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<string> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<string> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<string> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<string> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<ReadOnlyMemory<byte>> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    public bool ToolbarRadio(TextBuffer id, ReadOnlySpan<TextBuffer> icons, ReadOnlySpan<TextBuffer> labels, ref int index) => ToolbarRadioUtf8Core(new Utf8Argument(id), new Utf8Arguments(icons), new Utf8Arguments(labels), ref index);
+    private bool ToolbarRadioUtf8Core(Utf8Argument id, Utf8Arguments icons, Utf8Arguments labels, ref int index)
+    {
+        CheckFrame();
+        RequireScope(ScopeKind.Toolbar);
+        CheckLength(icons.Length, labels.Length, nameof(labels));
+        var opts = new cui_toolbar_radio_opts { labels = Strings(labels) };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+        fixed (int* choice = &index)
+            return cui_toolbar_radio_ex(_ctx, name, Strings(icons), icons.Length, choice, &opts) != 0;
+    }
+    public bool ToolbarCycle(string id, ReadOnlySpan<string> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<string> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<TextBuffer> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<TextBuffer> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(string id, ReadOnlySpan<TextBuffer> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<string> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<string> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<string> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(ReadOnlySpan<byte> id, ReadOnlySpan<TextBuffer> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<string> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<string> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<string> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<ReadOnlyMemory<byte>> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<TextBuffer> items, ref int index, string tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<TextBuffer> items, ref int index, ReadOnlySpan<byte> tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    public bool ToolbarCycle(TextBuffer id, ReadOnlySpan<TextBuffer> items, ref int index, TextBuffer tooltip) => ToolbarCycleUtf8Core(new Utf8Argument(id), new Utf8Arguments(items), ref index, new Utf8Argument(tooltip));
+    private bool ToolbarCycleUtf8Core(Utf8Argument id, Utf8Arguments items, ref int index, Utf8Argument tooltip)
+    {
+        CheckFrame();
+        RequireScope(ScopeKind.Toolbar);
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        using var tooltipUtf8 = new ScopedUtf8(tooltip, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes, tip = tooltipUtf8.Bytes)
+        fixed (int* choice = &index)
+        {
+            var opts = new cui_tool_opts { tooltip = tip };
+            return cui_toolbar_cycle_ex(_ctx, name, Strings(items), items.Length, choice, &opts) != 0;
+        }
+    }
+    public FormatActions FormatBar(ReadOnlySpan<byte> id, ref TextFormat format) => FormatBarUtf8Core(new Utf8Argument(id), ref format);
+    public FormatActions FormatBar(TextBuffer id, ref TextFormat format) => FormatBarUtf8Core(new Utf8Argument(id), ref format);
+    private FormatActions FormatBarUtf8Core(Utf8Argument id, ref TextFormat format)
+    {
+        CheckFrame();
+        var native = new cui_text_format
+        {
+            color = (cui_tone)CheckEnum(format.Color), bold = format.Bold, underline = format.Underline,
+            link = format.Link, style = format.Style, size = format.Size,
+            align = (cui_format_align)CheckEnum(format.Alignment), list = (cui_format_list)CheckEnum(format.List)
+        };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        int action;
+        fixed (byte* name = utf8.Bytes)
+            action = cui_format_bar_ex(_ctx, name, &native, null);
+        format = new TextFormat((Tone)native.color, native.bold != 0, native.underline != 0, native.link != 0,
+            native.style, native.size, (FormatAlignment)native.align, (FormatList)native.list);
+        return (FormatActions)action;
+    }
+    public bool NodePin(int pin, ReadOnlySpan<byte> label, int type, bool output = false) => NodePinUtf8Core(pin, new Utf8Argument(label), type, output);
+    public bool NodePin(int pin, TextBuffer label, int type, bool output = false) => NodePinUtf8Core(pin, new Utf8Argument(label), type, output);
+    private bool NodePinUtf8Core(int pin, Utf8Argument label, int type, bool output = false)
+    {
+        CheckFrame();
+        RequireScope(ScopeKind.Node);
+        var opts = new cui_pin_opts { type = type };
+        var text = Utf8Required(label);
+        return (output ? cui_node_output_ex(_ctx, pin, text, &opts) : cui_node_input_ex(_ctx, pin, text, &opts)) != 0;
+    }
+    public void LiveCursors(ReadOnlySpan<byte> id, ReadOnlySpan<LiveUser> users, State<NodeView> view) => LiveCursorsUtf8Core(new Utf8Argument(id), users, view);
+    public void LiveCursors(TextBuffer id, ReadOnlySpan<LiveUser> users, State<NodeView> view) => LiveCursorsUtf8Core(new Utf8Argument(id), users, view);
+    private void LiveCursorsUtf8Core(Utf8Argument id, ReadOnlySpan<LiveUser> users, State<NodeView> view)
+    {
+        CheckFrame();
+        var opts = new cui_live_cursors_opts { view = BindNodeView(view) };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_live_cursors_ex(_ctx, name, CopyLiveUsers(users), users.Length, &opts);
+    }
+    public void PresencePill(ReadOnlySpan<byte> id, ReadOnlySpan<LiveUser> users) => PresencePillUtf8Core(new Utf8Argument(id), users);
+    public void PresencePill(TextBuffer id, ReadOnlySpan<LiveUser> users) => PresencePillUtf8Core(new Utf8Argument(id), users);
+    private void PresencePillUtf8Core(Utf8Argument id, ReadOnlySpan<LiveUser> users)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_presence_pill_ex(_ctx, name, CopyLiveUsers(users), users.Length, null);
+    }
+    public void SelectionRing(Color color, ReadOnlySpan<byte> name) => SelectionRingUtf8Core(color, new Utf8Argument(name));
+    public void SelectionRing(Color color, TextBuffer name) => SelectionRingUtf8Core(color, new Utf8Argument(name));
+    private void SelectionRingUtf8Core(Color color, Utf8Argument name)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(name, stackalloc byte[256]);
+        fixed (byte* text = utf8.Bytes)
+        {
+            var opts = new cui_selection_ring_opts { name = text };
+            cui_selection_ring_ex(_ctx, ToNative(color), &opts);
+        }
+    }
+    public int CanvasControls(ReadOnlySpan<byte> id, State<NodeView> view, Rect content, ReadOnlySpan<CanvasToggle> toggles) => CanvasControlsUtf8Core(new Utf8Argument(id), view, content, toggles);
+    public int CanvasControls(TextBuffer id, State<NodeView> view, Rect content, ReadOnlySpan<CanvasToggle> toggles) => CanvasControlsUtf8Core(new Utf8Argument(id), view, content, toggles);
+    private int CanvasControlsUtf8Core(Utf8Argument id, State<NodeView> view, Rect content, ReadOnlySpan<CanvasToggle> toggles)
+    {
+        CheckFrame();
+        ArgumentNullException.ThrowIfNull(view);
+        var native = (cui_canvas_toggle*)_arena.Allocate(checked(toggles.Length * sizeof(cui_canvas_toggle)));
+        for (var i = 0; i < toggles.Length; i++)
+            native[i] = new cui_canvas_toggle { icon = Utf8Required(toggles[i].Icon), label = Utf8Required(toggles[i].Label), on = BindBool(toggles[i].On) };
+
+        var opts = new cui_canvas_controls_opts { content = ToNative(content), toggles = native, toggle_count = toggles.Length };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        int result;
+        fixed (byte* name = utf8.Bytes)
+            result = cui_canvas_controls_ex(_ctx, name, BindNodeView(view), &opts);
+        SyncState();
+        return result;
+    }
+    public bool ResultCard(string id, Texture image, ReadOnlySpan<byte> title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(string id, Texture image, TextBuffer title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(ReadOnlySpan<byte> id, Texture image, string title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(ReadOnlySpan<byte> id, Texture image, ReadOnlySpan<byte> title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(ReadOnlySpan<byte> id, Texture image, TextBuffer title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(TextBuffer id, Texture image, string title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(TextBuffer id, Texture image, ReadOnlySpan<byte> title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    public bool ResultCard(TextBuffer id, Texture image, TextBuffer title, ResultCardOpts options) => ResultCardUtf8Core(new Utf8Argument(id), image, new Utf8Argument(title), options);
+    private bool ResultCardUtf8Core(Utf8Argument id, Texture image, Utf8Argument title, ResultCardOpts options)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        using var titleUtf8 = new ScopedUtf8(title, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes, heading = titleUtf8.Bytes)
+        {
+            var opts = new cui_result_card_opts
+            {
+                caption = Utf8(options.Caption), badge = Utf8(options.Badge),
+                image_w = options.ImageWidth, image_h = options.ImageHeight, width = ToNative(options.Width)
+            };
+            return cui_result_card_ex(_ctx, name, Unwrap(image), heading, &opts) != 0;
+        }
+    }
+    public int SelectionBar(ReadOnlySpan<byte> id, ReadOnlySpan<SelectionAction> actions, Span<bool> selected, Id anchor) => SelectionBarUtf8Core(new Utf8Argument(id), actions, selected, anchor);
+    public int SelectionBar(TextBuffer id, ReadOnlySpan<SelectionAction> actions, Span<bool> selected, Id anchor) => SelectionBarUtf8Core(new Utf8Argument(id), actions, selected, anchor);
+    private int SelectionBarUtf8Core(Utf8Argument id, ReadOnlySpan<SelectionAction> actions, Span<bool> selected, Id anchor)
+    {
+        CheckFrame();
+        var native = (cui_selection_action*)_arena.Allocate(checked(actions.Length * sizeof(cui_selection_action)));
+        for (var i = 0; i < actions.Length; i++)
+            native[i] = new cui_selection_action { icon = Utf8Required(actions[i].Icon), label = Utf8Required(actions[i].Label), tone = (cui_tone)CheckEnum(actions[i].Tone) };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+        fixed (bool* selection = selected)
+        {
+            var opts = new cui_selection_bar_opts { selected = (CBool*)selection, item_count = selected.Length, anchor = Unwrap(anchor) };
+            return cui_selection_bar_ex(_ctx, name, 0, native, actions.Length, &opts);
+        }
+    }
+    public TreeTableDrop? TreeTable(ReadOnlySpan<byte> id, ReadOnlySpan<GridColumn> columns, TreeTableModel model, ReadOnlySpan<ReadOnlyMemory<string>> details, Size height, bool draggable = false) => TreeTableUtf8Core(new Utf8Argument(id), columns, model, details, height, draggable);
+    public TreeTableDrop? TreeTable(TextBuffer id, ReadOnlySpan<GridColumn> columns, TreeTableModel model, ReadOnlySpan<ReadOnlyMemory<string>> details, Size height, bool draggable = false) => TreeTableUtf8Core(new Utf8Argument(id), columns, model, details, height, draggable);
+    private TreeTableDrop? TreeTableUtf8Core(Utf8Argument id, ReadOnlySpan<GridColumn> columns, TreeTableModel model, ReadOnlySpan<ReadOnlyMemory<string>> details, Size height, bool draggable = false)
+    {
+        CheckFrame();
+        CheckBegin();
+        ArgumentNullException.ThrowIfNull(model);
+        model.CheckThread();
+        if (columns.Length is < 1 or > 32) throw new ArgumentOutOfRangeException(nameof(columns));
+        if (details.Length != model.Nodes.Length) throw new ArgumentException("Provide details for every tree item.", nameof(details));
+        foreach (var row in details)
+            if (row.Length != columns.Length - 1) throw new ArgumentException("Provide one detail per non-name column.", nameof(details));
+        Validate(height);
+        var names = (byte**)_arena.Allocate(checked(model.Nodes.Length * sizeof(byte*)));
+        for (var i = 0; i < model.Nodes.Length; i++) names[i] = Utf8Required(model.Name(i));
+        var nodes = CopyFrameValues<cui_tree_node>(model.Nodes);
+        var opts = new cui_tree_table_opts
+        {
+            height = ToNative(height), root = model.Root, cursor = BindInt(model.Cursor), guides = true,
+            label = &TreeTableLabel, user = names, draggable = draggable
+        };
+
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_tree_table_begin_ex(_ctx, name, CopyGridColumn(columns), columns.Length, nodes, model.Nodes.Length, &opts);
+        cui_tree_table_events events;
+        try
+        {
+            int row;
+            while ((row = cui_tree_table_row(_ctx)) >= 0)
+            {
+                var flags = nodes[row].flags;
+                var icon = (flags & CUI_TREE_HAS_CHILDREN) == 0 ? Icons.File :
+                    (flags & CUI_TREE_OPEN) != 0 ? Icons.FolderOpen : Icons.Folder;
+                cui_tree_table_name(_ctx, names[row], Utf8Required(icon));
+                foreach (var detail in details[row].Span) DataGridCellTextUtf8Core(detail);
+            }
+        }
+        finally
+        {
+            events = cui_tree_table_end(_ctx);
+            for (var i = 0; i < events.load_count; i++)
+                nodes[events.load[i]].flags &= ~unchecked((uint)CUI_TREE_LOADING);
+            new ReadOnlySpan<cui_tree_node>(nodes, model.Nodes.Length).CopyTo(model.Nodes);
+            SyncState();
+        }
+
+        if (events.drop_count == 0) return null;
+        var dropped = new ReadOnlySpan<int>(events.dropped, events.drop_count).ToArray();
+        fixed (cui_tree_node* modelNodes = model.Nodes)
+            model.Root = cui_tree_move(modelNodes, model.Nodes.Length, model.Root, events.dropped,
+                events.drop_count, events.drop_target, events.drop_where);
+
+        var parent = events.drop_where == CUI_TREE_DROP_INSIDE ? events.drop_target : model.Parent(events.drop_target);
+        if (parent >= 0) model.SetOpen(parent, true);
+        return new TreeTableDrop(dropped, parent);
+    }
+    public UiScope TreeTableMenuBegin(ReadOnlySpan<byte> id, out int node) => TreeTableMenuBeginUtf8Core(new Utf8Argument(id), out node);
+    public UiScope TreeTableMenuBegin(TextBuffer id, out int node) => TreeTableMenuBeginUtf8Core(new Utf8Argument(id), out node);
+    private UiScope TreeTableMenuBeginUtf8Core(Utf8Argument id, out int node)
+    {
+        CheckFrame();
+        CheckBegin();
+        var selected = -1;
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        bool open;
+        fixed (byte* name = utf8.Bytes)
+            open = cui_tree_table_menu_begin(_ctx, name, &selected) != 0;
+        node = selected;
+        return TrackScope(ScopeKind.TreeTableMenu, open, 0);
+    }
+    public void SetClipboardText(ReadOnlySpan<byte> text) => SetClipboardTextUtf8Core(new Utf8Argument(text));
+    public void SetClipboardText(TextBuffer text) => SetClipboardTextUtf8Core(new Utf8Argument(text));
+    private void SetClipboardTextUtf8Core(Utf8Argument text)
+    {
+        CheckFrame();
+        text.ThrowIfNull(nameof(text));
+        using var utf8 = new ScopedUtf8(text, stackalloc byte[256]);
+        fixed (byte* pointer = utf8.Bytes)
+            cui_set_clipboard_text(_ctx, pointer);
+    }
+    public int VoiceNote(ReadOnlySpan<byte> id, ReadOnlySpan<float> levels, ref VoicePlayback playback, bool mine = false) => VoiceNoteUtf8Core(new Utf8Argument(id), levels, ref playback, mine);
+    public int VoiceNote(TextBuffer id, ReadOnlySpan<float> levels, ref VoicePlayback playback, bool mine = false) => VoiceNoteUtf8Core(new Utf8Argument(id), levels, ref playback, mine);
+    private int VoiceNoteUtf8Core(Utf8Argument id, ReadOnlySpan<float> levels, ref VoicePlayback playback, bool mine = false)
+    {
+        CheckFrame();
+        var note = new cui_voice_note
+        {
+            levels = CopyFrameValues(levels), count = levels.Length, position = playback.Position,
+            duration = playback.Duration, speed = playback.Speed, playing = playback.Playing
+        };
+        var opts = new cui_voice_note_opts { mine = mine };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        int actions;
+        fixed (byte* name = utf8.Bytes)
+            actions = cui_voice_note_ex(_ctx, name, &note, &opts);
+        playback = new VoicePlayback(note.duration, note.position, note.speed, note.playing != 0);
+        return actions;
+    }
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(string id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(ReadOnlySpan<byte> id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, string transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, ReadOnlySpan<byte> transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, string upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, ReadOnlySpan<byte> upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    public VoiceSessionActions VoiceSession(TextBuffer id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, TextBuffer transcript, TextBuffer upcoming, VoiceOwner speaker, ref bool muted) => VoiceSessionUtf8Core(new Utf8Argument(id), state, levels, owners, new Utf8Argument(transcript), new Utf8Argument(upcoming), speaker, ref muted);
+    private VoiceSessionActions VoiceSessionUtf8Core(Utf8Argument id, VoiceState state, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners, Utf8Argument transcript, Utf8Argument upcoming, VoiceOwner speaker, ref bool muted)
+    {
+        CheckFrame();
+        CheckOptional(levels.Length, owners.Length, nameof(owners));
+        CBool nativeMuted = muted;
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        using var transcriptUtf8 = new ScopedUtf8(transcript, stackalloc byte[256]);
+        using var upcomingUtf8 = new ScopedUtf8(upcoming, stackalloc byte[256]);
+        int actions;
+        fixed (byte* name = utf8.Bytes, spoken = transcriptUtf8.Bytes, next = upcomingUtf8.Bytes)
+        {
+            var opts = new cui_voice_session_opts
+            {
+                owners = CopyFrameValues(owners), transcript = spoken, upcoming = next,
+                speaker = (cui_voice_owner)CheckEnum(speaker), muted = &nativeMuted
+            };
+            actions = cui_voice_session_ex(_ctx, name, (cui_voice_state)CheckEnum(state),
+                CopyFrameValues(levels), levels.Length, &opts);
+        }
+        muted = nativeMuted != 0;
+        return (VoiceSessionActions)actions;
+    }
+    public void VoiceWave(ReadOnlySpan<byte> id, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners) => VoiceWaveUtf8Core(new Utf8Argument(id), levels, owners);
+    public void VoiceWave(TextBuffer id, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners) => VoiceWaveUtf8Core(new Utf8Argument(id), levels, owners);
+    private void VoiceWaveUtf8Core(Utf8Argument id, ReadOnlySpan<float> levels, ReadOnlySpan<byte> owners)
+    {
+        CheckFrame();
+        CheckOptional(levels.Length, owners.Length, nameof(owners));
+        var opts = new cui_voice_wave_opts { owners = CopyFrameValues(owners) };
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+            cui_voice_wave_ex(_ctx, name, CopyFrameValues(levels), levels.Length, &opts);
+    }
+    public bool VoiceWave(ReadOnlySpan<byte> id, ReadOnlySpan<float> levels, ref float progress) => VoiceWaveUtf8Core(new Utf8Argument(id), levels, ref progress);
+    public bool VoiceWave(TextBuffer id, ReadOnlySpan<float> levels, ref float progress) => VoiceWaveUtf8Core(new Utf8Argument(id), levels, ref progress);
+    private bool VoiceWaveUtf8Core(Utf8Argument id, ReadOnlySpan<float> levels, ref float progress)
+    {
+        CheckFrame();
+        using var utf8 = new ScopedUtf8(id, stackalloc byte[256]);
+        fixed (byte* name = utf8.Bytes)
+        fixed (float* pointer = &progress)
+        {
+            var opts = new cui_voice_wave_opts { progress = pointer };
+            return cui_voice_wave_ex(_ctx, name, CopyFrameValues(levels), levels.Length, &opts) != 0;
+        }
+    }
 }

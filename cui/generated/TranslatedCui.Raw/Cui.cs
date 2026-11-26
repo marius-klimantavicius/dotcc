@@ -340,7 +340,7 @@ public static partial class Cui
 
     static unsafe Cui()
     {
-        __DotCcInitializeGlobals_BC3F2F9B22BCD2F4696021CD2BA4250E9A56252685FD8CAED0A94DC20AF6574B();
+        __DotCcInitializeGlobals_8E1BFCA9F64AFB239668EDA9E385013B4422DF17FF2D2876D00C2F7D1345DEEB();
         __DotCcInitializeGlobals_EF4DEBDE7EBF27E49E541C9B98FA3786CF64D0FC1CBDC5CB28110BE563F867CD();
         __DotCcInitializeGlobals_D0F07103908EC675FCDA8F512ABB18734373882965F174BC8E7DD0765A48232B();
         __DotCcInitializeGlobals_F7EBDB0D8DC1A88FB1304D95735B1718A4DF8FD01E801381696D821F0B909CD3();
@@ -348,7 +348,7 @@ public static partial class Cui
         __DotCcInitializeGlobals_9E0A535AE9C7BF450989B54DE098E15A506AE4CE1CA9F76BED3401B631A3E44D();
         __DotCcInitializeGlobals_ED02470E015AB6643696AD14B171CF5ED47653ACDA4ECFCC888ED26D342B7BF7();
         __DotCcInitializeGlobals_0F74017ABBEF9BCCF4802ED493097C262018390FA6D9227D99671A466312E3E7();
-        __DotCcInitializeGlobals_07545C972DF15EE83C8CDF06F891084D96DB2EF2EB59DB898955312DA896EB78();
+        __DotCcInitializeGlobals_AB36F681A684F5B17A4DD565A9772D4FE636A16154826F6ED77240563979B3B3();
         __DotCcInitializeGlobals_6625890BD90A5A12E02EFC75F8F640C1DD2DBD2A20632582AAE33312200F042D();
         __DotCcInitializeGlobals_2681591EF545DE381C30D565CD2F9DB9D5B421A86209DB2B130283C7030A58C7();
         __DotCcInitializeGlobals_652920F27C99B5727F1CDE0C4A9DB6FE8DFC5BF43E5D467CE58F333C387EF19C();
@@ -365,7 +365,7 @@ public static partial class Cui
         __DotCcInitializeGlobals_6027E80E12082F9BF953890851148DDFA7C2B44A8A956A444F8EBD1EB3F898A2();
         __DotCcInitializeGlobals_0F2284E7084C708CDE78BE1A3622163C791403F462D328711C2A6D823535977E();
     }
-    private static unsafe void __DotCcInitializeGlobals_BC3F2F9B22BCD2F4696021CD2BA4250E9A56252685FD8CAED0A94DC20AF6574B()
+    private static unsafe void __DotCcInitializeGlobals_8E1BFCA9F64AFB239668EDA9E385013B4422DF17FF2D2876D00C2F7D1345DEEB()
     {
         global::Managed.Forms.Cui.Globals.cui__accents__unit_EDA3288F2815DF2CDA52EED4C310350F9ECB699EB419DC63B44BC3B4E08762E0 = Libc.GlobalArrayZeroed<cui__accent_def>(8);
         global::Managed.Forms.Cui.Globals.sp__s0__unit_EDA3288F2815DF2CDA52EED4C310350F9ECB699EB419DC63B44BC3B4E08762E0 = Libc.GlobalArrayZeroed<uint>(12);
@@ -476,7 +476,7 @@ public static partial class Cui
         global::Managed.Forms.Cui.Globals.cui__km_sets__unit_AA93744471FDE67A0E7559116EA3A20723385DF1C6B3D08F21498EDF8EA4B017 = Libc.GlobalArrayZeroed<int>(5);
         global::Managed.Forms.Cui.Globals.flag_names__s0__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = (byte**)Libc.GlobalArrayZeroed<nint>(3);
         global::Managed.Forms.Cui.Globals.cui__http_methods__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = (byte**)Libc.GlobalArrayZeroed<nint>(7);
-        global::Managed.Forms.Cui.Globals.reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = Libc.GlobalArrayZeroed<__Anon6A3BF285D885FA1EBA3358BB55C13346FDA48F4E7436872F6D8748C43E344C48>(33);
+        global::Managed.Forms.Cui.Globals.reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = Libc.GlobalArrayZeroed<__Anon2886B26F8ECF333EBA6AEA15BB5B7A6C51EFB3B4CFF551C1F636299DA47BA3A7>(33);
         global::Managed.Forms.Cui.Globals.hex__s2__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = Libc.GlobalArrayZeroed<byte>(17);
         global::Managed.Forms.Cui.Globals.presets__s3__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D = Libc.GlobalArrayZeroed<int>(5);
         global::Managed.Forms.Cui.Globals.cui__th_steps__unit_3E02A947FBE64C55BE043E764FDE799865B895C19292AEF11619C47DB49C7FF6 = Libc.GlobalArrayZeroed<double>(16);
@@ -2559,11 +2559,11 @@ public static partial class Cui
         cui__http_methods__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"OPTIONS"*/);
         };
     }
-    private static unsafe void __DotCcInitializeGlobals_07545C972DF15EE83C8CDF06F891084D96DB2EF2EB59DB898955312DA896EB78()
+    private static unsafe void __DotCcInitializeGlobals_AB36F681A684F5B17A4DD565A9772D4FE636A16154826F6ED77240563979B3B3()
     {
 
         {
-            __Anon6A3BF285D885FA1EBA3358BB55C13346FDA48F4E7436872F6D8748C43E344C48* reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D_destination = (__Anon6A3BF285D885FA1EBA3358BB55C13346FDA48F4E7436872F6D8748C43E344C48*)global::Managed.Forms.Cui.Globals.reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
+            __Anon2886B26F8ECF333EBA6AEA15BB5B7A6C51EFB3B4CFF551C1F636299DA47BA3A7* reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D_destination = (__Anon2886B26F8ECF333EBA6AEA15BB5B7A6C51EFB3B4CFF551C1F636299DA47BA3A7*)global::Managed.Forms.Cui.Globals.reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
         reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D_destination[0] = new()
         {
             code = 100,
@@ -10108,6 +10108,8 @@ public static partial class Cui
         public const int CUI_INPUT_MOUSE_MOVE = unchecked((int)(0L));
         public const int CUI_INPUT_SCROLL = unchecked((int)(3L));
         public const int CUI_INPUT_TEXT = unchecked((int)(5L));
+        public const int CUI_INPUT_TOUCH = unchecked((int)(7L));
+        public const int CUI_INPUT_TOUCH_MOVE = unchecked((int)(8L));
         public const int CUI_JOB_CANCELED = unchecked((int)(5L));
         public const int CUI_JOB_FAILED = unchecked((int)(3L));
         public const int CUI_JOB_PASSED = unchecked((int)(2L));
@@ -10385,19 +10387,23 @@ public static partial class Cui
         public const int CUI_TOOLBAR_FLOATING = unchecked((int)(2L));
         public const int CUI_TOOLBAR_GROUPED = unchecked((int)(1L));
         public const int CUI_TOOLBAR_PLAIN = unchecked((int)(0L));
+        public const int CUI_TOUCH_MAX = unchecked((int)(10));
         public const int CUI_TOUR_BACK = unchecked((int)(2L));
         public const int CUI_TOUR_DONE = unchecked((int)(3L));
         public const int CUI_TOUR_NEXT = unchecked((int)(1L));
         public const int CUI_TOUR_NONE = unchecked((int)(0L));
         public const int CUI_TOUR_SKIPPED = unchecked((int)(4L));
+        public const int CUI_TREE_DROP_AFTER = unchecked((int)(2L));
+        public const int CUI_TREE_DROP_BEFORE = unchecked((int)(0L));
+        public const int CUI_TREE_DROP_INSIDE = unchecked((int)(1L));
         public const int CUI_TREE_HAS_CHILDREN = unchecked((int)(1L));
         public const int CUI_TREE_LOADING = unchecked((int)(8L));
         public const int CUI_TREE_OPEN = unchecked((int)(2L));
         public const int CUI_TREE_SELECTED = unchecked((int)(4L));
         public const int CUI_VERSION_MAJOR = unchecked((int)(1));
-        public const int CUI_VERSION_MINOR = unchecked((int)(4));
+        public const int CUI_VERSION_MINOR = unchecked((int)(5));
         public const int CUI_VERSION_PATCH = unchecked((int)(0));
-        public const string CUI_VERSION_STRING = "1.4.0";
+        public const string CUI_VERSION_STRING = "1.5.0";
         public const int CUI_VOICE_IDLE = unchecked((int)(0L));
         public const int CUI_VOICE_LISTENING = unchecked((int)(1L));
         public const int CUI_VOICE_MUTED = unchecked((int)(4L));
@@ -10556,6 +10562,7 @@ public static partial class Cui
         public const float CUI__GRID_CHECK = unchecked((float)(44.0f));
         public const int CUI__GRID_COLS = unchecked((int)(32));
         public const float CUI__GRID_HEAD = unchecked((float)(40.0f));
+        public const uint CUI__GRID_SCROLL = unchecked((uint)(376849u));
         public const int CUI__GRIP_DRAG = unchecked((int)(1L));
         public const int CUI__GRIP_RESIZE = unchecked((int)(2L));
         public const float CUI__GR_AWAY = unchecked((float)(32.0f));
@@ -10725,8 +10732,20 @@ public static partial class Cui
         public const float CUI__TR_MARKS = unchecked((float)(18.0f));
         public const float CUI__TR_NARROW = unchecked((float)(560.0f));
         public const float CUI__TT_CHEV = unchecked((float)(20.0f));
+        public const float CUI__TT_DRAGGED_DIM = unchecked((float)(0.44999998807907104f));
+        public const float CUI__TT_DRAG_START = unchecked((float)(4.0f));
+        public const float CUI__TT_EDGE = unchecked((float)(28.0f));
+        public const float CUI__TT_EDGE_SPEED = unchecked((float)(900.0f));
+        public const uint CUI__TT_GHOST = unchecked((uint)(24663u));
+        public const double CUI__TT_HOLD_OPEN = unchecked((double)(0.6));
         public const int CUI__TT_LOAD_MAX = unchecked((int)(64));
+        public const int CUI__TT_MARK_BOTTOM = unchecked((int)(2L));
+        public const int CUI__TT_MARK_NONE = unchecked((int)(0L));
+        public const int CUI__TT_MARK_ROW = unchecked((int)(3L));
+        public const int CUI__TT_MARK_TOP = unchecked((int)(1L));
+        public const uint CUI__TT_MENU = unchecked((uint)(15998u));
         public const float CUI__TT_PAD = unchecked((float)(12.0f));
+        public const uint CUI__TT_STATE = unchecked((uint)(32485u));
         public const float CUI__TT_STEP = unchecked((float)(16.0f));
         public const int CUI__TX_FOLDS = unchecked((int)(64));
         public const float CUI__TX_NARROW = unchecked((float)(480.0f));
@@ -11208,6 +11227,7 @@ public unsafe partial struct cui_input_event
     public cui_mouse_button button;
     public cui_key key;
     public int mods;
+    public int finger;
     public CBool down;
     public CBool focused;
     public byte* text;
@@ -11799,6 +11819,7 @@ public unsafe partial struct cui_chart_annotation
     public byte* label;
     public byte* detail;
     public CBool accent;
+    public cui_color color;
 }
 
 public unsafe partial struct cui_chart_opts
@@ -11819,6 +11840,8 @@ public unsafe partial struct cui_chart_opts
     public cui_chart_annotation* annotations;
     public int annotation_count;
     public CBool dither;
+    public double x_min;
+    public double x_max;
 }
 
 public unsafe partial struct cui_meter_part
@@ -12067,6 +12090,8 @@ public unsafe partial struct cui_tree_table_opts
     public CBool guides;
     public delegate*<void*, int, byte*> label;
     public void* user;
+    public CBool draggable;
+    public delegate*<void*, int, int, CBool> can_drop;
 }
 
 public unsafe partial struct cui_tree_table_events
@@ -12078,6 +12103,10 @@ public unsafe partial struct cui_tree_table_events
     public int load_count;
     public CBool selection_changed;
     public CBool sort_changed;
+    public int* dropped;
+    public int drop_count;
+    public int drop_target;
+    public int drop_where;
 }
 
 public unsafe partial struct cui_path_bar_opts
@@ -14719,6 +14748,7 @@ public unsafe partial struct cui_scroll_state
     public float drag_grab;
     public CBool hover_bar;
     public cui_color fade;
+    public float laid_y;
 }
 
 public unsafe partial struct cui_state_entry
@@ -14849,12 +14879,12 @@ public unsafe partial struct cui_arena_block
 }
 
 [global::System.Runtime.CompilerServices.InlineArray(68)]
-public unsafe partial struct __IA___Anon0EDC4CA3F3ED9D05D893286FC55F6066B5B21C01174821C233AE2171F22BED50_blocked_keys
+public unsafe partial struct __IA___Anon1EEE8FE6E35AEAAC15A03A4A7AA7F64DB4EC6CEE1662814B32B592BC36E5CAE4_blocked_keys
 {
     public CBool _e;
 }
 
-public unsafe partial struct __Anon0EDC4CA3F3ED9D05D893286FC55F6066B5B21C01174821C233AE2171F22BED50
+public unsafe partial struct __Anon1EEE8FE6E35AEAAC15A03A4A7AA7F64DB4EC6CEE1662814B32B592BC36E5CAE4
 {
     public delegate*<cui_ctx*, cui_input_event*, void*, CBool> capture;
     public void* user;
@@ -14862,10 +14892,10 @@ public unsafe partial struct __Anon0EDC4CA3F3ED9D05D893286FC55F6066B5B21C0117482
     public uint focus_owner;
     public uint previous_tab_owner;
     public CBool repeated;
-    public __IA___Anon0EDC4CA3F3ED9D05D893286FC55F6066B5B21C01174821C233AE2171F22BED50_blocked_keys blocked_keys;
+    public __IA___Anon1EEE8FE6E35AEAAC15A03A4A7AA7F64DB4EC6CEE1662814B32B592BC36E5CAE4_blocked_keys blocked_keys;
 }
 
-public unsafe partial struct __AnonDC882FF854D8CE5EAE8589501BEEF5FA9CAFCC4D9E1DD588C4AA67C61F806D11
+public unsafe partial struct __AnonFA576C32F792EF50574F58578BCA785A5A331128F8D071D6CB08B354AFCA78FD
 {
     public int count;
     public CBool restarted;
@@ -14875,7 +14905,7 @@ public unsafe partial struct __AnonDC882FF854D8CE5EAE8589501BEEF5FA9CAFCC4D9E1DD
     public float last_y;
 }
 
-public unsafe partial struct __Anon8B8F1A08814CCD994E9CB3F3580C288858DC017298F51A64F9047963A3D5D0F7
+public unsafe partial struct __Anon8E7A9F7182A5BE52FC201C98F80309DFDEE6F3FC3A50A1A908F2039E739FBDE0
 {
     public cui_table_build* table;
     public int table_depth;
@@ -14915,6 +14945,24 @@ public unsafe partial struct __IA_cui_ctx_mpressed
 
 [global::System.Runtime.CompilerServices.InlineArray(3)]
 public unsafe partial struct __IA_cui_ctx_mreleased
+{
+    public CBool _e;
+}
+
+[global::System.Runtime.CompilerServices.InlineArray(10)]
+public unsafe partial struct __IA_cui_ctx_tdown
+{
+    public CBool _e;
+}
+
+[global::System.Runtime.CompilerServices.InlineArray(10)]
+public unsafe partial struct __IA_cui_ctx_tpressed
+{
+    public CBool _e;
+}
+
+[global::System.Runtime.CompilerServices.InlineArray(10)]
+public unsafe partial struct __IA_cui_ctx_treleased
 {
     public CBool _e;
 }
@@ -15047,7 +15095,7 @@ public unsafe partial struct cui_ctx
     public int layer_depth;
     public uint current_layer;
     public cui_cursor cursor;
-    public __Anon0EDC4CA3F3ED9D05D893286FC55F6066B5B21C01174821C233AE2171F22BED50 component_input;
+    public __Anon1EEE8FE6E35AEAAC15A03A4A7AA7F64DB4EC6CEE1662814B32B592BC36E5CAE4 component_input;
     public float mx;
     public float my;
     public float pmx;
@@ -15064,9 +15112,16 @@ public unsafe partial struct cui_ctx
     public double last_click_time;
     public float last_click_x;
     public float last_click_y;
-    public __AnonDC882FF854D8CE5EAE8589501BEEF5FA9CAFCC4D9E1DD588C4AA67C61F806D11 pending_clicks;
+    public __AnonFA576C32F792EF50574F58578BCA785A5A331128F8D071D6CB08B354AFCA78FD pending_clicks;
     public float scroll_dx;
     public float scroll_dy;
+    public __IA_cui_ctx_tdown tdown;
+    public __IA_cui_ctx_tpressed tpressed;
+    public __IA_cui_ctx_treleased treleased;
+    public fixed float tx[10];
+    public fixed float ty[10];
+    public fixed uint tland[10];
+    public uint tland_seq;
     public __IA_cui_ctx_kdown kdown;
     public fixed byte kpressed[68];
     public int mods;
@@ -15160,7 +15215,7 @@ public unsafe partial struct cui_ctx
     public float drag_x;
     public float drag_y;
     public CBool slider_no_header;
-    public __Anon8B8F1A08814CCD994E9CB3F3580C288858DC017298F51A64F9047963A3D5D0F7 building;
+    public __Anon8E7A9F7182A5BE52FC201C98F80309DFDEE6F3FC3A50A1A908F2039E739FBDE0 building;
     public delegate*<cui_ctx*, void*, int, float, float, float*, cui_color, cui_color> text_fx;
     public void* text_fx_data;
     public int text_fx_base;
@@ -15447,6 +15502,8 @@ public unsafe partial struct cui_grid_build
     public CBool in_row;
     public CBool clicked_row;
     public CBool row_double;
+    public CBool row_pressed;
+    public CBool row_right;
     public CBool focused;
 }
 
@@ -15641,6 +15698,8 @@ public enum cui_input_event_kind : int
     CUI_INPUT_KEY = 4,
     CUI_INPUT_TEXT = 5,
     CUI_INPUT_FOCUS = 6,
+    CUI_INPUT_TOUCH = 7,
+    CUI_INPUT_TOUCH_MOVE = 8,
 }
 
 public enum cui_size_kind : int
@@ -17519,6 +17578,26 @@ public unsafe partial struct cui__tt_state
     public CBool* sel;
     public int sel_cap;
     public CBool init;
+    public CBool pending;
+    public CBool dragging;
+    public float press_x;
+    public float press_y;
+    public int press_node;
+    public int* drag;
+    public int drag_n;
+    public int drag_cap;
+    public int target;
+    public int where;
+    public int mark;
+    public int mark_row;
+    public int mark_depth;
+    public int hold_node;
+    public double hold_time;
+    public fixed byte icon[16];
+    public cui_spring lift;
+    public ulong drag_frame;
+    public int menu_node;
+    public ulong menu_frame;
 }
 
 public unsafe partial struct cui__tt_build
@@ -17543,6 +17622,8 @@ public unsafe partial struct cui__tt_build
     public cui_table_sort sort_before;
     public cui_tree_table_events ev;
     public fixed int loads[64];
+    public CBool* drag_mark;
+    public float view_w;
 }
 
 public unsafe partial struct cui__tt_slot
@@ -21632,7 +21713,7 @@ public unsafe partial struct cui__stk_state
 }
 
 [global::System.Runtime.CompilerServices.InlineArray(10)]
-public unsafe partial struct __IA___DotCcTypedef_1DE6635F372DFB5D0FE3685936D0D85E68DC103FA616D99B59C4782B5B4119BA_colors
+public unsafe partial struct __IA___DotCcTypedef_189173D1D4B4396C919A95546F76893FDBB716C45D8062EAF38AF33AED546C08_colors
 {
     public cui_color _e;
 }
@@ -21644,12 +21725,12 @@ public unsafe partial struct cui__stk_src_paint
     public float size;
     public float lh;
     public float cw;
-    public __IA___DotCcTypedef_1DE6635F372DFB5D0FE3685936D0D85E68DC103FA616D99B59C4782B5B4119BA_colors colors;
+    public __IA___DotCcTypedef_189173D1D4B4396C919A95546F76893FDBB716C45D8062EAF38AF33AED546C08_colors colors;
     public cui_color num;
     public cui_color band;
 }
 
-public unsafe partial struct __Anon6A3BF285D885FA1EBA3358BB55C13346FDA48F4E7436872F6D8748C43E344C48
+public unsafe partial struct __Anon2886B26F8ECF333EBA6AEA15BB5B7A6C51EFB3B4CFF551C1F636299DA47BA3A7
 {
     public short code;
     public byte* text;
@@ -23232,6 +23313,7 @@ public unsafe partial struct cui_app
     public int pace_frames;
     public int pace_fast;
     public CBool vsync_off;
+    public CBool present_fast;
     public delegate*<cui_ctx*, void*, void> frame_cb;
     public void* frame_user;
     public CBool in_live_resize;
@@ -29151,7 +29233,7 @@ public unsafe struct CuiGlobals
     public int* cui__km_sets__unit_AA93744471FDE67A0E7559116EA3A20723385DF1C6B3D08F21498EDF8EA4B017;
     public byte** flag_names__s0__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
     public byte** cui__http_methods__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
-    public __Anon6A3BF285D885FA1EBA3358BB55C13346FDA48F4E7436872F6D8748C43E344C48* reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
+    public __Anon2886B26F8ECF333EBA6AEA15BB5B7A6C51EFB3B4CFF551C1F636299DA47BA3A7* reasons__s1__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
     public byte* hex__s2__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
     public int* presets__s3__unit_72C0F7EFC0E6012FD376B1C9785E29FB36F61D30A3CB0D761BE3FA5342AAF21D;
     public double* cui__th_steps__unit_3E02A947FBE64C55BE043E764FDE799865B895C19292AEF11619C47DB49C7FF6;

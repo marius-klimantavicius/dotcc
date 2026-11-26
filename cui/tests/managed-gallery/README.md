@@ -36,9 +36,9 @@ independently of `ui->time`. Input workflows run as separate processes with real
 wall/monotonic time; freezing .NET's subprocess environment would interfere with
 its xdotool controller. The separation does not omit either pass.
 
-Default capture scope is all 27 pages × two themes × eight accents for each
-raw/processed × JIT/NativeAOT variant: 1,728 wrapper captures, 1,728 translated
-reference captures and 432 independent native palette captures. Full-window RGBA
+Default capture scope is all 30 pages × two themes × eight accents for each
+raw/processed × JIT/NativeAOT variant, for 1,920 wrapper captures, 1,920 translated
+reference captures and 480 independent native palette captures. Full-window RGBA
 and all node identities/parents/rectangle/font/length observations match the
 translated gallery exactly. Native node floats are compared by IEEE single-
 precision bits after decoding C's nine-digit and C#'s round-trip text formats;
@@ -56,9 +56,8 @@ sort, matching upstream. Typed application observations and exact state
 transcripts compare original and wrapper behavior. Inline emoji and picker-cell
 crops compare exactly. Every lifecycle observes one UI free, released GLFW
 context/display and successful reopen. Narrow-window OS resize, drawer navigation
-and restoration of the wide sidebar are also checked. Each current variant
-passes 4,042 assertions and 95 state-asserted actions. Actual Windows execution
-remains unrun.
+and restoration of the wide sidebar are also checked. The per-variant report
+records assertion and action counts. Actual Windows execution remains unrun.
 
 Actual Buttons, Data grid and Developer tools pages also run three benchmark
 process trials per variant, with 200 warmup frames and 600 alternating paired
@@ -74,7 +73,7 @@ is not a full-frame quantile. The authored app may add at
 most 1 KiB/frame over the direct equivalent for formatting/results.
 
 `product.py` builds the standalone showcase, copies its output to a fresh
-directory and runs from an empty working directory. It checks all 27 pages,
+directory and runs from an empty working directory. It checks all 30 pages,
 invalid selection, RGBA capture, repeated disposal, disposed reuse rejection,
 reopen, exact managed dependency closure and native imports. With `strace`,
 source-tree and original-build-output file access is rejected. The product
@@ -91,6 +90,5 @@ observations and command logs under its caller-selected external work directory.
 `record.py --matrix "$MANAGED_GALLERY_WORK" --product "$MANAGED_GALLERY_PRODUCT"
 --native "$CUI_NATIVE_GALLERY_WORK" --source-commit REV --audit AUDIT_RECEIPT.json
 --solution-log SOLUTION.log --recipe-log RECIPE.log --output RECEIPT.json`
-produces a portable delivery receipt only from passing complete matrices. It
-checks current wrapper hashes against the library receipt and retains each
-page/palette result, timings, actions, source hashes and full-receipt hashes.
+reproduces the portable delivery receipt for the historical 27-page
+qualification. The current runner writes the full matrix to `evidence.json`.

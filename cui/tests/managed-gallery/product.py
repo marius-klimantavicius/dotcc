@@ -43,9 +43,10 @@ def main():
                     cwd = variant / 'empty-cwd'; cwd.mkdir(exist_ok=True)
                     runner.reference.execute([*launch, '--list-pages'], variant / 'pages.log', runtime, 60, cwd)
                     names = (variant / 'pages.log').read_text().splitlines()
-                    if len(names) != 27 or not names[0].startswith('0\tOverview') or not names[-1].startswith('26\tInstruments'):
+                    pages = runner.reference.PAGE_COUNT
+                    if len(names) != pages or not names[0].startswith('0\tOverview') or not names[-1].startswith(f'{pages - 1}\tVoice'):
                         raise RuntimeError('Standalone page registry is incomplete')
-                    bad = subprocess.run([*map(str, launch), '--page', '27'], cwd=cwd, env=runtime, capture_output=True, text=True, timeout=60)
+                    bad = subprocess.run([*map(str, launch), '--page', str(pages)], cwd=cwd, env=runtime, capture_output=True, text=True, timeout=60)
                     if bad.returncode != 1 or 'Page index' not in bad.stderr:
                         raise RuntimeError('Invalid standalone page selection was accepted')
                     smoke = [*launch, '--gallery-smoke', '--capture', variant / 'last-page.rgba']
@@ -53,7 +54,7 @@ def main():
                         smoke = ['strace', '-f', '-e', 'trace=file', '-o', variant / 'files.log', *smoke]
                     runner.reference.execute(smoke, variant / 'smoke.log', runtime, 600, cwd)
                     text = (variant / 'smoke.log').read_text()
-                    if '27 pages, 108 frames; disposal and reinitialization passed.' not in text:
+                    if f'{pages} pages, {pages * 4} frames; disposal and reinitialization passed.' not in text:
                         raise RuntimeError('Standalone lifecycle/page smoke did not complete')
                     if (variant / 'last-page.rgba').stat().st_size != 1240 * 820 * 4:
                         raise RuntimeError('Standalone capture size is incorrect')
@@ -76,7 +77,7 @@ def main():
                             raise RuntimeError('Standalone execution accessed source or original build output')
                     report['variants'].append(dict(form=form, mode=mode, status='passed',
                         binarySha256=hashlib.sha256(executable.read_bytes()).hexdigest(), dependencies=dependencies,
-                        pages=27, frames=108, unsafeCallerBuild=False, captureBytes=1240 * 820 * 4,
+                        pages=pages, frames=pages * 4, unsafeCallerBuild=False, captureBytes=1240 * 820 * 4,
                         lifecycle='dispose twice, disposed reuse rejected, reopen succeeds',
                         closure='Copied outputs executed from empty cwd; source/original-output file access rejected by strace' if trace.exists() else 'Copied outputs executed from empty cwd; managed/native dependency graph audited',
                         log=str(variant / 'smoke.log')))

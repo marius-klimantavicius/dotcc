@@ -73,6 +73,829 @@ using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe void cui_dock_panel_end(cui_ctx* ui)
+    {
+        cui__dk_build* b = cui__dk_cur(ui);
+        if (Cond.B(((CBool)(Cond.B((Cond.B(b) ? 0 : 1)) || Cond.B((Cond.B(b->in_panel) ? 0 : 1))))))
+            return;
+        cui_pop_id(ui);
+        cui__close(ui);
+        cui__close(ui);
+        b->in_panel = 0;
+    }
+
+
+
+    public static unsafe void cui__dk_glyph(cui_ctx* ui, cui_rect t, int zone, CBool outer, CBool hot, float a)
+    {
+        cui_rect g = new cui_rect { x = roundf(t.x + t.w * 0.5f - 8), y = roundf(t.y + t.h * 0.5f - 7), w = 16, h = 14 };
+        cui_color edge = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], a);
+        cui_color fill = (Cond.B(hot) ? cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT], a) : cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], a * 0.55f));
+        cui_draw_rect_border(ui, g, new cui_corners { tl = 3, tr = 3, br = 3, bl = 3 }, cui__rgba(0, 0, 0, 0), edge, 1);
+        cui_rect @in = cui__rect_inset(g, 2.5f);
+        if (Cond.B(((CBool)(zone != 1))))
+            @in = cui__dk_part(@in, zone, ((float)(Cond.B(outer) ? 0.34f : 0.5f)));
+        cui_draw_rect(ui, @in, new cui_corners { tl = 1.5f, tr = 1.5f, br = 1.5f, bl = 1.5f }, fill);
+    }
+
+
+
+    public static unsafe void cui__dk_paint_overlay__unit_030B9D5FDE2431F61CCD6F2E871DF5B710239A64753E1C8EADEC3092DA2DCE6B(cui_ctx* ui, cui_node* n, void* data)
+    {
+        ;
+        cui__dk_paint* p = (cui__dk_paint*)(data);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(p->pv_alpha > 0.01f))) && Cond.B(((CBool)(p->pv.w > 0)))))) && Cond.B(((CBool)(p->pv.h > 0)))))))
+        {
+            cui_rect r = cui__rect_inset(p->pv, 3);
+            cui_draw_rect_border(ui, r, new cui_corners { tl = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), tr = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), br = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)), bl = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f)) }, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT], 0.12f * p->pv_alpha), cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT], 0.55f * p->pv_alpha), 1);
+        }
+        if (Cond.B(((CBool)(Cond.B(p->marker) && Cond.B(((CBool)(p->pv_alpha > 0.01f)))))))
+            cui_draw_rect(ui, p->mk, new cui_corners { tl = 1, tr = 1, br = 1, bl = 1 }, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT], p->pv_alpha));
+        if (Cond.B(((CBool)(p->alpha <= 0.01f))))
+            return;
+        for (int k = 0; Cond.B(((CBool)(k < p->ntiles))); k++)
+        {
+            cui_rect t = ((cui_rect*)&p->tiles)[k];
+            CBool hot = ((CBool)(k == p->hot));
+            cui_corners c = new cui_corners { tl = 8, tr = 8, br = 8, bl = 8 };
+            cui__draw_elevation(ui, t, c, __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING, p->alpha * 0.6f);
+            cui_draw_rect_border(ui, t, c, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED], p->alpha), cui_alpha((Cond.B(hot) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER]), p->alpha), 1);
+            cui__dk_glyph(ui, t, p->zone[k], ((CBool*)&p->outer)[k], hot, p->alpha);
+        }
+    }
+
+
+
+    public static unsafe void cui_dockspace_end(cui_ctx* ui)
+    {
+        cui__dk_build* b = cui__dk_cur(ui);
+        if (Cond.B((Cond.B(b) ? 0 : 1)))
+            return;
+        if (Cond.B(b->in_panel))
+            cui_dock_panel_end(ui);
+        cui__dk_state* st = b->st;
+        cui_node* cn = &ui->nodes[b->container];
+        cn->paint = DotCcPointers.cui__dk_paint_overlay__unit_030B9D5FDE2431F61CCD6F2E871DF5B710239A64753E1C8EADEC3092DA2DCE6B;
+        cn->paint_data = b->paint;
+        cn->flags |= (uint)(4096);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(st->drag == 2))) && Cond.B(((CBool)(st->drag_panel >= 0)))))))
+        {
+            cui__dk_panel* p = &((cui__dk_panel*)&st->panels)[st->drag_panel];
+            int g = cui__float_begin(ui, b->id ^ 0x6057u, 1900, 0, 102, 0);
+            cui_node* n = &ui->nodes[g];
+            float rad = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f));
+            n->fx = ui->mx - st->grab_x;
+            n->fy = ui->my - st->grab_y;
+            n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+            n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+            n->gap = 8;
+            n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)32 };
+            n->pad[1] = n->pad[3] = 12;
+            n->radius = new cui_corners { tl = rad, tr = rad, br = rad, bl = rad };
+            n->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED];
+            n->border = 1;
+            n->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
+            n->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING;
+            n->elevation_alpha = st->lift.x;
+            n->opacity = ((float)(Cond.B(((CBool)(0.001f > ((float)(Cond.B(((CBool)(1.0f < st->lift.x))) ? 1.0f : st->lift.x))))) ? 0.001f : ((float)(Cond.B(((CBool)(1.0f < st->lift.x))) ? 1.0f : st->lift.x)))) * 0.96f;
+            if (Cond.B(p->icon[0]))
+                cui__icon_node(ui, p->icon, 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
+            int t = cui__text_node(ui, p->label, cui__display_len(p->label), 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
+            ui->nodes[t].line_height = 1.3f;
+            ui->nodes[t].max_w = 200;
+            cui__float_end(ui);
+        }
+        cui_pop_id(ui);
+        cui__close(ui);
+        cui__dk_registry(ui)->cur = b->prev;
+        ui->last_id = b->id;
+        ui->last_node = b->container;
+    }
+
+
+
+    public static unsafe cui_color cui__viz_color(cui_ctx* ui, cui_color c, int k)
+    {
+        if (Cond.B(cui__color_set(c)))
+            return cui_color_of(ui, c);
+        return ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SERIES_1 + k % 6];
+    }
+
+
+
+    public static unsafe cui_color cui__viz_base(cui_ctx* ui, cui_color c)
+    {
+        if (Cond.B(cui__color_set(c)))
+            return cui_color_of(ui, c);
+        return (Cond.B(((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SERIES_1] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT]);
+    }
+
+
+
+    public static unsafe cui_color cui__viz_empty(cui_ctx* ui)
+    {
+        return (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.07f) : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.055f));
+    }
+
+
+
+    public static unsafe CBool cui__viz_light_text(cui_color c)
+    {
+        float l = (0.2126f * c.r + 0.7152f * c.g + 0.0722f * c.b) / 255.0f;
+        return ((CBool)(l < 0.52f));
+    }
+
+
+
+    public static unsafe void cui__tip_draw(cui_ctx* ui, cui__tip* t)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(t) ? 0 : 1)) || Cond.B(((CBool)(t->alpha <= 0.01f)))))) || Cond.B((Cond.B(t->title) ? 0 : 1))))))
+            return;
+        float fs = ui->theme.text_sm, pad = 10, lh = 18;
+        float fh = cui__font_line_height(ui, 1, fs);
+        float w = cui__text_width(ui, 1, fs, t->title, -1, 0);
+        for (int k = 0; Cond.B(((CBool)(k < t->n))); k++)
+        {
+            float lw = ((float)(Cond.B(((byte**)&t->label)[k]) ? cui__text_width(ui, 0, fs, ((byte**)&t->label)[k], -1, 0) : (float)(0)));
+            float vw = ((float)(Cond.B(((byte**)&t->value)[k]) ? cui__text_width(ui, 1, fs, ((byte**)&t->value)[k], -1, 1) : (float)(0)));
+            w = ((float)(Cond.B(((CBool)(w > ((int)(Cond.B(((cui_color*)&t->sw)[k].a) ? 14 : 0)) + lw + 18 + vw))) ? w : ((int)(Cond.B(((cui_color*)&t->sw)[k].a) ? 14 : 0)) + lw + 18 + vw));
+        }
+        float W = w + pad * 2, H = pad * 2 + lh * (float)(1 + t->n) + ((int)(Cond.B(t->n) ? 2 : 0));
+        float x = t->x + 14, y = t->y - H - 10;
+        if (Cond.B(((CBool)(x + W > t->bounds.x + t->bounds.w + 20))))
+            x = t->x - 14 - W;
+        if (Cond.B(((CBool)(y < t->bounds.y - 30))))
+            y = t->y + 18;
+        cui_rect r = new cui_rect { x = x, y = y, w = W, h = H };
+        cui__push_xform(ui, 1, 0, 0, t->alpha, 0, 0);
+        cui__draw_elevation(ui, r, new cui_corners { tl = 12, tr = 12, br = 12, bl = 12 }, __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_RAISED, 1);
+        cui_draw_rect_border(ui, r, new cui_corners { tl = 12, tr = 12, br = 12, bl = 12 }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED], (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER] : cui__rgba(0, 0, 0, 18)), 1);
+        float ty = y + pad;
+        cui__draw_text_line(ui, 1, fs, x + pad, ty + (lh - fh) * 0.5f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], t->title, -1, 0);
+        ty += lh + 2;
+        for (int k__1 = 0; Cond.B(((CBool)(k__1 < t->n))); k__1++)
+        {
+            float lx = x + pad;
+            if (Cond.B(((cui_color*)&t->sw)[k__1].a))
+            {
+                cui_draw_rect(ui, new cui_rect { x = lx, y = ty + lh * 0.5f - 4, w = 8, h = 8 }, new cui_corners { tl = 2.5f, tr = 2.5f, br = 2.5f, bl = 2.5f }, ((cui_color*)&t->sw)[k__1]);
+                lx += 14;
+            }
+            if (Cond.B(((byte**)&t->label)[k__1]))
+                cui__draw_text_line(ui, 0, fs, lx, ty + (lh - fh) * 0.5f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], ((byte**)&t->label)[k__1], -1, 0);
+            if (Cond.B(((byte**)&t->value)[k__1]))
+            {
+                float vw__1 = cui__text_width(ui, 1, fs, ((byte**)&t->value)[k__1], -1, 1);
+                cui__draw_text_line(ui, 1, fs, x + W - pad - vw__1, ty + (lh - fh) * 0.5f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((byte**)&t->value)[k__1], -1, 1);
+            }
+            ty += lh;
+        }
+        cui__pop_xform(ui);
+    }
+
+
+
+    public static unsafe void cui__tip_row(cui__tip* t, byte* label, byte* value, cui_color sw)
+    {
+        if (Cond.B(((CBool)(t->n >= 8))))
+            return;
+        ((byte**)&t->label)[t->n] = label;
+        ((byte**)&t->value)[t->n] = value;
+        ((cui_color*)&t->sw)[t->n] = sw;
+        t->n++;
+    }
+
+
+
+    public static unsafe cui__viz_state* cui__viz_state_get(cui_ctx* ui, uint id)
+    {
+        cui__viz_state* st = (cui__viz_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__viz_state)))));
+        cui__spring(ui, &st->intro, 1.0f, 0.7f, 0.0f);
+        return st;
+    }
+
+
+
+    public static unsafe void cui__viz_hover(cui_ctx* ui, cui__viz_state* st, int hover)
+    {
+        st->hover = hover;
+        if (Cond.B(((CBool)(hover >= 0))))
+            st->shown = hover;
+        cui__tween(ui, &st->hover_t, ((float)(Cond.B(((CBool)(hover >= 0))) ? 1.0f : 0.0f)), 0.14f);
+    }
+
+
+
+    public static unsafe int cui__viz_node(cui_ctx* ui, uint id, cui_size w, cui_size h, delegate*<cui_ctx*, cui_node*, void*, void> paint, void* data, CBool hovered)
+    {
+        int n = cui__node_new(ui, id);
+        cui_node* nd = &ui->nodes[n];
+        nd->w = w;
+        nd->h = h;
+        nd->paint = paint;
+        nd->paint_data = data;
+        nd->flags |= (uint)(4096);
+        if (Cond.B(hovered))
+            nd->flags |= (uint)(16384);
+        cui__mark_interactive(ui, n, 0);
+        ui->last_id = id;
+        return n;
+    }
+
+
+
+    public static unsafe float cui__viz_legend(cui_ctx* ui, float x, float y, float w, byte** names, cui_color* colors, int n, int hl, CBool draw)
+    {
+        float fs = cui__fs(ui, ui->theme.text_xs), lh = 18, cx = x, cy = y;
+        float fh = cui__font_line_height(ui, 0, fs);
+        for (int k = 0; Cond.B(((CBool)(k < n))); k++)
+        {
+            byte* nm = ((byte*)(Cond.B(names[k]) ? names[k] : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)));
+            float iw = 14 + cui__text_width(ui, 0, fs, nm, -1, 0);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(cx > x))) && Cond.B(((CBool)(cx + iw > x + w)))))))
+            {
+                cx = x;
+                cy += lh + 4;
+            }
+            if (Cond.B(draw))
+            {
+                float a = ((float)(Cond.B(((CBool)(Cond.B(((CBool)(hl >= 0))) && Cond.B(((CBool)(hl != k)))))) ? 0.45f : 1.0f));
+                cui_draw_rect(ui, new cui_rect { x = cx, y = cy + lh * 0.5f - 4, w = 8, h = 8 }, new cui_corners { tl = 2.5f, tr = 2.5f, br = 2.5f, bl = 2.5f }, cui_alpha(colors[k], a));
+                cui__draw_text_line(ui, 0, fs, cx + 13, cy + (lh - fh) * 0.5f, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], a), nm, -1, 0);
+            }
+            cx += iw + 16;
+        }
+        return ((float)(Cond.B(n) ? cy - y + lh : (float)(0)));
+    }
+
+
+
+    public static unsafe float* cui__copy_floats(cui_ctx* ui, float* v, int n)
+    {
+        float* o = (float*)(cui__frame_alloc(ui, 4UL * (ulong)((int)(Cond.B(((CBool)(1 > n))) ? 1 : n))));
+        if (Cond.B(((CBool)(Cond.B(v) && Cond.B(((CBool)(n > 0)))))))
+            memcpy(o, v, 4UL * (ulong)n);
+        else
+            if (Cond.B(((CBool)(n > 0))))
+                memset(o, 0, 4UL * (ulong)n);
+        return o;
+    }
+
+
+
+    public static unsafe cui_viz_item* cui__copy_items(cui_ctx* ui, cui_viz_item* v, int n)
+    {
+        cui_viz_item* o = (cui_viz_item*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_viz_item))) * (ulong)((int)(Cond.B(((CBool)(1 > n))) ? 1 : n))));
+        if (Cond.B(((CBool)(Cond.B(v) && Cond.B(((CBool)(n > 0)))))))
+            memcpy(o, v, ((ulong)(sizeof(cui_viz_item))) * (ulong)n);
+        for (int k = 0; Cond.B(((CBool)(k < n))); k++)
+            if (Cond.B((Cond.B(((CBool)(o[k].value >= 0))) ? 0 : 1)))
+                o[k].value = 0;
+        return o;
+    }
+
+
+
+    public static unsafe byte* cui__pct(cui_ctx* ui, float part, float total)
+    {
+        if (Cond.B(((CBool)(total <= 0))))
+            return (DotCcLiterals.Pointer + DotCcLiterals.S110 /*"0%"*/);
+        float p = part / total * 100;
+        return ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(p < 10))) && Cond.B(((CBool)(p != floorf(p))))))) ? cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1044 /*"%.1f%%"*/), (double)p) : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S659 /*"%.0f%%"*/), (double)p)));
+    }
+
+
+
+    public static unsafe cui_color cui__heat_base(cui_ctx* ui, cui_color c)
+    {
+        return (Cond.B(cui__color_set(c)) ? cui_color_of(ui, c) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT]);
+    }
+
+
+
+    public static unsafe cui_color cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(cui_ctx* ui, cui_color @base, int level)
+    {
+        return cui_mix(cui__viz_empty(ui), @base, global::Managed.Forms.Cui.Globals.t__s0__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439[((int)(Cond.B(((CBool)(((int)(Cond.B(((CBool)(level > 0))) ? level : 0)) < 5 - 1))) ? ((int)(Cond.B(((CBool)(level > 0))) ? level : 0)) : 5 - 1))]);
+    }
+
+
+
+    public static unsafe int cui__heat_level(float t)
+    {
+        if (Cond.B((Cond.B(((CBool)(t >= 0.05f))) ? 0 : 1)))
+            return 0;
+        return ((int)(Cond.B(((CBool)(((int)(Cond.B(((CBool)(1 + (int)floorf(t * 4 - 0.0001f) > 1))) ? 1 + (int)floorf(t * 4 - 0.0001f) : 1)) < 4))) ? ((int)(Cond.B(((CBool)(1 + (int)floorf(t * 4 - 0.0001f) > 1))) ? 1 + (int)floorf(t * 4 - 0.0001f) : 1)) : 4));
+    }
+
+
+
+    public static unsafe float cui__heat_radius(float cell)
+    {
+        return cui__clampf(cell * 0.22f, 2, 6);
+    }
+
+
+
+    public static unsafe float cui__heat_key(cui_ctx* ui, cui_color @base, float right, float y, float sz, float min_x, CBool words)
+    {
+        float fs = cui__fs(ui, ui->theme.text_xs), pitch = sz + 4, rad = cui__heat_radius(sz) * 0.8f;
+        float more_w = cui__text_width(ui, 0, fs, (DotCcLiterals.Pointer + DotCcLiterals.S1143 /*"More"*/), -1, 0), less_w = cui__text_width(ui, 0, fs, (DotCcLiterals.Pointer + DotCcLiterals.S720 /*"Less"*/), -1, 0);
+        float w = 5 * pitch - 4 + ((float)(Cond.B(words) ? more_w + less_w + 16 : (float)(0)));
+        if (Cond.B(((CBool)(right - w < min_x))))
+            return right;
+        float x = right;
+        if (Cond.B(words))
+        {
+            x -= more_w;
+            cui__draw_text_at(ui, 0, fs, x, y + sz * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_LEFT, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], (DotCcLiterals.Pointer + DotCcLiterals.S1143 /*"More"*/), 0);
+            x -= 8;
+        }
+        for (int lv = 5 - 1; Cond.B(((CBool)(lv >= 0))); lv--)
+        {
+            x -= sz;
+            cui_draw_rect(ui, new cui_rect { x = x, y = y, w = sz, h = sz }, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(ui, @base, lv));
+            x -= 4;
+        }
+        x += 4;
+        if (Cond.B(words))
+        {
+            x -= 8;
+            cui__draw_text_at(ui, 0, fs, x, y + sz * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_RIGHT, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], (DotCcLiterals.Pointer + DotCcLiterals.S720 /*"Less"*/), 0);
+            x -= less_w;
+        }
+        return x;
+    }
+
+
+
+    public static unsafe void cui__heat_ring(cui_ctx* ui, cui_rect c, float rad, float alpha)
+    {
+        float o = ((float)(Cond.B(((CBool)(c.w >= 18))) ? 2.5f : 1.5f));
+        cui_draw_rect_border(ui, new cui_rect { x = c.x - o, y = c.y - o, w = c.w + 2 * o, h = c.h + 2 * o }, new cui_corners { tl = rad + o, tr = rad + o, br = rad + o, bl = rad + o }, cui__rgba(0, 0, 0, 0), cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], alpha), ((float)(Cond.B(((CBool)(c.w >= 18))) ? 1.75f : 1.5f)));
+    }
+
+
+
+    public static unsafe cui__hm_geo cui__hm_layout(cui_ctx* ui, cui_rect r, int rows, int cols, cui_heatmap_opts* o)
+    {
+        cui__hm_geo g = default;
+        float fs = cui__fs(ui, ui->theme.text_xs);
+        g.lw = 0;
+        if (Cond.B(o->row_labels))
+            for (int i = 0; Cond.B(((CBool)(i < rows))); i++)
+                g.lw = ((float)(Cond.B(((CBool)(g.lw > cui__text_width(ui, 0, fs, ((byte*)(Cond.B(o->row_labels[i]) ? o->row_labels[i] : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), -1, 0) + 12))) ? g.lw : cui__text_width(ui, 0, fs, ((byte*)(Cond.B(o->row_labels[i]) ? o->row_labels[i] : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), -1, 0) + 12));
+        float avail = ((float)(Cond.B(((CBool)(r.w > 0))) ? r.w : (float)(480))) - g.lw;
+        int nc = ((int)(Cond.B(((CBool)(1 > cols))) ? 1 : cols));
+        g.gap = 5;
+        g.cell = ((float)(Cond.B(((CBool)(o->cell > 0))) ? o->cell : cui__clampf((avail - g.gap * (float)(cols - 1)) / (float)nc, 12, 28)));
+        if (Cond.B(((CBool)(g.cell < 20))))
+        {
+            g.gap = 3;
+            if (Cond.B(((CBool)(o->cell <= 0))))
+                g.cell = cui__clampf((avail - g.gap * (float)(cols - 1)) / (float)nc, 12, 28);
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(o->cell <= 0))) && Cond.B(((CBool)(r.w > 0)))))) && Cond.B(((CBool)(g.lw + cols * (g.cell + g.gap) - g.gap > r.w + 0.5f)))))))
+        {
+            g.gap = 2;
+            g.cell = cui__clampf((avail - g.gap * (float)(cols - 1)) / (float)nc, 6, 12);
+        }
+        g.gx = r.x + g.lw;
+        g.gy = r.y;
+        g.grid_h = rows * (g.cell + g.gap) - g.gap;
+        return g;
+    }
+
+
+
+    public static unsafe void cui__paint_heatmap__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui__hm_paint* p = (cui__hm_paint*)(data);
+        cui__hm_geo g = cui__hm_layout(ui, n->rect, p->rows, p->cols, &p->o);
+        float fs = cui__fs(ui, ui->theme.text_xs);
+        float rad = cui__heat_radius(g.cell);
+        CBool on = ((CBool)(Cond.B(((CBool)(p->hover >= 0))) && Cond.B(((CBool)(p->tip.alpha > 0.5f)))));
+        int hi_row = ((int)(Cond.B(on) ? p->hover / p->cols : -1)), hi_col = ((int)(Cond.B(on) ? p->hover % p->cols : -1));
+        int every = (int)ceilf(cui__font_line_height(ui, 0, fs) / (g.cell + g.gap));
+        if (Cond.B(((CBool)(every < 1))))
+            every = 1;
+        for (int i = 0; Cond.B(((CBool)(i < p->rows))); i++)
+        {
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(p->o.row_labels) && Cond.B(p->o.row_labels[i])))) && Cond.B(((CBool)(Cond.B(((CBool)(i % every == 0))) || Cond.B(((CBool)(i == hi_row))))))))))
+            {
+                CBool hl = ((CBool)(i == hi_row));
+                cui__draw_text_at(ui, ((int)(Cond.B(hl) ? 1 : 0)), fs, g.gx - 10, g.gy + i * (g.cell + g.gap) + g.cell * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_RIGHT, (Cond.B(hl) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), p->o.row_labels[i], 0);
+            }
+            for (int j = 0; Cond.B(((CBool)(j < p->cols))); j++)
+            {
+                float t = (p->v[i * p->cols + j] - p->lo) / (p->hi - p->lo);
+                float a = cui__clampf(p->intro * 1.8f - (float)j / (float)p->cols * 0.8f, 0, 1);
+                cui_rect c = new cui_rect { x = g.gx + j * (g.cell + g.gap), y = g.gy + i * (g.cell + g.gap), w = g.cell, h = g.cell };
+                cui_draw_rect(ui, c, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, cui_mix(cui__viz_empty(ui), cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(ui, p->@base, cui__heat_level(t)), a));
+            }
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(p->hover >= 0))) && Cond.B(((CBool)(p->tip.alpha > 0.01f)))))))
+        {
+            int i__1 = p->hover / p->cols, j__1 = p->hover % p->cols;
+            cui__heat_ring(ui, new cui_rect { x = g.gx + j__1 * (g.cell + g.gap), y = g.gy + i__1 * (g.cell + g.gap), w = g.cell, h = g.cell }, rad, p->tip.alpha);
+        }
+        float by = g.gy + g.grid_h;
+        if (Cond.B(p->o.col_labels))
+        {
+            float last = -1e9f;
+            for (int j__2 = 0; Cond.B(((CBool)(j__2 < p->cols))); j__2++)
+            {
+                byte* s = p->o.col_labels[j__2];
+                if (Cond.B((Cond.B(s) ? 0 : 1)))
+                    continue;
+                CBool hl__1 = ((CBool)(j__2 == hi_col));
+                int f = ((int)(Cond.B(hl__1) ? 1 : 0));
+                float cx = g.gx + j__2 * (g.cell + g.gap) + g.cell * 0.5f, w = cui__text_width(ui, f, fs, s, -1, 0);
+                if (Cond.B(((CBool)(Cond.B(((CBool)(cx - w * 0.5f < last + 6))) && Cond.B((Cond.B(hl__1) ? 0 : 1))))))
+                    continue;
+                cui__draw_text_at(ui, f, fs, cx, by + 13, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_CENTER, (Cond.B(hl__1) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), s, 0);
+                last = cx + w * 0.5f;
+            }
+            by += 22;
+        }
+        float right = g.gx + p->cols * (g.cell + g.gap) - g.gap, ky = by + 10, sz = ((float)(Cond.B(((CBool)(12.0f < g.cell))) ? 12.0f : g.cell));
+        byte* range = cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1352 /*"%s – %s"*/), cui__fmt_value(ui, p->o.format, p->lo), cui__fmt_value(ui, p->o.format, p->hi));
+        float rw = cui__text_width(ui, 0, fs, range, -1, 1);
+        float left = cui__heat_key(ui, p->@base, right, ky, sz, g.gx + rw + 16, 1);
+        if (Cond.B(((CBool)(left == right))))
+            left = cui__heat_key(ui, p->@base, right, ky, sz, g.gx + rw + 12, 0);
+        float range_x = ((float)(Cond.B(p->o.row_labels) ? g.gx - g.lw : g.gx));
+        if (Cond.B(((CBool)(range_x + rw + 12 <= left))))
+            cui__draw_text_at(ui, 0, fs, range_x, ky + sz * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_LEFT, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], range, 1);
+        cui__tip_draw(ui, &p->tip);
+    }
+
+
+
+    public static unsafe int cui_heatmap_ex(cui_ctx* ui, byte* id_str, float* values, int rows, int cols, cui_heatmap_opts* o)
+    {
+        cui_heatmap_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_heatmap_opts))));
+        if (Cond.B((Cond.B(o) ? 0 : 1)))
+            o = &d;
+        rows = ((int)(Cond.B(((CBool)(0 > rows))) ? 0 : rows));
+        cols = ((int)(Cond.B(((CBool)(0 > cols))) ? 0 : cols));
+        uint id = cui_make_id(ui, id_str);
+        cui__viz_state* st = cui__viz_state_get(ui, id);
+        cui_interact r = cui__interact(ui, id, 0);
+        cui_rect pr = cui__prev_rect(ui, id);
+        cui__hm_geo g = cui__hm_layout(ui, pr, rows, cols, o);
+        float lo = o->min, hi = o->max;
+        if (Cond.B((Cond.B(((CBool)(o->max > o->min))) ? 0 : 1)))
+        {
+            lo = 1e30f;
+            hi = -1e30f;
+            for (int k = 0; Cond.B(((CBool)(k < rows * cols))); k++)
+            {
+                lo = ((float)(Cond.B(((CBool)(lo < values[k]))) ? lo : values[k]));
+                hi = ((float)(Cond.B(((CBool)(hi > values[k]))) ? hi : values[k]));
+            }
+            if (Cond.B(((CBool)(rows * cols == 0))))
+            {
+                lo = 0;
+                hi = 1;
+            }
+            if (Cond.B(((CBool)(hi <= lo))))
+                hi = lo + 1;
+        }
+        int hover = -1;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(rows)))) && Cond.B(cols)))))
+        {
+            int j = (int)floorf((ui->mx - g.gx) / (g.cell + g.gap)), i = (int)floorf((ui->my - g.gy) / (g.cell + g.gap));
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(i >= 0))) && Cond.B(((CBool)(i < rows)))))) && Cond.B(((CBool)(j >= 0)))))) && Cond.B(((CBool)(j < cols)))))))
+                hover = i * cols + j;
+        }
+        cui__viz_hover(ui, st, hover);
+        cui__hm_paint* p = (cui__hm_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__hm_paint)))));
+        memset(p, 0, ((ulong)(sizeof(cui__hm_paint))));
+        p->v = cui__copy_floats(ui, values, rows * cols);
+        p->rows = rows;
+        p->cols = cols;
+        p->lo = lo;
+        p->hi = hi;
+        p->o = *o;
+        p->@base = cui__heat_base(ui, o->color);
+        p->intro = st->intro.x;
+        p->hover = ((int)(Cond.B(((CBool)(st->hover_t > 0.01f))) ? st->shown : -1));
+        if (Cond.B(((CBool)(p->hover >= rows * cols))))
+            p->hover = -1;
+        if (Cond.B(((CBool)(p->hover >= 0))))
+        {
+            int i__1 = p->hover / cols, j__1 = p->hover % cols;
+            p->tip.alpha = st->hover_t;
+            p->tip.x = ui->mx;
+            p->tip.y = ui->my;
+            p->tip.bounds = pr;
+            byte* rl = ((byte*)(Cond.B(((CBool)(Cond.B(o->row_labels) && Cond.B(o->row_labels[i__1])))) ? o->row_labels[i__1] : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S898 /*"Row %d"*/), i__1 + 1)));
+            byte* cl = ((byte*)(Cond.B(((CBool)(Cond.B(o->col_labels) && Cond.B(o->col_labels[j__1])))) ? o->col_labels[j__1] : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/), j__1 + 1)));
+            p->tip.title = cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S885 /*"%s · %s"*/), rl, cl);
+            cui__tip_row(&p->tip, (DotCcLiterals.Pointer + DotCcLiterals.S1333 /*"Value"*/), cui__fmt_value(ui, o->format, values[p->hover]), cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(ui, p->@base, cui__heat_level((values[p->hover] - lo) / (hi - lo))));
+        }
+        float h = g.grid_h + ((int)(Cond.B(o->col_labels) ? 22 : 0)) + 30;
+        cui_size w = (Cond.B((int)o->width.kind) ? o->width : (Cond.B(((CBool)(o->cell > 0))) ? new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)(g.lw + cols * (g.cell + g.gap) - g.gap) } : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }));
+        cui__viz_node(ui, id, w, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h }, DotCcPointers.cui__paint_heatmap__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439, p, ((CBool)(hover >= 0)));
+        if (Cond.B(((CBool)(hover >= 0))))
+            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
+        return ((int)(Cond.B(r.clicked) ? hover : -1));
+    }
+
+
+
+    public static unsafe int cui__cal_level(float v, float maxv)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(v <= 0))) || Cond.B(((CBool)(maxv <= 0)))))))
+            return 0;
+        int l = 1 + (int)floorf(v / maxv * 4 - 0.0001f);
+        return ((int)(Cond.B(((CBool)(((int)(Cond.B(((CBool)(l > 1))) ? l : 1)) < 4))) ? ((int)(Cond.B(((CBool)(l > 1))) ? l : 1)) : 4));
+    }
+
+
+
+    public static unsafe void cui__paint_calendar__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui__cal_paint* p = (cui__cal_paint*)(data);
+        cui_rect r = n->rect;
+        float fs = cui__fs(ui, ui->theme.text_xs), step = p->cell + p->gap;
+        float gx = r.x + 32.0f, gy = r.y + 20.0f;
+        float rad = cui__heat_radius(p->cell);
+        CBool on = ((CBool)(Cond.B(((CBool)(p->hover >= 0))) && Cond.B(((CBool)(p->tip.alpha > 0.5f)))));
+        int hi_wd = ((int)(Cond.B(on) ? ((p->base_day + p->hover + 3) % 7 + 7) % 7 : -1));
+        cui_date hd = cui_date_from_days(p->base_day + ((int)(Cond.B(on) ? p->hover : 0)));
+        for (int k = 0; Cond.B(((CBool)(k < 7))); k++)
+        {
+            if (Cond.B(((CBool)(Cond.B(k % 2) && Cond.B(((CBool)(k != hi_wd)))))))
+                continue;
+            if (Cond.B(((CBool)(Cond.B(((CBool)(k == 6))) && Cond.B(((CBool)(k != hi_wd)))))))
+                continue;
+            CBool hl = ((CBool)(k == hi_wd));
+            cui__draw_text_at(ui, ((int)(Cond.B(hl) ? 1 : 0)), fs, r.x, gy + k * step + p->cell * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_LEFT, (Cond.B(hl) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), cui__weekday_short(ui, k), 0);
+        }
+        float last_end = -1e9f;
+        for (int w = 0; Cond.B(((CBool)(w < p->weeks))); w++)
+        {
+            int first = w * 7 - p->wd0;
+            cui_date dd = cui_date_from_days(p->base_day + ((int)(Cond.B(((CBool)(first > 0))) ? first : 0)));
+            CBool starts = ((int)(Cond.B(((CBool)(first <= 0))) ? ((CBool)(w == 0)) : ((CBool)(dd.day <= 7))));
+            float x = gx + w * step;
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(starts) && Cond.B(((CBool)(x > last_end + 4)))))) && Cond.B(((CBool)(w < p->weeks - 1)))))))
+            {
+                CBool hl__1 = ((CBool)(Cond.B(((CBool)(Cond.B(on) && Cond.B(((CBool)(dd.month == hd.month)))))) && Cond.B(((CBool)(dd.year == hd.year)))));
+                int f = ((int)(Cond.B(hl__1) ? 1 : 0));
+                cui__draw_text_at(ui, f, fs, x, r.y + 8, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_LEFT, (Cond.B(hl__1) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), cui__month_short(ui, dd.month - 1), 0);
+                last_end = x + cui__text_width(ui, f, fs, cui__month_short(ui, dd.month - 1), -1, 0);
+            }
+            for (int k__1 = 0; Cond.B(((CBool)(k__1 < 7))); k__1++)
+            {
+                int di = first + k__1;
+                if (Cond.B(((CBool)(Cond.B(((CBool)(di < 0))) || Cond.B(((CBool)(di >= p->days)))))))
+                    continue;
+                int lv = cui__cal_level(p->v[di], p->maxv);
+                float a = cui__clampf(p->intro * 1.8f - (float)w / (float)p->weeks * 0.8f, 0, 1);
+                cui_rect c = new cui_rect { x = x, y = gy + k__1 * step, w = p->cell, h = p->cell };
+                cui_draw_rect(ui, c, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, cui_mix(cui__viz_empty(ui), cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(ui, p->@base, lv), a));
+            }
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(p->hover >= 0))) && Cond.B(((CBool)(p->tip.alpha > 0.01f)))))))
+        {
+            int di__1 = p->hover + p->wd0;
+            cui__heat_ring(ui, new cui_rect { x = gx + di__1 / 7 * step, y = gy + di__1 % 7 * step, w = p->cell, h = p->cell }, rad, p->tip.alpha);
+        }
+        float ly = gy + 7 * step + 12;
+        float right = gx + p->weeks * step - p->gap;
+        float sz = ((float)(Cond.B(((CBool)(p->cell < 12))) ? p->cell : (float)(12)));
+        byte* tot = ((byte*)(Cond.B(p->o.unit) ? cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S979 /*"%s %s"*/), cui__fmt_value(ui, p->o.format, p->total), p->o.unit) : null));
+        float tot_w = ((float)(Cond.B(tot) ? cui__text_width(ui, 0, fs, tot, -1, 1) : (float)(0)));
+        float min_x = ((float)(Cond.B(tot) ? gx + tot_w + 12 : r.x));
+        float left = cui__heat_key(ui, p->@base, right, ly, sz, min_x, 1);
+        if (Cond.B(((CBool)(left == right))))
+            left = cui__heat_key(ui, p->@base, right, ly, sz, r.x, 0);
+        if (Cond.B(((CBool)(Cond.B(tot) && Cond.B(((CBool)(gx + tot_w + 9 <= left)))))))
+            cui__draw_text_at(ui, 0, fs, gx, ly + sz * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_LEFT, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], tot, 1);
+        cui__tip_draw(ui, &p->tip);
+    }
+
+
+
+    public static unsafe int cui_calendar_heatmap_ex(cui_ctx* ui, byte* id_str, cui_date start, float* values, int days, cui_calendar_heatmap_opts* o)
+    {
+        cui_calendar_heatmap_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_calendar_heatmap_opts))));
+        if (Cond.B((Cond.B(o) ? 0 : 1)))
+            o = &d;
+        days = ((int)(Cond.B(((CBool)(0 > days))) ? 0 : days));
+        uint id = cui_make_id(ui, id_str);
+        cui__viz_state* st = cui__viz_state_get(ui, id);
+        cui_interact r = cui__interact(ui, id, 0);
+        cui_rect pr = cui__prev_rect(ui, id);
+        int @base = cui_date_to_days(start);
+        int wd0 = ((@base + 3) % 7 + 7) % 7;
+        int weeks = (wd0 + days + 6) / 7;
+        float cell = ((float)(Cond.B(((CBool)(o->cell > 0))) ? o->cell : (float)(11))), gap = ((int)(Cond.B(((CBool)(cell >= 10))) ? 3 : 2)), step = cell + gap;
+        float full_w = 32.0f + weeks * step - gap;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(pr.w > 0))) && Cond.B(((CBool)(pr.w + 0.5f < full_w)))))))
+        {
+            int fit = ((int)(Cond.B(((CBool)(1 > (int)floorf((pr.w - 32.0f + gap) / step)))) ? 1 : (int)floorf((pr.w - 32.0f + gap) / step)));
+            if (Cond.B(((CBool)(fit < weeks))))
+            {
+                int skip = (weeks - fit) * 7 - wd0;
+                values += skip;
+                days -= skip;
+                @base += skip;
+                wd0 = 0;
+                weeks = fit;
+            }
+        }
+        float maxv = 0, total = 0;
+        for (int k = 0; Cond.B(((CBool)(k < days))); k++)
+        {
+            maxv = ((float)(Cond.B(((CBool)(maxv > values[k]))) ? maxv : values[k]));
+            total += ((float)(Cond.B(((CBool)(values[k] > 0))) ? values[k] : (float)(0)));
+        }
+        int hover = -1;
+        if (Cond.B(r.hovered))
+        {
+            int w = (int)floorf((ui->mx - pr.x - 32.0f) / step), k__1 = (int)floorf((ui->my - pr.y - 20.0f) / step);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(w >= 0))) && Cond.B(((CBool)(w < weeks)))))) && Cond.B(((CBool)(k__1 >= 0)))))) && Cond.B(((CBool)(k__1 < 7)))))))
+            {
+                int di = w * 7 - wd0 + k__1;
+                if (Cond.B(((CBool)(Cond.B(((CBool)(di >= 0))) && Cond.B(((CBool)(di < days)))))))
+                    hover = di;
+            }
+        }
+        cui__viz_hover(ui, st, hover);
+        cui__cal_paint* p = (cui__cal_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__cal_paint)))));
+        memset(p, 0, ((ulong)(sizeof(cui__cal_paint))));
+        p->v = cui__copy_floats(ui, values, days);
+        p->days = days;
+        p->wd0 = wd0;
+        p->weeks = weeks;
+        p->base_day = @base;
+        p->maxv = maxv;
+        p->total = total;
+        p->cell = cell;
+        p->gap = gap;
+        p->@base = cui__heat_base(ui, o->color);
+        p->o = *o;
+        p->intro = st->intro.x;
+        p->hover = ((int)(Cond.B(((CBool)(Cond.B(((CBool)(st->hover_t > 0.01f))) && Cond.B(((CBool)(st->shown < days)))))) ? st->shown : -1));
+        if (Cond.B(((CBool)(p->hover >= 0))))
+        {
+            cui_date dd = cui_date_from_days(@base + p->hover);
+            int wd = ((@base + p->hover + 3) % 7 + 7) % 7;
+            p->tip.alpha = st->hover_t;
+            p->tip.x = ui->mx;
+            p->tip.y = ui->my;
+            p->tip.bounds = pr;
+            p->tip.title = cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S946 /*"%s, %s %d, %d"*/), cui__weekday_short(ui, wd), cui__month_short(ui, dd.month - 1), dd.day, dd.year);
+            cui__tip_row(&p->tip, ((byte*)(Cond.B(o->unit) ? o->unit : (DotCcLiterals.Pointer + DotCcLiterals.S1333 /*"Value"*/))), cui__fmt_value(ui, o->format, values[p->hover]), cui__heat_step__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(ui, p->@base, cui__cal_level(values[p->hover], maxv)));
+        }
+        float h = 20.0f + 7 * step - gap + 12 + ((float)(Cond.B(((CBool)(cell < 12))) ? cell : (float)(12))) + 2;
+        int node = cui__viz_node(ui, id, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h }, DotCcPointers.cui__paint_calendar__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439, p, ((CBool)(hover >= 0)));
+        cui__soft_width(&ui->nodes[node], new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 }, full_w);
+        return ((int)(Cond.B(r.clicked) ? hover : -1));
+    }
+
+
+
+    public static unsafe float cui__sq_worst(float* v, int n, float sum, float side)
+    {
+        float mx = 0, mn = 1e30f;
+        for (int k = 0; Cond.B(((CBool)(k < n))); k++)
+        {
+            mx = ((float)(Cond.B(((CBool)(mx > v[k]))) ? mx : v[k]));
+            mn = ((float)(Cond.B(((CBool)(mn < v[k]))) ? mn : v[k]));
+        }
+        float s2 = side * side, sum2 = sum * sum;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(mn <= 0))) || Cond.B(((CBool)(sum2 <= 0)))))))
+            return 1e30f;
+        return ((float)(Cond.B(((CBool)(s2 * mx / sum2 > sum2 / (s2 * mn)))) ? s2 * mx / sum2 : sum2 / (s2 * mn)));
+    }
+
+
+
+    public static unsafe void cui__squarify(float* v, int n, cui_rect r, cui_rect* @out)
+    {
+        int i = 0;
+        while (Cond.B(((CBool)(i < n))))
+        {
+            float side = ((float)(Cond.B(((CBool)(r.w < r.h))) ? r.w : r.h));
+            if (Cond.B(((CBool)(side <= 0))))
+            {
+                for (; Cond.B(((CBool)(i < n))); i++)
+                    @out[i] = new cui_rect { x = r.x, y = r.y, w = 0, h = 0 };
+                return;
+            }
+            int j = i;
+            float sum = 0, worst = 1e30f;
+            while (Cond.B(((CBool)(j < n))))
+            {
+                float s2 = sum + v[j];
+                float w = cui__sq_worst(v + i, j - i + 1, s2, side);
+                if (Cond.B(((CBool)(Cond.B(((CBool)(j > i))) && Cond.B(((CBool)(w > worst)))))))
+                    break;
+                worst = w;
+                sum = s2;
+                j++;
+            }
+            float thick = sum / side;
+            if (Cond.B(((CBool)(r.w >= r.h))))
+            {
+                float y = r.y;
+                for (int k = i; Cond.B(((CBool)(k < j))); k++)
+                {
+                    float h = ((float)(Cond.B(((CBool)(thick > 0))) ? v[k] / thick : (float)(0)));
+                    @out[k] = new cui_rect { x = r.x, y = y, w = thick, h = h };
+                    y += h;
+                }
+                r.x += thick;
+                r.w -= thick;
+            }
+            else
+            {
+                float x = r.x;
+                for (int k__1 = i; Cond.B(((CBool)(k__1 < j))); k__1++)
+                {
+                    float w__1 = ((float)(Cond.B(((CBool)(thick > 0))) ? v[k__1] / thick : (float)(0)));
+                    @out[k__1] = new cui_rect { x = x, y = r.y, w = w__1, h = thick };
+                    x += w__1;
+                }
+                r.y += thick;
+                r.h -= thick;
+            }
+            i = j;
+        }
+    }
+
+
+
+    public static unsafe cui_color cui__tm_color(cui_ctx* ui, cui_viz_item* items, int* order, int idx)
+    {
+        if (Cond.B(cui__color_set(items[idx].color)))
+            return cui_color_of(ui, items[idx].color);
+        float top = items[order[0]].value;
+        float t = ((float)(Cond.B(((CBool)(top > 0))) ? items[idx].value / top : (float)(0)));
+        return cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((float)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? 0.045f : 0.035f)) + 0.045f * t);
+    }
+
+
+
+    public static unsafe cui_rect* cui__tm_layout(cui_ctx* ui, cui_rect r, cui_viz_item* items, int* order, int n, float total)
+    {
+        float* a = (float*)(cui__frame_alloc(ui, 4UL * (ulong)((int)(Cond.B(((CBool)(1 > n))) ? 1 : n))));
+        cui_rect* @out = (cui_rect*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_rect))) * (ulong)((int)(Cond.B(((CBool)(1 > n))) ? 1 : n))));
+        float area = r.w * r.h;
+        int m = 0;
+        for (int k = 0; Cond.B(((CBool)(k < n))); k++)
+        {
+            a[k] = ((float)(Cond.B(((CBool)(total > 0))) ? items[order[k]].value / total * area : (float)(0)));
+            if (Cond.B(((CBool)(a[k] > 0))))
+                m = k + 1;
+        }
+        cui__squarify(a, m, r, @out);
+        for (int k__1 = m; Cond.B(((CBool)(k__1 < n))); k__1++)
+            @out[k__1] = new cui_rect { x = r.x, y = r.y, w = 0, h = 0 };
+        return @out;
+    }
+
+
+
+    public static unsafe void cui__tm_text(cui_ctx* ui, cui__treemap_paint* p, int idx, cui_rect c, cui_color fill, CBool marked, float a)
+    {
+        float fs = cui__fs(ui, ui->theme.text_sm), fx = cui__fs(ui, ui->theme.text_xs);
+        cui_viz_item* it = &p->items[idx];
+        CBool own = ((CBool)(Cond.B(cui__color_set(it->color)) && Cond.B((Cond.B(marked) ? 0 : 1))));
+        cui_color em = cui__emphasis(ui);
+        cui_color tc = (Cond.B(own) ? (Cond.B(cui__viz_light_text(fill)) ? cui__rgba(255, 255, 255, 255) : cui__rgba(20, 20, 20, 255)) : (Cond.B(marked) ? em : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]));
+        cui_color mc = (Cond.B(own) ? cui_alpha(tc, 0.75f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
+        byte* val = cui__fmt_value(ui, p->format, it->value);
+        cui_push_clip(ui, c);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c.w > 60))) && Cond.B(((CBool)(c.h > 50)))))) && Cond.B(it->label)))))
+        {
+            float lh = cui__font_line_height(ui, 1, fs);
+            cui__draw_text_line(ui, 1, fs, c.x + 12, c.y + 10, cui_alpha(tc, a), it->label, -1, 0);
+            cui__draw_text_line(ui, 0, fx, c.x + 12, c.y + 10 + lh + 1, cui_alpha(mc, a), val, -1, 1);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(c.h > 90))) && Cond.B(((CBool)(c.w > 70)))))))
+            {
+                cui_color sc = (Cond.B(marked) ? em : (Cond.B(own) ? mc : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], fill, 0.35f)));
+                cui__draw_text_at(ui, 1, fx, c.x + c.w - 12, c.y + c.h - 14, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_RIGHT, cui_alpha(sc, a), cui__pct(ui, it->value, p->total), 1);
+            }
+        }
+        else
+        {
+            if (Cond.B(((CBool)(cui__text_width(ui, 0, fx, val, -1, 1) > c.w - 8))))
+                val = cui__fmt_value(ui, null, it->value);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(cui__text_width(ui, 0, fx, val, -1, 1) <= c.w - 8))) && Cond.B(((CBool)(c.h >= 18)))))))
+                cui__draw_text_at(ui, 0, fx, c.x + c.w * 0.5f, c.y + c.h * 0.5f, __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_CENTER, cui_alpha((Cond.B(marked) ? em : mc), a), val, 1);
+        }
+        cui_pop_clip(ui);
+    }
+
+
+
     public static unsafe void cui__paint_treemap__unit_EDB8EC912C6EA80CB68A738EE54F86846AD67F1D027EDBE5E5812273739BC439(cui_ctx* ui, cui_node* n, void* data)
     {
         cui__treemap_paint* p = (cui__treemap_paint*)(data);
@@ -3169,887 +3992,6 @@ public static unsafe partial class Cui
                     }
             cui__lit_border(ui, r, n->radius, x, y, 70, p->c);
         }
-    }
-
-
-
-    public static unsafe void cui_spotlight_begin(cui_ctx* ui, byte* id_str, cui_spotlight_opts* o)
-    {
-        cui_spotlight_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_spotlight_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        uint id = cui_make_id(ui, id_str);
-        cui_rect pr = cui__prev_rect(ui, id);
-        CBool inside = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(pr.w > 0))) && Cond.B(ui->mouse_inside)))) && Cond.B(((CBool)(ui->mx >= pr.x)))))) && Cond.B(((CBool)(ui->mx < pr.x + pr.w)))))) && Cond.B(((CBool)(ui->my >= pr.y)))))) && Cond.B(((CBool)(ui->my < pr.y + pr.h)))));
-        cui__spot_state* st = (cui__spot_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__spot_state)))));
-        cui__tween(ui, &st->hover, ((float)(Cond.B(inside) ? 1.0f : 0.0f)), 0.14f);
-        if (Cond.B(((CBool)(Cond.B(inside) || Cond.B((Cond.B(st->init) ? 0 : 1))))))
-        {
-            st->mx = ui->mx;
-            st->my = ui->my;
-            st->init = 1;
-        }
-        int n = cui__node_new(ui, id);
-        cui_node* nd = &ui->nodes[n];
-        nd->w = (Cond.B((int)o->width.kind) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
-        if (Cond.B((int)o->height.kind))
-            nd->h = o->height;
-        float pad = ((float)(Cond.B(((CBool)(o->pad > 0))) ? o->pad : (float)(20)));
-        nd->pad[0] = nd->pad[1] = nd->pad[2] = nd->pad[3] = pad;
-        nd->gap = ((float)(Cond.B(((CBool)(o->gap > 0))) ? o->gap : (float)(10)));
-        nd->radius = new cui_corners { tl = ui->theme.radius_panel, tr = ui->theme.radius_panel, br = ui->theme.radius_panel, bl = ui->theme.radius_panel };
-        nd->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
-        nd->border = 1;
-        nd->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        cui__spot_paint* p = (cui__spot_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__spot_paint)))));
-        p->hover = st->hover;
-        p->mx = st->mx;
-        p->my = st->my;
-        p->c = (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : cui__emphasis(ui));
-        p->beam = ((CBool)(Cond.B(o->beam) && Cond.B((Cond.B(cui__still(ui)) ? 0 : 1))));
-        p->t = (float)fmod(ui->time, 10000.0);
-        nd->paint = DotCcPointers.cui__paint_spot_over__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        nd->paint_data = p;
-        nd->flags |= (uint)(4096);
-        if (Cond.B(((CBool)(Cond.B(p->beam) || Cond.B(((CBool)(st->hover > 0.01f)))))))
-            ui->animating = 1;
-        cui__open(ui, n);
-        int over = cui__absolute(ui, 0, 0, 0, ((float)(Cond.B(((CBool)(pr.w > 0))) ? pr.w : (float)(0))), ((float)(Cond.B(((CBool)(pr.h > 0))) ? pr.h : (float)(0))));
-        ui->nodes[over].paint = DotCcPointers.cui__paint_spot_under__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        ui->nodes[over].paint_data = p;
-        cui_spot_build* b = (cui_spot_build*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_spot_build)))));
-        b->node = over;
-        b->prev = (cui_spot_build*)ui->building.spot;
-        ui->building.spot = b;
-        ui->last_id = id;
-    }
-
-
-
-    public static unsafe void cui_spotlight_end(cui_ctx* ui)
-    {
-        cui_spot_build* b = (cui_spot_build*)ui->building.spot;
-        if (Cond.B(b))
-            ui->building.spot = b->prev;
-        cui__close(ui);
-    }
-
-
-
-    public static unsafe void cui__paint_loader__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__ld_paint* p = (cui__ld_paint*)(data);
-        cui_rect r = n->rect;
-        float s = ((float)(Cond.B(((CBool)(r.w < r.h * ((float)(Cond.B(((CBool)((int)p->style == (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS))) ? 2.0f : 1.0f))))) ? r.w : r.h * ((float)(Cond.B(((CBool)((int)p->style == (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS))) ? 2.0f : 1.0f))));
-        cui_vec2 c = new cui_vec2 { x = r.x + r.w * 0.5f, y = r.y + r.h * 0.5f };
-        float t = p->t;
-        switch ((int)p->style)
-        {
-            case (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS:
-                {
-                    float rad = s * 0.1f, sp = s * 0.3f;
-                    for (int k = 0; Cond.B(((CBool)(k < 3))); k++)
-                    {
-                        float ph = t * 2 * 3.14159265358979323846f * 1.2f - k * 0.7f;
-                        float b = ((float)(Cond.B(((CBool)(0.0f > sinf(ph)))) ? 0.0f : sinf(ph)));
-                        cui_color col = p->c;
-                        col.a = (byte)(col.a * (0.45f + 0.55f * b));
-                        cui_draw_circle(ui, new cui_vec2 { x = c.x + (k - 1) * sp, y = c.y + rad - b * s * 0.16f }, rad, col);
-                    }
-                }
-                break;
-            case (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_BARS:
-                {
-                    float bw = s * 0.12f, gap = s * 0.1f;
-                    for (int k__1 = 0; Cond.B(((CBool)(k__1 < 4))); k__1++)
-                    {
-                        float ph__1 = t * 2 * 3.14159265358979323846f * 1.1f - k__1 * 0.9f;
-                        float h = s * (0.32f + 0.5f * (0.5f + 0.5f * sinf(ph__1)));
-                        float x = c.x - (4 * bw + 3 * gap) * 0.5f + k__1 * (bw + gap);
-                        cui_draw_rect(ui, new cui_rect { x = x, y = c.y - h * 0.5f, w = bw, h = h }, new cui_corners { tl = bw * 0.5f, tr = bw * 0.5f, br = bw * 0.5f, bl = bw * 0.5f }, p->c);
-                    }
-                }
-                break;
-            case (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_PULSE:
-                {
-                    for (int k__2 = 0; Cond.B(((CBool)(k__2 < 2))); k__2++)
-                    {
-                        float ph__2 = fmodf(t * 0.9f + k__2 * 0.5f, 1.0f);
-                        float rr = s * 0.5f * cui__ease_out(ph__2);
-                        cui_color col__1 = p->c;
-                        col__1.a = (byte)(col__1.a * (1 - ph__2) * 0.9f);
-                        cui_draw_arc(ui, c, ((float)(Cond.B(((CBool)(1.0f > rr))) ? 1.0f : rr)), 0, 2 * 3.14159265358979323846f, 2, col__1);
-                    }
-                    cui_draw_circle(ui, c, s * 0.12f, p->c);
-                }
-                break;
-            case (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_ORBIT:
-                {
-                    float rr__1 = s * 0.36f;
-                    cui_draw_arc(ui, c, rr__1, 0, 2 * 3.14159265358979323846f, 1.5f, cui_alpha(p->c, 0.15f));
-                    float a0 = t * 2 * 3.14159265358979323846f * 0.9f;
-                    for (int k__3 = 0; Cond.B(((CBool)(k__3 < 7))); k__3++)
-                    {
-                        float a = a0 - k__3 * 0.22f;
-                        cui_color col__2 = p->c;
-                        col__2.a = (byte)(col__2.a * (1 - k__3 / 7.0f));
-                        cui_draw_circle(ui, new cui_vec2 { x = c.x + cosf(a) * rr__1, y = c.y + sinf(a) * rr__1 }, s * 0.075f * (1 - k__3 * 0.08f), col__2);
-                    }
-                }
-                break;
-            case (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_GRID:
-                {
-                    float cell = s * 0.24f, gap__1 = s * 0.1f, x0 = c.x - (3 * cell + 2 * gap__1) * 0.5f, y0 = c.y - (3 * cell + 2 * gap__1) * 0.5f;
-                    for (int i = 0; Cond.B(((CBool)(i < 3))); i++)
-                        for (int j = 0; Cond.B(((CBool)(j < 3))); j++)
-                        {
-                            float ph__3 = t * 2 * 3.14159265358979323846f - (i + j) * 0.55f;
-                            float k__4 = 0.5f + 0.5f * sinf(ph__3);
-                            float sz = cell * (0.55f + 0.45f * k__4);
-                            cui_color col__3 = p->c;
-                            col__3.a = (byte)(col__3.a * (0.3f + 0.7f * k__4));
-                            cui_draw_rect(ui, new cui_rect { x = x0 + j * (cell + gap__1) + (cell - sz) * 0.5f, y = y0 + i * (cell + gap__1) + (cell - sz) * 0.5f, w = sz, h = sz }, new cui_corners { tl = sz * 0.25f, tr = sz * 0.25f, br = sz * 0.25f, bl = sz * 0.25f }, col__3);
-                        }
-                }
-                break;
-        }
-    }
-
-
-
-    public static unsafe void cui_loader_ex(cui_ctx* ui, cui_loader_opts* o)
-    {
-        cui_loader_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_loader_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        float s = ((float)(Cond.B(((CBool)(o->size > 0))) ? o->size : (float)(24)));
-        float h = ((float)(Cond.B(((CBool)((int)o->style == (int)__DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS))) ? s * 0.5f : s));
-        int n = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)s }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h });
-        cui__ld_paint* p = (cui__ld_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__ld_paint)))));
-        p->style = o->style;
-        p->t = (float)fmod(ui->time, 1000.0);
-        p->c = (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
-        ui->nodes[n].paint = DotCcPointers.cui__paint_loader__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        ui->nodes[n].paint_data = p;
-        ui->nodes[n].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        ui->animating = 1;
-    }
-
-
-
-    public static unsafe void cui_dock_begin(cui_ctx* ui, byte* id_str, cui_dock_opts* o)
-    {
-        cui_dock_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_dock_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        cui_dock_build* b = (cui_dock_build*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_dock_build)))));
-        memset(b, 0, ((ulong)(sizeof(cui_dock_build))));
-        b->id = cui_make_id(ui, id_str);
-        b->size = ((float)(Cond.B(((CBool)(o->size > 0))) ? o->size : (float)(46)));
-        b->mag = ((float)(Cond.B(((CBool)(o->magnify > 0))) ? o->magnify : 1.55f));
-        cui__dock_count* dc = (cui__dock_count*)(cui_state(ui, b->id ^ 0xD0C5u, ((ulong)(sizeof(cui__dock_count)))));
-        b->gap = 8;
-        if (Cond.B(((CBool)(dc->items > 0))))
-        {
-            float gaps = (float)(dc->items + dc->seps - 1), room = ui->vw - 32 - 16 - (float)dc->seps;
-            float fit = floorf((room - 8.0f * gaps) / (float)dc->items);
-            if (Cond.B(((CBool)(fit < 36))))
-            {
-                b->gap = 4;
-                fit = floorf((room - 4.0f * gaps) / (float)dc->items);
-            }
-            if (Cond.B(((CBool)(fit < b->size))))
-            {
-                b->size = ((float)(Cond.B(((CBool)(24.0f > fit))) ? 24.0f : fit));
-                b->mag = 1;
-            }
-        }
-        b->prev = (cui_dock_build*)ui->building.dock;
-        ui->building.dock = b;
-        cui_rect pr = cui__prev_rect(ui, b->id);
-        float reach = b->size * (b->mag - 1) + 16;
-        b->hot = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(pr.w > 0))) && Cond.B(((CBool)(ui->mx >= pr.x - 8)))))) && Cond.B(((CBool)(ui->mx < pr.x + pr.w + 8)))))) && Cond.B(((CBool)(ui->my >= pr.y - reach)))))) && Cond.B(((CBool)(ui->my < pr.y + pr.h + 4)))))) && Cond.B(ui->mouse_inside)));
-        int n = cui__node_new(ui, b->id);
-        cui_node* nd = &ui->nodes[n];
-        nd->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        nd->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_END);
-        nd->gap = b->gap;
-        nd->pad[0] = nd->pad[1] = nd->pad[3] = 8;
-        nd->pad[2] = 12;
-        nd->radius = new cui_corners { tl = b->size * 0.5f + 4, tr = b->size * 0.5f + 4, br = b->size * 0.5f + 4, bl = b->size * 0.5f + 4 };
-        nd->bg = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED], ((float)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? 0.9f : 0.82f)));
-        nd->border = 1;
-        nd->border_color = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER] : cui__rgba(0, 0, 0, 20));
-        nd->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING;
-        nd->elevation_alpha = 1;
-        nd->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        nd->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)(b->size + 20) };
-        cui__open(ui, n);
-        cui_push_id(ui, id_str);
-    }
-
-
-
-    public static unsafe void cui__paint_dock_item__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__dock_paint* p = (cui__dock_paint*)(data);
-        cui_rect r = n->rect;
-        float rad = r.w * 0.26f;
-        cui_draw_rect(ui, r, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, p->bg);
-        cui__draw_sheen(ui, r, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, 0.9f);
-        if (Cond.B(((CBool)(p->hover > 0.01f))))
-            cui_draw_rect(ui, r, new cui_corners { tl = rad, tr = rad, br = rad, bl = rad }, cui_alpha(cui__rgba(255, 255, 255, 255), 0.08f * p->hover));
-        float @is = r.w * 0.48f;
-        cui_draw_icon(ui, p->icon, r, @is, p->fg);
-        if (Cond.B(p->running))
-            cui_draw_circle(ui, new cui_vec2 { x = r.x + r.w * 0.5f, y = r.y + r.h + 6 }, 2, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
-        if (Cond.B(((CBool)(p->badge > 0))))
-        {
-            byte* s = ((byte*)(Cond.B(((CBool)(p->badge > 99))) ? (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"99+"*/) : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/), p->badge)));
-            float fs = cui__fs(ui, 11), w = ((float)(Cond.B(((CBool)(18.0f > cui__text_width(ui, 1, fs, s, -1, 1) + 10))) ? 18.0f : cui__text_width(ui, 1, fs, s, -1, 1) + 10));
-            cui_rect br = new cui_rect { x = r.x + r.w - w * 0.6f, y = r.y - 5, w = w, h = 18 };
-            cui_draw_rect_border(ui, br, new cui_corners { tl = 9, tr = 9, br = 9, bl = 9 }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED], 1.5f);
-            float fh = cui__font_line_height(ui, 1, fs);
-            cui__draw_text_line(ui, 1, fs, br.x + (w - cui__text_width(ui, 1, fs, s, -1, 1)) * 0.5f, br.y + (18 - fh) * 0.5f, cui__rgba(255, 255, 255, 255), s, -1, 1);
-        }
-    }
-
-
-
-    public static unsafe CBool cui_dock_item_ex(cui_ctx* ui, byte* icon, byte* label, cui_dock_item_opts* o)
-    {
-        cui_dock_item_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_dock_item_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        cui_dock_build* b = (cui_dock_build*)ui->building.dock;
-        if (Cond.B((Cond.B(b) ? 0 : 1)))
-            return 0;
-        int k = b->k++;
-        uint iid = cui__hash(&k, ((ulong)(sizeof(int))), b->id ^ 0xD0Cu);
-        cui_interact r = cui__interact(ui, iid, 1);
-        cui_rect pr = cui__prev_rect(ui, iid);
-        cui__dock_item_state* st = (cui__dock_item_state*)(cui_state(ui, iid, ((ulong)(sizeof(cui__dock_item_state)))));
-        float target = 1;
-        if (Cond.B(((CBool)(Cond.B(b->hot) && Cond.B(((CBool)(pr.w > 0)))))))
-        {
-            float dist = (ui->mx - (pr.x + pr.w * 0.5f)) / (b->size * 2.4f);
-            if (Cond.B(((CBool)(fabsf(dist) < 1))))
-                target = 1 + (b->mag - 1) * (0.5f + 0.5f * cosf(dist * 3.14159265358979323846f));
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->s.x <= 0))) || Cond.B(((CBool)(b->mag <= 1)))))))
-        {
-            st->s.x = 1;
-            st->s.v = 0;
-        }
-        cui__spring(ui, &st->s, target, 0.28f, 0.0f);
-        cui__spring(ui, &st->press, ((float)(Cond.B(r.pressed) ? 0.9f : 1.0f)), 0.26f, 0.12f);
-        cui__tween(ui, &st->hover, ((float)(Cond.B(r.hovered) ? 1.0f : 0.0f)), 0.14f);
-        float sz = b->size * st->s.x;
-        int n = cui__leaf(ui, iid, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)sz }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)sz });
-        cui_node* nd = &ui->nodes[n];
-        nd->scale = st->press.x;
-        cui__dock_paint* p = (cui__dock_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__dock_paint)))));
-        if (Cond.B(cui__color_set(o->color)))
-        {
-            p->bg = cui_color_of(ui, o->color);
-            p->fg = cui__rgba(255, 255, 255, 255);
-        }
-        else
-        {
-            p->bg = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.1f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
-            p->fg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND];
-        }
-        p->icon = icon;
-        p->running = o->running;
-        p->badge = o->badge;
-        p->hover = st->hover;
-        nd->paint = DotCcPointers.cui__paint_dock_item__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        nd->paint_data = p;
-        cui__mark_interactive(ui, n, 1);
-        cui__focus_ring(ui, n, ((float)(Cond.B(r.focus_visible) ? 1.0f : 0.0f)));
-        ui->last_id = iid;
-        if (Cond.B(label))
-            cui_tooltip(ui, label);
-        if (Cond.B(r.hovered))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        if (Cond.B(((CBool)(Cond.B(b->hot) || Cond.B(((CBool)(fabsf(st->s.x - 1) > 0.001f)))))))
-            ui->animating = 1;
-        return ((CBool)(Cond.B(r.clicked) || Cond.B(r.keyboard_activate)));
-    }
-
-
-
-    public static unsafe void cui_dock_separator(cui_ctx* ui)
-    {
-        cui_dock_build* b = (cui_dock_build*)ui->building.dock;
-        float h = ((float)(Cond.B(b) ? b->size * 0.7f : (float)(30)));
-        int n = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h });
-        ui->nodes[n].bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        ui->nodes[n].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        if (Cond.B(b))
-            b->seps++;
-    }
-
-
-
-    public static unsafe void cui_dock_end(cui_ctx* ui)
-    {
-        cui_dock_build* b = (cui_dock_build*)ui->building.dock;
-        if (Cond.B((Cond.B(b) ? 0 : 1)))
-            return;
-        cui_pop_id(ui);
-        cui__close(ui);
-        cui__dock_count* dc = (cui__dock_count*)(cui_state(ui, b->id ^ 0xD0C5u, ((ulong)(sizeof(cui__dock_count)))));
-        dc->items = b->k;
-        dc->seps = b->seps;
-        ui->building.dock = b->prev;
-        ui->last_id = b->id;
-    }
-
-
-
-    public static unsafe void cui__paint_tab_bar__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__tb_paint* p = (cui__tb_paint*)(data);
-        if (Cond.B(((CBool)(p->w <= 0))))
-            return;
-        cui_rect r = n->rect;
-        cui_draw_rect(ui, new cui_rect { x = p->x, y = r.y + 6, w = p->w, h = r.h - 12 }, new cui_corners { tl = (r.h - 12) * 0.5f, tr = (r.h - 12) * 0.5f, br = (r.h - 12) * 0.5f, bl = (r.h - 12) * 0.5f }, p->c);
-    }
-
-
-
-    public static unsafe CBool cui_tab_bar_ex(cui_ctx* ui, byte* id_str, cui_tab_bar_item* items, int count, int* selected, cui_tab_bar_opts* o)
-    {
-        cui_tab_bar_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_tab_bar_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        uint id = cui_make_id(ui, id_str);
-        cui__tb_state* st = (cui__tb_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__tb_state)))));
-        int sel = ((int)(Cond.B(selected) ? *selected : 0));
-        CBool changed = 0;
-        uint move_from = 0, next_focus = 0;
-        int next_tab = -1;
-        int n = cui__node_new(ui, id);
-        cui_node* nd = &ui->nodes[n];
-        nd->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        nd->pad[0] = nd->pad[1] = nd->pad[2] = nd->pad[3] = 6;
-        nd->gap = 4;
-        nd->w = (Cond.B((int)o->width.kind) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
-        nd->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)64 };
-        nd->radius = new cui_corners { tl = ui->theme.radius_surface, tr = ui->theme.radius_surface, br = ui->theme.radius_surface, bl = ui->theme.radius_surface };
-        nd->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED];
-        nd->border = 1;
-        nd->border_color = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER] : cui__rgba(0, 0, 0, 18));
-        nd->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_RAISED;
-        nd->elevation_alpha = 1;
-        cui__tb_paint* p = (cui__tb_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__tb_paint)))));
-        p->c = (Cond.B(((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL))) ? cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((float)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? 0.12f : 0.07f))) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_SUBTLE]);
-        p->w = 0;
-        nd->paint = DotCcPointers.cui__paint_tab_bar__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        nd->paint_data = p;
-        cui__open(ui, n);
-        cui_push_id(ui, id_str);
-        for (int k = 0; Cond.B(((CBool)(k < count))); k++)
-        {
-            uint iid = cui__hash(&k, ((ulong)(sizeof(int))), id ^ (uint)(0x7AB));
-            cui_interact r = cui__interact(ui, iid, 1);
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(r.clicked) || Cond.B(r.keyboard_activate)))) && Cond.B(((CBool)(sel != k)))))))
-            {
-                sel = k;
-                changed = 1;
-            }
-            if (Cond.B(r.keyboard_focused))
-            {
-                int to = k;
-                if (Cond.B(((CBool)(Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)) && Cond.B(((CBool)(k + 1 < count)))))))
-                    to = k + 1;
-                if (Cond.B(((CBool)(Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)) && Cond.B(((CBool)(k > 0)))))))
-                    to = k - 1;
-                if (Cond.B(((CBool)(to != k))))
-                {
-                    move_from = iid;
-                    next_tab = to;
-                    next_focus = cui__hash(&to, ((ulong)(sizeof(int))), id ^ (uint)(0x7AB));
-                }
-            }
-            CBool on = ((CBool)(k == sel));
-            float* hv = (float*)(cui_state(ui, iid, unchecked(4UL * (ulong)(2))));
-            cui__tween(ui, &hv[0], ((float)(Cond.B(on) ? 1.0f : 0.0f)), 0.14f);
-            cui__tween(ui, &hv[1], ((float)(Cond.B(r.hovered) ? 1.0f : 0.0f)), 0.14f);
-            int it = cui__node_new(ui, iid);
-            cui_node* @in = &ui->nodes[it];
-            @in->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 };
-            @in->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-            @in->dir = (byte)(__DotCcEnum_6375695F646972.CUI_COLUMN);
-            @in->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-            @in->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-            @in->gap = 3;
-            @in->radius = new cui_corners { tl = ui->theme.radius_surface - 6, tr = ui->theme.radius_surface - 6, br = ui->theme.radius_surface - 6, bl = ui->theme.radius_surface - 6 };
-            cui__mark_interactive(ui, it, 1);
-            if (Cond.B(r.hovered))
-                cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-            cui__open(ui, it);
-            cui_color fg = cui_mix(cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], hv[1]), cui__mo_accent(ui), hv[0]);
-            int ic = cui__node_new(ui, 0);
-            ui->nodes[ic].dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
-            ui->nodes[ic].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)22 };
-            ui->nodes[ic].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)22 };
-            ui->nodes[ic].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-            ui->nodes[ic].justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-            ui->nodes[ic].scale = 1.0f + 0.06f * hv[0];
-            cui__open(ui, ic);
-            cui__icon_node(ui, ((byte*)(Cond.B(items[k].icon) ? items[k].icon : (DotCcLiterals.Pointer + DotCcLiterals.S1331 /*""*/))), 20, fg);
-            if (Cond.B(((CBool)(items[k].badge > 0))))
-            {
-                byte* bs = ((byte*)(Cond.B(((CBool)(items[k].badge > 9))) ? (DotCcLiterals.Pointer + DotCcLiterals.S632 /*"9+"*/) : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/), items[k].badge)));
-                int bd = cui__absolute(ui, 0, 13, -4, 16, 16);
-                cui_node* bn = &ui->nodes[bd];
-                bn->radius = new cui_corners { tl = 8, tr = 8, br = 8, bl = 8 };
-                bn->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER];
-                bn->border = 1.5f;
-                bn->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED];
-                bn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
-                bn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-                bn->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-                cui__open(ui, bd);
-                int bt = cui__text_node(ui, bs, -1, 1, cui__fs(ui, 10), cui__rgba(255, 255, 255, 255), 0);
-                ui->nodes[bt].line_height = 1.0f;
-                cui__close(ui);
-            }
-            cui__close(ui);
-            if (Cond.B(((CBool)(Cond.B(items[k].label) && Cond.B(((CBool)(Cond.B((Cond.B(o->labels_on_selected_only) ? 0 : 1)) || Cond.B(on))))))))
-            {
-                int t = cui__text_node(ui, items[k].label, -1, ((int)(Cond.B(on) ? 1 : 0)), cui__fs(ui, 11), fg, 0);
-                ui->nodes[t].line_height = 1.2f;
-            }
-            cui__close(ui);
-            cui__focus_ring(ui, it, ((float)(Cond.B(r.focus_visible) ? 1.0f : 0.0f)));
-            if (Cond.B(on))
-            {
-                cui_rect ir = cui__prev_rect(ui, iid);
-                if (Cond.B(((CBool)(ir.w > 0))))
-                {
-                    if (Cond.B((Cond.B(st->init) ? 0 : 1)))
-                    {
-                        st->x.x = ir.x;
-                        st->w.x = ir.w;
-                        st->init = 1;
-                    }
-                    cui__spring(ui, &st->x, ir.x, 0.40f, 0.0f);
-                    cui__spring(ui, &st->w, ir.w, 0.40f, 0.0f);
-                    p->x = st->x.x;
-                    p->w = st->w.x;
-                }
-            }
-        }
-        if (Cond.B(((CBool)(Cond.B(next_focus) && Cond.B(((CBool)(ui->focus == move_from)))))))
-        {
-            ui->focus = next_focus;
-            sel = next_tab;
-            changed = 1;
-            ui->animating = 1;
-        }
-        cui_pop_id(ui);
-        cui__close(ui);
-        if (Cond.B(selected))
-            *selected = sel;
-        ui->last_id = id;
-        return changed;
-    }
-
-
-
-    public static unsafe CBool cui_control_tile_ex(cui_ctx* ui, byte* label, CBool* on, cui_tile_opts* o)
-    {
-        cui_tile_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_tile_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        uint id = cui_make_id(ui, label);
-        cui_interact r = cui__interact(ui, id, 1);
-        CBool changed = 0;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(r.clicked) || Cond.B(r.keyboard_activate)))) && Cond.B(on)))))
-        {
-            *on = (Cond.B(*on) ? 0 : 1);
-            changed = 1;
-        }
-        CBool v = ((CBool)(Cond.B(on) && Cond.B(*on)));
-        cui__tile_state* st = (cui__tile_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__tile_state)))));
-        if (Cond.B((Cond.B(st->init) ? 0 : 1)))
-        {
-            st->on = ((float)(Cond.B(v) ? 1.0f : 0.0f));
-            st->press.x = 1;
-            st->init = 1;
-        }
-        cui__tween(ui, &st->on, ((float)(Cond.B(v) ? 1.0f : 0.0f)), 0.18f);
-        cui__tween(ui, &st->hover, ((float)(Cond.B(r.hovered) ? 1.0f : 0.0f)), 0.14f);
-        cui__spring(ui, &st->press, ((float)(Cond.B(r.pressed) ? 0.97f : 1.0f)), 0.26f, 0.12f);
-        CBool dark = ((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK));
-        cui_color off_bg = (Cond.B(dark) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.08f + 0.04f * st->hover) : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.035f * st->hover));
-        cui_color on_bg = (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : (Cond.B(((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_ON] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT]));
-        cui_color on_fg = (Cond.B(cui__color_set(o->color)) ? cui__rgba(255, 255, 255, 255) : (Cond.B(((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_GLYPH] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_FOREGROUND]));
-        CBool lamp = ((CBool)(Cond.B(((CBool)(Cond.B(dark) && Cond.B(((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)))))) && Cond.B((Cond.B(cui__color_set(o->color)) ? 0 : 1))));
-        int n = cui__node_new(ui, id);
-        cui_node* nd = &ui->nodes[n];
-        nd->dir = (byte)(((int)(Cond.B(o->wide) ? (int)(__DotCcEnum_6375695F646972.CUI_ROW) : (int)(__DotCcEnum_6375695F646972.CUI_COLUMN))));
-        nd->align = (byte)(((int)(Cond.B(o->wide) ? (int)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER) : (int)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_START))));
-        nd->gap = ((int)(Cond.B(o->wide) ? 12 : 14));
-        nd->pad[0] = nd->pad[1] = nd->pad[2] = nd->pad[3] = 14;
-        nd->w = (Cond.B((int)o->width.kind) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
-        nd->min_h = ((int)(Cond.B(o->wide) ? 64 : 112));
-        nd->radius = new cui_corners { tl = ui->theme.radius_surface, tr = ui->theme.radius_surface, br = ui->theme.radius_surface, bl = ui->theme.radius_surface };
-        nd->bg = (Cond.B(lamp) ? cui_mix(off_bg, cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.15f + 0.03f * st->hover), st->on) : cui_mix(off_bg, on_bg, st->on));
-        nd->border = 1;
-        nd->border_color = cui_alpha((Cond.B(dark) ? cui__rgba(255, 255, 255, 255) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER]), ((float)(Cond.B(dark) ? 0.0f : 1.0f - st->on)));
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->on > 0.01f))) && Cond.B((Cond.B(lamp) ? 0 : 1))))))
-        {
-            float* k = (float*)(cui__frame_alloc(ui, ((ulong)(sizeof(float)))));
-            *k = 0.45f * st->on;
-            nd->paint = DotCcPointers.cui__paint_sheen;
-            nd->paint_data = k;
-        }
-        nd->scale = st->press.x;
-        cui__mark_interactive(ui, n, 1);
-        if (Cond.B(r.hovered))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        cui__open(ui, n);
-        int ic = cui__node_new(ui, 0);
-        cui_node* icn = &ui->nodes[ic];
-        icn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)36 };
-        icn->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)36 };
-        icn->radius = new cui_corners { tl = 18, tr = 18, br = 18, bl = 18 };
-        icn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
-        icn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        icn->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-        cui_color icon_off = (Cond.B(dark) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.14f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE]);
-        icn->bg = cui_mix(icon_off, (Cond.B(lamp) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_ON] : cui_alpha(on_fg, 0.2f)), st->on);
-        cui__open(ui, ic);
-        cui__icon_node(ui, ((byte*)(Cond.B(o->icon) ? o->icon : (DotCcLiterals.Pointer + DotCcLiterals.S444 /*""*/))), 18, cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], (Cond.B(lamp) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_GLYPH] : on_fg), st->on));
-        if (Cond.B(lamp))
-            on_fg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND];
-        cui__close(ui);
-        int col = cui__node_new(ui, 0);
-        ui->nodes[col].gap = 1;
-        cui__open(ui, col);
-        int t = cui__text_node(ui, label, cui__display_len(label), 1, cui__fs(ui, ui->theme.text_sm), cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], on_fg, st->on), 0);
-        ui->nodes[t].line_height = 1.3f;
-        byte* det = ((byte*)(Cond.B(o->detail) ? o->detail : ((byte*)(Cond.B(v) ? (DotCcLiterals.Pointer + DotCcLiterals.S192 /*"On"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S545 /*"Off"*/)))));
-        int dt = cui__text_node(ui, det, -1, 0, cui__fs(ui, ui->theme.text_xs), cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], cui_alpha(on_fg, 0.75f), st->on), 0);
-        ui->nodes[dt].line_height = 1.3f;
-        cui__close(ui);
-        cui__close(ui);
-        cui__focus_ring(ui, n, ((float)(Cond.B(r.focus_visible) ? 1.0f : 0.0f)));
-        ui->last_id = id;
-        return changed;
-    }
-
-
-
-    public static unsafe void cui__paint_waveform__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__wf2_paint* p = (cui__wf2_paint*)(data);
-        cui_rect r = n->rect;
-        int nb = (int)floorf((r.w + p->gap) / (p->bar + p->gap));
-        if (Cond.B(((CBool)(Cond.B(((CBool)(nb <= 0))) || Cond.B(((CBool)(p->count <= 0)))))))
-            return;
-        float used = nb * (p->bar + p->gap) - p->gap, x0 = r.x + (r.w - used) * 0.5f;
-        for (int k = 0; Cond.B(((CBool)(k < nb))); k++)
-        {
-            int a = k * p->count / nb, b = ((int)(Cond.B(((CBool)(a + 1 > (k + 1) * p->count / nb))) ? a + 1 : (k + 1) * p->count / nb));
-            float v = 0;
-            for (int i = a; Cond.B(((CBool)(Cond.B(((CBool)(i < b))) && Cond.B(((CBool)(i < p->count)))))); i++)
-                v = ((float)(Cond.B(((CBool)(v > p->peaks[i]))) ? v : p->peaks[i]));
-            float e = cui__clampf(p->intro * 1.8f - (float)k / nb * 0.8f, 0, 1);
-            float h = ((float)(Cond.B(((CBool)(p->bar > r.h * cui__clampf(v, 0, 1) * e))) ? p->bar : r.h * cui__clampf(v, 0, 1) * e));
-            float x = x0 + k * (p->bar + p->gap);
-            float mid = x + p->bar * 0.5f;
-            cui_color c = p->rest;
-            if (Cond.B(((CBool)(Cond.B(p->has_progress) && Cond.B(((CBool)(mid <= r.x + r.w * p->progress)))))))
-                c = p->played;
-            else
-                if (Cond.B(((CBool)(Cond.B(((CBool)(p->hover_x >= 0))) && Cond.B(((CBool)(mid <= p->hover_x)))))))
-                    c = p->ghost;
-            cui_draw_rect(ui, new cui_rect { x = x, y = r.y + (r.h - h) * 0.5f, w = p->bar, h = h }, new cui_corners { tl = p->bar * 0.5f, tr = p->bar * 0.5f, br = p->bar * 0.5f, bl = p->bar * 0.5f }, c);
-        }
-    }
-
-
-
-    public static unsafe CBool cui_waveform_ex(cui_ctx* ui, byte* id_str, float* peaks, int count, float* progress, cui_waveform_opts* o)
-    {
-        cui_waveform_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_waveform_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        count = ((int)(Cond.B(((CBool)(0 > count))) ? 0 : count));
-        uint id = cui_make_id(ui, id_str);
-        cui_interact r = cui__interact(ui, id, ((int)(Cond.B(progress) ? 2 | 1 : 0)));
-        cui_rect pr = cui__prev_rect(ui, id);
-        cui__wf2_state* st = (cui__wf2_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__wf2_state)))));
-        cui__spring(ui, &st->intro, 1.0f, 0.8f, 0.0f);
-        CBool changed = 0;
-        if (Cond.B(((CBool)(Cond.B(progress) && Cond.B(((CBool)(pr.w > 0)))))))
-        {
-            if (Cond.B(((CBool)(Cond.B(r.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))))
-                st->dragging = 1;
-            if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-                st->dragging = 0;
-            if (Cond.B(st->dragging))
-            {
-                float v = cui__clampf((ui->mx - pr.x) / pr.w, 0, 1);
-                if (Cond.B(((CBool)(v != *progress))))
-                {
-                    *progress = v;
-                    changed = 1;
-                }
-                ui->active = id;
-            }
-            if (Cond.B(r.focused))
-            {
-                float step = 0.05f;
-                if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)))
-                {
-                    *progress = cui__clampf(*progress + step, 0, 1);
-                    changed = 1;
-                }
-                if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)))
-                {
-                    *progress = cui__clampf(*progress - step, 0, 1);
-                    changed = 1;
-                }
-            }
-            if (Cond.B(((CBool)(Cond.B(r.hovered) || Cond.B(st->dragging)))))
-                cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        }
-        float h = ((float)(Cond.B(((CBool)(o->height > 0))) ? o->height : (float)(40)));
-        int n = cui__leaf(ui, id, (Cond.B((int)o->width.kind) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }), new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h });
-        cui__wf2_paint* p = (cui__wf2_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__wf2_paint)))));
-        p->peaks = (float*)(cui__frame_alloc(ui, 4UL * (ulong)((int)(Cond.B(((CBool)(1 > count))) ? 1 : count))));
-        if (Cond.B(count))
-            memcpy(p->peaks, peaks, 4UL * (ulong)count);
-        p->count = count;
-        p->bar = ((float)(Cond.B(((CBool)(o->bar > 0))) ? o->bar : (float)(3)));
-        p->gap = ((float)(Cond.B(((CBool)(o->gap > 0))) ? o->gap : (float)(2)));
-        p->has_progress = ((CBool)(progress != (void*)0));
-        p->progress = ((float)(Cond.B(progress) ? cui__clampf(*progress, 0, 1) : (float)(0)));
-        p->hover_x = ((float)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(progress) && Cond.B(r.hovered)))) && Cond.B((Cond.B(st->dragging) ? 0 : 1))))) ? ui->mx : (float)(-1)));
-        p->played = (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : cui__mo_accent(ui));
-        p->rest = (Cond.B(progress) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG] : (Cond.B(cui__color_set(o->color)) ? cui_color_of(ui, o->color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]));
-        p->ghost = cui_mix(p->rest, p->played, 0.45f);
-        p->intro = st->intro.x;
-        ui->nodes[n].paint = DotCcPointers.cui__paint_waveform__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        ui->nodes[n].paint_data = p;
-        if (Cond.B(progress))
-        {
-            cui__mark_interactive(ui, n, 2 | 1);
-            cui__focus_ring(ui, n, ((float)(Cond.B(r.focus_visible) ? 1.0f : 0.0f)));
-        }
-        ui->last_id = id;
-        return changed;
-    }
-
-
-
-    public static unsafe void cui__paint_np_scrub__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__np_scrub_paint* p = (cui__np_scrub_paint*)(data);
-        cui_rect r = n->rect;
-        float th = 4 + 2 * p->hover, y = r.y + (r.h - th) * 0.5f;
-        cui_draw_rect(ui, new cui_rect { x = r.x, y = y, w = r.w, h = th }, new cui_corners { tl = th * 0.5f, tr = th * 0.5f, br = th * 0.5f, bl = th * 0.5f }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_TRACK]);
-        cui_draw_rect(ui, new cui_rect { x = r.x, y = y, w = ((float)(Cond.B(((CBool)(th > r.w * p->frac))) ? th : r.w * p->frac)), h = th }, new cui_corners { tl = th * 0.5f, tr = th * 0.5f, br = th * 0.5f, bl = th * 0.5f }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
-        if (Cond.B(((CBool)(p->hover > 0.01f))))
-        {
-            cui_vec2 c = new cui_vec2 { x = r.x + r.w * p->frac, y = r.y + r.h * 0.5f };
-            cui_draw_circle(ui, c, 6.5f * p->hover, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
-        }
-    }
-
-
-
-    public static unsafe void cui__paint_art_color__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui_color c = *(cui_color*)data;
-        cui_rect r = n->rect;
-        cui_draw_rect(ui, r, n->radius, c);
-        cui_draw_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S814 /*""*/), r, r.w * 0.4f, cui_alpha(cui__rgba(255, 255, 255, 255), 0.85f));
-    }
-
-
-
-    public static unsafe void cui__paint_art__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui_draw_image(ui, *(ulong*)data, n->rect, new cui_rect { x = 0, y = 0, w = 1, h = 1 }, n->radius, cui__rgba(255, 255, 255, 255));
-    }
-
-
-
-    public static unsafe int cui_now_playing_ex(cui_ctx* ui, byte* id_str, cui_now_playing* np, cui_now_playing_opts* o)
-    {
-        cui_now_playing_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_now_playing_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        if (Cond.B((Cond.B(np) ? 0 : 1)))
-            return 0;
-        int result = 0;
-        uint id = cui_make_id(ui, id_str);
-        uint sid = id ^ 0x5C8Bu, pid = id ^ 0x91A7u;
-        cui__np_state* st = (cui__np_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__np_state)))));
-        cui_interact sr = cui__interact(ui, sid, 2);
-        cui_rect srr = cui__prev_rect(ui, sid);
-        if (Cond.B(((CBool)(Cond.B(sr.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))))
-            st->dragging = 1;
-        if (Cond.B(st->dragging))
-        {
-            if (Cond.B(((CBool)(Cond.B(((CBool*)&ui->mdown)[0]) && Cond.B(((CBool)(srr.w > 0)))))))
-            {
-                st->drag_pos = cui__clampf((ui->mx - srr.x) / srr.w, 0, 1) * np->duration;
-                ui->active = sid;
-            }
-            else
-            {
-                st->dragging = 0;
-                np->position = st->drag_pos;
-                result |= 8;
-            }
-        }
-        cui__tween(ui, &st->hover, ((float)(Cond.B(((CBool)(Cond.B(sr.hovered) || Cond.B(st->dragging)))) ? 1.0f : 0.0f)), 0.14f);
-        if (Cond.B(((CBool)(Cond.B(sr.hovered) || Cond.B(st->dragging)))))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        float pos = ((float)(Cond.B(st->dragging) ? st->drag_pos : np->position));
-        float frac = ((float)(Cond.B(((CBool)(np->duration > 0))) ? cui__clampf(pos / np->duration, 0, 1) : (float)(0)));
-        CBool compact = o->compact;
-        cui_rect rpr = cui__prev_rect(ui, id);
-        CBool narrow = ((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(compact) ? 0 : 1)) && Cond.B(((CBool)(rpr.w > 0)))))) && Cond.B(((CBool)(rpr.w < 300)))));
-        float art = ((int)(Cond.B(compact) ? 44 : ((int)(Cond.B(narrow) ? 48 : 64))));
-        int root = cui__node_new(ui, id);
-        cui_node* rn = &ui->nodes[root];
-        rn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_COLUMN);
-        rn->gap = 14;
-        rn->pad[0] = rn->pad[1] = rn->pad[2] = rn->pad[3] = ((int)(Cond.B(compact) ? 10 : 16));
-        cui__soft_width(rn, o->width, ((int)(Cond.B(compact) ? 340 : 360)));
-        if (Cond.B((Cond.B(compact) ? 0 : 1)))
-        {
-            rn->flags |= (uint)(262144);
-            rn->min_w = ((float)(Cond.B(((CBool)(rn->min_w > 224))) ? rn->min_w : (float)(224)));
-        }
-        rn->radius = new cui_corners { tl = ui->theme.radius_panel, tr = ui->theme.radius_panel, br = ui->theme.radius_panel, bl = ui->theme.radius_panel };
-        rn->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
-        rn->border = 1;
-        rn->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        rn->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_RESTING;
-        rn->elevation_alpha = 1;
-        cui__open(ui, root);
-        cui_push_id(ui, id_str);
-        int top = cui__node_new(ui, 0);
-        ui->nodes[top].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        ui->nodes[top].gap = 12;
-        ui->nodes[top].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        ui->nodes[top].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        cui__open(ui, top);
-        int an = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)art }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)art });
-        cui_node* ann = &ui->nodes[an];
-        ann->radius = new cui_corners { tl = art * 0.2f, tr = art * 0.2f, br = art * 0.2f, bl = art * 0.2f };
-        ann->bg = (Cond.B(cui__color_set(np->art_color)) ? cui_color_of(ui, np->art_color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
-        if (Cond.B((Cond.B(np->art) ? 0 : 1)))
-        {
-            cui_color* ac = (cui_color*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_color)))));
-            *ac = ann->bg;
-            ann->paint = DotCcPointers.cui__paint_art_color__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-            ann->paint_data = ac;
-        }
-        if (Cond.B(np->art))
-        {
-            ulong* tex = (ulong*)(cui__frame_alloc(ui, ((ulong)(sizeof(ulong)))));
-            *tex = np->art;
-            ann->paint = DotCcPointers.cui__paint_art__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-            ann->paint_data = tex;
-        }
-        int tc = cui__node_new(ui, 0);
-        ui->nodes[tc].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        ui->nodes[tc].gap = 2;
-        cui__open(ui, tc);
-        int tt = cui__text_node(ui, ((byte*)(Cond.B(np->title) ? np->title : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), -1, 1, cui__fs(ui, ui->theme.text_sm + 0.5f), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
-        ui->nodes[tt].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        ui->nodes[tt].line_height = 1.3f;
-        int at = cui__text_node(ui, ((byte*)(Cond.B(np->artist) ? np->artist : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), -1, 0, cui__fs(ui, ui->theme.text_xs + 0.5f), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
-        ui->nodes[at].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        ui->nodes[at].line_height = 1.3f;
-        cui__close(ui);
-        cui_button_opts bo = default;
-        memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
-        bo.variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_GHOST;
-        bo.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
-        if (Cond.B(((CBool)(Cond.B((Cond.B(compact) ? 0 : 1)) && Cond.B((Cond.B(narrow) ? 0 : 1))))))
-        {
-            bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1692 /*"Previous"*/);
-            if (Cond.B(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1336 /*""*/), &bo)))
-                result |= 2;
-        }
-        cui_interact pr = cui__interact(ui, pid, 1);
-        cui__spring(ui, &st->press, ((float)(Cond.B(pr.pressed) ? 0.9f : 1.0f)), 0.26f, 0.12f);
-        if (Cond.B(((CBool)(Cond.B(pr.clicked) || Cond.B(pr.keyboard_activate)))))
-        {
-            np->playing = (Cond.B(np->playing) ? 0 : 1);
-            result |= 1;
-        }
-        float pb = ((int)(Cond.B(compact) ? 36 : 40));
-        int pn = cui__node_new(ui, pid);
-        cui_node* pnn = &ui->nodes[pn];
-        pnn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)pb };
-        pnn->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)pb };
-        pnn->radius = new cui_corners { tl = pb * 0.5f, tr = pb * 0.5f, br = pb * 0.5f, bl = pb * 0.5f };
-        pnn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
-        pnn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        pnn->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
-        pnn->bg = cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], ((float)(Cond.B(pr.hovered) ? 0.12f : 0.0f)));
-        pnn->paint = DotCcPointers.cui__paint_sheen;
-        pnn->paint_data = null;
-        pnn->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_RESTING;
-        pnn->elevation_alpha = 1;
-        pnn->scale = st->press.x;
-        cui__mark_interactive(ui, pn, 1);
-        if (Cond.B(pr.hovered))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        cui__open(ui, pn);
-        cui__icon_swap(ui, pid ^ 0x1u, ((byte*)(Cond.B(np->playing) ? (DotCcLiterals.Pointer + DotCcLiterals.S1739 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S436 /*""*/))), 18, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND]);
-        cui__close(ui);
-        cui__focus_ring(ui, pn, ((float)(Cond.B(pr.focus_visible) ? 1.0f : 0.0f)));
-        bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S540 /*"Next"*/);
-        if (Cond.B(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1355 /*""*/), &bo)))
-            result |= 4;
-        cui__close(ui);
-        int sc = cui__node_new(ui, 0);
-        ui->nodes[sc].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        ui->nodes[sc].gap = 10;
-        ui->nodes[sc].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        ui->nodes[sc].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        cui__open(ui, sc);
-        float fx = cui__fs(ui, ui->theme.text_xs);
-        int t0 = cui__text_node(ui, cui__mmss(ui, pos), -1, 0, fx, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-        ui->nodes[t0].flags |= (uint)(256);
-        ui->nodes[t0].line_height = 1.2f;
-        int bar = cui__leaf(ui, sid, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)14 });
-        cui__np_scrub_paint* sp = (cui__np_scrub_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__np_scrub_paint)))));
-        sp->frac = frac;
-        sp->hover = st->hover;
-        ui->nodes[bar].paint = DotCcPointers.cui__paint_np_scrub__unit_0BB5D5BB35FA55AE6921C86156C66072FB53C2D9194D06F1968FC51E93245BA7;
-        ui->nodes[bar].paint_data = sp;
-        cui__mark_interactive(ui, bar, 2);
-        int t1 = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S786 /*"-%s"*/), cui__mmss(ui, np->duration - pos)), -1, 0, fx, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-        ui->nodes[t1].flags |= (uint)(256);
-        ui->nodes[t1].line_height = 1.2f;
-        cui__close(ui);
-        cui_pop_id(ui);
-        cui__close(ui);
-        ui->last_id = id;
-        return result;
     }
 
 

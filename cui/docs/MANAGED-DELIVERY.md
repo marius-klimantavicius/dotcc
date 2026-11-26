@@ -1,9 +1,8 @@
 # ManagedCui and ManagedGallery delivery
 
 This report records the original safe-library delivery. Its measurements and
-receipts precede the namespace rename and CUI 1.4 refresh. Current regenerated
-product qualification is recorded in [UPSTREAM-1.4.md](UPSTREAM-1.4.md) and its
-receipt; historical timings are not rebound to new binaries.
+receipts precede the namespace rename and CUI 1.4 refresh. The
+[1.4.0 qualification](UPSTREAM-1.4.md) has its own source and product receipt.
 
 Linux delivery is complete for raw/processed CUI × JIT/NativeAOT. This includes
 the requested replacement of synchronous native singleton arena allocations with

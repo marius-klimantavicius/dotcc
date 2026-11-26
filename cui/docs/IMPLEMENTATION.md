@@ -1,11 +1,10 @@
 # Implementation ledger
 
-The current CUI 1.4.0 and stable source-identity refresh is documented in
-[UPSTREAM-1.4.md](UPSTREAM-1.4.md), with current source/product bindings in
-[UPSTREAM-1.4-VALIDATION.json](UPSTREAM-1.4-VALIDATION.json). All earlier receipts
-below retain their historical bindings. The refresh adds safe AppId support,
-source-inventoried test groups and common-root qualification staging; it preserves
-the existing platform scope, emoji adaptations, safe storage and namespace.
+CUI 1.5.0 is the current source pin and the managed gallery covers its 30 pages.
+The [1.4.0 refresh](UPSTREAM-1.4.md) added safe AppId support, source-inventoried
+test groups and common-root qualification staging. The earlier
+[1.4.0 receipt](UPSTREAM-1.4-VALIDATION.json) and the receipts below apply to their
+recorded source and product bindings.
 
 Updated 2026-11-11. Linux qualification passes. Overall acceptance remains open
 for actual Windows x64 execution. Behavioral qualification is summarized in

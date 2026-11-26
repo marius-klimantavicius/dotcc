@@ -30,6 +30,9 @@ public enum ComposerActions
     Attach = 4,
     Remove = 8,
     Model = 16,
+    Record = 32,
+    Cancel = 64,
+    Voice = 128,
 }
 
 [Flags]
@@ -198,7 +201,7 @@ public partial struct KeyCombo
 
 public static class ManagedCuiInfo
 {
-    public const string UpstreamVersion = "1.4.0";
+    public const string UpstreamVersion = "1.5.0";
     public const int FeatureFlagEnvironments = 8;
     public const int ReorderCapacity = 256;
     public const int Changed = 1, Submitted = 2, Focused = 4, Blurred = 8;

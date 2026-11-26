@@ -319,6 +319,7 @@ public partial struct ChartOpts
     public float Min { get; set; }
     public float Max { get; set; }
     public ReadOnlyMemory<ChartAnnotation> Annotations { get; set; }
+    public bool Dither { get; set; }
 }
 
 public partial struct ChatOpts
@@ -493,6 +494,10 @@ public partial struct ComposerOpts
     public State<int>? Model { get; set; }
     public int MaxLines { get; set; }
     public Size Width { get; set; }
+    public bool Mic { get; set; }
+    public bool Recording { get; set; }
+    public ReadOnlyMemory<float> Levels { get; set; }
+    public float RecordSeconds { get; set; }
 }
 
 public partial struct ConfirmOpts
@@ -629,6 +634,8 @@ public partial struct DialogOpts
     public float Width { get; set; }
     public bool NoCloseButton { get; set; }
     public bool Persistent { get; set; }
+    public bool Draggable { get; set; }
+    public bool Resizable { get; set; }
 }
 
 public enum Dir
@@ -902,6 +909,7 @@ public partial struct GaugeBand
 {
     public float To { get; set; }
     public Tone Tone { get; set; }
+    public string? Name { get; set; }
 }
 
 public partial struct GradientTextOpts
@@ -1517,6 +1525,7 @@ public partial struct ProgressOpts
     public string? Label { get; set; }
     public bool ShowValue { get; set; }
     public Size Width { get; set; }
+    public bool Dither { get; set; }
 }
 
 public partial struct PromptSuggestion
@@ -1583,6 +1592,8 @@ public partial struct RadialGaugeOpts
     public float Target { get; set; }
     public bool ShowTarget { get; set; }
     public bool NoNeedle { get; set; }
+    public GaugeStyle Style { get; set; }
+    public string? Detail { get; set; }
 }
 
 public partial struct RadioCardsOpts
@@ -2357,6 +2368,7 @@ public enum VoiceState
     Listening,
     Thinking,
     Speaking,
+    Muted,
 }
 
 public partial struct WaffleOpts

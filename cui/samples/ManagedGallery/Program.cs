@@ -33,7 +33,7 @@ internal static class Program
                 Console.WriteLine("CUI Gallery: authored safe C# component pages, themes and interactive controls.\n" +
                     "  --page INDEX|NAME  Open a registered page (zero-based index or full name).\n" +
                     "  --list-pages       Print page indices and names without opening a window.\n" +
-                    "  --gallery-smoke    Render all 27 pages, four frames each, and check cleanup.\n" +
+                    $"  --gallery-smoke    Render all {GalleryDemo.PageCount} pages, four frames each, and check cleanup.\n" +
                     "  --capture PATH     Save raw RGBA (last smoke page, or interactive frame four).\n" +
                     "  --no-fps           Hide the frame-rate readout (also hidden in smoke/captures).\n" +
                     "  --help, -h         Show this help.");

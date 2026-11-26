@@ -1066,6 +1066,131 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe CBool cui__touch_slot(int finger)
+    {
+        return ((CBool)(((finger >= 0)) && ((finger < 10))));
+    }
+
+
+
+    public static unsafe int cui__touch_first(cui_ctx* ui)
+    {
+        int best = -1, lifted = -1;
+        for (int i = 0; ((i < 10)); i++)
+        {
+            if (((((unchecked((int)(((CBool*)&ui->tdown)[i]))) != 0) && ((((best < 0)) || ((ui->tland[i] < ui->tland[best])))))))
+                best = i;
+            if (((((unchecked((int)(((CBool*)&ui->treleased)[i]))) != 0) && ((((lifted < 0)) || ((ui->tland[i] < ui->tland[lifted])))))))
+                lifted = i;
+        }
+        return ((int)(((best >= 0)) ? best : lifted));
+    }
+
+
+
+    public static unsafe void cui_input_touch(cui_ctx* ui, int finger, CBool down, float x, float y)
+    {
+        if ((!(((unchecked((int)(cui__touch_slot(finger)))) != 0) )     ))
+            return;
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_TOUCH, finger = finger, position = new cui_vec2 { x = x, y = y }, down = down };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
+        cui__poke(ui);
+        if (((((unchecked((int)(down))) != 0) && (!(((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0) )     ))))
+        {
+            ((CBool*)&ui->tpressed)[finger] = 1;
+            ui->tland[finger] = ui->tland_seq++;
+        }
+        if ((((!(((unchecked((int)(down))) != 0) )     ) && ((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0))))
+            ((CBool*)&ui->treleased)[finger] = 1;
+        if (((((unchecked((int)(down))) != 0) || ((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0))))
+        {
+            ui->tx[finger] = x;
+            ui->ty[finger] = y;
+        }
+        ((CBool*)&ui->tdown)[finger] = down;
+    }
+
+
+
+    public static unsafe void cui_input_touch_move(cui_ctx* ui, int finger, float x, float y)
+    {
+        if ((!(((unchecked((int)(cui__touch_slot(finger)))) != 0) )     ))
+            return;
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_TOUCH_MOVE, finger = finger, position = new cui_vec2 { x = x, y = y }, down = 1 };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
+        if ((!(((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0) )     ))
+            return;
+        if (((((x != ui->tx[finger])) || ((y != ui->ty[finger])))))
+            cui__poke(ui);
+        ui->tx[finger] = x;
+        ui->ty[finger] = y;
+    }
+
+
+
+    public static unsafe void cui_input_touch_cancel(cui_ctx* ui, int finger)
+    {
+        if ((!(((unchecked((int)(cui__touch_slot(finger)))) != 0) )     ))
+            return;
+        cui_input_touch(ui, finger, 0, ui->tx[finger], ui->ty[finger]);
+    }
+
+
+
+    public static unsafe int cui_touch_count(cui_ctx* ui)
+    {
+        int n = 0;
+        for (int i = 0; ((i < 10)); i++)
+            n += (int)((int)(((CBool*)&ui->tdown)[i]));
+        return n;
+    }
+
+
+
+    public static unsafe CBool cui_touch_down(cui_ctx* ui, int finger)
+    {
+        if (((finger < 0)))
+            finger = cui__touch_first(ui);
+        return ((CBool)(((unchecked((int)(cui__touch_slot(finger)))) != 0) && ((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0)));
+    }
+
+
+
+    public static unsafe CBool cui_touch_pressed(cui_ctx* ui, int finger)
+    {
+        if (((finger < 0)))
+            finger = cui__touch_first(ui);
+        return ((CBool)(((unchecked((int)(cui__touch_slot(finger)))) != 0) && ((unchecked((int)(((CBool*)&ui->tpressed)[finger]))) != 0)));
+    }
+
+
+
+    public static unsafe CBool cui_touch_released(cui_ctx* ui, int finger)
+    {
+        if (((finger < 0)))
+            finger = cui__touch_first(ui);
+        return ((CBool)(((unchecked((int)(cui__touch_slot(finger)))) != 0) && ((unchecked((int)(((CBool*)&ui->treleased)[finger]))) != 0)));
+    }
+
+
+
+    public static unsafe cui_vec2 cui_touch_pos(cui_ctx* ui, int finger)
+    {
+        cui_vec2 v = new cui_vec2 { x = -1e6f, y = -1e6f };
+        if (((finger < 0)))
+            finger = cui__touch_first(ui);
+        if (((((unchecked((int)(cui__touch_slot(finger)))) != 0) && ((((unchecked((int)(((CBool*)&ui->tdown)[finger]))) != 0) || ((unchecked((int)(((CBool*)&ui->treleased)[finger]))) != 0))))))
+        {
+            v.x = ui->tx[finger];
+            v.y = ui->ty[finger];
+        }
+        return v;
+    }
+
+
+
     public static unsafe CBool cui__key_state(cui_ctx* ui, cui_input_event* @event)
     {
         CBool valid = ((CBool)((((int)@event->key > 0)) && (((int)@event->key < (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT))));
@@ -1838,6 +1963,11 @@ public static unsafe partial class Cui
             ((CBool*)&ui->mpressed)[i] = 0;
             ((CBool*)&ui->mreleased)[i] = 0;
         }
+        for (int i__1 = 0; ((i__1 < 10)); i__1++)
+        {
+            ((CBool*)&ui->tpressed)[i__1] = 0;
+            ((CBool*)&ui->treleased)[i__1] = 0;
+        }
         ui->scroll_dx = ui->scroll_dy = 0;
         memset(ui->kpressed, 0, ((ulong)((68 * sizeof(byte)))));
         ui->wanted_frame = cui_needs_redraw(ui);
@@ -1867,9 +1997,9 @@ public static unsafe partial class Cui
         if (((((owner) != 0) || ((request) != 0))))
         {
             CBool owner_present = 0, request_present = 0;
-            for (int i__1 = 0; ((i__1 < ui->focus_count)); i__1++)
+            for (int i__2 = 0; ((i__2 < ui->focus_count)); i__2++)
             {
-                cui__focus_entry* entry = &ui->focus_order[i__1];
+                cui__focus_entry* entry = &ui->focus_order[i__2];
                 if ((!(((unchecked((int)(entry->component_input))) != 0) )     ))
                     continue;
                 if (((entry->id == owner)))
@@ -6079,114 +6209,6 @@ public static unsafe partial class Cui
         {
             free(vertices);
         }
-    }
-
-
-
-    public static unsafe void stbtt_MakeGlyphBitmap(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, int glyph)
-    {
-        stbtt_MakeGlyphBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, 0.0f, 0.0f, glyph);
-    }
-
-
-
-    public static unsafe byte* stbtt_GetCodepointBitmapSubpixel(stbtt_fontinfo* info, float scale_x, float scale_y, float shift_x, float shift_y, int codepoint, int* width, int* height, int* xoff, int* yoff)
-    {
-        return stbtt_GetGlyphBitmapSubpixel(info, scale_x, scale_y, shift_x, shift_y, stbtt_FindGlyphIndex(info, codepoint), width, height, xoff, yoff);
-    }
-
-
-
-    public static unsafe void stbtt_MakeCodepointBitmapSubpixelPrefilter(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int oversample_x, int oversample_y, float* sub_x, float* sub_y, int codepoint)
-    {
-        stbtt_MakeGlyphBitmapSubpixelPrefilter(info, output, out_w, out_h, out_stride, scale_x, scale_y, shift_x, shift_y, oversample_x, oversample_y, sub_x, sub_y, stbtt_FindGlyphIndex(info, codepoint));
-    }
-
-
-
-    public static unsafe void stbtt_MakeCodepointBitmapSubpixel(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int codepoint)
-    {
-        stbtt_MakeGlyphBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, shift_x, shift_y, stbtt_FindGlyphIndex(info, codepoint));
-    }
-
-
-
-    public static unsafe byte* stbtt_GetCodepointBitmap(stbtt_fontinfo* info, float scale_x, float scale_y, int codepoint, int* width, int* height, int* xoff, int* yoff)
-    {
-        return stbtt_GetCodepointBitmapSubpixel(info, scale_x, scale_y, 0.0f, 0.0f, codepoint, width, height, xoff, yoff);
-    }
-
-
-
-    public static unsafe void stbtt_MakeCodepointBitmap(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, int codepoint)
-    {
-        stbtt_MakeCodepointBitmapSubpixel(info, output, out_w, out_h, out_stride, scale_x, scale_y, 0.0f, 0.0f, codepoint);
-    }
-
-
-
-    public static unsafe int stbtt_BakeFontBitmap_internal(byte* data, int offset, float pixel_height, byte* pixels, int pw, int ph, int first_char, int num_chars, stbtt_bakedchar* chardata)
-    {
-        float scale = default;
-        int x = default, y = default, bottom_y = default, i = default;
-        stbtt_fontinfo f = default;
-        f.userdata = null;
-        if ((!(((stbtt_InitFont(&f, data, offset)) != 0) )     ))
-            return -1;
-        memset(pixels, 0, (ulong)(pw * ph));
-        x = y = 1;
-        bottom_y = 1;
-        scale = stbtt_ScaleForPixelHeight(&f, pixel_height);
-        for (i = 0; ((i < num_chars)); ++i)
-        {
-            int advance = default, lsb = default, x0 = default, y0 = default, x1 = default, y1 = default, gw = default, gh = default;
-            int g = stbtt_FindGlyphIndex(&f, first_char + i);
-            stbtt_GetGlyphHMetrics(&f, g, &advance, &lsb);
-            stbtt_GetGlyphBitmapBox(&f, g, scale, scale, &x0, &y0, &x1, &y1);
-            gw = x1 - x0;
-            gh = y1 - y0;
-            if (((x + gw + 1 >= pw)))
-                {
-                    y = bottom_y;
-                    x = 1;
-                }
-            if (((y + gh + 1 >= ph)))
-                return -i;
-            __dotcc_assert(((CBool)(x + gw < pw)));
-            __dotcc_assert(((CBool)(y + gh < ph)));
-            stbtt_MakeGlyphBitmap(&f, pixels + x + y * pw, gw, gh, pw, scale, scale, g);
-            chardata[i].x0 = (ushort)((short)x);
-            chardata[i].y0 = (ushort)((short)y);
-            chardata[i].x1 = (ushort)((short)(x + gw));
-            chardata[i].y1 = (ushort)((short)(y + gh));
-            chardata[i].xadvance = scale * advance;
-            chardata[i].xoff = (float)x0;
-            chardata[i].yoff = (float)y0;
-            x = x + gw + 1;
-            if (((y + gh + 1 > bottom_y)))
-                bottom_y = y + gh + 1;
-        }
-        return bottom_y;
-    }
-
-
-
-    public static unsafe void stbtt_GetBakedQuad(stbtt_bakedchar* chardata, int pw, int ph, int char_index, float* xpos, float* ypos, stbtt_aligned_quad* q, int opengl_fillrule)
-    {
-        float d3d_bias = ((float)(((opengl_fillrule) != 0) ? (float)(0) : -0.5f));
-        float ipw = 1.0f / pw, iph = 1.0f / ph;
-        stbtt_bakedchar* b = chardata + char_index;
-        int round_x = (int)floor((double)((*xpos + b->xoff + 0.5f)));
-        int round_y = (int)floor((double)((*ypos + b->yoff + 0.5f)));
-        q->x0 = round_x + d3d_bias;
-        q->y0 = round_y + d3d_bias;
-        q->x1 = round_x + b->x1 - b->x0 + d3d_bias;
-        q->y1 = round_y + b->y1 - b->y0 + d3d_bias;
-        q->s0 = b->x0 * ipw;
-        q->t0 = b->y0 * iph;
-        q->s1 = b->x1 * ipw;
-        q->t1 = b->y1 * iph;
-        *xpos += b->xadvance;
     }
 
 

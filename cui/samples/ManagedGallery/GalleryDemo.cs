@@ -5,7 +5,7 @@ namespace Cui.ManagedGallery;
 /// <summary>The authored component gallery. Dispose before its UI context.</summary>
 public sealed partial class GalleryDemo : IDisposable
 {
-    public const int PageCount = 27;
+    public const int PageCount = 30;
     /// <summary>Include added managed examples. Disable only when comparing the
     /// original gallery layout against its upstream reference.</summary>
     public bool IncludeManagedExamples { get; init; } = true;
@@ -15,7 +15,8 @@ public sealed partial class GalleryDemo : IDisposable
     [
         "Overview", "Buttons", "Inputs", "Selection", "Navigation", "Overlays", "Feedback", "Data display", "Charts",
         "Actions", "Smart inputs", "Pickers", "Capture", "Disclosure", "Reader", "Data grid", "Code", "Social and media",
-        "Planning", "More charts", "Motion", "AI", "Audio", "Files", "Developer tools", "More developer tools", "Instruments"
+        "Planning", "More charts", "Motion", "AI", "Audio", "Files", "Developer tools", "More developer tools", "Instruments",
+        "Creative controls", "Canvas and bars", "Voice"
     ];
 
     private static readonly string[] pageIcons =
@@ -24,7 +25,7 @@ public sealed partial class GalleryDemo : IDisposable
         Icons.Bell, Icons.Database, Icons.ChartLine, Icons.Command, Icons.SquarePen, Icons.Calendar, Icons.Upload,
         Icons.Layers, Icons.FileText, Icons.Grid3x3, Icons.Code, Icons.MessageSquare, Icons.ListChecks,
         Icons.ChartPie, Icons.Activity, Icons.MessageSquare, Icons.AudioLines, Icons.Folder, Icons.SquareTerminal,
-        Icons.Bug, Icons.ChartLine
+        Icons.Bug, Icons.ChartLine, Icons.Palette, Icons.Layers, Icons.Mic
     ];
 
     public static IReadOnlyList<string> PageNames { get; } = Array.AsReadOnly(pageNames);
@@ -323,6 +324,7 @@ public sealed partial class GalleryDemo : IDisposable
                 {
                     DrawExtendedA(ui, page);
                     DrawExtendedB(ui, page);
+                    DrawExtendedC(ui, page);
                 }
                 finally { ui.PopId(); }
             }
@@ -352,7 +354,7 @@ public sealed partial class GalleryDemo : IDisposable
 
     private void Dialogs(Ui ui)
     {
-        using (var dialog = ui.DialogBegin("Edit profile"u8, ref dialogOpen, new DialogOpts { Description = "Changes are visible to your team." }))
+        using (var dialog = ui.DialogBegin("Edit profile"u8, ref dialogOpen, new DialogOpts { Description = "Changes are visible to your team.", Draggable = true, Resizable = true }))
         {
             if (dialog.IsOpen)
             {
