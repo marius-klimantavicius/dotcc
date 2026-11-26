@@ -1,7 +1,7 @@
 # Scoped UTF-8 input storage
 
 The safe wrapper uses call-scoped marshalling for **206 audited native entrypoints**
-in CUI 1.4.0 (`5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5`), including their
+through CUI revision `56c9bc2c985b21bacb79d34c842980071c52800a`, including their
 string, byte-span and `TextBuffer` overloads. Convenience overloads forward to
 these implementations. `Text(ReadOnlySpan<char>)` uses the same scoped encoder.
 All direct scalar text arguments are classified: the three retained paths below,
@@ -13,7 +13,7 @@ The complete argument inventory, reasons and native definition hashes are in
 [`utf8-lifetimes.json`](../scripts/managed-api/utf8-lifetimes.json). Sixty-one supporting
 definitions bind the copy, hashing, rendering, shaping and arena behavior used
 in the review. The source is the pinned CUI profile with the committed source
-adaptations. `generate.py --check --native-root "$CUI_SOURCE"` validates these
+adaptations. `generate.py --check --native-root "$CUI_STAGED_SOURCE"` validates these
 definitions in addition to the existing singleton/storage evidence. A changed
 definition requires another retention review. Host source hashes also bind the
 managed filesystem and clipboard bridges used by the translated APIs.
@@ -99,10 +99,9 @@ The public API still exposes no pointer or span into disposable native storage.
 
 ## CUI's own arena
 
-CUI does have `cui__frame_alloc`, declared in its **internal** header. It allocates
+CUI's public `cui_frame_alloc` now delegates to `cui__frame_alloc`. It allocates
 zeroed, aligned storage, keeps overflow pointers stable for the current frame,
-and frees/resizes storage at the beginning of the next native frame. It is not a
-public CUI allocation API, although the translated implementation exposes it.
+and frees/resizes storage at the beginning of the next native frame.
 
 It could back a future wrapper allocator adapter; a second arena is not an
 intrinsic requirement of wrapping CUI. It is not a drop-in substitution for the

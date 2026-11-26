@@ -193,3 +193,27 @@ cursor behavior. Native and managed use the same renderer adaptations. The
 gallery gate requires colored glyphs inside the edit-paint leaf, exact native
 inline pixels and 17 OS editing checkpoints; ordinary page pixels, core text,
 software rendering, lifecycle and the ordinary consumer remain required checks.
+
+## Logs language follow-up
+
+The authored managed language extension adds `logs` without changing upstream C
+bodies or existing language behavior. Typed overrides delegate ordinary modes
+to guarded, separately translated original selector/tokenizer definitions.
+The original plain-only extension gate was the focused `logs` raw/processed ×
+JIT/NativeAOT suite, grid regression and dependency/path audits after ordinary
+regeneration.
+See [the extension design and current evidence](LOGS-VALIDATION.md). The original
+58 source units gain one recipe-generated fallback unit; gallery remains two
+units. This scoped follow-up does not close the outstanding Windows gate or
+renew historical full-gallery evidence. Current instructions prohibit commits
+and pushes for this follow-up.
+
+The severity follow-up extends only the authored Host tokenizer: recognize a
+valid leading `HH:mm:ss[.fffffff]`, spaces/tabs and a complete case-insensitive
+severity word. Only the level uses existing theme palette entries; timestamp,
+message and continuation lines stay plain. Existing override signatures and
+recipe inputs are unchanged, so this follow-up rebuilds existing generated
+products without regeneration. Its gate is the expanded focused logs matrix
+and authored consumer regressions. Prior grid, relocation and full-gallery
+results remain historical evidence for their own source hashes; they are not
+rerun for this tokenizer-only change. No throughput or Windows claim is added.

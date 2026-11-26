@@ -26,10 +26,11 @@ using __DotCcEnum_6375695F616363656E74 = global::Managed.Forms.Cui.cui_accent;
 using __DotCcEnum_6375695F746F6B656E = global::Managed.Forms.Cui.cui_token;
 using __DotCcEnum_6375695F6B6579 = global::Managed.Forms.Cui.cui_key;
 using __DotCcEnum_6375695F6D6F64 = global::Managed.Forms.Cui.cui_mod;
+using __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64 = global::Managed.Forms.Cui.cui_input_event_kind;
 using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
 using __DotCcEnum_6375695F746F6E65 = global::Managed.Forms.Cui.cui_tone;
+using __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F656C65766174696F6E = global::Managed.Forms.Cui.cui_elevation;
-using __DotCcEnum_5F5F446F744363547970656465665F36463030323445443930443336423631304530333646333830323435433145423031433345313044383234383841364536413131313038424634323346464232 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F746578747572655F666F726D6174 = global::Managed.Forms.Cui.cui_texture_format;
 using __DotCcEnum_6375695F646972656374696F6E = global::Managed.Forms.Cui.cui_direction;
 using __DotCcEnum_6375695F6A757374696679 = global::Managed.Forms.Cui.cui_justify;
@@ -39,15 +40,20 @@ using __DotCcEnum_6375695F746578745F616C69676E = global::Managed.Forms.Cui.cui_t
 using __DotCcEnum_6375695F627574746F6E5F76617269616E74 = global::Managed.Forms.Cui.cui_button_variant;
 using __DotCcEnum_6375695F636F6E74726F6C5F73697A65 = global::Managed.Forms.Cui.cui_control_size;
 using __DotCcEnum_6375695F746162735F76617269616E74 = global::Managed.Forms.Cui.cui_tabs_variant;
-using __DotCcEnum_5F5F446F744363547970656465665F36434632363632314634314433413230334642333937323641433137444442413232414632364444343646303031313333343646333244364438304236433932 = global::Managed.Forms.Cui.cui__field_style;
+using __DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333 = global::Managed.Forms.Cui.cui__field_style;
 using __DotCcEnum_6375695F73696465 = global::Managed.Forms.Cui.cui_side;
 using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
+using __DotCcEnum_6375695F7370696E6E65725F7374796C65 = global::Managed.Forms.Cui.cui_spinner_style;
 using __DotCcEnum_6375695F646966665F726F775F6B696E64 = global::Managed.Forms.Cui.cui_diff_row_kind;
 using __DotCcEnum_6375695F646966665F6D6F6465 = global::Managed.Forms.Cui.cui_diff_mode;
 using __DotCcEnum_6375695F6C6F675F6C6576656C = global::Managed.Forms.Cui.cui_log_level;
+using __DotCcEnum_6375695F67616E74745F7374617465 = global::Managed.Forms.Cui.cui_gantt_state;
+using __DotCcEnum_6375695F746F6F6C6261725F7374796C65 = global::Managed.Forms.Cui.cui_toolbar_style;
+using __DotCcEnum_6375695F67617567655F7374796C65 = global::Managed.Forms.Cui.cui_gauge_style;
 using __DotCcEnum_6375695F6C6F616465725F7374796C65 = global::Managed.Forms.Cui.cui_loader_style;
 using __DotCcEnum_6375695F766F6963655F7374617465 = global::Managed.Forms.Cui.cui_voice_state;
 using __DotCcEnum_6375695F7461736B5F737461747573 = global::Managed.Forms.Cui.cui_task_status;
+using __DotCcEnum_6375695F766F6963655F6F776E6572 = global::Managed.Forms.Cui.cui_voice_owner;
 using __DotCcEnum_6375695F63757276655F6D6F6465 = global::Managed.Forms.Cui.cui_curve_mode;
 using __DotCcEnum_6375695F74696D656C696E655F72756C6572 = global::Managed.Forms.Cui.cui_timeline_ruler;
 using __DotCcEnum_6375695F71756572795F74797065 = global::Managed.Forms.Cui.cui_query_type;
@@ -55,8 +61,13 @@ using __DotCcEnum_6375695F6A6F625F737461747573 = global::Managed.Forms.Cui.cui_j
 using __DotCcEnum_6375695F7365766572697479 = global::Managed.Forms.Cui.cui_severity;
 using __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64 = global::Managed.Forms.Cui.cui_annotation_kind;
 using __DotCcEnum_6375695F617869735F756E697473 = global::Managed.Forms.Cui.cui_axis_units;
+using __DotCcEnum_6375695F666F726D61745F6C697374 = global::Managed.Forms.Cui.cui_format_list;
+using __DotCcEnum_5F5F446F744363547970656465665F35304238464446373236313444334134413830333634314535343145314245443641433932323331314546364444354344384544453730313831323632453235 = global::Managed.Forms.Cui.cui__cv_glyph_kind;
+using __DotCcEnum_6375695F6772616469656E745F747261636B = global::Managed.Forms.Cui.cui_gradient_track;
+using __DotCcEnum_6375695F7461675F737461747573 = global::Managed.Forms.Cui.cui_tag_status;
 using __DotCcEnum_6375695F73775F666F726D6174 = global::Managed.Forms.Cui.cui_sw_format;
 using __DotCcEnum_6375695F72656E64657265725F6B696E64 = global::Managed.Forms.Cui.cui_renderer_kind;
+using __DotCcEnum_6375695F77696E646F775F7374617465 = global::Managed.Forms.Cui.cui_window_state;
 using DotCcLiterals = global::Managed.Forms.Cui.CuiLiterals;
 using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
@@ -91,7 +102,7 @@ public static unsafe partial class Cui
         void* p = ui->alloc.alloc(size, ui->alloc.user);
         if ((((!(((p) != null) )     ) && ((size) != 0))))
         {
-            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S904 /*"cui: out of memory\n"*/)).Done();
+            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S1076 /*"cui: out of memory\n"*/)).Done();
             {
                 abort();
                 throw new global::System.Diagnostics.UnreachableException("A noreturn function returned.");
@@ -107,7 +118,7 @@ public static unsafe partial class Cui
         void* np = ui->alloc.realloc(p, size, ui->alloc.user);
         if ((((!(((np) != null) )     ) && ((size) != 0))))
         {
-            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S904 /*"cui: out of memory\n"*/)).Done();
+            fprintf(stderr, (DotCcLiterals.Pointer + DotCcLiterals.S1076 /*"cui: out of memory\n"*/)).Done();
             {
                 abort();
                 throw new global::System.Diagnostics.UnreachableException("A noreturn function returned.");
@@ -128,18 +139,25 @@ public static unsafe partial class Cui
 
     public static unsafe void* cui__frame_alloc(cui_ctx* ui, ulong size)
     {
+        if (((size > unchecked(18446744073709551615UL - (ulong)(15)))))
+            return null;
         size = size + (ulong)(15) & ~(ulong)15;
-        if (((ui->arena_used + size <= ui->arena_cap)))
+        if (((size > 18446744073709551615UL - ui->arena_used)))
+            return null;
+        ulong demand = ui->arena_used + size;
+        if (((demand <= ui->arena_cap)))
         {
             void* p = ui->arena + ui->arena_used;
-            ui->arena_used += size;
+            ui->arena_used = demand;
             memset(p, 0, size);
             return p;
         }
+        if (((size > unchecked(18446744073709551615UL - (ulong)(32)))))
+            return null;
         cui_arena_block* b = (cui_arena_block*)(cui__alloc(ui, (ulong)(32) + size));
         b->next = ui->arena_overflow;
         ui->arena_overflow = b;
-        ui->arena_used += size;
+        ui->arena_used = demand;
         void* p__1 = (void*)((ulong)b + ((ulong)(sizeof(cui_arena_block))) + (ulong)(15) & ~(ulong)15);
         memset(p__1, 0, size);
         return p__1;
@@ -172,7 +190,7 @@ public static unsafe partial class Cui
         ui->dl.idx = (uint*)(cui__trim(ui, ui->dl.idx, &ui->dl.idx_cap, ui->peak_idx, ((ulong)(sizeof(uint)))));
         ui->dl.cmd = (cui_draw_cmd*)(cui__trim(ui, ui->dl.cmd, &ui->dl.cmd_cap, ui->peak_cmd, ((ulong)(sizeof(cui_draw_cmd)))));
         ui->nodes = (cui_node*)(cui__trim(ui, ui->nodes, &ui->node_cap, ui->peak_nodes, ((ulong)(sizeof(cui_node)))));
-        if (((((((ui->arena_cap > (ulong)(65536))) && ((ui->arena_cap > ui->peak_arena * (ulong)(4))))) && (!((((void*)(ui->arena_overflow)) != null) )     ))))
+        if (((((((ui->arena_cap > (ulong)(65536))) && ((ui->peak_arena <= (ui->arena_cap - (ulong)(1)) / (ulong)(4))))) && (!((((void*)(ui->arena_overflow)) != null) )     ))))
         {
             ulong cap = unchecked((ulong)(1 << 16));
             while (((cap < ui->peak_arena * (ulong)(2))))
@@ -200,8 +218,10 @@ public static unsafe partial class Cui
         if (((demand > ui->arena_cap)))
         {
             ulong cap = ((ulong)(((ui->arena_cap) != 0) ? ui->arena_cap : unchecked((ulong)((1 << 16)))));
-            while (((cap < demand)))
+            while (((((cap < demand)) && ((cap <= 18446744073709551615UL / (ulong)(2))))))
                 cap *= (ulong)(2);
+            if (((cap < demand)))
+                cap = demand;
             cui__free(ui, ui->arena);
             ui->arena = (byte*)(cui__alloc(ui, cap));
             ui->arena_cap = cap;
@@ -215,12 +235,31 @@ public static unsafe partial class Cui
     {
         if ((!((((void*)(s)) != null) )     ))
             return null;
-        if (((len < 0)))
-            len = (int)strlen(s);
-        byte* d = (byte*)(cui__frame_alloc(ui, (ulong)len + (ulong)(1)));
-        memcpy(d, s, (ulong)len);
-        d[len] = 0;
+        ulong n = ((ulong)(((len < 0)) ? (ulong)(strlen(s)) : (ulong)len));
+        byte* d = (byte*)(cui__frame_alloc(ui, n + (ulong)(1)));
+        if ((!((((void*)(d)) != null) )     ))
+            return null;
+        memcpy(d, s, n);
+        d[n] = 0;
         return d;
+    }
+
+
+
+    public static unsafe void* cui_frame_alloc(cui_ctx* ui, ulong size)
+    {
+        if ((((!((((void*)(ui)) != null) )     ) || ((size == (ulong)(0))))))
+            return null;
+        return cui__frame_alloc(ui, size);
+    }
+
+
+
+    public static unsafe byte* cui_frame_strdup(cui_ctx* ui, byte* s)
+    {
+        if ((((!((((void*)(ui)) != null) )     ) || (!((((void*)(s)) != null) )     ))))
+            return null;
+        return cui__frame_strdup(ui, s, -1);
     }
 
 
@@ -342,7 +381,7 @@ public static unsafe partial class Cui
     {
         if ((!((((void*)(label)) != null) )     ))
             return 0;
-        byte* p = strstr(label, (DotCcLiterals.Pointer + DotCcLiterals.S245 /*"##"*/));
+        byte* p = strstr(label, (DotCcLiterals.Pointer + DotCcLiterals.S293 /*"##"*/));
         return ((int)((((void*)(p)) != null) ? (int)(p - label) : (int)strlen(label)));
     }
 
@@ -454,8 +493,7 @@ public static unsafe partial class Cui
         cui__free(ui, ui->prev_hits);
         cui__free(ui, ui->focus_order);
         cui__free(ui, ui->prev_focus_order);
-        cui__free(ui, ui->focus_layers);
-        cui__free(ui, ui->prev_focus_layers);
+        cui__free(ui, ui->focus_scope_stack);
         cui__free(ui, ui->dl.vtx);
         cui__free(ui, ui->dl.idx);
         cui__free(ui, ui->dl.cmd);
@@ -494,6 +532,22 @@ public static unsafe partial class Cui
             ui->platform = *p;
         else
             memset(&ui->platform, 0, ((ulong)(sizeof(cui_platform_iface))));
+    }
+
+
+
+    public static unsafe void cui_set_clipboard_text(cui_ctx* ui, byte* text)
+    {
+        if ((((((void*)(text)) != null) && (((void*)(ui->platform.set_clipboard)) != null))))
+            ui->platform.set_clipboard(ui->platform.user, text);
+    }
+
+
+
+    public static unsafe byte* cui_get_clipboard_text(cui_ctx* ui)
+    {
+        byte* s = ((byte*)((((void*)(ui->platform.get_clipboard)) != null) ? ui->platform.get_clipboard(ui->platform.user) : null));
+        return ((byte*)((((void*)(s)) != null) ? s : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)));
     }
 
 
@@ -645,6 +699,7 @@ public static unsafe partial class Cui
             }
             while (false);
             idx = ui->state_count++;
+            memset(&ui->states[idx], 0, ((ulong)(sizeof(cui_state_entry))));
             if (((ui->state_count > ui->bucket_count)))
                 cui__state_rehash(ui, ui->bucket_count * 2);
         }
@@ -787,7 +842,7 @@ public static unsafe partial class Cui
 
     public static unsafe uint cui_make_id(cui_ctx* ui, byte* str)
     {
-        byte* keep = ((byte*)((((void*)(str)) != null) ? strstr(str, (DotCcLiterals.Pointer + DotCcLiterals.S1066 /*"###"*/)) : null));
+        byte* keep = ((byte*)((((void*)(str)) != null) ? strstr(str, (DotCcLiterals.Pointer + DotCcLiterals.S1264 /*"###"*/)) : null));
         return cui__hash_str(((byte*)((((void*)(keep)) != null) ? keep : str)), cui__seed(ui));
     }
 
@@ -886,8 +941,29 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe void cui_set_input_hook(cui_ctx* ui, delegate*<cui_ctx*, cui_input_event*, void*, CBool> hook, void* user)
+    {
+        ui->component_input.capture = hook;
+        ui->component_input.user = ((void*)((((void*)(hook)) != null) ? user : null));
+    }
+
+
+
+    public static unsafe CBool cui__input_handled(cui_ctx* ui, cui_input_event* @event)
+    {
+        if ((((!((((void*)(ui->component_input.capture)) != null) )     ) || (!(((unchecked((int)(ui->component_input.capture(ui, @event, ui->component_input.user)))) != 0) )     ))))
+            return 0;
+        cui__poke(ui);
+        return 1;
+    }
+
+
+
     public static unsafe void cui_input_mouse_move(cui_ctx* ui, float x, float y)
     {
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_MOUSE_MOVE, position = new cui_vec2 { x = x, y = y } };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         if (((((((x != ui->mx)) || ((y != ui->my)))) || (!(((unchecked((int)(ui->mouse_inside))) != 0) )     ))))
             cui__poke(ui);
         ui->mx = x;
@@ -899,10 +975,31 @@ public static unsafe partial class Cui
 
     public static unsafe void cui_input_mouse_leave(cui_ctx* ui)
     {
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_MOUSE_LEAVE };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         ui->mouse_inside = 0;
-        ui->mx = -1e6f;
-        ui->my = -1e6f;
+        ui->mx = ui->my = -1e6f;
         cui__poke(ui);
+    }
+
+
+
+    public static unsafe void cui__flush_clicks(cui_ctx* ui)
+    {
+        if ((!(((ui->pending_clicks.count) != 0) )     ))
+            return;
+        float dx = ui->pending_clicks.first_x - ui->last_click_x;
+        float dy = ui->pending_clicks.first_y - ui->last_click_y;
+        if ((((((!(((unchecked((int)(ui->pending_clicks.restarted))) != 0) )     ) && ((ui->time - ui->last_click_time < 0.4)))) && ((dx * dx + dy * dy < 25)))))
+            ui->click_count += ui->pending_clicks.count;
+        else
+            ui->click_count = ui->pending_clicks.count;
+        ui->last_click_time = ui->time;
+        ui->last_click_x = ui->pending_clicks.last_x;
+        ui->last_click_y = ui->pending_clicks.last_y;
+        ui->pending_clicks.count = 0;
+        ui->pending_clicks.restarted = 0;
     }
 
 
@@ -911,25 +1008,47 @@ public static unsafe partial class Cui
     {
         if ((((((int)b < 0)) || (((int)b > 2)))))
             return;
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_MOUSE_BUTTON, button = b, down = down };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         cui__poke(ui);
         if (((((unchecked((int)(down))) != 0) && (!(((unchecked((int)(((CBool*)&ui->mdown)[(int)b]))) != 0) )     ))))
         {
             ((CBool*)&ui->mpressed)[(int)b] = 1;
             if ((((int)b == (int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_LEFT)))
             {
-                double t = ui->time;
-                float dx = ui->mx - ui->last_click_x, dy = ui->my - ui->last_click_y;
-                if (((((t - ui->last_click_time < 0.4)) && ((dx * dx + dy * dy < 25)))))
-                    ui->click_count++;
+                ui->press_x = ui->mx;
+                ui->press_y = ui->my;
+                if ((!(((ui->pending_clicks.count) != 0) )     ))
+                {
+                    ui->pending_clicks.first_x = ui->mx;
+                    ui->pending_clicks.first_y = ui->my;
+                }
                 else
-                    ui->click_count = 1;
-                ui->last_click_time = t;
-                ui->last_click_x = ui->mx;
-                ui->last_click_y = ui->my;
+                {
+                    float dx = ui->mx - ui->pending_clicks.last_x, dy = ui->my - ui->pending_clicks.last_y;
+                    if (((dx * dx + dy * dy >= 25)))
+                    {
+                        ui->pending_clicks.count = 0;
+                        ui->pending_clicks.restarted = 1;
+                    }
+                }
+                ui->pending_clicks.count++;
+                ui->pending_clicks.last_x = ui->mx;
+                ui->pending_clicks.last_y = ui->my;
+                if (((unchecked((int)(ui->in_frame))) != 0))
+                    cui__flush_clicks(ui);
             }
         }
         if ((((!(((unchecked((int)(down))) != 0) )     ) && ((unchecked((int)(((CBool*)&ui->mdown)[(int)b]))) != 0))))
+        {
             ((CBool*)&ui->mreleased)[(int)b] = 1;
+            if ((((int)b == (int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_LEFT)))
+            {
+                ui->release_x = ui->mx;
+                ui->release_y = ui->my;
+            }
+        }
         ((CBool*)&ui->mdown)[(int)b] = down;
     }
 
@@ -937,6 +1056,9 @@ public static unsafe partial class Cui
 
     public static unsafe void cui_input_scroll(cui_ctx* ui, float dx, float dy)
     {
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_SCROLL, delta = new cui_vec2 { x = dx, y = dy } };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         ui->scroll_dx += dx;
         ui->scroll_dy += dy;
         cui__poke(ui);
@@ -944,16 +1066,41 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe CBool cui__key_state(cui_ctx* ui, cui_input_event* @event)
+    {
+        CBool valid = ((CBool)((((int)@event->key > 0)) && (((int)@event->key < (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT))));
+        CBool repeat = ((CBool)(((((unchecked((int)(valid))) != 0) && ((unchecked((int)(@event->down))) != 0))) && ((unchecked((int)(((CBool*)&ui->kdown)[(int)@event->key]))) != 0)));
+        ui->mods = @event->mods;
+        if (((unchecked((int)(valid))) != 0))
+        {
+            ((CBool*)&ui->kdown)[(int)@event->key] = @event->down;
+            if ((!(((unchecked((int)(@event->down))) != 0) )     ))
+                ((CBool*)&ui->component_input.blocked_keys)[(int)@event->key] = 0;
+        }
+        cui__poke(ui);
+        return repeat;
+    }
+
+
+
+    public static unsafe void cui__key_action(cui_ctx* ui, cui_input_event* @event)
+    {
+        if ((((((((((int)@event->key > 0)) && (((int)@event->key < (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT)))) && ((unchecked((int)(@event->down))) != 0))) && ((ui->kpressed[(int)@event->key] < 255)))))
+            ui->kpressed[(int)@event->key]++;
+    }
+
+
+
     public static unsafe void cui_input_key(cui_ctx* ui, cui_key key, CBool down, int mods)
     {
-        if (((((unchecked((int)(down))) != 0) || (((int)key == (int)__DotCcEnum_6375695F6B6579.CUI_KEY_NONE)))))
-            ui->mods = mods;
-        cui__poke(ui);
-        if ((((((int)key <= 0)) || (((int)key >= (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT)))))
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_KEY, key = key, down = down, mods = mods };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
             return;
-        if (((((unchecked((int)(down))) != 0) && ((ui->kpressed[(int)key] < 255)))))
-            ui->kpressed[(int)key]++;
-        ((CBool*)&ui->kdown)[(int)key] = down;
+        int previous_mods = ui->mods;
+        _ = cui__key_state(ui, &@event);
+        if ((((!(((unchecked((int)(down))) != 0) )     ) && (((int)key != (int)__DotCcEnum_6375695F6B6579.CUI_KEY_NONE)))))
+            ui->mods = previous_mods;
+        cui__key_action(ui, &@event);
     }
 
 
@@ -1031,6 +1178,9 @@ public static unsafe partial class Cui
     {
         if ((!((((void*)(utf8)) != null) )     ))
             return;
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_TEXT, text = utf8 };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         int n = (int)strlen(utf8);
         if (((ui->text_in_len + n >= unchecked((int)((ulong)((256 * sizeof(byte))))))))
             return;
@@ -1049,10 +1199,19 @@ public static unsafe partial class Cui
 
     public static unsafe void cui_input_focus(cui_ctx* ui, CBool focused)
     {
+        cui_input_event @event = new cui_input_event { kind = __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_FOCUS, focused = focused };
+        if (((unchecked((int)(cui__input_handled(ui, &@event)))) != 0))
+            return;
         ui->window_focused = focused;
         if ((!(((unchecked((int)(focused))) != 0) )     ))
         {
             memset((CBool*)&ui->kdown, 0, ((ulong)((68 * sizeof(CBool)))));
+            memset((CBool*)&ui->component_input.blocked_keys, 0, ((ulong)((68 * sizeof(CBool)))));
+            if (((unchecked((int)(((CBool*)&ui->mdown)[(int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_LEFT]))) != 0))
+            {
+                ui->release_x = ui->mx;
+                ui->release_y = ui->my;
+            }
             for (int i = 0; ((i < 3)); i++)
             {
                 if (((unchecked((int)(((CBool*)&ui->mdown)[i]))) != 0))
@@ -1117,6 +1276,21 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe CBool cui_wheel_take(cui_ctx* ui, uint id, cui_vec2* delta)
+    {
+        if ((((((((!(((id) != 0) )     ) || ((unchecked((int)(cui_is_disabled(ui)))) != 0))) || ((ui->scroll_target != id)))) || ((((ui->scroll_dx == 0)) && ((ui->scroll_dy == 0)))))))
+            return 0;
+        if ((((void*)(delta)) != null))
+        {
+            delta->x = ui->scroll_dx;
+            delta->y = ui->scroll_dy;
+        }
+        ui->scroll_dx = ui->scroll_dy = 0;
+        return 1;
+    }
+
+
+
     public static unsafe CBool cui_wants_keyboard(cui_ctx* ui)
     {
         return ((CBool)(ui->edit != (void*)0));
@@ -1138,6 +1312,32 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe void cui_set_cursor(cui_ctx* ui, cui_cursor c)
+    {
+        if ((((((int)c >= 0)) && (((int)c < (int)__DotCcEnum_6375695F637572736F72.CUI_CURSOR_COUNT)))))
+            cui__set_cursor(ui, c);
+    }
+
+
+
+    public static unsafe float cui__take_vertical_wheel(cui_ctx* ui, uint id)
+    {
+        if (((ui->scroll_target == id)))
+        {
+            float delta = ui->scroll_dy;
+            ui->scroll_dy = 0;
+            return delta;
+        }
+        cui__vertical_wheel* vertical = (cui__vertical_wheel*)(cui__state_lazy(ui, id ^ (uint)(1464354137), ((ulong)(sizeof(cui__vertical_wheel))), 0));
+        if ((((!((((void*)(vertical)) != null) )     ) || ((vertical->frame != ui->frame)))))
+            return 0;
+        float delta__1 = vertical->delta;
+        vertical->delta = 0;
+        return delta__1;
+    }
+
+
+
     public static unsafe void cui__compute_hot(cui_ctx* ui)
     {
         ui->hot = 0;
@@ -1146,12 +1346,30 @@ public static unsafe partial class Cui
         if ((!(((unchecked((int)(ui->mouse_inside))) != 0) )     ))
             return;
         CBool found_hot = 0, fits = 0;
-        CBool want_x = ((CBool)(((ui->scroll_dx != 0)) || ((((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0) && ((ui->scroll_dy != 0)))))), want_y = ((CBool)(((ui->scroll_dy != 0)) && (!(((unchecked((int)(want_x))) != 0) )     )));
+        CBool shift = ((CBool)((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0));
+        CBool want_x = ((CBool)(((ui->scroll_dx != 0)) || ((((unchecked((int)(shift))) != 0) && ((ui->scroll_dy != 0))))));
+        CBool want_y = ((CBool)(((ui->scroll_dy != 0)) && (!(((unchecked((int)(want_x))) != 0) )     )));
+        uint wheel = (uint)(((int)((((!(((unchecked((int)(shift))) != 0) )     ) && ((ui->scroll_dy != 0)))) ? ((int)(((ui->scroll_dy > 0)) ? 2097152 : 4194304)) : 0)));
         for (int i = ui->prev_hit_count - 1; ((i >= 0)); i--)
         {
             cui_hit* h = &ui->prev_hits[i];
             if ((!(((unchecked((int)(cui__rect_contains(h->rect, ui->mx, ui->my)))) != 0) )     ))
                 continue;
+            if ((((!(((unchecked((int)(fits))) != 0) )     ) && ((h->flags & wheel) != 0))))
+            {
+                if (((unchecked((int)(want_x))) != 0))
+                {
+                    cui__vertical_wheel* vertical = (cui__vertical_wheel*)(cui_state(ui, h->id ^ (uint)(1464354137), ((ulong)(sizeof(cui__vertical_wheel)))));
+                    *vertical = new cui__vertical_wheel { frame = ui->frame, delta = ui->scroll_dy };
+                    ui->scroll_dy = 0;
+                    wheel = 0;
+                }
+                else
+                {
+                    ui->scroll_target = h->id;
+                    fits = 1;
+                }
+            }
             if (((((h->flags & unchecked((uint)((4 | 8)))) != 0) && (!(((unchecked((int)(fits))) != 0) )     ))))
             {
                 cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, h->id, ((ulong)(sizeof(cui_scroll_state)))));
@@ -1172,6 +1390,159 @@ public static unsafe partial class Cui
             if (((((unchecked((int)(found_hot))) != 0) && ((unchecked((int)(fits))) != 0))))
                 break;
         }
+    }
+
+
+
+    public static unsafe CBool cui__tab_layer_in_modal(cui_ctx* ui, uint layer, uint modal)
+    {
+        for (int depth = 0; ((depth <= ui->popup_count)); depth++)
+        {
+            if (((layer == modal)))
+                return 1;
+            cui_popup* popup = cui__popup_get(ui, layer, 0);
+            if ((((!((((void*)(popup)) != null) )     ) || (!(((unchecked((int)(popup->open))) != 0) )     ))))
+                return 0;
+            layer = popup->parent_layer;
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe void cui__keyboard_tab(cui_ctx* ui, uint tab_owner)
+    {
+        CBool tab_kept = ((CBool)(((tab_owner) != 0) && ((tab_owner == ui->focus))));
+        if (((((((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_TAB)))) != 0) && (!(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0) )     ))) && ((ui->prev_focus_count > 0)))) && (!(((unchecked((int)(tab_kept))) != 0) )     ))))
+        {
+            int n = 0, cur = -1;
+            int* cand = (int*)(cui__frame_alloc(ui, ((ulong)(sizeof(int))) * (ulong)ui->prev_focus_count));
+            for (int i = 0; ((i < ui->prev_focus_count)); i++)
+            {
+                cui__focus_entry* entry = &ui->prev_focus_order[i];
+                if (((ui->prev_modal.id) != 0))
+                {
+                    if ((!(((unchecked((int)(cui__tab_layer_in_modal(ui, entry->layer, ui->prev_modal.id)))) != 0) )     ))
+                        continue;
+                }
+                else
+                    if (((((unchecked((int)(entry->scope.inactive))) != 0) || ((entry->scope.id != ui->prev_active_focus_scope)))))
+                        continue;
+                if (((entry->id == ui->focus)))
+                    cur = n;
+                cand[n++] = i;
+            }
+            if (((n > 0)))
+            {
+                int dir = ((int)(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0) ? -1 : 1));
+                int idx = ((int)(((cur < 0)) ? ((int)(((dir > 0)) ? 0 : n - 1)) : (cur + dir + n) % n));
+                cui__focus_entry* entry__1 = &ui->prev_focus_order[cand[idx]];
+                ui->focus = entry__1->id;
+                ui->component_input.focus_owner = ((uint)(((unchecked((int)(entry__1->component_input))) != 0) ? entry__1->id : (uint)(0)));
+                ui->focus_visible = 1;
+            }
+            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_TAB] = 0;
+        }
+    }
+
+
+
+    public static unsafe void cui_request_component_focus(cui_ctx* ui, uint id)
+    {
+        ui->component_input.focus_request = id;
+    }
+
+
+
+    public static unsafe CBool cui_component_has_input(cui_ctx* ui, uint id)
+    {
+        if ((((((((!(((id) != 0) )     ) || (!(((unchecked((int)(ui->window_focused))) != 0) )     ))) || ((ui->focus != id)))) || ((ui->component_input.focus_owner != id)))))
+            return 0;
+        int count = ((int)(((unchecked((int)(ui->in_frame))) != 0) ? ui->prev_focus_count : ui->focus_count));
+        cui__focus_entry* order = ((cui__focus_entry*)(((unchecked((int)(ui->in_frame))) != 0) ? ui->prev_focus_order : ui->focus_order));
+        cui_modal_layer modal = (((unchecked((int)(ui->in_frame))) != 0) ? ui->prev_modal : ui->modal);
+        for (int i = 0; ((i < count)); i++)
+            if (((((order[i].id == id)) && ((unchecked((int)(order[i].component_input))) != 0))))
+            {
+                uint layer = order[i].layer;
+                if (((((modal.id) != 0) && (!(((unchecked((int)(cui__tab_layer_in_modal(ui, layer, modal.id)))) != 0) )     ))))
+                    return 0;
+                int z = ((int)(((layer == modal.id)) ? modal.z : 0));
+                for (int p = 0; ((p < ui->popup_count)); p++)
+                    if (((((cui_popup*)&ui->popups)[p].id == layer)))
+                        z = ((cui_popup*)&ui->popups)[p].z;
+                for (int p__1 = 0; ((p__1 < ui->popup_count)); p__1++)
+                    if (((((unchecked((int)(((cui_popup*)&ui->popups)[p__1].open))) != 0) && ((((cui_popup*)&ui->popups)[p__1].z > z)))))
+                        return 0;
+                return 1;
+            }
+        return 0;
+    }
+
+
+
+    public static unsafe CBool cui_input_repeated(cui_ctx* ui)
+    {
+        return ui->component_input.repeated;
+    }
+
+
+
+    public static unsafe CBool cui_window_focused(cui_ctx* ui)
+    {
+        return ui->window_focused;
+    }
+
+
+
+    public static unsafe CBool cui_key_action_down(cui_ctx* ui, cui_key key)
+    {
+        return ((CBool)(((unchecked((int)(cui_key_down(ui, key)))) != 0) && (!(((unchecked((int)(((CBool*)&ui->component_input.blocked_keys)[(int)key]))) != 0) )     )));
+    }
+
+
+
+    public static unsafe uint cui_focused_id(cui_ctx* ui)
+    {
+        return ui->focus;
+    }
+
+
+
+    public static unsafe void cui_dispatch_input(cui_ctx* ui, cui_input_event* @event, delegate*<cui_ctx*, void*, cui_input_event*, CBool> route, void* user)
+    {
+        ui->component_input.repeated = 0;
+        if ((((int)@event->kind == (int)__DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_FOCUS)))
+        {
+            cui_input_focus(ui, @event->focused);
+            if ((((void*)(route)) != null))
+                route(ui, user, @event);
+            return;
+        }
+        if ((((int)@event->kind == (int)__DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_KEY)))
+            ui->component_input.repeated = cui__key_state(ui, @event);
+        if ((!(((unchecked((int)(ui->window_focused))) != 0) )     ))
+        {
+            if ((((((((((int)@event->kind == (int)__DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_KEY)) && (((int)@event->key > 0)))) && (((int)@event->key < (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT)))) && ((unchecked((int)(@event->down))) != 0))))
+                ((CBool*)&ui->component_input.blocked_keys)[(int)@event->key] = 1;
+            return;
+        }
+        CBool handled = ((CBool)((((void*)(route)) != null) && ((unchecked((int)(route(ui, user, @event)))) != 0)));
+        if ((((int)@event->kind == (int)__DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_KEY)))
+        {
+            CBool valid = ((CBool)((((int)@event->key > 0)) && (((int)@event->key < (int)__DotCcEnum_6375695F6B6579.CUI_KEY_COUNT))));
+            if (((((((unchecked((int)(handled))) != 0) && ((unchecked((int)(valid))) != 0))) && ((unchecked((int)(@event->down))) != 0))))
+                ((CBool*)&ui->component_input.blocked_keys)[(int)@event->key] = 1;
+            if ((((!(((unchecked((int)(handled))) != 0) )     ) && (((!(((unchecked((int)(valid))) != 0) )     ) || (!(((unchecked((int)(((CBool*)&ui->component_input.blocked_keys)[(int)@event->key]))) != 0) )     ))))))
+            {
+                cui__key_action(ui, @event);
+                if ((((((int)@event->key == (int)__DotCcEnum_6375695F6B6579.CUI_KEY_TAB)) && ((unchecked((int)(@event->down))) != 0))))
+                    cui__keyboard_tab(ui, ui->component_input.previous_tab_owner);
+            }
+        }
+        else
+            if ((((!(((unchecked((int)(handled))) != 0) )     ) && (((int)@event->kind == (int)__DotCcEnum_6375695F696E7075745F6576656E745F6B696E64.CUI_INPUT_TEXT)))))
+                cui_input_text(ui, @event->text);
     }
 
 
@@ -1197,25 +1568,15 @@ public static unsafe partial class Cui
                     int ncap__ = ((int)(((ui->focus_cap) != 0) ? ui->focus_cap * 2 : 64));
                     while (((ncap__ < ui->focus_count + 1)))
                         ncap__ *= 2;
-                    ui->focus_order = (uint*)(cui__realloc(ui, ui->focus_order, ((ulong)(sizeof(uint))) * (ulong)ncap__));
+                    ui->focus_order = (cui__focus_entry*)(cui__realloc(ui, ui->focus_order, ((ulong)(sizeof(cui__focus_entry))) * (ulong)ncap__));
                     ui->focus_cap = ncap__;
                 }
             }
             while (false);
-            do
-            {
-                if (((ui->focus_count + 1 > ui->focus_layers_cap)))
-                {
-                    int ncap____1 = ((int)(((ui->focus_layers_cap) != 0) ? ui->focus_layers_cap * 2 : 64));
-                    while (((ncap____1 < ui->focus_count + 1)))
-                        ncap____1 *= 2;
-                    ui->focus_layers = (uint*)(cui__realloc(ui, ui->focus_layers, ((ulong)(sizeof(uint))) * (ulong)ncap____1));
-                    ui->focus_layers_cap = ncap____1;
-                }
-            }
-            while (false);
-            ui->focus_layers[ui->focus_count] = ui->current_layer;
-            ui->focus_order[ui->focus_count++] = id;
+            cui__focus_scope scope = new cui__focus_scope {  };
+            if (((ui->focus_scope_depth) != 0))
+                scope = ui->focus_scope_stack[ui->focus_scope_depth - 1];
+            ui->focus_order[ui->focus_count++] = new cui__focus_entry { id = id, layer = ui->current_layer, scope = scope, component_input = ((CBool)((flags & 16) != 0)) };
             if (((ui->focus_next_request == id)))
             {
                 ui->focus = id;
@@ -1251,6 +1612,8 @@ public static unsafe partial class Cui
                 r.clicked = 1;
         }
         r.focused = ((CBool)(ui->focus == id));
+        if (((((unchecked((int)(r.focused))) != 0) && ((flags & 16) != 0))))
+            ui->component_input.focus_owner = id;
         int my_z = 0;
         for (int i = 0; ((i < ui->popup_count)); i++)
             if (((((cui_popup*)&ui->popups)[i].id == ui->current_layer)))
@@ -1262,7 +1625,8 @@ public static unsafe partial class Cui
                 covered = 1;
                 break;
             }
-        if (((((((((((unchecked((int)(r.focused))) != 0) && (!(((unchecked((int)(ui->focus_visible))) != 0) )     ))) && (!(((unchecked((int)(covered))) != 0) )     ))) && (!(((flags & 8) != 0) )     ))) && ((((((((((((((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER)))) != 0) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_SPACE)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_HOME)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_END)))) != 0))))))
+        r.keyboard_focused = ((CBool)(((unchecked((int)(r.focused))) != 0) && (!(((unchecked((int)(covered))) != 0) )     )));
+        if (((((((((unchecked((int)(r.keyboard_focused))) != 0) && (!(((unchecked((int)(ui->focus_visible))) != 0) )     ))) && (!(((flags & 8) != 0) )     ))) && ((((((((((((((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER)))) != 0) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_SPACE)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_HOME)))) != 0))) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_END)))) != 0))))))
             ui->focus_visible = 1;
         r.focus_visible = ((CBool)(((unchecked((int)(r.focused))) != 0) && ((unchecked((int)(ui->focus_visible))) != 0)));
         if (((((((unchecked((int)(r.focused))) != 0) && ((unchecked((int)(ui->focus_visible))) != 0))) && (!(((flags & 8) != 0) )     ))))
@@ -1303,7 +1667,7 @@ public static unsafe partial class Cui
         float w = 2.0f * 3.14159265358979323846f / duration;
         float k = w * w;
         float c = 2.0f * (1.0f - bounce) * w;
-        float dt = ui->dt;
+        float dt = ui->step;
         if (((dt > 0.1f)))
             dt = 0.1f;
         int steps = (int)ceilf(dt / (1.0f / 240.0f));
@@ -1338,7 +1702,7 @@ public static unsafe partial class Cui
             return target;
         }
         duration *= motion;
-        float a = 1.0f - expf(-ui->dt * 4.6f / duration);
+        float a = 1.0f - expf(-ui->step * 4.6f / duration);
         *x += (target - *x) * a;
         if (((fabsf(*x - target) < 0.002f)))
             *x = target;
@@ -1373,13 +1737,15 @@ public static unsafe partial class Cui
     {
         if (((unchecked((int)(ui->in_frame))) != 0))
             cui_end_frame(ui);
-        if (((dt < 0)))
+        if ((((!(((isfinite((double)(dt))) != 0) )     ) || ((dt < 0)))))
             dt = 0;
-        if (((dt > 0.25f)))
-            dt = 0.25f;
+        if (((dt > 3600.0f)))
+            dt = 3600.0f;
         ui->in_frame = 1;
-        ui->dt = dt;
+        ui->dt = ((float)(((dt < 0.25f)) ? dt : 0.25f));
+        ui->step = ((float)((((!(((unchecked((int)(ui->wanted_frame))) != 0) )     ) && ((ui->dt > 0.05f)))) ? 1.0f / 60.0f : ui->dt));
         ui->time += dt;
+        cui__flush_clicks(ui);
         ui->frame++;
         ui->animating = 0;
         ui->wakeup = -1;
@@ -1387,6 +1753,7 @@ public static unsafe partial class Cui
         if (((ui->settle_frames > 0)))
             ui->settle_frames--;
         cui__trim_buffers(ui);
+        ui->building.screen_pointer = null;
         cui__frame_arena_reset(ui);
         {
             cui_hit* t = ui->prev_hits;
@@ -1399,50 +1766,26 @@ public static unsafe partial class Cui
             ui->hit_count = 0;
         }
         {
-            uint* t__1 = ui->prev_focus_order;
+            cui__focus_entry* t__1 = ui->prev_focus_order;
             ui->prev_focus_order = ui->focus_order;
             ui->focus_order = t__1;
             int c__1 = ui->prev_focus_cap;
             ui->prev_focus_cap = ui->focus_cap;
             ui->focus_cap = c__1;
-            uint* tl = ui->prev_focus_layers;
-            ui->prev_focus_layers = ui->focus_layers;
-            ui->focus_layers = tl;
-            int cl = ui->prev_focus_layers_cap;
-            ui->prev_focus_layers_cap = ui->focus_layers_cap;
-            ui->focus_layers_cap = cl;
             ui->prev_focus_count = ui->focus_count;
             ui->focus_count = 0;
         }
-        ui->prev_modal_layer = ui->modal_layer;
-        ui->modal_layer = 0;
-        ui->modal_z = 0;
+        ui->prev_modal = ui->modal;
+        ui->modal = new cui_modal_layer {  };
+        ui->prev_active_focus_scope = ui->active_focus_scope;
+        ui->active_focus_scope = 0;
+        ui->focus_scope_depth = 0;
         cui__compute_hot(ui);
         if (((((((((ui->active) != 0) && (!(((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0) )     ))) && (!(((unchecked((int)(((CBool*)&ui->mreleased)[0]))) != 0) )     ))) && (!(((unchecked((int)(((CBool*)&ui->mpressed)[0]))) != 0) )     ))))
             ui->active = 0;
-        CBool tab_kept = ((CBool)(((ui->tab_owner) != 0) && ((ui->tab_owner == ui->focus))));
+        ui->component_input.previous_tab_owner = ui->tab_owner;
+        cui__keyboard_tab(ui, ui->tab_owner);
         ui->tab_owner = 0;
-        if (((((((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_TAB)))) != 0) && (!(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0) )     ))) && ((ui->prev_focus_count > 0)))) && (!(((unchecked((int)(tab_kept))) != 0) )     ))))
-        {
-            int n = 0, cur = -1;
-            uint* cand = (uint*)(cui__frame_alloc(ui, ((ulong)(sizeof(uint))) * (ulong)ui->prev_focus_count));
-            for (int i = 0; ((i < ui->prev_focus_count)); i++)
-            {
-                if (((((ui->prev_modal_layer) != 0) && ((ui->prev_focus_layers[i] != ui->prev_modal_layer)))))
-                    continue;
-                if (((ui->prev_focus_order[i] == ui->focus)))
-                    cur = n;
-                cand[n++] = ui->prev_focus_order[i];
-            }
-            if (((n > 0)))
-            {
-                int dir = ((int)(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0) ? -1 : 1));
-                int idx = ((int)(((cur < 0)) ? ((int)(((dir > 0)) ? 0 : n - 1)) : (cur + dir + n) % n));
-                ui->focus = cand[idx];
-                ui->focus_visible = 1;
-            }
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_TAB] = 0;
-        }
         if (((((unchecked((int)(((CBool*)&ui->mpressed)[0]))) != 0) && ((ui->hot == (uint)(0))))))
         {
             ui->focus = 0;
@@ -1465,7 +1808,7 @@ public static unsafe partial class Cui
         ui->last_id = 0;
         ui->hover_id_for_tooltip = 0;
         ui->edit = null;
-        int root = cui__node_new(ui, cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S966 /*"#root"*/), 0));
+        int root = cui__node_new(ui, cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S1149 /*"#root"*/), 0));
         cui_node* r = cui__node(ui, root);
         r->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)ui->vw };
         r->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)ui->vh };
@@ -1497,6 +1840,7 @@ public static unsafe partial class Cui
         }
         ui->scroll_dx = ui->scroll_dy = 0;
         memset(ui->kpressed, 0, ((ulong)((68 * sizeof(byte)))));
+        ui->wanted_frame = cui_needs_redraw(ui);
         ui->text_in_len = 0;
         ui->text_in[0] = 0;
         ui->input_this_frame = 0;
@@ -1518,6 +1862,33 @@ public static unsafe partial class Cui
         dd->height_px = (int)(ui->vh * ui->scale + 0.5f);
         dd->clear_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND];
         dd->font_atlas = ui->atlas_tex;
+        uint owner = ui->component_input.focus_owner;
+        uint request = ui->component_input.focus_request;
+        if (((((owner) != 0) || ((request) != 0))))
+        {
+            CBool owner_present = 0, request_present = 0;
+            for (int i__1 = 0; ((i__1 < ui->focus_count)); i__1++)
+            {
+                cui__focus_entry* entry = &ui->focus_order[i__1];
+                if ((!(((unchecked((int)(entry->component_input))) != 0) )     ))
+                    continue;
+                if (((entry->id == owner)))
+                    owner_present = 1;
+                if (((entry->id == request)))
+                    request_present = 1;
+            }
+            if ((((!(((unchecked((int)(owner_present))) != 0) )     ) && ((ui->focus == owner)))))
+                ui->focus = 0;
+            if (((unchecked((int)(request_present))) != 0))
+            {
+                if (((ui->focus != request)))
+                    cui_request_redraw(ui);
+                ui->focus = request;
+                owner = request;
+            }
+            ui->component_input.focus_owner = ((uint)(((ui->focus == owner)) ? owner : (uint)(0)));
+            ui->component_input.focus_request = 0;
+        }
         ui->in_frame = 0;
     }
 
@@ -1545,9 +1916,56 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe void cui_push_focus_scope(cui_ctx* ui, uint id, CBool active)
+    {
+        if ((!((((void*)(ui)) != null) )     ))
+            return;
+        int depth = ui->focus_scope_depth;
+        CBool inactive = ((CBool)((!(((unchecked((int)(active))) != 0) )     ) || ((((depth) != 0) && ((unchecked((int)(ui->focus_scope_stack[depth - 1].inactive))) != 0)))));
+        do
+        {
+            if (((depth + 1 > ui->focus_scope_cap)))
+            {
+                int ncap__ = ((int)(((ui->focus_scope_cap) != 0) ? ui->focus_scope_cap * 2 : 64));
+                while (((ncap__ < depth + 1)))
+                    ncap__ *= 2;
+                ui->focus_scope_stack = (cui__focus_scope*)(cui__realloc(ui, ui->focus_scope_stack, ((ulong)(sizeof(cui__focus_scope))) * (ulong)ncap__));
+                ui->focus_scope_cap = ncap__;
+            }
+        }
+        while (false);
+        ui->focus_scope_stack[ui->focus_scope_depth++] = new cui__focus_scope { id = id, inactive = inactive };
+        if ((((!(((unchecked((int)(inactive))) != 0) )     ) && ((id) != 0))))
+            ui->active_focus_scope = id;
+    }
+
+
+
+    public static unsafe void cui_pop_focus_scope(cui_ctx* ui)
+    {
+        if ((((((void*)(ui)) != null) && ((ui->focus_scope_depth) != 0))))
+            ui->focus_scope_depth--;
+    }
+
+
+
     public static unsafe int cui_fs_list(void* __arg0, byte* __arg1, cui_file_entry* __arg2, int __arg3, byte* __arg4, ulong __arg5, CBool __arg6)
     {
         return global::Managed.Forms.PlatformHost.ListDirectory(__arg0, __arg1, __arg2, __arg3, __arg4, __arg5, __arg6);
+    }
+
+
+
+    public static unsafe cui__lang cui__lang_for(byte* __arg0)
+    {
+        return global::Managed.Forms.LogLanguage.LangFor(__arg0);
+    }
+
+
+
+    public static unsafe int cui__tokenize(cui__lang* __arg0, CBool __arg1, byte* __arg2, int __arg3, CBool* __arg4, cui__tok* __arg5, int __arg6)
+    {
+        return global::Managed.Forms.LogLanguage.Tokenize(__arg0, __arg1, __arg2, __arg3, __arg4, __arg5, __arg6);
     }
 
 
@@ -1694,7 +2112,7 @@ public static unsafe partial class Cui
 
     public static unsafe byte* cui_accent_name(cui_accent a)
     {
-        return ((byte*)((((((int)a >= 0)) && (((int)a < (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_COUNT)))) ? global::Managed.Forms.Cui.Globals.cui__accents__unit_EDA3288F2815DF2CDA52EED4C310350F9ECB699EB419DC63B44BC3B4E08762E0[(int)a].name : (DotCcLiterals.Pointer + DotCcLiterals.S522 /*"neutral"*/)));
+        return ((byte*)((((((int)a >= 0)) && (((int)a < (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_COUNT)))) ? global::Managed.Forms.Cui.Globals.cui__accents__unit_EDA3288F2815DF2CDA52EED4C310350F9ECB699EB419DC63B44BC3B4E08762E0[(int)a].name : (DotCcLiterals.Pointer + DotCcLiterals.S629 /*"neutral"*/)));
     }
 
 
@@ -1928,7 +2346,7 @@ public static unsafe partial class Cui
         if (((ui->theme_t >= 1)))
             return;
         float dur = 0.32f * ((float)(((ui->theme.motion > 0)) ? ui->theme.motion : (float)(0)));
-        ui->theme_t = ((float)(((dur > 0)) ? ((float)(((1.0f < ui->theme_t + ui->dt / dur)) ? 1.0f : ui->theme_t + ui->dt / dur)) : 1.0f));
+        ui->theme_t = ((float)(((dur > 0)) ? ((float)(((1.0f < ui->theme_t + ui->step / dur)) ? 1.0f : ui->theme_t + ui->step / dur)) : 1.0f));
         float t = ui->theme_t;
         t = 1 - (1 - t) * (1 - t) * (1 - t);
         for (int i = 0; ((i < (int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_COUNT)); i++)
@@ -2731,14 +3149,16 @@ public static unsafe partial class Cui
 
     public static unsafe void cui__draw_spinner(cui_ctx* ui, cui_vec2 c, float radius, float thick, cui_color col)
     {
-        float t = (float)ui->time;
+        CBool motion = ((CBool)(ui->theme.motion > 0));
+        float t = ((float)(((unchecked((int)(motion))) != 0) ? (float)ui->time : (float)(0)));
         col = cui_color_of(ui, col);
         cui_color track = cui_alpha(col, 0.18f);
         cui_draw_arc(ui, c, radius, 0, 2 * 3.14159265358979323846f, thick, track);
         float head = t * 5.2f;
         float len = 1.2f + 0.9f * sinf(t * 2.4f);
         cui_draw_arc(ui, c, radius, head, head + len, thick, col);
-        ui->animating = 1;
+        if (((unchecked((int)(motion))) != 0))
+            ui->animating = 1;
     }
 
 
@@ -2796,11 +3216,158 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe CBool cui__dither_setup(cui_ctx* ui, cui__dither* d, cui__dither_px* g, cui_xform* x)
+    {
+        g->c = cui_color_of(ui, d->color);
+        if (((g->c.a == 0)))
+            return 0;
+        *x = cui__xf(ui);
+        float s = ui->scale * x->scale;
+        g->cell = ((float)(((1.0f > roundf(((float)(((d->cell > 0)) ? d->cell : 2.0f)) * s))) ? 1.0f : roundf(((float)(((d->cell > 0)) ? d->cell : 2.0f)) * s)));
+        g->gx = roundf(d->origin.x * s + x->ox);
+        g->gy = roundf(d->origin.y * s + x->oy);
+        g->phx = roundf(d->phase.x);
+        g->phy = roundf(d->phase.y);
+        g->cx = 0;
+        g->cy = 0;
+        g->hw = 1e6f;
+        g->hh = 1e6f;
+        g->rr = new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 };
+        if (((((d->shape.w > 0)) && ((d->shape.h > 0)))))
+        {
+            g->hw = d->shape.w * 0.5f * s;
+            g->hh = d->shape.h * 0.5f * s;
+            g->cx = (d->shape.x + d->shape.w * 0.5f) * s + x->ox;
+            g->cy = (d->shape.y + d->shape.h * 0.5f) * s + x->oy;
+            float m = ((float)(((g->hw < g->hh)) ? g->hw : g->hh));
+            g->rr.tl = ((float)(((d->radius.tl * s < m)) ? d->radius.tl * s : m));
+            g->rr.tr = ((float)(((d->radius.tr * s < m)) ? d->radius.tr * s : m));
+            g->rr.br = ((float)(((d->radius.br * s < m)) ? d->radius.br * s : m));
+            g->rr.bl = ((float)(((d->radius.bl * s < m)) ? d->radius.bl * s : m));
+        }
+        g->c = cui__xa(g->c, x->alpha);
+        g->fl = cui__clampf(d->floor, 0, 1);
+        cui__set_texture(ui, 0);
+        return 1;
+    }
+
+
+
+    public static unsafe void cui__dither_vert(cui_vertex* v, cui__dither_px* g, float px, float py, int density)
+    {
+        v->x = px;
+        v->y = py;
+        v->u = (px - g->gx) / g->cell + g->phx;
+        v->v = (py - g->gy) / g->cell + g->phy;
+        v->lx = px - g->cx;
+        v->ly = py - g->cy;
+        v->hw = g->hw;
+        v->hh = g->hh;
+        v->r_tl = g->rr.tl;
+        v->r_tr = g->rr.tr;
+        v->r_br = g->rr.br;
+        v->r_bl = g->rr.bl;
+        v->border = g->fl;
+        v->mode = 5;
+        v->color = cui__rgba(255, 255, 255, density);
+        v->border_color = g->c;
+    }
+
+
+
+    public static unsafe int cui__dither_byte(float density)
+    {
+        return (int)(cui__clampf(density, 0, 1) * 255.0f + 0.5f);
+    }
+
+
+
+    public static unsafe void cui__draw_dither_mesh(cui_ctx* ui, cui__dither* d, cui__dvert* src, int nv, uint* idx, int ni)
+    {
+        cui__dither_px g = default;
+        cui_xform x = default;
+        if (((((((nv <= 0)) || ((ni <= 0)))) || (!(((unchecked((int)(cui__dither_setup(ui, d, &g, &x)))) != 0) )     ))))
+            return;
+        float s = ui->scale * x.scale;
+        uint @base = default;
+        cui_vertex* v = cui__reserve(ui, nv, ni, &@base);
+        for (int i = 0; ((i < nv)); i++)
+            cui__dither_vert(&v[i], &g, src[i].x * s + x.ox, src[i].y * s + x.oy, cui__dither_byte(src[i].density));
+        uint* ix = cui__idx(ui, ni);
+        for (int i__1 = 0; ((i__1 < ni)); i__1++)
+            ix[i__1] = @base + idx[i__1];
+    }
+
+
+
+    public static unsafe void cui__draw_dither_cells(cui_ctx* ui, cui__dither* d, int i0, int j0, int cols, int rows, float* density)
+    {
+        cui__dither_px g = default;
+        cui_xform x = default;
+        if (((((((cols <= 0)) || ((rows <= 0)))) || (!(((unchecked((int)(cui__dither_setup(ui, d, &g, &x)))) != 0) )     ))))
+            return;
+        int quads = 0;
+        for (int j = 0; ((j < rows)); j++)
+            for (int i = 0; ((i < cols)); )
+            {
+                int a = cui__dither_byte(density[j * cols + i]), e = i + 1;
+                while (((((e < cols)) && ((cui__dither_byte(density[j * cols + e]) == a)))))
+                    e++;
+                quads += ((CBool)(a > 0));
+                i = e;
+            }
+        if ((!(((quads) != 0) )     ))
+            return;
+        uint @base = default;
+        cui_vertex* v = cui__reserve(ui, quads * 4, quads * 6, &@base);
+        uint* ix = cui__idx(ui, quads * 6);
+        int q = 0;
+        for (int j__1 = 0; ((j__1 < rows)); j__1++)
+        {
+            float y0 = g.gy + (float)(j0 + j__1) * g.cell, y1 = y0 + g.cell;
+            for (int i__1 = 0; ((i__1 < cols)); )
+            {
+                int a__1 = cui__dither_byte(density[j__1 * cols + i__1]), e__1 = i__1 + 1;
+                while (((((e__1 < cols)) && ((cui__dither_byte(density[j__1 * cols + e__1]) == a__1)))))
+                    e__1++;
+                if (((a__1 > 0)))
+                {
+                    float x0 = g.gx + (float)(i0 + i__1) * g.cell, x1 = g.gx + (float)(i0 + e__1) * g.cell;
+                    cui__dither_vert(&v[q * 4 + 0], &g, x0, y0, a__1);
+                    cui__dither_vert(&v[q * 4 + 1], &g, x1, y0, a__1);
+                    cui__dither_vert(&v[q * 4 + 2], &g, x1, y1, a__1);
+                    cui__dither_vert(&v[q * 4 + 3], &g, x0, y1, a__1);
+                    uint b = @base + (uint)(q * 4);
+                    ix[q * 6 + 0] = b;
+                    ix[q * 6 + 1] = b + (uint)(1);
+                    ix[q * 6 + 2] = b + (uint)(2);
+                    ix[q * 6 + 3] = b;
+                    ix[q * 6 + 4] = b + (uint)(2);
+                    ix[q * 6 + 5] = b + (uint)(3);
+                    q++;
+                }
+                i__1 = e__1;
+            }
+        }
+    }
+
+
+
+    public static unsafe void cui__draw_dither_rect(cui_ctx* ui, cui__dither* d, cui_rect r, float d0, float d1, CBool vertical)
+    {
+        if (((((((r.w <= 0)) || ((r.h <= 0)))) || ((((d0 <= 0)) && ((d1 <= 0)))))))
+            return;
+        cui__dvert* v = stackalloc cui__dvert[]{ new cui__dvert { x = r.x, y = r.y, density = d0 }, new cui__dvert { x = r.x + r.w, y = r.y, density = ((float)(((unchecked((int)(vertical))) != 0) ? d0 : d1)) }, new cui__dvert { x = r.x + r.w, y = r.y + r.h, density = d1 }, new cui__dvert { x = r.x, y = r.y + r.h, density = ((float)(((unchecked((int)(vertical))) != 0) ? d1 : d0)) } };
+        cui__draw_dither_mesh(ui, d, v, 4, global::Managed.Forms.Cui.Globals.idx__s0__unit_9DB2C13B753B4BCACA0F4FF1CFF9DBC1117C62F0592257EAC7BD77DCACE4C341, 6);
+    }
+
+
+
     public static unsafe void cui__draw_text_at(cui_ctx* ui, int font, float size, float x, float y, cui__text_anchor anchor, cui_color color, byte* s, CBool tab)
     {
         float w = cui__text_width(ui, font, size, s, -1, tab);
         float fh = cui__font_line_height(ui, font, size);
-        float tx = ((float)((((int)anchor == (int)__DotCcEnum_5F5F446F744363547970656465665F36463030323445443930443336423631304530333646333830323435433145423031433345313044383234383841364536413131313038424634323346464232.CUI__AT_CENTER)) ? x - w * 0.5f : ((float)((((int)anchor == (int)__DotCcEnum_5F5F446F744363547970656465665F36463030323445443930443336423631304530333646333830323435433145423031433345313044383234383841364536413131313038424634323346464232.CUI__AT_RIGHT)) ? x - w : x))));
+        float tx = ((float)((((int)anchor == (int)__DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_CENTER)) ? x - w * 0.5f : ((float)((((int)anchor == (int)__DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544.CUI__AT_RIGHT)) ? x - w : x))));
         cui__draw_text_line(ui, font, size, tx, y - fh * 0.5f, color, s, -1, tab);
     }
 
@@ -3023,13 +3590,13 @@ public static unsafe partial class Cui
     {
         if (((((((((font[0] == 49)) && ((font[1] == 0)))) && ((font[2] == 0)))) && ((font[3] == 0)))))
             return 1;
-        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"typ1"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"typ1"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"typ1"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"typ1"*/)[3])))))
+        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1661 /*"typ1"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1661 /*"typ1"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1661 /*"typ1"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1661 /*"typ1"*/)[3])))))
             return 1;
-        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"OTTO"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"OTTO"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"OTTO"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"OTTO"*/)[3])))))
+        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"OTTO"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"OTTO"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"OTTO"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"OTTO"*/)[3])))))
             return 1;
         if (((((((((font[0] == 0)) && ((font[1] == 1)))) && ((font[2] == 0)))) && ((font[3] == 0)))))
             return 1;
-        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"true"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"true"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"true"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"true"*/)[3])))))
+        if (((((((((font[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"true"*/)[0])) && ((font[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"true"*/)[1])))) && ((font[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"true"*/)[2])))) && ((font[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"true"*/)[3])))))
             return 1;
         return 0;
     }
@@ -3056,7 +3623,7 @@ public static unsafe partial class Cui
     {
         if (((stbtt__isfont(font_collection)) != 0))
             return ((int)(((index == 0)) ? 0 : -1));
-        if (((((((((font_collection[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[0])) && ((font_collection[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[1])))) && ((font_collection[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[2])))) && ((font_collection[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[3])))))
+        if (((((((((font_collection[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[0])) && ((font_collection[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[1])))) && ((font_collection[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[2])))) && ((font_collection[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[3])))))
         {
             if (((((ttULONG(font_collection + 4) == (uint)(0x00010000))) || ((ttULONG(font_collection + 4) == (uint)(0x00020000))))))
             {
@@ -3075,7 +3642,7 @@ public static unsafe partial class Cui
     {
         if (((stbtt__isfont(font_collection)) != 0))
             return 1;
-        if (((((((((font_collection[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[0])) && ((font_collection[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[1])))) && ((font_collection[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[2])))) && ((font_collection[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1168 /*"ttcf"*/)[3])))))
+        if (((((((((font_collection[0] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[0])) && ((font_collection[1] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[1])))) && ((font_collection[2] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[2])))) && ((font_collection[3] == (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"ttcf"*/)[3])))))
         {
             if (((((ttULONG(font_collection + 4) == (uint)(0x00010000))) || ((ttULONG(font_collection + 4) == (uint)(0x00020000))))))
             {
@@ -3110,7 +3677,7 @@ public static unsafe partial class Cui
         uint t = default;
         if (((info->svg < 0)))
         {
-            t = stbtt__find_table(info->data, (uint)(info->fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S826 /*"SVG "*/));
+            t = stbtt__find_table(info->data, (uint)(info->fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S984 /*"SVG "*/));
             if (((t) != 0))
             {
                 uint offset = ttULONG(info->data + t + 2);
@@ -3133,14 +3700,14 @@ public static unsafe partial class Cui
         info->data = data;
         info->fontstart = fontstart;
         info->cff = stbtt__new_buf(null, 0);
-        cmap = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S791 /*"cmap"*/));
-        info->loca = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1253 /*"loca"*/)));
-        info->head = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1067 /*"head"*/)));
-        info->glyf = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S790 /*"glyf"*/)));
-        info->hhea = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S491 /*"hhea"*/)));
-        info->hmtx = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S285 /*"hmtx"*/)));
-        info->kern = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S323 /*"kern"*/)));
-        info->gpos = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S981 /*"GPOS"*/)));
+        cmap = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S945 /*"cmap"*/));
+        info->loca = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1496 /*"loca"*/)));
+        info->head = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1265 /*"head"*/)));
+        info->glyf = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S944 /*"glyf"*/)));
+        info->hhea = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S590 /*"hhea"*/)));
+        info->hmtx = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S338 /*"hmtx"*/)));
+        info->kern = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S380 /*"kern"*/)));
+        info->gpos = (int)(stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1166 /*"GPOS"*/)));
         if ((((((((!(((cmap) != 0) )     ) || (!(((info->head) != 0) )     ))) || (!(((info->hhea) != 0) )     ))) || (!(((info->hmtx) != 0) )     ))))
             return 0;
         if (((info->glyf) != 0))
@@ -3153,7 +3720,7 @@ public static unsafe partial class Cui
             stbtt__buf b = default, topdict = default, topdictidx = default;
             uint cstype = 2, charstrings = 0, fdarrayoff = 0, fdselectoff = 0;
             uint cff = default;
-            cff = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1411 /*"CFF "*/));
+            cff = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S1682 /*"CFF "*/));
             if ((!(((cff) != 0) )     ))
                 return 0;
             info->fontdicts = stbtt__new_buf(null, 0);
@@ -3187,7 +3754,7 @@ public static unsafe partial class Cui
             stbtt__buf_seek(&b, (int)(charstrings));
             info->charstrings = stbtt__cff_get_index(&b);
         }
-        t = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S477 /*"maxp"*/));
+        t = stbtt__find_table(data, (uint)(fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S573 /*"maxp"*/));
         if (((t) != 0))
             info->numGlyphs = ttUSHORT(data + t + 4);
         else
@@ -4548,7 +5115,7 @@ public static unsafe partial class Cui
 
     public static unsafe int stbtt_GetFontVMetricsOS2(stbtt_fontinfo* info, int* typoAscent, int* typoDescent, int* typoLineGap)
     {
-        int tab = (int)(stbtt__find_table(info->data, (uint)(info->fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S399 /*"OS/2"*/)));
+        int tab = (int)(stbtt__find_table(info->data, (uint)(info->fontstart), (DotCcLiterals.Pointer + DotCcLiterals.S477 /*"OS/2"*/)));
         if ((!(((tab) != 0) )     ))
             return 0;
         if ((((void*)(typoAscent)) != null))
@@ -5620,650 +6187,6 @@ public static unsafe partial class Cui
         q->s1 = b->x1 * ipw;
         q->t1 = b->y1 * iph;
         *xpos += b->xadvance;
-    }
-
-
-
-    public static unsafe void stbrp_init_target(stbrp_context* con, int pw, int ph, stbrp_node* nodes, int num_nodes)
-    {
-        con->width = pw;
-        con->height = ph;
-        con->x = 0;
-        con->y = 0;
-        con->bottom_y = 0;
-        ;
-        ;
-    }
-
-
-
-    public static unsafe void stbrp_pack_rects(stbrp_context* con, stbrp_rect* rects, int num_rects)
-    {
-        int i = default;
-        for (i = 0; ((i < num_rects)); ++i)
-        {
-            if (((con->x + rects[i].w > con->width)))
-            {
-                con->x = 0;
-                con->y = con->bottom_y;
-            }
-            if (((con->y + rects[i].h > con->height)))
-                break;
-            rects[i].x = con->x;
-            rects[i].y = con->y;
-            rects[i].was_packed = 1;
-            con->x += rects[i].w;
-            if (((con->y + rects[i].h > con->bottom_y)))
-                con->bottom_y = con->y + rects[i].h;
-        }
-        for (; ((i < num_rects)); ++i)
-            rects[i].was_packed = 0;
-    }
-
-
-
-    public static unsafe int stbtt_PackBegin(stbtt_pack_context* spc, byte* pixels, int pw, int ph, int stride_in_bytes, int padding, void* alloc_context)
-    {
-        _ = alloc_context;
-        stbrp_context* context = (stbrp_context*)malloc(((ulong)(sizeof(stbrp_context))));
-        int num_nodes = pw - padding;
-        _ = alloc_context;
-        stbrp_node* nodes = (stbrp_node*)malloc(((ulong)(sizeof(stbrp_node))) * (ulong)(num_nodes));
-        if (((((context == (void*)0)) || ((nodes == (void*)0)))))
-        {
-            if (((context != (void*)0)))
-                {
-                    free(context);
-                }
-            if (((nodes != (void*)0)))
-                {
-                    free(nodes);
-                }
-            return 0;
-        }
-        spc->user_allocator_context = alloc_context;
-        spc->width = pw;
-        spc->height = ph;
-        spc->pixels = pixels;
-        spc->pack_info = context;
-        spc->nodes = nodes;
-        spc->padding = padding;
-        spc->stride_in_bytes = ((int)(((stride_in_bytes != 0)) ? stride_in_bytes : pw));
-        spc->h_oversample = 1;
-        spc->v_oversample = 1;
-        spc->skip_missing = 0;
-        stbrp_init_target(context, pw - padding, ph - padding, nodes, num_nodes);
-        if ((((void*)(pixels)) != null))
-            memset(pixels, 0, (ulong)(pw * ph));
-        return 1;
-    }
-
-
-
-    public static unsafe void stbtt_PackEnd(stbtt_pack_context* spc)
-    {
-        {
-            free(spc->nodes);
-        }
-        {
-            free(spc->pack_info);
-        }
-    }
-
-
-
-    public static unsafe void stbtt_PackSetOversampling(stbtt_pack_context* spc, uint h_oversample, uint v_oversample)
-    {
-        __dotcc_assert(((CBool)(h_oversample <= (uint)(8))));
-        __dotcc_assert(((CBool)(v_oversample <= (uint)(8))));
-        if (((h_oversample <= (uint)(8))))
-            spc->h_oversample = h_oversample;
-        if (((v_oversample <= (uint)(8))))
-            spc->v_oversample = v_oversample;
-    }
-
-
-
-    public static unsafe void stbtt_PackSetSkipMissingCodepoints(stbtt_pack_context* spc, int skip)
-    {
-        spc->skip_missing = skip;
-    }
-
-
-
-    public static unsafe void stbtt__h_prefilter(byte* pixels, int w, int h, int stride_in_bytes, uint kernel_width)
-    {
-        byte* buffer = stackalloc byte[8];
-        int safe_w = (int)((uint)(w) - kernel_width);
-        int j = default;
-        memset(buffer, 0, (ulong)(8));
-        for (j = 0; ((j < h)); ++j)
-        {
-            int i = default;
-            uint total = default;
-            memset(buffer, 0, (ulong)(kernel_width));
-            total = 0;
-            switch (kernel_width)
-            {
-                case 2:
-                    for (i = 0; ((i <= safe_w)); ++i)
-                    {
-                        total += (uint)((pixels[i] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i];
-                        pixels[i] = (byte)(total / (uint)(2));
-                    }
-                    break;
-                case 3:
-                    for (i = 0; ((i <= safe_w)); ++i)
-                    {
-                        total += (uint)((pixels[i] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i];
-                        pixels[i] = (byte)(total / (uint)(3));
-                    }
-                    break;
-                case 4:
-                    for (i = 0; ((i <= safe_w)); ++i)
-                    {
-                        total += (uint)((pixels[i] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i];
-                        pixels[i] = (byte)(total / (uint)(4));
-                    }
-                    break;
-                case 5:
-                    for (i = 0; ((i <= safe_w)); ++i)
-                    {
-                        total += (uint)((pixels[i] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i];
-                        pixels[i] = (byte)(total / (uint)(5));
-                    }
-                    break;
-                default:
-                    for (i = 0; ((i <= safe_w)); ++i)
-                    {
-                        total += (uint)((pixels[i] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i];
-                        pixels[i] = (byte)(total / kernel_width);
-                    }
-                    break;
-            }
-            for (; ((i < w)); ++i)
-            {
-                __dotcc_assert(((CBool)(pixels[i] == 0)));
-                total -= buffer[i & 8 - 1];
-                pixels[i] = (byte)(total / kernel_width);
-            }
-            pixels += stride_in_bytes;
-        }
-    }
-
-
-
-    public static unsafe void stbtt__v_prefilter(byte* pixels, int w, int h, int stride_in_bytes, uint kernel_width)
-    {
-        byte* buffer = stackalloc byte[8];
-        int safe_h = (int)((uint)(h) - kernel_width);
-        int j = default;
-        memset(buffer, 0, (ulong)(8));
-        for (j = 0; ((j < w)); ++j)
-        {
-            int i = default;
-            uint total = default;
-            memset(buffer, 0, (ulong)(kernel_width));
-            total = 0;
-            switch (kernel_width)
-            {
-                case 2:
-                    for (i = 0; ((i <= safe_h)); ++i)
-                    {
-                        total += (uint)((pixels[i * stride_in_bytes] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i * stride_in_bytes];
-                        pixels[i * stride_in_bytes] = (byte)(total / (uint)(2));
-                    }
-                    break;
-                case 3:
-                    for (i = 0; ((i <= safe_h)); ++i)
-                    {
-                        total += (uint)((pixels[i * stride_in_bytes] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i * stride_in_bytes];
-                        pixels[i * stride_in_bytes] = (byte)(total / (uint)(3));
-                    }
-                    break;
-                case 4:
-                    for (i = 0; ((i <= safe_h)); ++i)
-                    {
-                        total += (uint)((pixels[i * stride_in_bytes] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i * stride_in_bytes];
-                        pixels[i * stride_in_bytes] = (byte)(total / (uint)(4));
-                    }
-                    break;
-                case 5:
-                    for (i = 0; ((i <= safe_h)); ++i)
-                    {
-                        total += (uint)((pixels[i * stride_in_bytes] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i * stride_in_bytes];
-                        pixels[i * stride_in_bytes] = (byte)(total / (uint)(5));
-                    }
-                    break;
-                default:
-                    for (i = 0; ((i <= safe_h)); ++i)
-                    {
-                        total += (uint)((pixels[i * stride_in_bytes] - buffer[i & 8 - 1]));
-                        buffer[(uint)(i) + kernel_width & unchecked((uint)((8 - 1)))] = pixels[i * stride_in_bytes];
-                        pixels[i * stride_in_bytes] = (byte)(total / kernel_width);
-                    }
-                    break;
-            }
-            for (; ((i < h)); ++i)
-            {
-                __dotcc_assert(((CBool)(pixels[i * stride_in_bytes] == 0)));
-                total -= buffer[i & 8 - 1];
-                pixels[i * stride_in_bytes] = (byte)(total / kernel_width);
-            }
-            pixels += 1;
-        }
-    }
-
-
-
-    public static unsafe float stbtt__oversample_shift(int oversample)
-    {
-        if ((!(((oversample) != 0) )     ))
-            return 0.0f;
-        return (float)(-(oversample - 1)) / (2.0f * (float)oversample);
-    }
-
-
-
-    public static unsafe int stbtt_PackFontRangesGatherRects(stbtt_pack_context* spc, stbtt_fontinfo* info, stbtt_pack_range* ranges, int num_ranges, stbrp_rect* rects)
-    {
-        int i = default, j = default, k = default;
-        int missing_glyph_added = 0;
-        k = 0;
-        for (i = 0; ((i < num_ranges)); ++i)
-        {
-            float fh = ranges[i].font_size;
-            float scale = ((float)(((fh > 0)) ? stbtt_ScaleForPixelHeight(info, fh) : stbtt_ScaleForMappingEmToPixels(info, -fh)));
-            ranges[i].h_oversample = (byte)spc->h_oversample;
-            ranges[i].v_oversample = (byte)spc->v_oversample;
-            for (j = 0; ((j < ranges[i].num_chars)); ++j)
-            {
-                int x0 = default, y0 = default, x1 = default, y1 = default;
-                int codepoint = ((int)(((ranges[i].array_of_unicode_codepoints == (void*)0)) ? ranges[i].first_unicode_codepoint_in_range + j : ranges[i].array_of_unicode_codepoints[j]));
-                int glyph = stbtt_FindGlyphIndex(info, codepoint);
-                if (((((glyph == 0)) && ((((spc->skip_missing) != 0) || ((missing_glyph_added) != 0))))))
-                {
-                    rects[k].w = rects[k].h = 0;
-                }
-                else
-                {
-                    stbtt_GetGlyphBitmapBoxSubpixel(info, glyph, scale * spc->h_oversample, scale * spc->v_oversample, 0, 0, &x0, &y0, &x1, &y1);
-                    rects[k].w = (int)((uint)((x1 - x0 + spc->padding)) + spc->h_oversample - (uint)(1));
-                    rects[k].h = (int)((uint)((y1 - y0 + spc->padding)) + spc->v_oversample - (uint)(1));
-                    if (((glyph == 0)))
-                        missing_glyph_added = 1;
-                }
-                ++k;
-            }
-        }
-        return k;
-    }
-
-
-
-    public static unsafe void stbtt_MakeGlyphBitmapSubpixelPrefilter(stbtt_fontinfo* info, byte* output, int out_w, int out_h, int out_stride, float scale_x, float scale_y, float shift_x, float shift_y, int prefilter_x, int prefilter_y, float* sub_x, float* sub_y, int glyph)
-    {
-        stbtt_MakeGlyphBitmapSubpixel(info, output, out_w - (prefilter_x - 1), out_h - (prefilter_y - 1), out_stride, scale_x, scale_y, shift_x, shift_y, glyph);
-        if (((prefilter_x > 1)))
-            stbtt__h_prefilter(output, out_w, out_h, out_stride, (uint)(prefilter_x));
-        if (((prefilter_y > 1)))
-            stbtt__v_prefilter(output, out_w, out_h, out_stride, (uint)(prefilter_y));
-        *sub_x = stbtt__oversample_shift(prefilter_x);
-        *sub_y = stbtt__oversample_shift(prefilter_y);
-    }
-
-
-
-    public static unsafe int stbtt_PackFontRangesRenderIntoRects(stbtt_pack_context* spc, stbtt_fontinfo* info, stbtt_pack_range* ranges, int num_ranges, stbrp_rect* rects)
-    {
-        int i = default, j = default, k = default, missing_glyph = -1, return_value = 1;
-        int old_h_over = (int)(spc->h_oversample);
-        int old_v_over = (int)(spc->v_oversample);
-        k = 0;
-        for (i = 0; ((i < num_ranges)); ++i)
-        {
-            float fh = ranges[i].font_size;
-            float scale = ((float)(((fh > 0)) ? stbtt_ScaleForPixelHeight(info, fh) : stbtt_ScaleForMappingEmToPixels(info, -fh)));
-            float recip_h = default, recip_v = default, sub_x = default, sub_y = default;
-            spc->h_oversample = ranges[i].h_oversample;
-            spc->v_oversample = ranges[i].v_oversample;
-            recip_h = 1.0f / spc->h_oversample;
-            recip_v = 1.0f / spc->v_oversample;
-            sub_x = stbtt__oversample_shift((int)(spc->h_oversample));
-            sub_y = stbtt__oversample_shift((int)(spc->v_oversample));
-            for (j = 0; ((j < ranges[i].num_chars)); ++j)
-            {
-                stbrp_rect* r = &rects[k];
-                if (((((((r->was_packed) != 0) && ((r->w != 0)))) && ((r->h != 0)))))
-                {
-                    stbtt_packedchar* bc = &ranges[i].chardata_for_range[j];
-                    int advance = default, lsb = default, x0 = default, y0 = default, x1 = default, y1 = default;
-                    int codepoint = ((int)(((ranges[i].array_of_unicode_codepoints == (void*)0)) ? ranges[i].first_unicode_codepoint_in_range + j : ranges[i].array_of_unicode_codepoints[j]));
-                    int glyph = stbtt_FindGlyphIndex(info, codepoint);
-                    int pad = (int)spc->padding;
-                    r->x += pad;
-                    r->y += pad;
-                    r->w -= pad;
-                    r->h -= pad;
-                    stbtt_GetGlyphHMetrics(info, glyph, &advance, &lsb);
-                    stbtt_GetGlyphBitmapBox(info, glyph, scale * spc->h_oversample, scale * spc->v_oversample, &x0, &y0, &x1, &y1);
-                    stbtt_MakeGlyphBitmapSubpixel(info, spc->pixels + r->x + r->y * spc->stride_in_bytes, (int)((uint)(r->w) - spc->h_oversample + (uint)(1)), (int)((uint)(r->h) - spc->v_oversample + (uint)(1)), spc->stride_in_bytes, scale * spc->h_oversample, scale * spc->v_oversample, 0, 0, glyph);
-                    if (((spc->h_oversample > (uint)(1))))
-                        stbtt__h_prefilter(spc->pixels + r->x + r->y * spc->stride_in_bytes, r->w, r->h, spc->stride_in_bytes, spc->h_oversample);
-                    if (((spc->v_oversample > (uint)(1))))
-                        stbtt__v_prefilter(spc->pixels + r->x + r->y * spc->stride_in_bytes, r->w, r->h, spc->stride_in_bytes, spc->v_oversample);
-                    bc->x0 = (ushort)((short)r->x);
-                    bc->y0 = (ushort)((short)r->y);
-                    bc->x1 = (ushort)((short)(r->x + r->w));
-                    bc->y1 = (ushort)((short)(r->y + r->h));
-                    bc->xadvance = scale * advance;
-                    bc->xoff = (float)x0 * recip_h + sub_x;
-                    bc->yoff = (float)y0 * recip_v + sub_y;
-                    bc->xoff2 = (x0 + r->w) * recip_h + sub_x;
-                    bc->yoff2 = (y0 + r->h) * recip_v + sub_y;
-                    if (((glyph == 0)))
-                        missing_glyph = j;
-                }
-                else
-                    if (((spc->skip_missing) != 0))
-                    {
-                        return_value = 0;
-                    }
-                    else
-                        if (((((((((r->was_packed) != 0) && ((r->w == 0)))) && ((r->h == 0)))) && ((missing_glyph >= 0)))))
-                        {
-                            ranges[i].chardata_for_range[j] = ranges[i].chardata_for_range[missing_glyph];
-                        }
-                        else
-                        {
-                            return_value = 0;
-                        }
-                ++k;
-            }
-        }
-        spc->h_oversample = (uint)(old_h_over);
-        spc->v_oversample = (uint)(old_v_over);
-        return return_value;
-    }
-
-
-
-    public static unsafe void stbtt_PackFontRangesPackRects(stbtt_pack_context* spc, stbrp_rect* rects, int num_rects)
-    {
-        stbrp_pack_rects((stbrp_context*)spc->pack_info, rects, num_rects);
-    }
-
-
-
-    public static unsafe int stbtt_PackFontRanges(stbtt_pack_context* spc, byte* fontdata, int font_index, stbtt_pack_range* ranges, int num_ranges)
-    {
-        stbtt_fontinfo info = default;
-        int i = default, j = default, n = default, return_value = 1;
-        stbrp_rect* rects = default;
-        for (i = 0; ((i < num_ranges)); ++i)
-            for (j = 0; ((j < ranges[i].num_chars)); ++j)
-                ranges[i].chardata_for_range[j].x0 = ranges[i].chardata_for_range[j].y0 = ranges[i].chardata_for_range[j].x1 = ranges[i].chardata_for_range[j].y1 = 0;
-        n = 0;
-        for (i = 0; ((i < num_ranges)); ++i)
-            n += ranges[i].num_chars;
-        _ = spc->user_allocator_context;
-        rects = (stbrp_rect*)malloc(((ulong)(sizeof(stbrp_rect))) * (ulong)(n));
-        if (((rects == (void*)0)))
-            return 0;
-        info.userdata = spc->user_allocator_context;
-        stbtt_InitFont(&info, fontdata, stbtt_GetFontOffsetForIndex(fontdata, font_index));
-        n = stbtt_PackFontRangesGatherRects(spc, &info, ranges, num_ranges, rects);
-        stbtt_PackFontRangesPackRects(spc, rects, n);
-        return_value = stbtt_PackFontRangesRenderIntoRects(spc, &info, ranges, num_ranges, rects);
-        {
-            free(rects);
-        }
-        return return_value;
-    }
-
-
-
-    public static unsafe int stbtt_PackFontRange(stbtt_pack_context* spc, byte* fontdata, int font_index, float font_size, int first_unicode_codepoint_in_range, int num_chars_in_range, stbtt_packedchar* chardata_for_range)
-    {
-        stbtt_pack_range range = default;
-        range.first_unicode_codepoint_in_range = first_unicode_codepoint_in_range;
-        range.array_of_unicode_codepoints = null;
-        range.num_chars = num_chars_in_range;
-        range.chardata_for_range = chardata_for_range;
-        range.font_size = font_size;
-        return stbtt_PackFontRanges(spc, fontdata, font_index, &range, 1);
-    }
-
-
-
-    public static unsafe void stbtt_GetScaledFontVMetrics(byte* fontdata, int index, float size, float* ascent, float* descent, float* lineGap)
-    {
-        int i_ascent = default, i_descent = default, i_lineGap = default;
-        float scale = default;
-        stbtt_fontinfo info = default;
-        stbtt_InitFont(&info, fontdata, stbtt_GetFontOffsetForIndex(fontdata, index));
-        scale = ((float)(((size > 0)) ? stbtt_ScaleForPixelHeight(&info, size) : stbtt_ScaleForMappingEmToPixels(&info, -size)));
-        stbtt_GetFontVMetrics(&info, &i_ascent, &i_descent, &i_lineGap);
-        *ascent = (float)i_ascent * scale;
-        *descent = (float)i_descent * scale;
-        *lineGap = (float)i_lineGap * scale;
-    }
-
-
-
-    public static unsafe void stbtt_GetPackedQuad(stbtt_packedchar* chardata, int pw, int ph, int char_index, float* xpos, float* ypos, stbtt_aligned_quad* q, int align_to_integer)
-    {
-        float ipw = 1.0f / pw, iph = 1.0f / ph;
-        stbtt_packedchar* b = chardata + char_index;
-        if (((align_to_integer) != 0))
-        {
-            float x = (float)(int)floor((double)((*xpos + b->xoff + 0.5f)));
-            float y = (float)(int)floor((double)((*ypos + b->yoff + 0.5f)));
-            q->x0 = x;
-            q->y0 = y;
-            q->x1 = x + b->xoff2 - b->xoff;
-            q->y1 = y + b->yoff2 - b->yoff;
-        }
-        else
-        {
-            q->x0 = *xpos + b->xoff;
-            q->y0 = *ypos + b->yoff;
-            q->x1 = *xpos + b->xoff2;
-            q->y1 = *ypos + b->yoff2;
-        }
-        q->s0 = b->x0 * ipw;
-        q->t0 = b->y0 * iph;
-        q->s1 = b->x1 * ipw;
-        q->t1 = b->y1 * iph;
-        *xpos += b->xadvance;
-    }
-
-
-
-    public static unsafe int stbtt__ray_intersect_bezier(float* orig, float* ray, float* q0, float* q1, float* q2, float* hits)
-    {
-        float q0perp = q0[1] * ray[0] - q0[0] * ray[1];
-        float q1perp = q1[1] * ray[0] - q1[0] * ray[1];
-        float q2perp = q2[1] * ray[0] - q2[0] * ray[1];
-        float roperp = orig[1] * ray[0] - orig[0] * ray[1];
-        float a = q0perp - 2 * q1perp + q2perp;
-        float b = q1perp - q0perp;
-        float c = q0perp - roperp;
-        float s0 = (float)(0.0), s1 = (float)(0.0);
-        int num_s = 0;
-        if (((a != 0.0)))
-        {
-            float discr = b * b - a * c;
-            if (((discr > 0.0)))
-            {
-                float rcpna = -1 / a;
-                float d = (float)sqrt((double)(discr));
-                s0 = (b + d) * rcpna;
-                s1 = (b - d) * rcpna;
-                if (((((s0 >= 0.0)) && ((s0 <= 1.0)))))
-                    num_s = 1;
-                if (((((((d > 0.0)) && ((s1 >= 0.0)))) && ((s1 <= 1.0)))))
-                {
-                    if (((num_s == 0)))
-                        s0 = s1;
-                    ++num_s;
-                }
-            }
-        }
-        else
-        {
-            s0 = c / (-2 * b);
-            if (((((s0 >= 0.0)) && ((s0 <= 1.0)))))
-                num_s = 1;
-        }
-        if (((num_s == 0)))
-            return 0;
-        else
-        {
-            float rcp_len2 = 1 / (ray[0] * ray[0] + ray[1] * ray[1]);
-            float rayn_x = ray[0] * rcp_len2, rayn_y = ray[1] * rcp_len2;
-            float q0d = q0[0] * rayn_x + q0[1] * rayn_y;
-            float q1d = q1[0] * rayn_x + q1[1] * rayn_y;
-            float q2d = q2[0] * rayn_x + q2[1] * rayn_y;
-            float rod = orig[0] * rayn_x + orig[1] * rayn_y;
-            float q10d = q1d - q0d;
-            float q20d = q2d - q0d;
-            float q0rd = q0d - rod;
-            (hits + 0 * 2)[0] = q0rd + s0 * (2.0f - 2.0f * s0) * q10d + s0 * s0 * q20d;
-            (hits + 0 * 2)[1] = a * s0 + b;
-            if (((num_s > 1)))
-            {
-                (hits + 1 * 2)[0] = q0rd + s1 * (2.0f - 2.0f * s1) * q10d + s1 * s1 * q20d;
-                (hits + 1 * 2)[1] = a * s1 + b;
-                return 2;
-            }
-            else
-            {
-                return 1;
-            }
-        }
-    }
-
-
-
-    public static unsafe int equal(float* a, float* b)
-    {
-        return ((CBool)(((a[0] == b[0])) && ((a[1] == b[1]))));
-    }
-
-
-
-    public static unsafe int stbtt__compute_crossings_x(float x, float y, int nverts, stbtt_vertex* verts)
-    {
-    byte* __dotcc_array_storage3 = null;
-    byte* __dotcc_array_storage4 = null;
-    byte* __dotcc_array_storage5 = null;
-    byte* __dotcc_array_storage6 = null;
-        int i = default;
-        float* orig = stackalloc float[2];
-        float* ray = stackalloc float[]{ 1, 0 };
-        float y_frac = default;
-        int winding = 0;
-        y_frac = (float)fmod((double)(y), (double)(1.0f));
-        if (((y_frac < 0.01f)))
-            y += 0.01f;
-        else
-            if (((y_frac > 0.99f)))
-                y -= 0.01f;
-        orig[0] = x;
-        orig[1] = y;
-        for (i = 0; ((i < nverts)); ++i)
-        {
-            if (((verts[i].type == 2)))
-            {
-                int x0 = (int)verts[i - 1].x, y0 = (int)verts[i - 1].y;
-                int x1 = (int)verts[i].x, y1 = (int)verts[i].y;
-                if (((((((y > ((int)(((y0 < y1)) ? y0 : y1)))) && ((y < ((int)(((y0 < y1)) ? y1 : y0)))))) && ((x > ((int)(((x0 < x1)) ? x0 : x1)))))))
-                {
-                    float x_inter = (y - y0) / (y1 - y0) * (x1 - x0) + x0;
-                    if (((x_inter < x)))
-                        winding += ((int)(((y0 < y1)) ? 1 : -1));
-                }
-            }
-            if (((verts[i].type == 3)))
-            {
-                int x0__1 = (int)verts[i - 1].x, y0__1 = (int)verts[i - 1].y;
-                int x1__1 = (int)verts[i].cx, y1__1 = (int)verts[i].cy;
-                int x2 = (int)verts[i].x, y2 = (int)verts[i].y;
-                int ax = ((int)(((x0__1 < ((int)(((x1__1 < x2)) ? x1__1 : x2)))) ? x0__1 : ((int)(((x1__1 < x2)) ? x1__1 : x2)))), ay = ((int)(((y0__1 < ((int)(((y1__1 < y2)) ? y1__1 : y2)))) ? y0__1 : ((int)(((y1__1 < y2)) ? y1__1 : y2))));
-                int by = ((int)(((y0__1 < ((int)(((y1__1 < y2)) ? y2 : y1__1)))) ? ((int)(((y1__1 < y2)) ? y2 : y1__1)) : y0__1));
-                if (((((((y > ay)) && ((y < by)))) && ((x > ax)))))
-                {
-                    if (__dotcc_array_storage3 == null)
-                    {
-                        byte* __dotcc_array_storage3_new = stackalloc byte[checked(sizeof(float) * 2)];
-                        __dotcc_array_storage3 = __dotcc_array_storage3_new;
-                    }
-                    float* q0 = (float*)__dotcc_array_storage3;
-                    new global::System.Span<byte>((void*)q0, checked(sizeof(float) * 2)).Clear();
-                    if (__dotcc_array_storage4 == null)
-                    {
-                        byte* __dotcc_array_storage4_new = stackalloc byte[checked(sizeof(float) * 2)];
-                        __dotcc_array_storage4 = __dotcc_array_storage4_new;
-                    }
-                    float* q1 = (float*)__dotcc_array_storage4;
-                    new global::System.Span<byte>((void*)q1, checked(sizeof(float) * 2)).Clear();
-                    if (__dotcc_array_storage5 == null)
-                    {
-                        byte* __dotcc_array_storage5_new = stackalloc byte[checked(sizeof(float) * 2)];
-                        __dotcc_array_storage5 = __dotcc_array_storage5_new;
-                    }
-                    float* q2 = (float*)__dotcc_array_storage5;
-                    new global::System.Span<byte>((void*)q2, checked(sizeof(float) * 2)).Clear();
-                    if (__dotcc_array_storage6 == null)
-                    {
-                        byte* __dotcc_array_storage6_new = stackalloc byte[checked(sizeof(float) * 4)];
-                        __dotcc_array_storage6 = __dotcc_array_storage6_new;
-                    }
-                    float* hits = (float*)__dotcc_array_storage6;
-                    new global::System.Span<byte>((void*)hits, checked(sizeof(float) * 4)).Clear();
-                    q0[0] = (float)x0__1;
-                    q0[1] = (float)y0__1;
-                    q1[0] = (float)x1__1;
-                    q1[1] = (float)y1__1;
-                    q2[0] = (float)x2;
-                    q2[1] = (float)y2;
-                    if (((((equal(q0, q1)) != 0) || ((equal(q1, q2)) != 0))))
-                    {
-                        x0__1 = (int)verts[i - 1].x;
-                        y0__1 = (int)verts[i - 1].y;
-                        x1__1 = (int)verts[i].x;
-                        y1__1 = (int)verts[i].y;
-                        if (((((((y > ((int)(((y0__1 < y1__1)) ? y0__1 : y1__1)))) && ((y < ((int)(((y0__1 < y1__1)) ? y1__1 : y0__1)))))) && ((x > ((int)(((x0__1 < x1__1)) ? x0__1 : x1__1)))))))
-                        {
-                            float x_inter__1 = (y - y0__1) / (y1__1 - y0__1) * (x1__1 - x0__1) + x0__1;
-                            if (((x_inter__1 < x)))
-                                winding += ((int)(((y0__1 < y1__1)) ? 1 : -1));
-                        }
-                    }
-                    else
-                    {
-                        int num_hits = stbtt__ray_intersect_bezier(orig, ray, q0, q1, q2, hits);
-                        if (((num_hits >= 1)))
-                            if ((((hits + 0 * 2)[0] < 0)))
-                                winding += ((int)((((hits + 0 * 2)[1] < 0)) ? -1 : 1));
-                        if (((num_hits >= 2)))
-                            if ((((hits + 1 * 2)[0] < 0)))
-                                winding += ((int)((((hits + 1 * 2)[1] < 0)) ? -1 : 1));
-                    }
-                }
-            }
-        }
-        return winding;
     }
 
 

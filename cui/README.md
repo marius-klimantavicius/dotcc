@@ -6,8 +6,16 @@ source copied into `src/Glfw`. The same library selects Windows x64 or Linux
 x64/X11 at runtime. Native CUI and native GLFW are not product dependencies.
 The pinned source and feature profile are in `config/`.
 
-The current pin is CUI **1.4.0**, with opt-in root-relative compiler identities
-enabled for the campaign. See [the refresh and qualification](docs/UPSTREAM-1.4.md).
+The current pin is upstream master at
+[`56c9bc2`](https://github.com/yappologistic/CUI/commit/56c9bc2c985b21bacb79d34c842980071c52800a).
+Upstream still reports version **1.4.0**. The campaign uses opt-in root-relative
+compiler identities, first qualified in the [tagged 1.4.0 refresh](docs/UPSTREAM-1.4.md).
+The [shared grid repair](docs/GRID-VALIDATION.md) adds persistent resize markers
+and a draggable horizontal scrollbar, with focused native/product comparisons.
+The authored [`logs` language extension](docs/LOGS-VALIDATION.md) colors the
+severity word after a leading `HH:mm:ss` timestamp and keeps indented diagnostic
+lines visible in code editors and code blocks. Timestamps
+and message text retain the foreground color. Select it with `Lang = "logs"`.
 
 For safe C# applications, reference `src/ManagedCui/ManagedCui.csproj` and use
 the `Cui.Managed` namespace. [ManagedGallery](samples/ManagedGallery/) is the
@@ -54,7 +62,8 @@ bash cui/scripts/translate.sh --jobs 4
 bash cui/scripts/test.sh --suite consumer --form all --mode all
 ```
 
-The first command builds current tools, emits all 58 core units and the two
+The first command builds current tools, emits all 62 upstream core units, one
+guarded language-fallback unit and the two
 upstream gallery units, links the separate core and gallery libraries, builds
 raw, semantically processes private copies, builds processed and publishes both
 forms and their companion projects transactionally. `build.sh` builds existing products; `probe.sh` emits
@@ -99,7 +108,7 @@ LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1280x800x24 +extension GLX' \
 ```
 
 Verification declares `native`, `consumer`, `gallery`, `managed`, `managed-gallery`,
-`abi`, `upstream`, `render`, `lifecycle` and `audit`. It executes original upstream tests and compares native
+`grid`, `logs`, `abi`, `upstream`, `render`, `lifecycle` and `audit`. It executes original upstream tests and compares native
 results, exact shaping records and software pixels. Its ABI suite also runs
 real desktop input, GL readback, dialog/URL tools and cleanup tests. The native
 and consumer suites compare the same full-window GL workload when selected
@@ -161,8 +170,8 @@ dotnet "$CUI_WORK_ROOT/consumer/bin/ManagedConsumer/release/ManagedConsumer.dll"
 dotnet "$CUI_WORK_ROOT/consumer/bin/ManagedGallery/release/ManagedGallery.dll"
 ```
 
-The default application is the pinned upstream component gallery: all 27 pages
-(nine primary and 18 extended), with its original navigation, responsive drawer,
+The default application is the pinned upstream component gallery with 30 pages
+(nine primary and 21 extended), its original navigation, responsive drawer,
 themes, accent swatches, state and interactive controls. It opens at 1240×820,
 with a 720×480 minimum size. The gallery C sources are translated into the
 separate `generated/TranslatedCuiGallery` and `TranslatedCuiGallery.Raw` projects,

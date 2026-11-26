@@ -31,6 +31,16 @@ The complete converted-site inventory is below; `reviewed.json` additionally
 records hashes of 216 definitions and the public header, so a different native
 revision cannot pass the optional native-evidence check silently.
 
+### Upstream refresh through 56c9bc2
+
+The current evidence uses the staged translation source. The data grid now
+clamps its vertical offset before choosing rows, and the local scrollbar
+continues to use the frame-owned grid builder and its existing state leases.
+Dialogs, chart paint and file-browser places store copied values in native
+paint records or owned state. Chart label callbacks and their user pointers
+are new optional fields, which the existing wrapper leaves zeroed. The host
+pins each volume path and label only for the synchronous C visitor.
+
 ### Upstream refresh: CUI 1.4.0 (2026-11-11)
 
 Reviewed the source diff from CUI **1.3.1**, revision

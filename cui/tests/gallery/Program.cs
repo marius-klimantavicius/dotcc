@@ -87,7 +87,7 @@ internal static unsafe partial class Program
         internal bool Frame(bool deterministic = false)
         {
             if (!App.NextFrame()) return false;
-            if (deterministic) { App.Ui->time = 10; App.Ui->dt = 1f / 60; }
+            if (deterministic) { App.Ui->time = 10; App.Ui->dt = App.Ui->step = 1f / 60; }
             fixed (gallery* g = &State) gallery_frame(App.Ui, g);
             // Complete layout before querying node rectangles or injecting input.
             App.Render();
@@ -170,9 +170,8 @@ internal static unsafe partial class Program
     private static void CapturePages(string directory)
     {
         using var s = new Session();
-        Check(gallery_page_total() == 27, "Original upstream gallery exposes all 27 pages");
         var contentHashes = new HashSet<string>();
-        for (int page = 0; page < 27; page++)
+        for (int page = 0; page < gallery_page_total(); page++)
         {
             s.State.page = page; // only deterministic captures select directly; OS selection is tested separately
             fixed (byte* main = "main"u8) cui_scroll_to(s.App.Ui, main, 0);
@@ -548,7 +547,7 @@ internal static unsafe partial class Program
         using var input = OsInput.Create();
         input.Focus();
         Select(s, input, 1); // ensure the Overview click must actually change state
-        for (int page = 0; page < 27; page++)
+        for (int page = 0; page < gallery_page_total(); page++)
         {
             Select(s, input, page);
             byte[] pixels = s.App.CapturePixels(out _, out _);
@@ -599,7 +598,7 @@ internal static unsafe partial class Program
         Click(s, input, s.Text("Edit profile"));
         s.Until(() => s.State.dialog_open != 0, "Dialog button opens upstream modal");
         Key(s, "Escape");
-        s.Until(() => s.State.dialog_open == 0 && s.App.Ui->modal_layer == 0 && s.App.Ui->prev_modal_layer == 0 && !s.HasBlocker(),
+        s.Until(() => s.State.dialog_open == 0 && s.App.Ui->modal.id == 0 && s.App.Ui->prev_modal.id == 0 && !s.HasBlocker(),
             "Escape closes upstream modal and releases input layer");
 
         EmojiWorkflow(s, input, directory);
@@ -663,7 +662,7 @@ internal static unsafe partial class Program
                 new GalleryReport(inputOnly ? "input-only" : captureOnly ? "captures-only" : diagnosticInvisible ? "diagnostic" : "passed", assertions, pages, actions, RuntimeInformation.OSDescription, RuntimeInformation.ProcessArchitecture.ToString(),
                     "unrun", "UI allocation freed once per lifecycle, GLFW context/display released, reinitialized"),
                 GalleryJsonContext.Default.GalleryReport));
-            Console.WriteLine($"{(inputOnly ? "INPUT-ONLY" : captureOnly ? "CAPTURES-ONLY" : diagnosticInvisible ? "DIAGNOSTIC" : "PASS")} translated upstream gallery: {(inputOnly ? 0 : 27)} captures, {(captureOnly ? 0 : 27)} OS selections, {actions.Count} state-asserted actions, cleanup; {assertions} assertions");
+            Console.WriteLine($"{(inputOnly ? "INPUT-ONLY" : captureOnly ? "CAPTURES-ONLY" : diagnosticInvisible ? "DIAGNOSTIC" : "PASS")} translated upstream gallery: {(inputOnly ? 0 : gallery_page_total())} captures, {(captureOnly ? 0 : gallery_page_total())} OS selections, {actions.Count} state-asserted actions, cleanup; {assertions} assertions");
             return 0;
         }
         catch (Exception e) { Console.Error.WriteLine(e); return 1; }

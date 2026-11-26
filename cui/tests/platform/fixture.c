@@ -13,6 +13,13 @@
 
 static int test_windows;
 int cui_host_is_windows(void) { return test_windows; }
+void cui_host_visit_volumes(void *ui, void *state,
+                            void (*visit)(void *, void *, const char *, const char *, const char *, bool)) {
+    if (test_windows) visit(ui, state, "C:\\", "Local disk (C:)", NULL, false);
+    else visit(ui, state, "/etc/hosts", "/dev/sda", "ext4", false);
+}
+void *cui__alloc(cui_ctx *ui, size_t size) { (void)ui; return malloc(size); }
+void cui__free(cui_ctx *ui, void *p) { (void)ui; free(p); }
 #include "emoji-fixture.c"
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)
 
@@ -49,12 +56,14 @@ int platform_algorithms(void) {
 }
 
 int platform_places(int windows, char *home, char *root, char *desktop) {
-    char paths[5][CUI__FB_PATH]; const char *labels[5]; int n;
+    cui__fb_state state = {0};
     test_windows = windows;
-    cui__fb_default_places(paths, labels, &n);
-    strcpy(root, paths[n - 1]);
-    strcpy(home, n == 5 ? paths[0] : "");
-    strcpy(desktop, n == 5 ? paths[1] : "");
+    cui__fb_default_places(NULL, &state);
+    int n = state.places_n;
+    strcpy(root, n ? state.places[n - 1].path : "");
+    strcpy(home, n == 5 ? state.places[0].path : "");
+    strcpy(desktop, n == 5 ? state.places[1].path : "");
+    cui__free(NULL, state.places);
     return n;
 }
 
@@ -77,6 +86,7 @@ cui_ctx *cui_create(const cui_ctx_desc *d) { (void)d; contexts++; return calloc(
 void cui_destroy(cui_ctx *ui) { contexts--; free(ui); }
 void cui_set_platform(cui_ctx *ui, const cui_platform_iface *p) { ui->platform = *p; }
 void cui_set_renderer(cui_ctx *ui, const cui_renderer_iface *p) { (void)ui; (void)p; }
+void cui_set_theme(cui_ctx *ui, cui_theme_mode mode) { (void)ui; (void)mode; }
 void cui_end_frame(cui_ctx *ui) { (void)ui; }
 bool cui__plat_init(cui_app *app) { (void)app; inits++; return init_ok; }
 void cui__plat_shutdown(cui_app *app) { (void)app; shutdowns++; }

@@ -220,15 +220,18 @@ class PlatformSourceIdentityContract(unittest.TestCase):
                 "src/platform/cui_app_glfw.c": ('typedef struct {\n    GLFWwindow *win;\n} cui__glfw;\nstatic cui__glfw *cui__g;\n'
                                                  'bool cui__plat_init(cui_app *app) {\n    app->plat = g;\n}'),
                 "src/cui_files.c": ('#include "cui_internal.h"\nstatic const char *cui__file_icon;\n'
-                                    'typedef struct {\n    char loaded[1];\n} cui__fb_state;\nstatic void cui__fb_dtor(void);\n'
+                                    'typedef struct {\n    char path[CUI__FB_PATH], label[320];\n} cui__fb_place;\nstatic void cui__fb_dtor(void);\n'
                                     'static cui__fb_state *cui__fb_sorting;\n/* the filtered, sorted index; */\n'
-                                    'static void cui__fb_default_places(void) {}\n/* one frame of the browser: */'),
+                                    'static void cui__fb_add_place(void) {}\n/* one frame of the browser: */'),
                 "src/platform/cui_app.c": ('#include "cui_platform.h"\n/* NULL means the app */\n'
                                            'static cui_app *cui__app_or_current(void);\nvoid *cui_app_native_window(void);\n'
                                            'static void cui__app_set_clip(void *user, const char *utf8) {}\nvoid cui__app_render(void);'),
                 "include/cui.h": "// public header\n",
                 "examples/gallery_more.c": "// anchor fixture\n",
                 "src/cui_text.c": "// anchor fixture\n",
+                "src/cui_grid.c": "// anchor fixture\n",
+                "src/cui_widgets.c": "// anchor fixture\n",
+                "src/cui_internal.h": "// anchor fixture\n",
             }
             for name, text in seed.items():
                 path = source / name

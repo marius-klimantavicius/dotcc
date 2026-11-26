@@ -109,6 +109,34 @@ def managed(ctx, suite):
     ctx.save()
 
 
+def grid(ctx, suite):
+    import json
+    tools(ctx)
+    for form in forms(ctx):
+        check_product(ctx, form)
+    directory = ctx.work / "grid"
+    ctx.run([sys.executable, ctx.root / "tests/grid/run.py", "--source", source(ctx),
+             "--work-root", directory, "--dotcc", ctx.compiler,
+             "--form", ctx.options.form, "--mode", ctx.options.mode], "grid", timeout=suite.timeout)
+    ctx.receipt["grid_qualification"] = json.loads((directory / "evidence.json").read_text())
+    ctx.save()
+
+
+def logs(ctx, suite):
+    import json
+    tools(ctx)
+    for form in forms(ctx):
+        check_product(ctx, form)
+    directory = ctx.work / "logs"
+    ctx.run([sys.executable, ctx.root / "tests/logs/run.py",
+             "--source", source(ctx), "--work-root", directory,
+             "--dotcc", ctx.compiler, "--form", ctx.options.form,
+             "--mode", ctx.options.mode, "--rid", ctx.options.rid],
+            "logs", timeout=suite.timeout)
+    ctx.receipt["logs_qualification"] = json.loads((directory / "evidence.json").read_text())
+    ctx.save()
+
+
 def abi(ctx, suite):
     tools(ctx)
     ctx.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", ctx.root / "tests/recipe", "-v"], "recipe-contracts")

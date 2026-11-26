@@ -30,6 +30,8 @@ using __DotCcEnum_6375695F646972 = global::Managed.Forms.Cui.cui_dir;
 using __DotCcEnum_6375695F6A757374696679 = global::Managed.Forms.Cui.cui_justify;
 using __DotCcEnum_6375695F73697A655F6B696E64 = global::Managed.Forms.Cui.cui_size_kind;
 using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
+using __DotCcEnum_6375695F7370696E6E65725F7374796C65 = global::Managed.Forms.Cui.cui_spinner_style;
+using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
 using __DotCcEnum_6375695F627574746F6E5F76617269616E74 = global::Managed.Forms.Cui.cui_button_variant;
 using __DotCcEnum_6375695F746F6E65 = global::Managed.Forms.Cui.cui_tone;
 using __DotCcEnum_6375695F746162735F76617269616E74 = global::Managed.Forms.Cui.cui_tabs_variant;
@@ -41,11 +43,17 @@ using __DotCcEnum_6375695F636F6E74726F6C5F73697A65 = global::Managed.Forms.Cui.c
 using __DotCcEnum_6375695F6B6579 = global::Managed.Forms.Cui.cui_key;
 using __DotCcEnum_6375695F746578745F616C69676E = global::Managed.Forms.Cui.cui_text_align;
 using __DotCcEnum_6375695F6D6F64 = global::Managed.Forms.Cui.cui_mod;
+using __DotCcEnum_6375695F67617567655F7374796C65 = global::Managed.Forms.Cui.cui_gauge_style;
+using __DotCcEnum_6375695F766F6963655F6F776E6572 = global::Managed.Forms.Cui.cui_voice_owner;
+using __DotCcEnum_6375695F766F6963655F7374617465 = global::Managed.Forms.Cui.cui_voice_state;
 using __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64 = global::Managed.Forms.Cui.cui_annotation_kind;
+using __DotCcEnum_6375695F6772616469656E745F747261636B = global::Managed.Forms.Cui.cui_gradient_track;
+using __DotCcEnum_6375695F746F6F6C6261725F7374796C65 = global::Managed.Forms.Cui.cui_toolbar_style;
+using __DotCcEnum_6375695F666F726D61745F616C69676E = global::Managed.Forms.Cui.cui_format_align;
 using __DotCcEnum_6375695F7461736B5F737461747573 = global::Managed.Forms.Cui.cui_task_status;
 using __DotCcEnum_6375695F71756572795F74797065 = global::Managed.Forms.Cui.cui_query_type;
 using __DotCcEnum_6375695F706C6163656D656E74 = global::Managed.Forms.Cui.cui_placement;
-using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
+using __DotCcEnum_6375695F666F726D61745F6C697374 = global::Managed.Forms.Cui.cui_format_list;
 using __DotCcEnum_6375695F6C6F616465725F7374796C65 = global::Managed.Forms.Cui.cui_loader_style;
 using __DotCcEnum_6375695F617869735F756E697473 = global::Managed.Forms.Cui.cui_axis_units;
 using __DotCcEnum_6375695F6A6F625F737461747573 = global::Managed.Forms.Cui.cui_job_status;
@@ -61,6 +69,8 @@ using cui_api_endpoint = global::Managed.Forms.Cui.cui_api_endpoint;
 using cui_api_explorer_opts = global::Managed.Forms.Cui.cui_api_explorer_opts;
 using cui_api_explorer_result = global::Managed.Forms.Cui.cui_api_explorer_result;
 using cui_api_param = global::Managed.Forms.Cui.cui_api_param;
+using cui_aspect = global::Managed.Forms.Cui.cui_aspect;
+using cui_aspect_picker_opts = global::Managed.Forms.Cui.cui_aspect_picker_opts;
 using cui_avatar_opts = global::Managed.Forms.Cui.cui_avatar_opts;
 using cui_axis_units = global::Managed.Forms.Cui.cui_axis_units;
 using cui_badge_opts = global::Managed.Forms.Cui.cui_badge_opts;
@@ -76,7 +86,10 @@ using cui_cal_event = global::Managed.Forms.Cui.cui_cal_event;
 using cui_calendar_heatmap_opts = global::Managed.Forms.Cui.cui_calendar_heatmap_opts;
 using cui_candle = global::Managed.Forms.Cui.cui_candle;
 using cui_candlestick_opts = global::Managed.Forms.Cui.cui_candlestick_opts;
+using cui_canvas_controls_opts = global::Managed.Forms.Cui.cui_canvas_controls_opts;
+using cui_canvas_opts = global::Managed.Forms.Cui.cui_canvas_opts;
 using cui_canvas_result = global::Managed.Forms.Cui.cui_canvas_result;
+using cui_canvas_toggle = global::Managed.Forms.Cui.cui_canvas_toggle;
 using cui_card_opts = global::Managed.Forms.Cui.cui_card_opts;
 using cui_card_stack_opts = global::Managed.Forms.Cui.cui_card_stack_opts;
 using cui_carousel_opts = global::Managed.Forms.Cui.cui_carousel_opts;
@@ -167,14 +180,21 @@ using cui_flame_opts = global::Managed.Forms.Cui.cui_flame_opts;
 using cui_flame_result = global::Managed.Forms.Cui.cui_flame_result;
 using cui_flame_span = global::Managed.Forms.Cui.cui_flame_span;
 using cui_flame_view = global::Managed.Forms.Cui.cui_flame_view;
+using cui_format_align = global::Managed.Forms.Cui.cui_format_align;
+using cui_format_bar_opts = global::Managed.Forms.Cui.cui_format_bar_opts;
+using cui_format_list = global::Managed.Forms.Cui.cui_format_list;
 using cui_funnel_opts = global::Managed.Forms.Cui.cui_funnel_opts;
 using cui_gantt_opts = global::Managed.Forms.Cui.cui_gantt_opts;
+using cui_gantt_state = global::Managed.Forms.Cui.cui_gantt_state;
 using cui_gantt_task = global::Managed.Forms.Cui.cui_gantt_task;
 using cui_gauge_band = global::Managed.Forms.Cui.cui_gauge_band;
+using cui_gauge_style = global::Managed.Forms.Cui.cui_gauge_style;
 using cui_gradient_opts = global::Managed.Forms.Cui.cui_gradient_opts;
 using cui_gradient_result = global::Managed.Forms.Cui.cui_gradient_result;
+using cui_gradient_slider_opts = global::Managed.Forms.Cui.cui_gradient_slider_opts;
 using cui_gradient_stop = global::Managed.Forms.Cui.cui_gradient_stop;
 using cui_gradient_text_opts = global::Managed.Forms.Cui.cui_gradient_text_opts;
+using cui_gradient_track = global::Managed.Forms.Cui.cui_gradient_track;
 using cui_graph_edge = global::Managed.Forms.Cui.cui_graph_edge;
 using cui_graph_node = global::Managed.Forms.Cui.cui_graph_node;
 using cui_graph_opts = global::Managed.Forms.Cui.cui_graph_opts;
@@ -195,6 +215,8 @@ using cui_image_opts = global::Managed.Forms.Cui.cui_image_opts;
 using cui_image_view = global::Managed.Forms.Cui.cui_image_view;
 using cui_image_viewer_opts = global::Managed.Forms.Cui.cui_image_viewer_opts;
 using cui_inline_edit_opts = global::Managed.Forms.Cui.cui_inline_edit_opts;
+using cui_input_event = global::Managed.Forms.Cui.cui_input_event;
+using cui_input_event_kind = global::Managed.Forms.Cui.cui_input_event_kind;
 using cui_input_opts = global::Managed.Forms.Cui.cui_input_opts;
 using cui_inspector_opts = global::Managed.Forms.Cui.cui_inspector_opts;
 using cui_job_status = global::Managed.Forms.Cui.cui_job_status;
@@ -212,6 +234,8 @@ using cui_kv_editor_opts = global::Managed.Forms.Cui.cui_kv_editor_opts;
 using cui_kv_pair = global::Managed.Forms.Cui.cui_kv_pair;
 using cui_level_meter_opts = global::Managed.Forms.Cui.cui_level_meter_opts;
 using cui_list_item_opts = global::Managed.Forms.Cui.cui_list_item_opts;
+using cui_live_cursors_opts = global::Managed.Forms.Cui.cui_live_cursors_opts;
+using cui_live_user = global::Managed.Forms.Cui.cui_live_user;
 using cui_loader_opts = global::Managed.Forms.Cui.cui_loader_opts;
 using cui_loader_style = global::Managed.Forms.Cui.cui_loader_style;
 using cui_log_buffer = global::Managed.Forms.Cui.cui_log_buffer;
@@ -224,6 +248,7 @@ using cui_menu_bar_menu_opts = global::Managed.Forms.Cui.cui_menu_bar_menu_opts;
 using cui_menu_bar_opts = global::Managed.Forms.Cui.cui_menu_bar_opts;
 using cui_menu_item_opts = global::Managed.Forms.Cui.cui_menu_item_opts;
 using cui_menu_opts = global::Managed.Forms.Cui.cui_menu_opts;
+using cui_meter_part = global::Managed.Forms.Cui.cui_meter_part;
 using cui_metric_opts = global::Managed.Forms.Cui.cui_metric_opts;
 using cui_mod = global::Managed.Forms.Cui.cui_mod;
 using cui_model = global::Managed.Forms.Cui.cui_model;
@@ -242,8 +267,11 @@ using cui_node_view = global::Managed.Forms.Cui.cui_node_view;
 using cui_now_playing = global::Managed.Forms.Cui.cui_now_playing;
 using cui_now_playing_opts = global::Managed.Forms.Cui.cui_now_playing_opts;
 using cui_number_opts = global::Managed.Forms.Cui.cui_number_opts;
+using cui_option_action_opts = global::Managed.Forms.Cui.cui_option_action_opts;
+using cui_palette_strip_opts = global::Managed.Forms.Cui.cui_palette_strip_opts;
 using cui_path_bar_opts = global::Managed.Forms.Cui.cui_path_bar_opts;
 using cui_path_bar_result = global::Managed.Forms.Cui.cui_path_bar_result;
+using cui_pattern_meter_opts = global::Managed.Forms.Cui.cui_pattern_meter_opts;
 using cui_pin_opts = global::Managed.Forms.Cui.cui_pin_opts;
 using cui_pipeline_job = global::Managed.Forms.Cui.cui_pipeline_job;
 using cui_pipeline_opts = global::Managed.Forms.Cui.cui_pipeline_opts;
@@ -252,6 +280,7 @@ using cui_placement = global::Managed.Forms.Cui.cui_placement;
 using cui_plan_step = global::Managed.Forms.Cui.cui_plan_step;
 using cui_platform_iface = global::Managed.Forms.Cui.cui_platform_iface;
 using cui_popover_opts = global::Managed.Forms.Cui.cui_popover_opts;
+using cui_presence_pill_opts = global::Managed.Forms.Cui.cui_presence_pill_opts;
 using cui_presence_user = global::Managed.Forms.Cui.cui_presence_user;
 using cui_problems_opts = global::Managed.Forms.Cui.cui_problems_opts;
 using cui_problems_result = global::Managed.Forms.Cui.cui_problems_result;
@@ -266,6 +295,7 @@ using cui_query_type = global::Managed.Forms.Cui.cui_query_type;
 using cui_radar_opts = global::Managed.Forms.Cui.cui_radar_opts;
 using cui_radial_gauge_opts = global::Managed.Forms.Cui.cui_radial_gauge_opts;
 using cui_radio_cards_opts = global::Managed.Forms.Cui.cui_radio_cards_opts;
+using cui_ratio_slider_opts = global::Managed.Forms.Cui.cui_ratio_slider_opts;
 using cui_reaction = global::Managed.Forms.Cui.cui_reaction;
 using cui_readout_opts = global::Managed.Forms.Cui.cui_readout_opts;
 using cui_reasoning_opts = global::Managed.Forms.Cui.cui_reasoning_opts;
@@ -277,6 +307,7 @@ using cui_renderer_iface = global::Managed.Forms.Cui.cui_renderer_iface;
 using cui_request_bar_opts = global::Managed.Forms.Cui.cui_request_bar_opts;
 using cui_request_bar_result = global::Managed.Forms.Cui.cui_request_bar_result;
 using cui_response_actions_opts = global::Managed.Forms.Cui.cui_response_actions_opts;
+using cui_result_card_opts = global::Managed.Forms.Cui.cui_result_card_opts;
 using cui_rings_opts = global::Managed.Forms.Cui.cui_rings_opts;
 using cui_ruler_opts = global::Managed.Forms.Cui.cui_ruler_opts;
 using cui_sankey_link = global::Managed.Forms.Cui.cui_sankey_link;
@@ -287,8 +318,12 @@ using cui_schedule_opts = global::Managed.Forms.Cui.cui_schedule_opts;
 using cui_schedule_result = global::Managed.Forms.Cui.cui_schedule_result;
 using cui_scroll_opts = global::Managed.Forms.Cui.cui_scroll_opts;
 using cui_scrub_opts = global::Managed.Forms.Cui.cui_scrub_opts;
+using cui_seed_field_opts = global::Managed.Forms.Cui.cui_seed_field_opts;
 using cui_segmented_opts = global::Managed.Forms.Cui.cui_segmented_opts;
 using cui_select_opts = global::Managed.Forms.Cui.cui_select_opts;
+using cui_selection_action = global::Managed.Forms.Cui.cui_selection_action;
+using cui_selection_bar_opts = global::Managed.Forms.Cui.cui_selection_bar_opts;
+using cui_selection_ring_opts = global::Managed.Forms.Cui.cui_selection_ring_opts;
 using cui_series = global::Managed.Forms.Cui.cui_series;
 using cui_severity = global::Managed.Forms.Cui.cui_severity;
 using cui_shadow = global::Managed.Forms.Cui.cui_shadow;
@@ -298,10 +333,13 @@ using cui_side = global::Managed.Forms.Cui.cui_side;
 using cui_signature_opts = global::Managed.Forms.Cui.cui_signature_opts;
 using cui_size = global::Managed.Forms.Cui.cui_size;
 using cui_size_kind = global::Managed.Forms.Cui.cui_size_kind;
+using cui_skeleton_group_opts = global::Managed.Forms.Cui.cui_skeleton_group_opts;
 using cui_slider_opts = global::Managed.Forms.Cui.cui_slider_opts;
 using cui_source = global::Managed.Forms.Cui.cui_source;
 using cui_speed_action = global::Managed.Forms.Cui.cui_speed_action;
 using cui_speed_dial_opts = global::Managed.Forms.Cui.cui_speed_dial_opts;
+using cui_spinner_opts = global::Managed.Forms.Cui.cui_spinner_opts;
+using cui_spinner_style = global::Managed.Forms.Cui.cui_spinner_style;
 using cui_split_bar_opts = global::Managed.Forms.Cui.cui_split_bar_opts;
 using cui_split_button_opts = global::Managed.Forms.Cui.cui_split_button_opts;
 using cui_split_opts = global::Managed.Forms.Cui.cui_split_opts;
@@ -314,6 +352,9 @@ using cui_status_bar_opts = global::Managed.Forms.Cui.cui_status_bar_opts;
 using cui_status_button_opts = global::Managed.Forms.Cui.cui_status_button_opts;
 using cui_status_item_opts = global::Managed.Forms.Cui.cui_status_item_opts;
 using cui_status_progress_opts = global::Managed.Forms.Cui.cui_status_progress_opts;
+using cui_status_spinner_opts = global::Managed.Forms.Cui.cui_status_spinner_opts;
+using cui_status_tag_opts = global::Managed.Forms.Cui.cui_status_tag_opts;
+using cui_step_slider_opts = global::Managed.Forms.Cui.cui_step_slider_opts;
 using cui_strings = global::Managed.Forms.Cui.cui_strings;
 using cui_swipe_action = global::Managed.Forms.Cui.cui_swipe_action;
 using cui_tab_bar_item = global::Managed.Forms.Cui.cui_tab_bar_item;
@@ -324,6 +365,7 @@ using cui_table_sort = global::Managed.Forms.Cui.cui_table_sort;
 using cui_tabs_opts = global::Managed.Forms.Cui.cui_tabs_opts;
 using cui_tabs_variant = global::Managed.Forms.Cui.cui_tabs_variant;
 using cui_tag_opts = global::Managed.Forms.Cui.cui_tag_opts;
+using cui_tag_status = global::Managed.Forms.Cui.cui_tag_status;
 using cui_task_status = global::Managed.Forms.Cui.cui_task_status;
 using cui_terminal_buffer = global::Managed.Forms.Cui.cui_terminal_buffer;
 using cui_terminal_line = global::Managed.Forms.Cui.cui_terminal_line;
@@ -333,10 +375,12 @@ using cui_test_explorer_opts = global::Managed.Forms.Cui.cui_test_explorer_opts;
 using cui_test_explorer_result = global::Managed.Forms.Cui.cui_test_explorer_result;
 using cui_test_item = global::Managed.Forms.Cui.cui_test_item;
 using cui_text_align = global::Managed.Forms.Cui.cui_text_align;
+using cui_text_format = global::Managed.Forms.Cui.cui_text_format;
 using cui_text_fx_opts = global::Managed.Forms.Cui.cui_text_fx_opts;
 using cui_text_mark = global::Managed.Forms.Cui.cui_text_mark;
 using cui_text_metrics = global::Managed.Forms.Cui.cui_text_metrics;
 using cui_text_opts = global::Managed.Forms.Cui.cui_text_opts;
+using cui_text_style = global::Managed.Forms.Cui.cui_text_style;
 using cui_texture_format = global::Managed.Forms.Cui.cui_texture_format;
 using cui_theme = global::Managed.Forms.Cui.cui_theme;
 using cui_theme_mode = global::Managed.Forms.Cui.cui_theme_mode;
@@ -361,8 +405,11 @@ using cui_tone = global::Managed.Forms.Cui.cui_tone;
 using cui_tool_call_opts = global::Managed.Forms.Cui.cui_tool_call_opts;
 using cui_tool_opts = global::Managed.Forms.Cui.cui_tool_opts;
 using cui_toolbar_opts = global::Managed.Forms.Cui.cui_toolbar_opts;
+using cui_toolbar_radio_opts = global::Managed.Forms.Cui.cui_toolbar_radio_opts;
+using cui_toolbar_style = global::Managed.Forms.Cui.cui_toolbar_style;
 using cui_tour_opts = global::Managed.Forms.Cui.cui_tour_opts;
 using cui_tour_step = global::Managed.Forms.Cui.cui_tour_step;
+using cui_trace_link = global::Managed.Forms.Cui.cui_trace_link;
 using cui_trace_marker = global::Managed.Forms.Cui.cui_trace_marker;
 using cui_trace_opts = global::Managed.Forms.Cui.cui_trace_opts;
 using cui_trace_result = global::Managed.Forms.Cui.cui_trace_result;
@@ -379,10 +426,16 @@ using cui_uptime_result = global::Managed.Forms.Cui.cui_uptime_result;
 using cui_uptime_service = global::Managed.Forms.Cui.cui_uptime_service;
 using cui_user_menu_opts = global::Managed.Forms.Cui.cui_user_menu_opts;
 using cui_vec2 = global::Managed.Forms.Cui.cui_vec2;
+using cui_veil_opts = global::Managed.Forms.Cui.cui_veil_opts;
 using cui_vertex = global::Managed.Forms.Cui.cui_vertex;
 using cui_viz_item = global::Managed.Forms.Cui.cui_viz_item;
+using cui_voice_note = global::Managed.Forms.Cui.cui_voice_note;
+using cui_voice_note_opts = global::Managed.Forms.Cui.cui_voice_note_opts;
 using cui_voice_orb_opts = global::Managed.Forms.Cui.cui_voice_orb_opts;
+using cui_voice_owner = global::Managed.Forms.Cui.cui_voice_owner;
+using cui_voice_session_opts = global::Managed.Forms.Cui.cui_voice_session_opts;
 using cui_voice_state = global::Managed.Forms.Cui.cui_voice_state;
+using cui_voice_wave_opts = global::Managed.Forms.Cui.cui_voice_wave_opts;
 using cui_waffle_opts = global::Managed.Forms.Cui.cui_waffle_opts;
 using cui_waterfall_opts = global::Managed.Forms.Cui.cui_waterfall_opts;
 using cui_waterfall_result = global::Managed.Forms.Cui.cui_waterfall_result;
@@ -395,11 +448,14 @@ using DotCcPointers = global::Managed.Forms.Gallery.Gallery.GalleryFunctionPoint
 using __DotCcFunctionOwner_636D705F70656F706C655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_636D705F74657874757265735F667265655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_66696C65735F6C6973745F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
+using __DotCcFunctionOwner_67616C6C6572795F63616E7661735F7069635F667265655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F616374696F6E735F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F61695F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F617564696F5F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
+using __DotCcFunctionOwner_706167655F63616E7661735F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F636170747572655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F636F64655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
+using __DotCcFunctionOwner_706167655F63726561746976655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F646576746F6F6C73325F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F646576746F6F6C735F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F646973636C6F737572655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
@@ -413,6 +469,7 @@ using __DotCcFunctionOwner_706167655F706C616E6E696E675F5F756E69745F3531323643433
 using __DotCcFunctionOwner_706167655F7265616465725F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F736F6369616C5F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_706167655F76697A5F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
+using __DotCcFunctionOwner_706167655F766F6963655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632 = global::Managed.Forms.Gallery.Gallery;
 using __DotCcFunctionOwner_7061696E745F7377617463685F5F756E69745F33343130423434423434434542384646393645333441353934353143313546383837423537393434433536453436453744393634343438304532343239363830 = global::Managed.Forms.Gallery.Gallery;
 
 // Translated methods use direct calls and managed function pointers.
@@ -423,83 +480,109 @@ public static partial class Gallery
 
     static unsafe Gallery()
     {
-        __DotCcInitializeGlobals_FD8785D3D235555589C3A60CBC99A47E152C4EBB0B60055ADA9F230DAA800D16();
-        __DotCcInitializeGlobals_C62BB18267DC72D8D0C6B83A4F5592EDE9CEA6EA24DB4E9290FF2281358E8B77();
-        __DotCcInitializeGlobals_F27D0EB0B4C894785481D56B590F5714C43F75100792CA7246B942D15B97306D();
-        __DotCcInitializeGlobals_B4A0FFA2348C5DFEC741CE326827C073F263899773CB686B04B7A91D46C525F7();
-        __DotCcInitializeGlobals_93A8F079D19FA9E2AA6992EB3D4CBF7301062F47B33FDFC47AF8D6FD27B7500E();
-        __DotCcInitializeGlobals_BA116EC144774CB587093D33842389D2F0E0C05A0F8164520A528CFDE0520113();
-        __DotCcInitializeGlobals_790D4F460E6EE154BE476CB87125B2FC637A1888A65EF0A7C698326CB6CAF682();
-        __DotCcInitializeGlobals_62962F042AD80FAB1128AE8580A1211663D93F6149975EA54425D2D7ADEFE5B9();
-        __DotCcInitializeGlobals_DF69E6622651A1857F7066A4C166682EA52FD74CE420D5FFC8675AD3DAD199D7();
-        __DotCcInitializeGlobals_3852BFCEF879C87107E7699BA103AA308D3D2993BFF5D9D8C5E7766EFFB1758C();
+        __DotCcInitializeGlobals_D4D5BFC725B5C6240F75D7BC4FC90655DAC9C9A5570BD9045B360552D8861192();
+        __DotCcInitializeGlobals_0204169AA9CE9DE1BC6EEB43EDD8E2D8342853FC62E401D42842A046D915A9C1();
+        __DotCcInitializeGlobals_5550FF6AFACBF3411148DB13D45B248148C3608FE2C91A9E997C01FA5E03F7C1();
+        __DotCcInitializeGlobals_64738CF8833E227795593B371D33B05D5AA88E677BBF48C19FCFABBB1F8B1739();
+        __DotCcInitializeGlobals_A322507F9C5594D9F0FBAA055193C7A8B52BB81D252B4B5DC1800BAD4B0029EB();
+        __DotCcInitializeGlobals_18A75F7E755008C82E515A418C78853769A316CC6107487D7A8D1EC37CD90222();
+        __DotCcInitializeGlobals_13F86D0A6329236F5DC03ACE035551D392C326EA95BE2E54EBC69ABF0D020164();
+        __DotCcInitializeGlobals_D38F6E0AF03D47B789AD95BC59D429CC3B332C21BCFDDFAEC5E89DE9E3DDED91();
+        __DotCcInitializeGlobals_8B6A11F3926DC466FD53F1EDE3F48EE37C11878D03CA90D8F622E2C4C7AA6A70();
+        __DotCcInitializeGlobals_41495814006E0DC10BE70BB4679E69CEFD69DF634D14D36FDF82ACCB681F4170();
+        __DotCcInitializeGlobals_1598A8302ED6F976365DC3DAE7AEB86DBB6057CA7E00936106E40465EAA71340();
+        __DotCcInitializeGlobals_213D453B925D22FD541F38B9EBC909846B499EAFC7935E919658894F34E0310E();
     }
-    private static unsafe void __DotCcInitializeGlobals_FD8785D3D235555589C3A60CBC99A47E152C4EBB0B60055ADA9F230DAA800D16()
+    private static unsafe void __DotCcInitializeGlobals_D4D5BFC725B5C6240F75D7BC4FC90655DAC9C9A5570BD9045B360552D8861192()
     {
-        __dotcc_globalAddress_airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_amount__s24__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (double*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.amount__s24__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_avatar__s57__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (ulong*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.avatar__s57__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_blur__s23__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.blur__s23__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_bold__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.bold__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_card1__s60__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.card1__s60__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_card2__s61__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.card2__s61__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_combo2__s27__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_key_combo*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.combo2__s27__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_combo__s26__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_key_combo*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.combo__s26__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_crop__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_rect*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.crop__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_crop__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_rect*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.crop__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_day__s40__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.day__s40__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_dh__s43__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.dh__s43__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_dm__s44__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.dm__s44__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_gray__s27__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.gray__s27__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680);
         __dotcc_globalAddress_gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_h2__s38__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.h2__s38__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_height__s45__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.height__s45__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_hi__s48__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.hi__s48__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_hour__s36__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.hour__s36__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_italic__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.italic__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_key__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.key__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_lo__s47__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.lo__s47__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_m2__s39__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.m2__s39__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_minute__s37__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.minute__s37__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_mode__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.mode__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_month__s41__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.month__s41__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_now_playing*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_now_playing*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_opacity__s21__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.opacity__s21__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_open_src__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_src__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_open_ui__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_ui__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_photo__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.photo__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_radius__s22__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.radius__s22__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_range__s34__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_date_range*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.range__s34__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_rq_method__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.rq_method__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_salary__s25__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (double*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.salary__s25__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_saved__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.saved__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (uint*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_spoiler__s67__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.spoiler__s67__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_stay__s35__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_date_range*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.stay__s35__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_temp__s46__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.temp__s46__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_terminal_buffer*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_terminal_buffer*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (double*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (double*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_theme_mode__s6__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.theme_mode__s6__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_tone__s32__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tone__s32__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_tr_view__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_trace_view*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tr_view__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_view__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_image_view*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.view__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (float*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_type__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.type__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_node_view*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_view__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (cui_image_view*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.view__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_wf_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.wf_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-        __dotcc_globalAddress_wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        __dotcc_globalAddress_wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         __dotcc_globalAddress_year__s42__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.year__s42__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         global::Managed.Forms.Gallery.Gallery.Globals.page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(9);
         global::Managed.Forms.Gallery.Gallery.Globals.page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(9);
@@ -510,24 +593,33 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(9);
         global::Managed.Forms.Gallery.Gallery.Globals.places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<cui_choice>(3);
         global::Managed.Forms.Gallery.Gallery.Globals.chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(7);
-        global::Managed.Forms.Gallery.Gallery.Globals.rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<person_row>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.tones__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<int>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
-        global::Managed.Forms.Gallery.Gallery.Globals.revenue__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
-        global::Managed.Forms.Gallery.Gallery.Globals.costs__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
-        global::Managed.Forms.Gallery.Gallery.Globals.a__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.b__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.shares__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.x__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.y__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.z__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<cui_command>(9);
+        global::Managed.Forms.Gallery.Gallery.Globals.styles__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<cui_spinner_style>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<person_row>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.tones__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<int>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.revenue__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.costs__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.a__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.b__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.shares__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.api__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.web__s25__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<cui_meter_part>(4);
+    }
+    private static unsafe void __DotCcInitializeGlobals_0204169AA9CE9DE1BC6EEB43EDD8E2D8342853FC62E401D42842A046D915A9C1()
+    {
+
+        global::Managed.Forms.Gallery.Gallery.Globals.x__s28__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.y__s29__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.z__s30__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<float>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = (byte**)Libc.GlobalArrayZeroed<nint>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = Libc.GlobalArrayZeroed<cui_command>(9);
         global::Managed.Forms.Gallery.Gallery.Globals.fmt__s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(4);
         global::Managed.Forms.Gallery.Gallery.Globals.align__s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(3);
         global::Managed.Forms.Gallery.Gallery.Globals.reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_reaction>(4);
@@ -558,100 +650,95 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
         global::Managed.Forms.Gallery.Gallery.Globals.last__s58__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(256);
         global::Managed.Forms.Gallery.Gallery.Globals.steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_check_step>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_toc_item>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_toc_item>(8);
         global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<person>(2000);
         global::Managed.Forms.Gallery.Gallery.Globals.order_ix__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(2000);
         global::Managed.Forms.Gallery.Gallery.Globals.people_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(2000);
-        global::Managed.Forms.Gallery.Gallery.Globals.first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(16);
-        global::Managed.Forms.Gallery.Gallery.Globals.last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(16);
-        global::Managed.Forms.Gallery.Gallery.Globals.teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_filter_field>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.filters__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(3);
-    }
-    private static unsafe void __DotCcInitializeGlobals_C62BB18267DC72D8D0C6B83A4F5592EDE9CEA6EA24DB4E9290FF2281358E8B77()
-    {
-
-        global::Managed.Forms.Gallery.Gallery.Globals.search__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(64);
-        global::Managed.Forms.Gallery.Gallery.Globals.cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_grid_column>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_presence_user>(7);
-        global::Managed.Forms.Gallery.Gallery.Globals.a__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024000);
-        global::Managed.Forms.Gallery.Gallery.Globals.b__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024000);
-        global::Managed.Forms.Gallery.Gallery.Globals.tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_ticker_item>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(16);
+        global::Managed.Forms.Gallery.Gallery.Globals.last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(16);
+        global::Managed.Forms.Gallery.Gallery.Globals.teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_filter_field>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.search__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(64);
+        global::Managed.Forms.Gallery.Gallery.Globals.cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_grid_column>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_presence_user>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.a__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024000);
+        global::Managed.Forms.Gallery.Gallery.Globals.b__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024000);
+        global::Managed.Forms.Gallery.Gallery.Globals.tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_ticker_item>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(5);
         global::Managed.Forms.Gallery.Gallery.Globals.kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<kb_card>(8);
         global::Managed.Forms.Gallery.Gallery.Globals.kb_cols__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(32);
         global::Managed.Forms.Gallery.Gallery.Globals.kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(10);
-        global::Managed.Forms.Gallery.Gallery.Globals.events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_cal_event>(11);
-        global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_gantt_task>(7);
-        global::Managed.Forms.Gallery.Gallery.Globals.dur__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(32);
-        global::Managed.Forms.Gallery.Gallery.Globals.mev__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_month_event>(12);
-        global::Managed.Forms.Gallery.Gallery.Globals.titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
-        global::Managed.Forms.Gallery.Gallery.Globals.traffic__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(168);
-        global::Managed.Forms.Gallery.Gallery.Globals.days__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(364);
-        global::Managed.Forms.Gallery.Gallery.Globals.wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(7);
-        global::Managed.Forms.Gallery.Gallery.Globals.hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(24);
-        global::Managed.Forms.Gallery.Gallery.Globals.mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(10);
-        global::Managed.Forms.Gallery.Gallery.Globals.a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(5);
-        global::Managed.Forms.Gallery.Gallery.Globals.plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_sankey_link>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.a__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_vec2>(40);
-        global::Managed.Forms.Gallery.Gallery.Globals.b__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_vec2>(40);
-        global::Managed.Forms.Gallery.Gallery.Globals.sa__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(40);
-        global::Managed.Forms.Gallery.Gallery.Globals.sb__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(40);
-        global::Managed.Forms.Gallery.Gallery.Globals.bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_gauge_band>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.candles__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_candle>(2000);
-        global::Managed.Forms.Gallery.Gallery.Globals.peaks__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(96);
-        global::Managed.Forms.Gallery.Gallery.Globals.words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_tab_bar_item>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(512);
-        global::Managed.Forms.Gallery.Gallery.Globals.files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(2);
-        global::Managed.Forms.Gallery.Gallery.Globals.models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_model>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_source>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_prompt_suggestion>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_tour_step>(3);
-        global::Managed.Forms.Gallery.Gallery.Globals.demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
-        global::Managed.Forms.Gallery.Gallery.Globals.folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024);
-        global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024);
-        global::Managed.Forms.Gallery.Gallery.Globals.term_text__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(65536);
-        global::Managed.Forms.Gallery.Gallery.Globals.term_lines__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_terminal_line>(1024);
-        global::Managed.Forms.Gallery.Gallery.Globals.ents__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_file_entry>(256);
-        global::Managed.Forms.Gallery.Gallery.Globals.names__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(16384);
+        global::Managed.Forms.Gallery.Gallery.Globals.col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<uint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(10);
+        global::Managed.Forms.Gallery.Gallery.Globals.events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_cal_event>(11);
+        global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_gantt_task>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.dur__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(32);
+        global::Managed.Forms.Gallery.Gallery.Globals.mev__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_month_event>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.traffic__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(168);
+        global::Managed.Forms.Gallery.Gallery.Globals.days__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(364);
+        global::Managed.Forms.Gallery.Gallery.Globals.wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(24);
+        global::Managed.Forms.Gallery.Gallery.Globals.mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(10);
+        global::Managed.Forms.Gallery.Gallery.Globals.a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_sankey_link>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.a__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_vec2>(40);
+        global::Managed.Forms.Gallery.Gallery.Globals.b__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_vec2>(40);
+        global::Managed.Forms.Gallery.Gallery.Globals.sa__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(40);
+        global::Managed.Forms.Gallery.Gallery.Globals.sb__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(40);
+        global::Managed.Forms.Gallery.Gallery.Globals.bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_gauge_band>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.candles__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_candle>(2000);
+        global::Managed.Forms.Gallery.Gallery.Globals.peaks__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(96);
+        global::Managed.Forms.Gallery.Gallery.Globals.words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_tab_bar_item>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(512);
+        global::Managed.Forms.Gallery.Gallery.Globals.files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(2);
+        global::Managed.Forms.Gallery.Gallery.Globals.models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_model>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_source>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_viz_item>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_prompt_suggestion>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_tour_step>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024);
+        global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(1024);
+        global::Managed.Forms.Gallery.Gallery.Globals.term_text__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(65536);
+        global::Managed.Forms.Gallery.Gallery.Globals.term_lines__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_terminal_line>(1024);
+        global::Managed.Forms.Gallery.Gallery.Globals.ents__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_file_entry>(256);
+        global::Managed.Forms.Gallery.Gallery.Globals.names__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(16384);
         global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_kv_pair>(12);
         global::Managed.Forms.Gallery.Gallery.Globals.pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_diagnostic>(7);
-        global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_pipeline_job>(10);
+        global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_pipeline_job>(10);
         global::Managed.Forms.Gallery.Gallery.Globals.qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
         global::Managed.Forms.Gallery.Gallery.Globals.qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_query_field>(4);
         global::Managed.Forms.Gallery.Gallery.Globals.qb_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_query_node>(16);
         global::Managed.Forms.Gallery.Gallery.Globals.sc_cron__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(64);
-        global::Managed.Forms.Gallery.Gallery.Globals.binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_keymap_binding>(24);
-        global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_keymap_binding>(24);
+        global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
         global::Managed.Forms.Gallery.Gallery.Globals.cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_commit>(10);
         global::Managed.Forms.Gallery.Gallery.Globals.gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_graph_node>(9);
         global::Managed.Forms.Gallery.Gallery.Globals.gv_edges__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_graph_edge>(11);
@@ -671,7 +758,7 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.up_web__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(90);
         global::Managed.Forms.Gallery.Gallery.Globals.up_db__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(90);
         global::Managed.Forms.Gallery.Gallery.Globals.up_cdn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(90);
-        global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
+        global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(4);
         global::Managed.Forms.Gallery.Gallery.Globals.th_info__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(96);
         global::Managed.Forms.Gallery.Gallery.Globals.th_warn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(96);
         global::Managed.Forms.Gallery.Gallery.Globals.th_err__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(96);
@@ -680,36 +767,68 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<int>(15);
         global::Managed.Forms.Gallery.Gallery.Globals.bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_blame_commit>(5);
         global::Managed.Forms.Gallery.Gallery.Globals.ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_feature_flag>(4);
-        global::Managed.Forms.Gallery.Gallery.Globals.envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
         global::Managed.Forms.Gallery.Gallery.Globals.ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_api_param>(2);
         global::Managed.Forms.Gallery.Gallery.Globals.ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_api_param>(2);
         global::Managed.Forms.Gallery.Gallery.Globals.ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_api_endpoint>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<double>(8);
-        global::Managed.Forms.Gallery.Gallery.Globals.curve__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(776);
-        global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<more_page>(18);
+        global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<double>(8);
+        global::Managed.Forms.Gallery.Gallery.Globals.curve__s194__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(776);
+        global::Managed.Forms.Gallery.Gallery.Globals.tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.tag_gone__s196__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(7);
+        global::Managed.Forms.Gallery.Gallery.Globals.palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_color>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.locked__s206__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(2);
+        global::Managed.Forms.Gallery.Gallery.Globals.fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.px__s217__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(414720);
+        global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(12);
+        global::Managed.Forms.Gallery.Gallery.Globals.tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(9);
+        global::Managed.Forms.Gallery.Gallery.Globals.modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<CBool>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (byte**)Libc.GlobalArrayZeroed<nint>(5);
+        global::Managed.Forms.Gallery.Gallery.Globals.acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<cui_selection_action>(3);
+        global::Managed.Forms.Gallery.Gallery.Globals.voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<voice_turn>(6);
+        global::Managed.Forms.Gallery.Gallery.Globals.draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(256);
+        global::Managed.Forms.Gallery.Gallery.Globals.take__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(600);
+        global::Managed.Forms.Gallery.Gallery.Globals.msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<voice_msg>(8);
+    }
+    private static unsafe void __DotCcInitializeGlobals_5550FF6AFACBF3411148DB13D45B248148C3608FE2C91A9E997C01FA5E03F7C1()
+    {
+
+        global::Managed.Forms.Gallery.Gallery.Globals.call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(240);
+        global::Managed.Forms.Gallery.Gallery.Globals.call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<byte>(240);
+        global::Managed.Forms.Gallery.Gallery.Globals.clip__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<float>(160);
+        global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = Libc.GlobalArrayZeroed<more_page>(21);
         {
             byte** page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1317 /*"Overview"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1175 /*"Buttons"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1045 /*"Inputs"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S215 /*"Selection"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1460 /*"Overview"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1307 /*"Buttons"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1162 /*"Inputs"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S245 /*"Selection"*/);
         page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S2 /*"Navigation"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1445 /*"Overlays"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S50 /*"Feedback"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"Overlays"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S61 /*"Feedback"*/);
         page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S15 /*"Data display"*/);
-        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"Charts"*/);
+        page_names__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S96 /*"Charts"*/);
         };
         {
             byte** page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S233 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S423 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S748 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S781 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1413 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1567 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S337 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S818 /*""*/);
-        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1054 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S264 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S479 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S834 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S869 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1565 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S381 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S908 /*""*/);
+        page_icons__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1173 /*""*/);
         };
         {
             uint* hex__s0__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.hex__s0__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
@@ -721,294 +840,345 @@ public static partial class Gallery
         };
         {
             byte** people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S255 /*"jonas@northlight.io"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S611 /*"Owner"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S318 /*"priya@harbor.dev"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1509 /*"Admin"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S871 /*"Tomas Rivera"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S173 /*"tomas@kiln.app"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S752 /*"Editor"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*"Lena Fischer"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1549 /*"lena@fischer.dev"*/);
-        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1277 /*"Viewer"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S289 /*"jonas@northlight.io"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S683 /*"Owner"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S362 /*"priya@harbor.dev"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1670 /*"Admin"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S968 /*"Tomas Rivera"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S200 /*"tomas@kiln.app"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S839 /*"Editor"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Lena Fischer"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1712 /*"lena@fischer.dev"*/);
+        people__s2__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1416 /*"Viewer"*/);
         };
         {
             byte** countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S458 /*"Canada"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S438 /*"Denmark"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S517 /*"Canada"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S497 /*"Denmark"*/);
         countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S4 /*"Germany"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1592 /*"Iran"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S518 /*"Japan"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1144 /*"Kenya"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S888 /*"Netherlands"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1352 /*"Portugal"*/);
-        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S406 /*"United States"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1760 /*"Iran"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S584 /*"Japan"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1276 /*"Kenya"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S989 /*"Netherlands"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1496 /*"Portugal"*/);
+        countries__s3__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S459 /*"United States"*/);
         };
         {
             byte** frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S899 /*"C99"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1235 /*"C11"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S956 /*"C17"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1166 /*"C23"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S402 /*"C++17"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1528 /*"Objective-C"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1366 /*"Zig"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S977 /*"Odin"*/);
-        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1383 /*"Rust"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1000 /*"C99"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1369 /*"C11"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1064 /*"C17"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1298 /*"C23"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S454 /*"C++17"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1689 /*"Objective-C"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1513 /*"Zig"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1087 /*"Odin"*/);
+        frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1533 /*"Rust"*/);
         };
         {
             cui_choice* places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (cui_choice*)global::Managed.Forms.Gallery.Gallery.Globals.places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
         places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1186 /*"This computer"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1580 /*"Saved next to the project. Nothing leaves the machine."*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1183 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1318 /*"This computer"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1747 /*"Saved next to the project. Nothing leaves the machine."*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1315 /*""*/),
             badge = null,
         };
         places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S169 /*"Team server"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S32 /*"Synced to your company server every few minutes."*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S942 /*""*/),
-            badge = (DotCcLiterals.Pointer + DotCcLiterals.S758 /*"Default"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S196 /*"Team server"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S38 /*"Synced to your company server every few minutes."*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1047 /*""*/),
+            badge = (DotCcLiterals.Pointer + DotCcLiterals.S845 /*"Default"*/),
         };
         places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S809 /*"Both"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1398 /*"A local copy, uploaded to the server every night."*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1567 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S899 /*"Both"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1549 /*"A local copy, uploaded to the server every night."*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/),
             badge = null,
         };
         };
+        {
+            byte** chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1766 /*"Design"*/);
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S273 /*"Engineering"*/);
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1452 /*"Marketing"*/);
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S377 /*"Sales"*/);
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1731 /*"Support"*/);
+        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S319 /*"Finance"*/);
+        };
+        {
+            cui_spinner_style* styles__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (cui_spinner_style*)global::Managed.Forms.Gallery.Gallery.Globals.styles__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_0DDCFA0423BA0FED8F8250A45B1BDD1C2380C72AC98F5FAA163BEB3800BF2F33.Values.CopyTo(new global::System.Span<cui_spinner_style>((cui_spinner_style*)(styles__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.started__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680 = -1;
+        {
+            byte** team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S91 /*"Kwame Asante"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1733 /*"Hana Novak"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1435 /*"Elif Kaya"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1537 /*"Ben Carter"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S661 /*"Omar Haddad"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1690 /*"Felix Moreau"*/);
+        team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1524 /*"Iris Coleman"*/);
+        };
+        {
+            person_row* rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (person_row*)global::Managed.Forms.Gallery.Gallery.Globals.rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/),
+            email = (DotCcLiterals.Pointer + DotCcLiterals.S289 /*"jonas@northlight.io"*/),
+            role = (DotCcLiterals.Pointer + DotCcLiterals.S683 /*"Owner"*/),
+            status = (DotCcLiterals.Pointer + DotCcLiterals.S1337 /*"Active"*/),
+            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
+            amount = (DotCcLiterals.Pointer + DotCcLiterals.S1005 /*"$12,384"*/),
+        };
+        rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/),
+            email = (DotCcLiterals.Pointer + DotCcLiterals.S362 /*"priya@harbor.dev"*/),
+            role = (DotCcLiterals.Pointer + DotCcLiterals.S1670 /*"Admin"*/),
+            status = (DotCcLiterals.Pointer + DotCcLiterals.S1337 /*"Active"*/),
+            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
+            amount = (DotCcLiterals.Pointer + DotCcLiterals.S1100 /*"$9,846"*/),
+        };
+        rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S968 /*"Tomas Rivera"*/),
+            email = (DotCcLiterals.Pointer + DotCcLiterals.S200 /*"tomas@kiln.app"*/),
+            role = (DotCcLiterals.Pointer + DotCcLiterals.S839 /*"Editor"*/),
+            status = (DotCcLiterals.Pointer + DotCcLiterals.S348 /*"Invited"*/),
+            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING),
+            amount = (DotCcLiterals.Pointer + DotCcLiterals.S825 /*"$7,215"*/),
+        };
+        rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Lena Fischer"*/),
+            email = (DotCcLiterals.Pointer + DotCcLiterals.S1712 /*"lena@fischer.dev"*/),
+            role = (DotCcLiterals.Pointer + DotCcLiterals.S1416 /*"Viewer"*/),
+            status = (DotCcLiterals.Pointer + DotCcLiterals.S1337 /*"Active"*/),
+            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
+            amount = (DotCcLiterals.Pointer + DotCcLiterals.S1637 /*"$3,127"*/),
+        };
+        rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
+            email = (DotCcLiterals.Pointer + DotCcLiterals.S1692 /*"aiko@tanaka.design"*/),
+            role = (DotCcLiterals.Pointer + DotCcLiterals.S839 /*"Editor"*/),
+            status = (DotCcLiterals.Pointer + DotCcLiterals.S814 /*"Suspended"*/),
+            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER),
+            amount = (DotCcLiterals.Pointer + DotCcLiterals.S320 /*"$1,962"*/),
+        };
+        };
+        {
+            byte** files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1020 /*"button.c"*/);
+        files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S312 /*"dialog.c"*/);
+        files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1403 /*"slider.c"*/);
+        files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S524 /*"table.c"*/);
+        };
+        {
+            byte** tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S864 /*"Write the release notes"*/);
+        tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S742 /*"Record the demo video"*/);
+        tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S769 /*"Update the screenshots"*/);
+        tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S228 /*"Tag version 1.0"*/);
+        tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S985 /*"Post the announcement"*/);
+        };
+        {
+            int* tones__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (int*)global::Managed.Forms.Gallery.Gallery.Globals.tones__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_E6D1A6F9E7B15C3F6300B20FED77F77E1D2B8237EE4A6EF2F6B8E76D91335434.Values.CopyTo(new global::System.Span<int>((int*)(tones__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 5));
+        };
+        {
+            byte** labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/);
+        labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1354 /*"Video"*/);
+        labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/);
+        labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1570 /*"Release"*/);
+        labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1114 /*"Blog"*/);
+        };
+        {
+            byte** months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S449 /*"Jan"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S33 /*"Feb"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1748 /*"Mar"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1108 /*"Apr"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1343 /*"May"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S588 /*"Jun"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S838 /*"Jul"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S861 /*"Aug"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1728 /*"Sep"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S659 /*"Oct"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1082 /*"Nov"*/);
+        months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1563 /*"Dec"*/);
+        };
+        {
+            float* revenue__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.revenue__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_C09B1D11B1A9B3D599D3BDF9AC36F9475B323478273F8489AA551739718DB742.Values.CopyTo(new global::System.Span<float>((float*)(revenue__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
+        };
+        {
+            float* costs__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.costs__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_B162B8B41BA80DF6EA82ABEEF01E18CE7B68FC956A9AB04DC8E1E0A1F2667A69.Values.CopyTo(new global::System.Span<float>((float*)(costs__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
+        };
+        {
+            float* a__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.a__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_79ACF9580AB5E57013F3B079085C66BA700C0A9F01EBCEA096B8554F6E3D3088.Values.CopyTo(new global::System.Span<float>((float*)(a__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 6));
+        };
+        {
+            float* b__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.b__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_A7F4BC57FE55AA03FA51D42B27F3828CCBB13FEB0FB8CF86C276AD1D3716B98D.Values.CopyTo(new global::System.Span<float>((float*)(b__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 6));
+        };
+        {
+            float* shares__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.shares__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_6851F9666864D72F5C019202E9F5CB4D67EDC34E9DD050E0949369311F5BC39A.Values.CopyTo(new global::System.Span<float>((float*)(shares__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 4));
+        };
+        {
+            byte** labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S771 /*"Windows"*/);
+        labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1215 /*"macOS"*/);
+        labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S241 /*"Linux"*/);
+        labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S673 /*"Other"*/);
+        };
+        {
+            byte** hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S85 /*"00:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1208 /*"02:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1003 /*"04:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S232 /*"06:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1236 /*"08:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1391 /*"10:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S586 /*"12:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1194 /*"14:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1440 /*"16:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S113 /*"18:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1817 /*"20:00"*/);
+        hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1697 /*"22:00"*/);
+        };
+        {
+            float* api__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.api__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_C6478960F617F118F6298D1F56938F2651084B9740EBB4C80A4814CEC350836D.Values.CopyTo(new global::System.Span<float>((float*)(api__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
+        };
+        {
+            float* web__s25__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.web__s25__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_93A4207F856F80EDD193DB896936DB84D1788E0BF7FAC37AEB7847736883BAFF.Values.CopyTo(new global::System.Span<float>((float*)(web__s25__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
+        };
     }
-    private static unsafe void __DotCcInitializeGlobals_F27D0EB0B4C894785481D56B590F5714C43F75100792CA7246B942D15B97306D()
+    private static unsafe void __DotCcInitializeGlobals_64738CF8833E227795593B371D33B05D5AA88E677BBF48C19FCFABBB1F8B1739()
     {
 
         {
-            byte** chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"Design"*/);
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S241 /*"Engineering"*/);
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1311 /*"Marketing"*/);
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S333 /*"Sales"*/);
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1564 /*"Support"*/);
-        chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S280 /*"Finance"*/);
+            cui_meter_part* parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (cui_meter_part*)global::Managed.Forms.Gallery.Gallery.Globals.parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S949 /*"Photos"*/),
+            value = 81,
         };
+        parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
         {
-            byte** team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S76 /*"Kwame Asante"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1566 /*"Hana Novak"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1296 /*"Elif Kaya"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1387 /*"Ben Carter"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S590 /*"Omar Haddad"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1529 /*"Felix Moreau"*/);
-        team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1376 /*"Iris Coleman"*/);
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1354 /*"Video"*/),
+            value = 58,
         };
+        parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
         {
-            person_row* rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (person_row*)global::Managed.Forms.Gallery.Gallery.Globals.rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
-        {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/),
-            email = (DotCcLiterals.Pointer + DotCcLiterals.S255 /*"jonas@northlight.io"*/),
-            role = (DotCcLiterals.Pointer + DotCcLiterals.S611 /*"Owner"*/),
-            status = (DotCcLiterals.Pointer + DotCcLiterals.S1203 /*"Active"*/),
-            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
-            amount = (DotCcLiterals.Pointer + DotCcLiterals.S903 /*"$12,384"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S297 /*"Apps"*/),
+            value = 41,
         };
-        rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
+        parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/),
-            email = (DotCcLiterals.Pointer + DotCcLiterals.S318 /*"priya@harbor.dev"*/),
-            role = (DotCcLiterals.Pointer + DotCcLiterals.S1509 /*"Admin"*/),
-            status = (DotCcLiterals.Pointer + DotCcLiterals.S1203 /*"Active"*/),
-            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
-            amount = (DotCcLiterals.Pointer + DotCcLiterals.S989 /*"$9,846"*/),
-        };
-        rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
-        {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S871 /*"Tomas Rivera"*/),
-            email = (DotCcLiterals.Pointer + DotCcLiterals.S173 /*"tomas@kiln.app"*/),
-            role = (DotCcLiterals.Pointer + DotCcLiterals.S752 /*"Editor"*/),
-            status = (DotCcLiterals.Pointer + DotCcLiterals.S305 /*"Invited"*/),
-            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING),
-            amount = (DotCcLiterals.Pointer + DotCcLiterals.S741 /*"$7,215"*/),
-        };
-        rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = new()
-        {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*"Lena Fischer"*/),
-            email = (DotCcLiterals.Pointer + DotCcLiterals.S1549 /*"lena@fischer.dev"*/),
-            role = (DotCcLiterals.Pointer + DotCcLiterals.S1277 /*"Viewer"*/),
-            status = (DotCcLiterals.Pointer + DotCcLiterals.S1203 /*"Active"*/),
-            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS),
-            amount = (DotCcLiterals.Pointer + DotCcLiterals.S1478 /*"$3,127"*/),
-        };
-        rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = new()
-        {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
-            email = (DotCcLiterals.Pointer + DotCcLiterals.S1531 /*"aiko@tanaka.design"*/),
-            role = (DotCcLiterals.Pointer + DotCcLiterals.S752 /*"Editor"*/),
-            status = (DotCcLiterals.Pointer + DotCcLiterals.S731 /*"Suspended"*/),
-            status_tone = (int)(__DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER),
-            amount = (DotCcLiterals.Pointer + DotCcLiterals.S281 /*"$1,962"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/),
+            value = 32,
         };
         };
         {
-            byte** files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S915 /*"button.c"*/);
-        files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S273 /*"dialog.c"*/);
-        files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1264 /*"slider.c"*/);
-        files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S465 /*"table.c"*/);
+            float* x__s28__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.x__s28__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_C1192FBF15661BC1FDF1B224B28682E8F1EBEECEEB42281C7A82C6EFD79A9BEB.Values.CopyTo(new global::System.Span<float>((float*)(x__s28__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
         };
         {
-            byte** tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S777 /*"Write the release notes"*/);
-        tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S665 /*"Record the demo video"*/);
-        tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S688 /*"Update the screenshots"*/);
-        tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S200 /*"Tag version 1.0"*/);
-        tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S884 /*"Post the announcement"*/);
+            float* y__s29__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.y__s29__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_977BBEDC7689F0DCA55205E5F01A77B9BD852709D49AC3204C0E839DC9A44565.Values.CopyTo(new global::System.Span<float>((float*)(y__s29__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
         };
         {
-            int* tones__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (int*)global::Managed.Forms.Gallery.Gallery.Globals.tones__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_E6D1A6F9E7B15C3F6300B20FED77F77E1D2B8237EE4A6EF2F6B8E76D91335434.Values.CopyTo(new global::System.Span<int>((int*)(tones__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 5));
+            float* z__s30__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.z__s30__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        __DotccPrimitiveView_A4287152D8980160BF4A7873C2C127FD367425E978137F2AD99EEB6B75FF6711.Values.CopyTo(new global::System.Span<float>((float*)(z__s30__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
         };
         {
-            byte** labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/);
-        labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1220 /*"Video"*/);
-        labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/);
-        labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1418 /*"Release"*/);
-        labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1000 /*"Blog"*/);
+            byte** weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S611 /*"W1"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1486 /*"W2"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S988 /*"W3"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S645 /*"W4"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S710 /*"W5"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S816 /*"W6"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1642 /*"W7"*/);
+        weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1580 /*"W8"*/);
         };
         {
-            byte** months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S397 /*"Jan"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S30 /*"Feb"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1581 /*"Mar"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S995 /*"Apr"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1209 /*"May"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S521 /*"Jun"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S751 /*"Jul"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S774 /*"Aug"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1561 /*"Sep"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S588 /*"Oct"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S972 /*"Nov"*/);
-        months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1411 /*"Dec"*/);
-        };
+            cui_command* commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (cui_command*)global::Managed.Forms.Gallery.Gallery.Globals.commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
         {
-            float* revenue__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.revenue__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_C09B1D11B1A9B3D599D3BDF9AC36F9475B323478273F8489AA551739718DB742.Values.CopyTo(new global::System.Span<float>((float*)(revenue__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
-        };
-        {
-            float* costs__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.costs__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_B162B8B41BA80DF6EA82ABEEF01E18CE7B68FC956A9AB04DC8E1E0A1F2667A69.Values.CopyTo(new global::System.Span<float>((float*)(costs__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 12));
-        };
-        {
-            float* a__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.a__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_79ACF9580AB5E57013F3B079085C66BA700C0A9F01EBCEA096B8554F6E3D3088.Values.CopyTo(new global::System.Span<float>((float*)(a__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 6));
-        };
-        {
-            float* b__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.b__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_A7F4BC57FE55AA03FA51D42B27F3828CCBB13FEB0FB8CF86C276AD1D3716B98D.Values.CopyTo(new global::System.Span<float>((float*)(b__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 6));
-        };
-        {
-            float* shares__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.shares__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_6851F9666864D72F5C019202E9F5CB4D67EDC34E9DD050E0949369311F5BC39A.Values.CopyTo(new global::System.Span<float>((float*)(shares__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 4));
-        };
-        {
-            byte** labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S690 /*"Windows"*/);
-        labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1088 /*"macOS"*/);
-        labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S211 /*"Linux"*/);
-        labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S601 /*"Other"*/);
-        };
-        {
-            float* x__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.x__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_C1192FBF15661BC1FDF1B224B28682E8F1EBEECEEB42281C7A82C6EFD79A9BEB.Values.CopyTo(new global::System.Span<float>((float*)(x__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
-        };
-        {
-            float* y__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.y__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_977BBEDC7689F0DCA55205E5F01A77B9BD852709D49AC3204C0E839DC9A44565.Values.CopyTo(new global::System.Span<float>((float*)(y__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
-        };
-        {
-            float* z__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.z__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        __DotccPrimitiveView_A4287152D8980160BF4A7873C2C127FD367425E978137F2AD99EEB6B75FF6711.Values.CopyTo(new global::System.Span<float>((float*)(z__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination), 8));
-        };
-        {
-            byte** weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S544 /*"W1"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1342 /*"W2"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S887 /*"W3"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S575 /*"W4"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S639 /*"W5"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S733 /*"W6"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1483 /*"W7"*/);
-        weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1425 /*"W8"*/);
-        };
-        {
-            cui_command* commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination = (cui_command*)global::Managed.Forms.Gallery.Gallery.Globals.commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[0] = new()
-        {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S277 /*"Go to Overview"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S233 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S316 /*"Go to Overview"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S264 /*""*/),
             group = (DotCcLiterals.Pointer + DotCcLiterals.S2 /*"Navigation"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S485 /*"Go to Buttons"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S423 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S549 /*"Go to Buttons"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S479 /*""*/),
             group = (DotCcLiterals.Pointer + DotCcLiterals.S2 /*"Navigation"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S160 /*"Go to Inputs"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S748 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S186 /*"Go to Inputs"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S834 /*""*/),
             group = (DotCcLiterals.Pointer + DotCcLiterals.S2 /*"Navigation"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[3] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S729 /*"Go to Charts"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1054 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S812 /*"Go to Charts"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1173 /*""*/),
             group = (DotCcLiterals.Pointer + DotCcLiterals.S2 /*"Navigation"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[4] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S441 /*"Toggle dark mode"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S143 /*""*/),
-            group = (DotCcLiterals.Pointer + DotCcLiterals.S266 /*"Preferences"*/),
-            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S925 /*"Ctrl J"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S500 /*"Toggle dark mode"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S168 /*""*/),
+            group = (DotCcLiterals.Pointer + DotCcLiterals.S305 /*"Preferences"*/),
+            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S1030 /*"Ctrl J"*/),
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[5] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1231 /*"Change accent color"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S144 /*""*/),
-            group = (DotCcLiterals.Pointer + DotCcLiterals.S266 /*"Preferences"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1365 /*"Change accent color"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S169 /*""*/),
+            group = (DotCcLiterals.Pointer + DotCcLiterals.S305 /*"Preferences"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[6] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1074 /*"New project"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S490 /*""*/),
-            group = (DotCcLiterals.Pointer + DotCcLiterals.S638 /*"Actions"*/),
-            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S1415 /*"Ctrl N"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1197 /*"New project"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S554 /*""*/),
+            group = (DotCcLiterals.Pointer + DotCcLiterals.S709 /*"Actions"*/),
+            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S1567 /*"Ctrl N"*/),
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[7] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1412 /*"Invite teammate"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S754 /*""*/),
-            group = (DotCcLiterals.Pointer + DotCcLiterals.S638 /*"Actions"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1564 /*"Invite teammate"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S841 /*""*/),
+            group = (DotCcLiterals.Pointer + DotCcLiterals.S709 /*"Actions"*/),
             shortcut = null,
         };
-        commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = new()
+        commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680_destination[8] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1562 /*"Open settings"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S463 /*""*/),
-            group = (DotCcLiterals.Pointer + DotCcLiterals.S638 /*"Actions"*/),
-            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S1358 /*"Ctrl ,"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1729 /*"Open settings"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S522 /*""*/),
+            group = (DotCcLiterals.Pointer + DotCcLiterals.S709 /*"Actions"*/),
+            shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S1504 /*"Ctrl ,"*/),
         };
         };
         {
@@ -1024,25 +1194,25 @@ public static partial class Gallery
             cui_reaction* reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_reaction*)global::Managed.Forms.Gallery.Gallery.Globals.reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S501 /*""*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S566 /*""*/),
             count = 12,
             active = 1,
         };
         reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1138 /*""*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1270 /*""*/),
             count = 4,
             active = 0,
         };
         reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S360 /*""*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S409 /*""*/),
             count = 7,
             active = 0,
         };
         reactions__s4__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S18 /*""*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S20 /*""*/),
             count = 2,
             active = 0,
         };
@@ -1052,48 +1222,48 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.split_choice__s8__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
         {
             byte** items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S244 /*"Save as draft"*/);
-        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1435 /*"Save and publish"*/);
-        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S886 /*"Schedule…"*/);
+        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S275 /*"Save as draft"*/);
+        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1592 /*"Save and publish"*/);
+        items__s9__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S987 /*"Schedule…"*/);
         };
         {
             byte** icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S615 /*""*/);
-        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1494 /*""*/);
-        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S330 /*""*/);
+        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S686 /*""*/);
+        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1654 /*""*/);
+        icons__s10__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S374 /*""*/);
         };
         {
             byte** labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1227 /*"Bold"*/);
-        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1076 /*"Italic"*/);
-        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S782 /*"Underline"*/);
-        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Code"*/);
+        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1361 /*"Bold"*/);
+        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1199 /*"Italic"*/);
+        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S870 /*"Underline"*/);
+        labels__s11__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1464 /*"Code"*/);
         };
         {
             byte** icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S140 /*""*/);
-        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1323 /*""*/);
-        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S581 /*""*/);
-        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S946 /*""*/);
+        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S165 /*""*/);
+        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1467 /*""*/);
+        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S651 /*""*/);
+        icons__s12__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1051 /*""*/);
         };
         {
             byte** alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S425 /*"Left"*/);
-        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S275 /*"Center"*/);
-        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S156 /*"Right"*/);
+        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S481 /*"Left"*/);
+        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S314 /*"Center"*/);
+        alabels__s13__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S181 /*"Right"*/);
         };
         {
             byte** aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S936 /*""*/);
-        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S368 /*""*/);
-        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1043 /*""*/);
+        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1041 /*""*/);
+        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S417 /*""*/);
+        aicons__s14__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1160 /*""*/);
         };
         {
             cui_swipe_action* left__s15__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_swipe_action*)global::Managed.Forms.Gallery.Gallery.Globals.left__s15__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         left__s15__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1405 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S866 /*"Done"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1557 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S962 /*"Done"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS,
         };
         };
@@ -1101,43 +1271,39 @@ public static partial class Gallery
             cui_swipe_action* right__s16__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_swipe_action*)global::Managed.Forms.Gallery.Gallery.Globals.right__s16__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         right__s16__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S387 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S635 /*"Archive"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S439 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S706 /*"Archive"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         right__s16__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1375 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S276 /*"Delete"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1523 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S315 /*"Delete"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER,
         };
         };
-    }
-    private static unsafe void __DotCcInitializeGlobals_B4A0FFA2348C5DFEC741CE326827C073F263899773CB686B04B7A91D46C525F7()
-    {
-
         {
             byte** titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1348 /*"Review the design tokens"*/);
-        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1161 /*"Reply to Jonas about the release"*/);
-        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S193 /*"Book the offsite venue"*/);
+        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1492 /*"Review the design tokens"*/);
+        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1293 /*"Reply to Jonas about the release"*/);
+        titles__s17__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S221 /*"Book the offsite venue"*/);
         };
         {
             cui_speed_action* acts__s18__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_speed_action*)global::Managed.Forms.Gallery.Gallery.Globals.acts__s18__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         acts__s18__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S615 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S203 /*"New note"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S686 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S231 /*"New note"*/),
         };
         acts__s18__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S326 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S440 /*"Upload image"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S370 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S499 /*"Upload image"*/),
         };
         acts__s18__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S520 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1173 /*"Record memo"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S587 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1305 /*"Record memo"*/),
         };
         };
         {
@@ -1192,29 +1358,29 @@ public static partial class Gallery
         };
         {
             byte** items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S800 /*"C"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S924 /*"C++"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1383 /*"Rust"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1366 /*"Zig"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1386 /*"Go"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1331 /*"Swift"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S154 /*"Kotlin"*/);
-        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S977 /*"Odin"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S889 /*"C"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1029 /*"C++"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1533 /*"Rust"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1513 /*"Zig"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1536 /*"Go"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1475 /*"Swift"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S179 /*"Kotlin"*/);
+        items__s50__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1087 /*"Odin"*/);
         };
         {
             byte** mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S259 /*"January"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S311 /*"February"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1369 /*"March"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1515 /*"April"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1209 /*"May"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S803 /*"June"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1309 /*"July"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S295 /*"January"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S354 /*"February"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1516 /*"March"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1676 /*"April"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1343 /*"May"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S893 /*"June"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1450 /*"July"*/);
         mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S7 /*"August"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"September"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S133 /*"October"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S358 /*"November"*/);
-        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S607 /*"December"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S322 /*"September"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S155 /*"October"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S407 /*"November"*/);
+        mn__s56__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S679 /*"December"*/);
         };
         {
             byte* last__s58__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.last__s58__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
@@ -1223,245 +1389,245 @@ public static partial class Gallery
         global::Managed.Forms.Gallery.Gallery.Globals.banner__s59__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
         global::Managed.Forms.Gallery.Gallery.Globals.card1__s60__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
         global::Managed.Forms.Gallery.Gallery.Globals.card2__s61__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+    }
+    private static unsafe void __DotCcInitializeGlobals_A322507F9C5594D9F0FBAA055193C7A8B52BB81D252B4B5DC1800BAD4B0029EB()
+    {
+
         {
             cui_check_step* steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_check_step*)global::Managed.Forms.Gallery.Gallery.Globals.steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S701 /*"Create your workspace"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1480 /*"Pick a name and invite your team."*/),
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1236 /*"Create"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S783 /*"Create your workspace"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1639 /*"Pick a name and invite your team."*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1371 /*"Create"*/),
             done = 1,
         };
         steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S371 /*"Connect a repository"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S478 /*"Link GitHub or GitLab to sync issues and pull requests."*/),
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1023 /*"Connect"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S421 /*"Connect a repository"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S540 /*"Link GitHub or GitLab to sync issues and pull requests."*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1139 /*"Connect"*/),
             done = 0,
         };
         steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S725 /*"Import your data"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S642 /*"Bring tasks over from a CSV or another tool."*/),
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S384 /*"Import"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S808 /*"Import your data"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S714 /*"Bring tasks over from a CSV or another tool."*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S436 /*"Import"*/),
             done = 0,
         };
         steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S882 /*"Turn on notifications"*/),
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1140 /*"Get pinged when something needs you."*/),
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S459 /*"Enable"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S982 /*"Turn on notifications"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1272 /*"Get pinged when something needs you."*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S518 /*"Enable"*/),
             done = 0,
         };
         };
         {
-            cui_toc_item* toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_toc_item*)global::Managed.Forms.Gallery.Gallery.Globals.toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_toc_item* toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_toc_item*)global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1129 /*"Introduction"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"intro"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1260 /*"Introduction"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1396 /*"intro"*/),
             level = 0,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S969 /*"Install"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1276 /*"install"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1078 /*"Install"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1415 /*"install"*/),
             level = 0,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S95 /*"With CMake"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S823 /*"cmake"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S109 /*"With CMake"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S913 /*"cmake"*/),
             level = 1,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S366 /*"Without CMake"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1162 /*"nocmake"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S415 /*"Without CMake"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1294 /*"nocmake"*/),
             level = 1,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1511 /*"First window"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S657 /*"window"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1672 /*"First window"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S732 /*"window"*/),
             level = 0,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S709 /*"Immediate mode"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1516 /*"imm"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S792 /*"Immediate mode"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S1677 /*"imm"*/),
             level = 0,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S859 /*"Layout"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S405 /*"layout"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S954 /*"Layout"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S457 /*"layout"*/),
             level = 0,
         };
-        toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S486 /*"Next steps"*/),
-            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S457 /*"next"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S550 /*"Next steps"*/),
+            anchor = (DotCcLiterals.Pointer + DotCcLiterals.S516 /*"next"*/),
             level = 0,
         };
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.para__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (nint)((DotCcLiterals.Pointer + DotCcLiterals.S225 /*"Components are functions. They draw themselves, handle input and return what happened. Your variables are the source of truth, so there is nothing to keep in sy"…*/));
-        global::Managed.Forms.Gallery.Gallery.Globals.last_sort__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_table_sort { column = -1, descending = 0 };
+        global::Managed.Forms.Gallery.Gallery.Globals.para__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (nint)((DotCcLiterals.Pointer + DotCcLiterals.S255 /*"Components are functions. They draw themselves, handle input and return what happened. Your variables are the source of truth, so there is nothing to keep in sy"…*/));
+        global::Managed.Forms.Gallery.Gallery.Globals.last_sort__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_table_sort { column = -1, descending = 0 };
         {
-            byte** first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1300 /*"Maya"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S66 /*"Priya"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S890 /*"Jonas"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1409 /*"Lena"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1625 /*"Sam"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1474 /*"Tomas"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1271 /*"Aiko"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1484 /*"Daniel"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S534 /*"Rosa"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1255 /*"Omar"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S98 /*"Elif"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S287 /*"Ben"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1280 /*"Nora"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S184 /*"Kwame"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S958 /*"Hana"*/);
-        first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S1486 /*"Felix"*/);
+            byte** first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1439 /*"Maya"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S79 /*"Priya"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S991 /*"Jonas"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1561 /*"Lena"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1795 /*"Sam"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1633 /*"Tomas"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1410 /*"Aiko"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1643 /*"Daniel"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S601 /*"Rosa"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1393 /*"Omar"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S115 /*"Elif"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S327 /*"Ben"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1419 /*"Nora"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S211 /*"Kwame"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S1066 /*"Hana"*/);
+        first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"Felix"*/);
         };
         {
-            byte** last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1600 /*"Okafor"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1007 /*"Nair"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S563 /*"Berg"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S466 /*"Fischer"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1060 /*"Whitfield"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S20 /*"Rivera"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S825 /*"Tanaka"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1224 /*"Mensah"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1158 /*"Delgado"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S227 /*"Haddad"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1330 /*"Kaya"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S962 /*"Carter"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S985 /*"Lindqvist"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S141 /*"Asante"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S29 /*"Novak"*/);
-        last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S1533 /*"Moreau"*/);
+            byte** last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1768 /*"Okafor"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1121 /*"Nair"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S632 /*"Berg"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S525 /*"Fischer"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1180 /*"Whitfield"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S23 /*"Rivera"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S916 /*"Tanaka"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1358 /*"Mensah"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S1290 /*"Delgado"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S257 /*"Haddad"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1474 /*"Kaya"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1070 /*"Carter"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1095 /*"Lindqvist"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S166 /*"Asante"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S32 /*"Novak"*/);
+        last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S1694 /*"Moreau"*/);
         };
         {
-            byte** teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1015 /*"Engine"*/);
-        teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"Design"*/);
-        teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S429 /*"Platform"*/);
-        teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/);
-        teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S36 /*"Growth"*/);
+            byte** teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"Engine"*/);
+        teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1766 /*"Design"*/);
+        teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S485 /*"Platform"*/);
+        teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/);
+        teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S42 /*"Growth"*/);
         };
         {
-            byte** team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1015 /*"Engine"*/);
-        team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"Design"*/);
-        team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S429 /*"Platform"*/);
-        team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/);
-        team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S36 /*"Growth"*/);
+            byte** team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"Engine"*/);
+        team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1766 /*"Design"*/);
+        team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S485 /*"Platform"*/);
+        team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/);
+        team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S42 /*"Growth"*/);
         };
         {
-            byte** status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1203 /*"Active"*/);
-        status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1132 /*"Away"*/);
-        status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S305 /*"Invited"*/);
+            byte** status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1337 /*"Active"*/);
+        status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1263 /*"Away"*/);
+        status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S348 /*"Invited"*/);
         };
         {
-            byte** role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S611 /*"Owner"*/);
-        role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1509 /*"Admin"*/);
-        role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1169 /*"Member"*/);
+            byte** role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S683 /*"Owner"*/);
+        role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1670 /*"Admin"*/);
+        role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1301 /*"Member"*/);
         };
         {
-            cui_filter_field* fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_filter_field*)global::Managed.Forms.Gallery.Gallery.Globals.fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_filter_field* fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_filter_field*)global::Managed.Forms.Gallery.Gallery.Globals.fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1546 /*"Team"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S439 /*""*/),
-            options = global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1709 /*"Team"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S498 /*""*/),
+            options = global::Managed.Forms.Gallery.Gallery.Globals.team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             option_count = 5,
         };
-        fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1101 /*"Status"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S135 /*""*/),
-            options = global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1229 /*"Status"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S159 /*""*/),
+            options = global::Managed.Forms.Gallery.Gallery.Globals.status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             option_count = 3,
         };
-        fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1049 /*"Role"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1197 /*""*/),
-            options = global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1166 /*"Role"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1329 /*""*/),
+            options = global::Managed.Forms.Gallery.Gallery.Globals.role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             option_count = 3,
         };
         };
         {
-            uint* filters__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.filters__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.Puint_65536C129F290987890B4C6C880D43BDECAC47E954651457A53A49B362DA8969.CopyTo(new global::System.Span<uint>((uint*)(filters__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
+            uint* filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.Puint_65536C129F290987890B4C6C880D43BDECAC47E954651457A53A49B362DA8969.CopyTo(new global::System.Span<uint>((uint*)(filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
         };
-    }
-    private static unsafe void __DotCcInitializeGlobals_93A8F079D19FA9E2AA6992EB3D4CBF7301062F47B33FDFC47AF8D6FD27B7500E()
-    {
-
         {
-            cui_grid_column* cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_grid_column*)global::Managed.Forms.Gallery.Gallery.Globals.cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_grid_column* cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_grid_column*)global::Managed.Forms.Gallery.Gallery.Globals.cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S525 /*"Name"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S592 /*"Name"*/),
             width = 200,
             align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_LEFT,
             sortable = 1,
         };
-        cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S500 /*"Email"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S565 /*"Email"*/),
             width = 196,
             align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_LEFT,
             sortable = 0,
         };
-        cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1546 /*"Team"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1709 /*"Team"*/),
             width = 110,
             align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_LEFT,
             sortable = 1,
         };
-        cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1289 /*"Commits"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1428 /*"Commits"*/),
             width = 96,
             align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_RIGHT,
             sortable = 1,
         };
-        cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S705 /*"Score"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S787 /*"Score"*/),
             width = 130,
             align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_RIGHT,
             sortable = 1,
         };
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.open_src__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.open_ui__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
         {
-            int* likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (int*)global::Managed.Forms.Gallery.Gallery.Globals.likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_B22C7A955FC8DDA37F27B6250A97F3FAC6FBD8F4C89BB0EA7525546762A8CAD9.Values.CopyTo(new global::System.Span<int>((int*)(likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
+            int* likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (int*)global::Managed.Forms.Gallery.Gallery.Globals.likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_B22C7A955FC8DDA37F27B6250A97F3FAC6FBD8F4C89BB0EA7525546762A8CAD9.Values.CopyTo(new global::System.Span<int>((int*)(likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
         };
         {
-            CBool* liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (CBool*)global::Managed.Forms.Gallery.Gallery.Globals.liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_3CFFE6F3C0EACDAF1672C05E2A627F6E276FE9ABD3D36D2666BFA50247AF9BCD.Values.CopyTo(new global::System.Span<CBool>((CBool*)(liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
+            CBool* liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (CBool*)global::Managed.Forms.Gallery.Gallery.Globals.liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_3CFFE6F3C0EACDAF1672C05E2A627F6E276FE9ABD3D36D2666BFA50247AF9BCD.Values.CopyTo(new global::System.Span<CBool>((CBool*)(liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 3));
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.slide__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.45f;
-        global::Managed.Forms.Gallery.Gallery.Globals.deck__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.revenue__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 48210;
+        global::Managed.Forms.Gallery.Gallery.Globals.slide__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.45f;
+        global::Managed.Forms.Gallery.Gallery.Globals.deck__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.revenue__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 48210;
         {
-            cui_presence_user* who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_presence_user*)global::Managed.Forms.Gallery.Gallery.Globals.who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_presence_user* who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_presence_user*)global::Managed.Forms.Gallery.Gallery.Globals.who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/),
             color = new()
             {
                 r = 124,
@@ -1472,9 +1638,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 0,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/),
             color = new()
             {
                 r = 34,
@@ -1485,9 +1651,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 0,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/),
             color = new()
             {
                 r = 245,
@@ -1498,9 +1664,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 0,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*"Lena Fischer"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Lena Fischer"*/),
             color = new()
             {
                 r = 56,
@@ -1511,9 +1677,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 1,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
             color = new()
             {
                 r = 236,
@@ -1524,9 +1690,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 0,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1117 /*"Daniel Mensah"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1248 /*"Daniel Mensah"*/),
             color = new()
             {
                 r = 16,
@@ -1537,9 +1703,9 @@ public static partial class Gallery
             avatar = 0,
             idle = 0,
         };
-        who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1457 /*"Rosa Delgado"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"Rosa Delgado"*/),
             color = new()
             {
                 r = 168,
@@ -1552,84 +1718,88 @@ public static partial class Gallery
         };
         };
         {
-            cui_ticker_item* tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_ticker_item*)global::Managed.Forms.Gallery.Gallery.Globals.tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_ticker_item* tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_ticker_item*)global::Managed.Forms.Gallery.Gallery.Globals.tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1640 /*"Revenue"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S1194 /*"$48.2k"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1813 /*"Revenue"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S1326 /*"$48.2k"*/),
             delta = 6.9f,
         };
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S279 /*"Active users"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S348 /*"12,408"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S318 /*"Active users"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S393 /*"12,408"*/),
             delta = 3.1f,
         };
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1630 /*"Churn"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S761 /*"1.7%"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1800 /*"Churn"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S848 /*"1.7%"*/),
             delta = -0.6f,
             lower_is_better = 1,
         };
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1191 /*"Latency"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S833 /*"182 ms"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1323 /*"Latency"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S925 /*"182 ms"*/),
             delta = -8.4f,
             lower_is_better = 1,
         };
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S778 /*"Builds"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S253 /*"1,204"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S865 /*"Builds"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S287 /*"1,204"*/),
             delta = 12.0f,
         };
-        tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1204 /*"Uptime"*/),
-            value = (DotCcLiterals.Pointer + DotCcLiterals.S105 /*"99.98%"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1338 /*"Uptime"*/),
+            value = (DotCcLiterals.Pointer + DotCcLiterals.S122 /*"99.98%"*/),
             delta = 0,
         };
         };
         {
-            byte** titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S691 /*"Faster exports"*/);
-        titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1613 /*"ARM64 runners"*/);
-        titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1428 /*"Shortcuts everywhere"*/);
-        titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S649 /*"Smaller downloads"*/);
+            byte** titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S772 /*"Faster exports"*/);
+        titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1781 /*"ARM64 runners"*/);
+        titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1583 /*"Shortcuts everywhere"*/);
+        titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S722 /*"Smaller downloads"*/);
         };
         {
-            byte** descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S894 /*"A 900 file project now exports in 40 seconds, down from four minutes."*/);
-        descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S870 /*"Linux and macOS jobs can run on ARM64 machines in every plan."*/);
-        descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S744 /*"Every action in the editor has a key, listed under Help, Shortcuts."*/);
-        descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S753 /*"The desktop app is 38 MB lighter after dropping the bundled browser."*/);
+            byte** descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S995 /*"A 900 file project now exports in 40 seconds, down from four minutes."*/);
+        descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S966 /*"Linux and macOS jobs can run on ARM64 machines in every plan."*/);
+        descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S829 /*"Every action in the editor has a key, listed under Help, Shortcuts."*/);
+        descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S840 /*"The desktop app is 38 MB lighter after dropping the bundled browser."*/);
         };
         {
-            uint* tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.Puint_A07B72A7A1F4C2609DDF9E8821AE34F917DAF565C385E284046DA4719A3E617E.CopyTo(new global::System.Span<uint>((uint*)(tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 4));
+            uint* tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.Puint_A07B72A7A1F4C2609DDF9E8821AE34F917DAF565C385E284046DA4719A3E617E.CopyTo(new global::System.Span<uint>((uint*)(tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 4));
         };
         {
-            byte** names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S623 /*"Kyoto"*/);
-        names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1177 /*"Lisbon"*/);
-        names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S294 /*"Reykjavik"*/);
-        names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S495 /*"Oaxaca"*/);
-        names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1004 /*"Hanoi"*/);
+            byte** names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S694 /*"Kyoto"*/);
+        names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1309 /*"Lisbon"*/);
+        names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S336 /*"Reykjavik"*/);
+        names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S560 /*"Oaxaca"*/);
+        names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1118 /*"Hanoi"*/);
         };
         {
-            uint* cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.Puint_2FF25653D3CDCBCA046C72CB00878A153537FB4CE94A2452DA104528E5EFBEF7.CopyTo(new global::System.Span<uint>((uint*)(cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 5));
+            uint* cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.Puint_2FF25653D3CDCBCA046C72CB00878A153537FB4CE94A2452DA104528E5EFBEF7.CopyTo(new global::System.Span<uint>((uint*)(cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 5));
         };
+    }
+    private static unsafe void __DotCcInitializeGlobals_18A75F7E755008C82E515A418C78853769A316CC6107487D7A8D1EC37CD90222()
+    {
+
         {
             kb_card* kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (kb_card*)global::Managed.Forms.Gallery.Gallery.Globals.kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             id = 1,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S48 /*"Audit the color tokens for contrast"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"Design"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S59 /*"Audit the color tokens for contrast"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1766 /*"Design"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_VIOLET,
             comments = 3,
             files = 0,
@@ -1638,9 +1808,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             id = 2,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S979 /*"Virtualize the activity feed"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1585 /*"Perf"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1089 /*"Virtualize the activity feed"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1752 /*"Perf"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
             comments = 1,
             files = 2,
@@ -1649,9 +1819,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             id = 3,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1563 /*"Dark mode screenshots for docs"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1730 /*"Dark mode screenshots for docs"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE,
             comments = 0,
             files = 4,
@@ -1660,9 +1830,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
             id = 4,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1171 /*"Keyboard nav in the date range picker"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1290 /*"A11y"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1303 /*"Keyboard nav in the date range picker"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1429 /*"A11y"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
             comments = 5,
             files = 0,
@@ -1671,9 +1841,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
             id = 5,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S447 /*"IME composition on Windows"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S429 /*"Platform"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S1117 /*"Daniel Mensah"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S506 /*"IME composition on Windows"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S485 /*"Platform"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S1248 /*"Daniel Mensah"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
             comments = 2,
             files = 1,
@@ -1682,9 +1852,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
             id = 6,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1102 /*"Spring presets"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1295 /*"Motion"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S1457 /*"Rosa Delgado"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1230 /*"Spring presets"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1434 /*"Motion"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"Rosa Delgado"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_VIOLET,
             comments = 4,
             files = 0,
@@ -1693,9 +1863,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
             id = 7,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"Glyph atlas eviction"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1585 /*"Perf"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*"Lena Fischer"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1770 /*"Glyph atlas eviction"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S1752 /*"Perf"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Lena Fischer"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
             comments = 0,
             files = 0,
@@ -1704,9 +1874,9 @@ public static partial class Gallery
         kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
             id = 8,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1232 /*"Retina screenshots"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/),
-            who = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1366 /*"Retina screenshots"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/),
+            who = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE,
             comments = 1,
             files = 3,
@@ -1722,124 +1892,124 @@ public static partial class Gallery
         __DotccPrimitiveView_E38FC71DEB2839C89252C8B7AE39FCD1DC269D58F254AA022DD6C00DCAE7A3BE.Values.CopyTo(new global::System.Span<int>((int*)(kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 4));
         };
         {
-            byte** col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1091 /*"Backlog"*/);
-        col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S395 /*"In progress"*/);
-        col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1339 /*"Review"*/);
-        col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S866 /*"Done"*/);
+            byte** col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1218 /*"Backlog"*/);
+        col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S447 /*"In progress"*/);
+        col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1483 /*"Review"*/);
+        col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S962 /*"Done"*/);
         };
         {
-            uint* col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.Puint_E9A5960A6088E0615186E962BBFC937BD1E102A636607FD2BF0D8DAA33487B79.CopyTo(new global::System.Span<uint>((uint*)(col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 4));
+            uint* col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (uint*)global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.Puint_E9A5960A6088E0615186E962BBFC937BD1E102A636607FD2BF0D8DAA33487B79.CopyTo(new global::System.Span<uint>((uint*)(col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 4));
         };
         {
-            byte** nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1487 /*"0"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1500 /*"1"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S929 /*"2"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1096 /*"3"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S296 /*"4"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S138 /*"5"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1084 /*"6"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1215 /*"7"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S78 /*"8"*/);
-        nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1167 /*"9"*/);
+            byte** nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1646 /*"0"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1660 /*"1"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1034 /*"2"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"3"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S338 /*"4"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S163 /*"5"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1210 /*"6"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1349 /*"7"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S93 /*"8"*/);
+        nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"9"*/);
         };
         {
-            cui_cal_event* events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_cal_event*)global::Managed.Forms.Gallery.Gallery.Globals.events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_cal_event* events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_cal_event*)global::Managed.Forms.Gallery.Gallery.Globals.events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"Standup"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S289 /*"Zoom"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1019 /*"Standup"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S331 /*"Zoom"*/),
             day = 0,
             start = 9.5f,
             end = 9.75f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S807 /*"Design review"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S630 /*"Room 2"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S897 /*"Design review"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S701 /*"Room 2"*/),
             day = 0,
             start = 11,
             end = 12.5f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_VIOLET,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1089 /*"Lunch with Maya"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1216 /*"Lunch with Maya"*/),
             detail = null,
             day = 1,
             start = 12.5f,
             end = 13.5f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"Standup"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S289 /*"Zoom"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1019 /*"Standup"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S331 /*"Zoom"*/),
             day = 1,
             start = 9.5f,
             end = 9.75f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S506 /*"Release planning"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1514 /*"Room 1"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S571 /*"Release planning"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"Room 1"*/),
             day = 2,
             start = 10,
             end = 11.5f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"1:1 Jonas"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S693 /*"1:1 Jonas"*/),
             detail = null,
             day = 2,
             start = 10.5f,
             end = 11,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S379 /*"Focus time"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S137 /*"No meetings"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S429 /*"Focus time"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S161 /*"No meetings"*/),
             day = 2,
             start = 14,
             end = 17,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"Standup"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S289 /*"Zoom"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1019 /*"Standup"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S331 /*"Zoom"*/),
             day = 3,
             start = 9.5f,
             end = 9.75f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S107 /*"Customer call"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S881 /*"Northlight"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S124 /*"Customer call"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S981 /*"Northlight"*/),
             day = 3,
             start = 15,
             end = 16,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S839 /*"Demo day"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S212 /*"All hands"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S932 /*"Demo day"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S242 /*"All hands"*/),
             day = 4,
             start = 16,
             end = 17.5f,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_VIOLET,
         };
-        events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
+        events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
         {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1025 /*"Gym"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1141 /*"Gym"*/),
             detail = null,
             day = 5,
             start = 10,
@@ -1848,336 +2018,336 @@ public static partial class Gallery
         };
         };
         {
-            cui_gantt_task* tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_gantt_task*)global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_gantt_task* tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_gantt_task*)global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S757 /*"Research"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S844 /*"Research"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/),
             start = 0,
             end = 5,
             progress = 1,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
+            tone = (cui_tone)(0),
             depends_on = -1,
             milestone = 0,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S685 /*"Wireframes"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Wireframes"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
             start = 4,
             end = 10,
             progress = 1,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
+            tone = (cui_tone)(0),
             depends_on = 0,
             milestone = 0,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S391 /*"Design system"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1457 /*"Rosa Delgado"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S443 /*"Design system"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"Rosa Delgado"*/),
             start = 8,
             end = 17,
             progress = 0.7f,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
+            tone = (cui_tone)(0),
             depends_on = 1,
             milestone = 0,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1142 /*"Core engine"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1274 /*"Core engine"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/),
             start = 6,
             end = 20,
             progress = 0.55f,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
+            tone = (cui_tone)(0),
             depends_on = 0,
             milestone = 0,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1195 /*"Platform backends"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1117 /*"Daniel Mensah"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1327 /*"Platform backends"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S1248 /*"Daniel Mensah"*/),
             start = 14,
             end = 26,
             progress = 0.2f,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
+            tone = (cui_tone)(0),
             depends_on = 3,
             milestone = 0,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S269 /*"Beta"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S308 /*"Beta"*/),
             owner = null,
             start = 27,
             end = 27,
             progress = 0,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
+            tone = (cui_tone)(0),
             depends_on = 4,
             milestone = 1,
         };
-        tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1477 /*"Docs and launch"*/),
-            owner = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1636 /*"Docs and launch"*/),
+            owner = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/),
             start = 28,
             end = 36,
             progress = 0,
-            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS,
+            tone = (cui_tone)(0),
             depends_on = 5,
             milestone = 0,
         };
         };
-    }
-    private static unsafe void __DotCcInitializeGlobals_BA116EC144774CB587093D33842389D2F0E0C05A0F8164520A528CFDE0520113()
-    {
-
         {
-            byte** titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"Standup"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S807 /*"Design review"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1229 /*"Offsite"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S122 /*"1:1"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1418 /*"Release"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S39 /*"Planning"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S107 /*"Customer call"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1261 /*"Lunch"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S274 /*"Retro"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S746 /*"Holiday"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S674 /*"Demo"*/);
-        titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S148 /*"Board meeting"*/);
+            byte** titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1019 /*"Standup"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S897 /*"Design review"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1363 /*"Offsite"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S143 /*"1:1"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1570 /*"Release"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S47 /*"Planning"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S124 /*"Customer call"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1399 /*"Lunch"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S313 /*"Retro"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S832 /*"Holiday"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S753 /*"Demo"*/);
+        titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S173 /*"Board meeting"*/);
         };
         {
-            byte** wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1202 /*"Mon"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1468 /*"Tue"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S546 /*"Wed"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S906 /*"Thu"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S970 /*"Fri"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S745 /*"Sat"*/);
-        wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1333 /*"Sun"*/);
+            byte** wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1336 /*"Mon"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1626 /*"Tue"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S613 /*"Wed"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1009 /*"Thu"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1079 /*"Fri"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S831 /*"Sat"*/);
+        wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S1477 /*"Sun"*/);
         };
         {
-            byte** hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1519 /*"0h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1463 /*"3h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S667 /*"6h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1198 /*"9h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1444 /*"12h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S464 /*"15h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[16] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[17] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[18] = (DotCcLiterals.Pointer + DotCcLiterals.S1112 /*"18h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[19] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[20] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[21] = (DotCcLiterals.Pointer + DotCcLiterals.S1123 /*"21h"*/);
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[22] = null;
-        hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[23] = null;
+            byte** hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1680 /*"0h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1620 /*"3h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S745 /*"6h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S1330 /*"9h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1601 /*"12h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = (DotCcLiterals.Pointer + DotCcLiterals.S523 /*"15h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[16] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[17] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[18] = (DotCcLiterals.Pointer + DotCcLiterals.S1243 /*"18h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[19] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[20] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[21] = (DotCcLiterals.Pointer + DotCcLiterals.S1254 /*"21h"*/);
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[22] = null;
+        hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[23] = null;
         };
         {
-            cui_viz_item* mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S859 /*"Layout"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S954 /*"Layout"*/),
             value = 55,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1210 /*"Text"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1344 /*"Text"*/),
             value = 42,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1603 /*"Draw"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1771 /*"Draw"*/),
             value = 35,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S624 /*"Controls"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S695 /*"Controls"*/),
             value = 31,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"Charts"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S96 /*"Charts"*/),
             value = 23,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1445 /*"Overlays"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"Overlays"*/),
             value = 19,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S429 /*"Platform"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S485 /*"Platform"*/),
             value = 16,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1113 /*"Theme"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1244 /*"Theme"*/),
             value = 9,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1493 /*"Icons"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1652 /*"Icons"*/),
             value = 7,
         };
-        mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
+        mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S347 /*"Grid"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S391 /*"Grid"*/),
             value = 6,
         };
         };
         {
-            float* a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_4ED13E925A9C8AA12C44E0BBECD197776E03EE76EB5A08048F2E396858648D81.Values.CopyTo(new global::System.Span<float>((float*)(a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
+            float* a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_4ED13E925A9C8AA12C44E0BBECD197776E03EE76EB5A08048F2E396858648D81.Values.CopyTo(new global::System.Span<float>((float*)(a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
         };
         {
-            float* b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_038EAE1CE7AA530602EC7165C2EA46DF828DFE8CF2E7DDF040337A92A8E6C912.Values.CopyTo(new global::System.Span<float>((float*)(b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
+            float* b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_038EAE1CE7AA530602EC7165C2EA46DF828DFE8CF2E7DDF040337A92A8E6C912.Values.CopyTo(new global::System.Span<float>((float*)(b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
         };
         {
-            byte** axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Speed"*/);
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S124 /*"Size"*/);
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1119 /*"Polish"*/);
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S766 /*"Docs"*/);
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S162 /*"Platforms"*/);
-        axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1267 /*"Tests"*/);
+            byte** axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S561 /*"Speed"*/);
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S145 /*"Size"*/);
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1250 /*"Polish"*/);
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S853 /*"Docs"*/);
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S189 /*"Platforms"*/);
+        axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1406 /*"Tests"*/);
         };
         {
-            cui_viz_item* stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1410 /*"Visited"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1562 /*"Visited"*/),
             value = 12840,
         };
-        stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1401 /*"Signed up"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1552 /*"Signed up"*/),
             value = 4210,
         };
-        stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S907 /*"Activated"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1010 /*"Activated"*/),
             value = 2380,
         };
-        stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S175 /*"Subscribed"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S202 /*"Subscribed"*/),
             value = 860,
         };
         };
         {
-            cui_viz_item* parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S859 /*"Layout"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S954 /*"Layout"*/),
             value = 38,
         };
-        parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1210 /*"Text"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1344 /*"Text"*/),
             value = 24,
         };
-        parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S329 /*"Paint"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S373 /*"Paint"*/),
             value = 21,
         };
-        parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S948 /*"Input"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1054 /*"Input"*/),
             value = 9,
         };
-        parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S601 /*"Other"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S673 /*"Other"*/),
             value = 8,
         };
         };
+    }
+    private static unsafe void __DotCcInitializeGlobals_13F86D0A6329236F5DC03ACE035551D392C326EA95BE2E54EBC69ABF0D020164()
+    {
+
         {
-            cui_viz_item* plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S690 /*"Windows"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S771 /*"Windows"*/),
             value = 46,
         };
-        plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1088 /*"macOS"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1215 /*"macOS"*/),
             value = 31,
         };
-        plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S211 /*"Linux"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S241 /*"Linux"*/),
             value = 23,
         };
         };
         {
-            byte** nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S61 /*"Search"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1448 /*"Social"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S93 /*"Referral"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S482 /*"Sign up"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1621 /*"Bounced"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S62 /*"Trial"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S647 /*"Paid"*/);
-        nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1046 /*"Churned"*/);
+            byte** nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S73 /*"Search"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1605 /*"Social"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S107 /*"Referral"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S545 /*"Sign up"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1790 /*"Bounced"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S74 /*"Trial"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S720 /*"Paid"*/);
+        nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S1163 /*"Churned"*/);
         };
         {
-            cui_sankey_link* links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_sankey_link*)global::Managed.Forms.Gallery.Gallery.Globals.links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_sankey_link* links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_sankey_link*)global::Managed.Forms.Gallery.Gallery.Globals.links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             from = 0,
             to = 3,
             value = 420,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             from = 1,
             to = 3,
             value = 260,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             from = 2,
             to = 3,
             value = 180,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
             from = 0,
             to = 4,
             value = 300,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
             from = 1,
             to = 4,
             value = 220,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
             from = 3,
             to = 5,
             value = 860,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
             from = 5,
             to = 6,
             value = 580,
         };
-        links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
             from = 5,
             to = 7,
@@ -2185,455 +2355,450 @@ public static partial class Gallery
         };
         };
         {
-            cui_viz_item* pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S263 /*"/docs"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S301 /*"/docs"*/),
             value = 4820,
         };
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1104 /*"/"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1232 /*"/"*/),
             value = 3920,
         };
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1052 /*"/gallery"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1170 /*"/gallery"*/),
             value = 2410,
         };
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S812 /*"/blog/fast-ui-in-c"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S902 /*"/blog/fast-ui-in-c"*/),
             value = 1830,
         };
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S616 /*"/download"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S687 /*"/download"*/),
             value = 1210,
         };
-        pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1053 /*"/pricing"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1171 /*"/pricing"*/),
             value = 640,
         };
         };
         {
-            cui_viz_item* rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_viz_item* rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1350 /*"Move"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1494 /*"Move"*/),
             value = 0.82f,
         };
-        rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S145 /*"Exercise"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S170 /*"Exercise"*/),
             value = 1.24f,
         };
-        rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S53 /*"Stand"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S65 /*"Stand"*/),
             value = 0.58f,
         };
         };
         {
-            cui_gauge_band* bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_gauge_band*)global::Managed.Forms.Gallery.Gallery.Globals.bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_gauge_band* bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_gauge_band*)global::Managed.Forms.Gallery.Gallery.Globals.bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             to = 60,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1169 /*"Normal"*/),
         };
-        bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             to = 85,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1224 /*"Busy"*/),
         };
-        bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             to = 100,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER,
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S182 /*"Overloaded"*/),
         };
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.36f;
-        global::Managed.Forms.Gallery.Gallery.Globals.wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_now_playing { title = (DotCcLiterals.Pointer + DotCcLiterals.S190 /*"Low Tide"*/), artist = (DotCcLiterals.Pointer + DotCcLiterals.S1639 /*"Marlow Avenue"*/), art = 0, art_color = new cui_color { r = 200, g = 85, b = 61, a = 255 }, position = 76, duration = 222, playing = 1 };
+        global::Managed.Forms.Gallery.Gallery.Globals.progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.36f;
+        global::Managed.Forms.Gallery.Gallery.Globals.wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_now_playing { title = (DotCcLiterals.Pointer + DotCcLiterals.S218 /*"Low Tide"*/), artist = (DotCcLiterals.Pointer + DotCcLiterals.S1811 /*"Marlow Avenue"*/), art = 0, art_color = new cui_color { r = 200, g = 85, b = 61, a = 255 }, position = 76, duration = 222, playing = 1 };
         {
-            byte** words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S284 /*"staging."*/);
-        words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S539 /*"eu-west."*/);
-        words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1363 /*"us-east."*/);
-        words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S450 /*"all regions."*/);
+            byte** words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S324 /*"staging."*/);
+        words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S606 /*"eu-west."*/);
+        words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1510 /*"us-east."*/);
+        words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S509 /*"all regions."*/);
         };
         {
-            byte** titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1092 /*"Software"*/);
-        titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S602 /*"OpenGL 3.3"*/);
-        titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1442 /*"Your own"*/);
+            byte** titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1219 /*"Software"*/);
+        titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S674 /*"OpenGL 3.3"*/);
+        titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1599 /*"Your own"*/);
         };
         {
-            byte** blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1057 /*"Plain C into a pixel buffer. No GPU needed."*/);
-        blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S354 /*"The default on desktop. Deploying now."*/);
-        blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1013 /*"The core emits triangles; bring any GPU API."*/);
+            byte** blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1176 /*"Plain C into a pixel buffer. No GPU needed."*/);
+        blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S399 /*"The default on desktop. Deploying now."*/);
+        blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1128 /*"The core emits triangles; bring any GPU API."*/);
         };
         {
-            cui_tab_bar_item* tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_tab_bar_item*)global::Managed.Forms.Gallery.Gallery.Globals.tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_tab_bar_item* tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_tab_bar_item*)global::Managed.Forms.Gallery.Gallery.Globals.tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S422 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1003 /*"Home"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S478 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1117 /*"Home"*/),
             badge = 0,
         };
-        tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S628 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S61 /*"Search"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S699 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S73 /*"Search"*/),
             badge = 0,
         };
-        tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1503 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S557 /*"Inbox"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1663 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S624 /*"Inbox"*/),
             badge = 4,
         };
-        tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S210 /*""*/),
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S413 /*"Profile"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S240 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S468 /*"Profile"*/),
             badge = 0,
         };
         };
         {
-            byte* draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.B076A27C79E5ACE2A3D47F9DD2E83E4FF6EA8872B3C2218F66C92B89B55F36560.CopyTo(new global::System.Span<byte>((byte*)(draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 512));
+            byte* draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.B076A27C79E5ACE2A3D47F9DD2E83E4FF6EA8872B3C2218F66C92B89B55F36560.CopyTo(new global::System.Span<byte>((byte*)(draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 512));
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-        global::Managed.Forms.Gallery.Gallery.Globals.removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
-        global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-        global::Managed.Forms.Gallery.Gallery.Globals.started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        global::Managed.Forms.Gallery.Gallery.Globals.model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
         {
-            byte** files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S373 /*"quarterly-report.pdf"*/);
-        files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S739 /*"metrics.csv"*/);
+            byte** files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S423 /*"quarterly-report.pdf"*/);
+        files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S823 /*"metrics.csv"*/);
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 2;
+        global::Managed.Forms.Gallery.Gallery.Globals.file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 2;
         {
-            cui_model* models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_model*)global::Managed.Forms.Gallery.Gallery.Globals.models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_model* models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_model*)global::Managed.Forms.Gallery.Gallery.Globals.models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1278 /*"Atlas"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1642 /*"Longer answers, reads files and code"*/),
-            badge = (DotCcLiterals.Pointer + DotCcLiterals.S24 /*"New"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1567 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1417 /*"Atlas"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1815 /*"Longer answers, reads files and code"*/),
+            badge = (DotCcLiterals.Pointer + DotCcLiterals.S27 /*"New"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/),
         };
-        models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1292 /*"Atlas Fast"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S675 /*"Short answers in about a second"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1431 /*"Atlas Fast"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S754 /*"Short answers in about a second"*/),
             badge = null,
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S423 /*""*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S479 /*""*/),
         };
-        models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S653 /*"Atlas Mini"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1471 /*"Runs on your own machine"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S726 /*"Atlas Mini"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1629 /*"Runs on your own machine"*/),
             badge = null,
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S306 /*""*/),
-        };
-        };
-    }
-    private static unsafe void __DotCcInitializeGlobals_790D4F460E6EE154BE476CB87125B2FC637A1888A65EF0A7C698326CB6CAF682()
-    {
-
-        {
-            cui_source* sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_source*)global::Managed.Forms.Gallery.Gallery.Globals.sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
-        {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S198 /*"Immediate mode GUIs and why they keep coming back"*/),
-            url = (DotCcLiterals.Pointer + DotCcLiterals.S1244 /*"https://fieldnotes.dev/immediate-mode"*/),
-            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S1213 /*"A look at retained and immediate mode toolkits and the trade offs between them."*/),
-        };
-        sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
-        {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S410 /*"Notes on subpixel text positioning"*/),
-            url = (DotCcLiterals.Pointer + DotCcLiterals.S1508 /*"https://glyphlab.io/notes/subpixel"*/),
-            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S1422 /*"Shaping, hinting and subpixel positioning explained with examples."*/),
-        };
-        sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
-        {
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1583 /*"Spring physics for interface motion"*/),
-            url = (DotCcLiterals.Pointer + DotCcLiterals.S302 /*"https://motionbook.dev/springs"*/),
-            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S443 /*"Why spring physics feel more natural than cubic beziers for interface motion."*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S349 /*""*/),
         };
         };
         {
-            cui_viz_item* parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_source* sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_source*)global::Managed.Forms.Gallery.Gallery.Globals.sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S436 /*"System"*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S226 /*"Immediate mode GUIs and why they keep coming back"*/),
+            url = (DotCcLiterals.Pointer + DotCcLiterals.S1380 /*"https://fieldnotes.dev/immediate-mode"*/),
+            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S1346 /*"A look at retained and immediate mode toolkits and the trade offs between them."*/),
+        };
+        sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        {
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S464 /*"Notes on subpixel text positioning"*/),
+            url = (DotCcLiterals.Pointer + DotCcLiterals.S1669 /*"https://glyphlab.io/notes/subpixel"*/),
+            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S1576 /*"Shaping, hinting and subpixel positioning explained with examples."*/),
+        };
+        sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        {
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1750 /*"Spring physics for interface motion"*/),
+            url = (DotCcLiterals.Pointer + DotCcLiterals.S345 /*"https://motionbook.dev/springs"*/),
+            snippet = (DotCcLiterals.Pointer + DotCcLiterals.S502 /*"Why spring physics feel more natural than cubic beziers for interface motion."*/),
+        };
+        };
+        {
+            cui_viz_item* parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_viz_item*)global::Managed.Forms.Gallery.Gallery.Globals.parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+        {
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S494 /*"System"*/),
             value = 3200,
         };
-        parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S467 /*"Files"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Files"*/),
             value = 41800,
         };
-        parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S41 /*"Messages"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S49 /*"Messages"*/),
             value = 68400,
         };
         };
         {
-            byte** states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S867 /*"Idle"*/);
-        states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S88 /*"Listening"*/);
-        states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S698 /*"Thinking"*/);
-        states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S242 /*"Speaking"*/);
+            cui_prompt_suggestion* sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_prompt_suggestion*)global::Managed.Forms.Gallery.Gallery.Globals.sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+        {
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1051 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S895 /*"Explain this code"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1581 /*"Walk through what it does"*/),
         };
+        sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            cui_prompt_suggestion* sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_prompt_suggestion*)global::Managed.Forms.Gallery.Gallery.Globals.sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
-        {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S946 /*""*/),
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S805 /*"Explain this code"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1426 /*"Walk through what it does"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1624 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S45 /*"Analyze a dataset"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S307 /*"Find trends and outliers"*/),
         };
-        sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1466 /*""*/),
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S38 /*"Analyze a dataset"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S268 /*"Find trends and outliers"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S568 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1558 /*"Draft an email"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1640 /*"Clear and friendly"*/),
         };
-        sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S503 /*""*/),
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1406 /*"Draft an email"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1481 /*"Clear and friendly"*/),
-        };
-        sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
-        {
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1042 /*""*/),
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S680 /*"Debug an error"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1434 /*"Paste the stack trace"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1159 /*""*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S761 /*"Debug an error"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1590 /*"Paste the stack trace"*/),
         };
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1800;
-        global::Managed.Forms.Gallery.Gallery.Globals.res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.3f;
-        global::Managed.Forms.Gallery.Gallery.Globals.attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 12;
-        global::Managed.Forms.Gallery.Gallery.Globals.pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.15f;
+        global::Managed.Forms.Gallery.Gallery.Globals.cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1800;
+        global::Managed.Forms.Gallery.Gallery.Globals.res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.3f;
+        global::Managed.Forms.Gallery.Gallery.Globals.attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 12;
+        global::Managed.Forms.Gallery.Gallery.Globals.pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.15f;
         {
-            float* faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_03F816330C1631884528FF28CE4FBDE3419A217602154185AA0D2C1BCF6B0EA5.Values.CopyTo(new global::System.Span<float>((float*)(faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
+            float* faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_03F816330C1631884528FF28CE4FBDE3419A217602154185AA0D2C1BCF6B0EA5.Values.CopyTo(new global::System.Span<float>((float*)(faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
         };
         {
-            byte** names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S957 /*"Kick"*/);
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S409 /*"Snare"*/);
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S822 /*"Bass"*/);
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S339 /*"Keys"*/);
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S72 /*"Vocals"*/);
-        names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S71 /*"FX"*/);
+            byte** names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1065 /*"Kick"*/);
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S462 /*"Snare"*/);
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S912 /*"Bass"*/);
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S383 /*"Keys"*/);
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S87 /*"Vocals"*/);
+        names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S86 /*"FX"*/);
         };
         {
-            float* marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_53272437D9DE7A1C61EB00156E65E13BE4F63AEF0C863C0AF44B56BD9CF8AE48.Values.CopyTo(new global::System.Span<float>((float*)(marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
+            float* marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_53272437D9DE7A1C61EB00156E65E13BE4F63AEF0C863C0AF44B56BD9CF8AE48.Values.CopyTo(new global::System.Span<float>((float*)(marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.tour__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        global::Managed.Forms.Gallery.Gallery.Globals.tour__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
         {
-            cui_tour_step* steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_tour_step*)global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_tour_step* steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_tour_step*)global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             target = 0,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S471 /*"Turn a knob"*/),
-            body = (DotCcLiterals.Pointer + DotCcLiterals.S489 /*"Drag up and down. Hold Shift for fine steps, double-click to reset."*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S533 /*"Turn a knob"*/),
+            body = (DotCcLiterals.Pointer + DotCcLiterals.S553 /*"Drag up and down. Hold Shift for fine steps, double-click to reset."*/),
             placement = __DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_BOTTOM_START,
         };
-        steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             target = 0,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S1475 /*"Watch the levels"*/),
-            body = (DotCcLiterals.Pointer + DotCcLiterals.S1571 /*"Bars fall back after each peak; the mark above them holds the peak a moment."*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S1634 /*"Watch the levels"*/),
+            body = (DotCcLiterals.Pointer + DotCcLiterals.S1738 /*"Bars fall back after each peak; the mark above them holds the peak a moment."*/),
             placement = __DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_TOP_START,
         };
-        steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             target = 0,
-            title = (DotCcLiterals.Pointer + DotCcLiterals.S252 /*"Ride the faders"*/),
-            body = (DotCcLiterals.Pointer + DotCcLiterals.S1139 /*"Click a fader, then use the wheel or the arrow keys."*/),
+            title = (DotCcLiterals.Pointer + DotCcLiterals.S285 /*"Ride the faders"*/),
+            body = (DotCcLiterals.Pointer + DotCcLiterals.S1271 /*"Click a fader, then use the wheel or the arrow keys."*/),
             placement = __DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_LEFT_START,
         };
         };
         {
-            byte** demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1631 /*"assets"*/);
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S577 /*"src"*/);
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S768 /*"README.md"*/);
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S848 /*"notes.txt"*/);
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S483 /*"cover.png"*/);
-        demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S854 /*"report.pdf"*/);
+            byte** demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1801 /*"assets"*/);
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S647 /*"src"*/);
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S855 /*"README.md"*/);
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S942 /*"notes.txt"*/);
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S546 /*"cover.png"*/);
+        demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S948 /*"report.pdf"*/);
         };
         {
-            byte* folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        DotCcLiterals.BD6E90BA9A807E4D2A8F9F70D89766C94A2A7E6A83C63D25E2977490B124F0242.CopyTo(new global::System.Span<byte>((byte*)(folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 1024));
+            byte* folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.BD6E90BA9A807E4D2A8F9F70D89766C94A2A7E6A83C63D25E2977490B124F0242.CopyTo(new global::System.Span<byte>((byte*)(folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 1024));
         };
         global::Managed.Forms.Gallery.Gallery.Globals.kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+    }
+    private static unsafe void __DotCcInitializeGlobals_D38F6E0AF03D47B789AD95BC59D429CC3B332C21BCFDDFAEC5E89DE9E3DDED91()
+    {
+
         {
             cui_diagnostic* pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_diagnostic*)global::Managed.Forms.Gallery.Gallery.Globals.pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_ERROR,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S889 /*"use of undeclared identifier 'frame_time'"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S813 /*"src/render/timing.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S990 /*"use of undeclared identifier 'frame_time'"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S903 /*"src/render/timing.c"*/),
             line = 42,
             column = 17,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S487 /*"clang"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S1575 /*"undeclared-var"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"clang"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S1742 /*"undeclared-var"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_WARNING,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S1326 /*"unused variable 'scale'"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S813 /*"src/render/timing.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S1470 /*"unused variable 'scale'"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S903 /*"src/render/timing.c"*/),
             line = 88,
             column = 11,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S487 /*"clang"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S1312 /*"-Wunused-variable"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"clang"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S1453 /*"-Wunused-variable"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_ERROR,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S728 /*"incompatible pointer types passing 'float *' to 'double *'"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1036 /*"src/core/layout.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S811 /*"incompatible pointer types passing 'float *' to 'double *'"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1152 /*"src/core/layout.c"*/),
             line = 210,
             column = 33,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S487 /*"clang"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S682 /*"-Wincompatible-pointer-types"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"clang"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S763 /*"-Wincompatible-pointer-types"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_WARNING,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S400 /*"implicit conversion loses floating-point precision"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1036 /*"src/core/layout.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S452 /*"implicit conversion loses floating-point precision"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1152 /*"src/core/layout.c"*/),
             line = 318,
             column = 22,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S487 /*"clang"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S52 /*"-Wfloat-conversion"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"clang"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S64 /*"-Wfloat-conversion"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_INFO,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"function 'measure' could be declared static"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1036 /*"src/core/layout.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S269 /*"function 'measure' could be declared static"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1152 /*"src/core/layout.c"*/),
             line = 402,
             column = 6,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S824 /*"clang-tidy"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S510 /*"misc-use-internal-linkage"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"clang-tidy"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S576 /*"misc-use-internal-linkage"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_HINT,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S1248 /*"loop variable copied on each iteration; consider a pointer"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1250 /*"src/app/main.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S1384 /*"loop variable copied on each iteration; consider a pointer"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1387 /*"src/app/main.c"*/),
             line = 51,
             column = 9,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S824 /*"clang-tidy"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S1006 /*"performance-for-range-copy"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S914 /*"clang-tidy"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S1120 /*"performance-for-range-copy"*/),
         };
         pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
             severity = __DotCcEnum_6375695F7365766572697479.CUI_SEVERITY_WARNING,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S1553 /*"comparison of integers of different signs"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1250 /*"src/app/main.c"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S1716 /*"comparison of integers of different signs"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1387 /*"src/app/main.c"*/),
             line = 77,
             column = 18,
-            source = (DotCcLiterals.Pointer + DotCcLiterals.S1090 /*"gcc"*/),
-            code = (DotCcLiterals.Pointer + DotCcLiterals.S1122 /*"-Wsign-compare"*/),
+            source = (DotCcLiterals.Pointer + DotCcLiterals.S1217 /*"gcc"*/),
+            code = (DotCcLiterals.Pointer + DotCcLiterals.S1253 /*"-Wsign-compare"*/),
         };
         };
         global::Managed.Forms.Gallery.Gallery.Globals.pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 3;
         {
-            byte** stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S939 /*"Build"*/);
-        stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S34 /*"Test"*/);
-        stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S606 /*"Package"*/);
-        stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S167 /*"Deploy"*/);
+            byte** stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1044 /*"Build"*/);
+        stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S40 /*"Test"*/);
+        stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S678 /*"Package"*/);
+        stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S194 /*"Deploy"*/);
         };
         {
-            cui_pipeline_job* jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_pipeline_job*)global::Managed.Forms.Gallery.Gallery.Globals.jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_pipeline_job* jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_pipeline_job*)global::Managed.Forms.Gallery.Gallery.Globals.jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S790 /*"linux-x64"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S879 /*"linux-x64"*/),
             stage = 0,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 142,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S834 /*"macos-arm64"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S926 /*"macos-arm64"*/),
             stage = 0,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 201,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1507 /*"windows-x64"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1668 /*"windows-x64"*/),
             stage = 0,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 236,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1056 /*"unit"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1175 /*"unit"*/),
             stage = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 64,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S83 /*"integration"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S98 /*"integration"*/),
             stage = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_RUNNING,
             duration = 95,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1095 /*"lint"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1222 /*"lint"*/),
             stage = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_FAILED,
             duration = 12,
             allow_failure = 1,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1275 /*"docker image"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1414 /*"docker image"*/),
             stage = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PENDING,
             duration = -1,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S104 /*"release notes"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S121 /*"release notes"*/),
             stage = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_SKIPPED,
             duration = -1,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S560 /*"staging"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S628 /*"staging"*/),
             stage = 3,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PENDING,
             duration = -1,
         };
-        jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
+        jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S604 /*"production"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S676 /*"production"*/),
             stage = 3,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PENDING,
             duration = -1,
@@ -2641,32 +2806,32 @@ public static partial class Gallery
         };
         {
             byte** qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S681 /*"Open"*/);
-        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S395 /*"In progress"*/);
-        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S472 /*"Closed"*/);
+        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S762 /*"Open"*/);
+        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S447 /*"In progress"*/);
+        qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S534 /*"Closed"*/);
         };
         {
             cui_query_field* qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_query_field*)global::Managed.Forms.Gallery.Gallery.Globals.qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1101 /*"Status"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1229 /*"Status"*/),
             type = __DotCcEnum_6375695F71756572795F74797065.CUI_QUERY_CHOICE,
             choices = global::Managed.Forms.Gallery.Gallery.Globals.qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             choice_count = 3,
         };
         qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S370 /*"Assignee"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S419 /*"Assignee"*/),
             type = __DotCcEnum_6375695F71756572795F74797065.CUI_QUERY_TEXT,
         };
         qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1307 /*"Priority"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1448 /*"Priority"*/),
             type = __DotCcEnum_6375695F71756572795F74797065.CUI_QUERY_NUMBER,
         };
         qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S974 /*"Has PR"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1084 /*"Has PR"*/),
             type = __DotCcEnum_6375695F71756572795F74797065.CUI_QUERY_BOOL,
         };
         };
@@ -2714,323 +2879,323 @@ public static partial class Gallery
         DotCcLiterals.BE46F720C712D7198C43F04AFC11A942C0E788B2AC287CB668340963A5249A0C0.CopyTo(new global::System.Span<byte>((byte*)(sc_cron__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 64));
         };
         global::Managed.Forms.Gallery.Gallery.Globals.km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL);
-    }
-    private static unsafe void __DotCcInitializeGlobals_62962F042AD80FAB1128AE8580A1211663D93F6149975EA54425D2D7ADEFE5B9()
-    {
-
         {
-            cui_keymap_binding* binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_keymap_binding*)global::Managed.Forms.Gallery.Gallery.Globals.binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+            cui_keymap_binding* binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_keymap_binding*)global::Managed.Forms.Gallery.Gallery.Globals.binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_S,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1371 /*"Save"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1518 /*"Save"*/),
             category = 0,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_O,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S681 /*"Open"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S762 /*"Open"*/),
             category = 0,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_N,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S735 /*"New file"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S818 /*"New file"*/),
             category = 0,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_W,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S502 /*"Close tab"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S567 /*"Close tab"*/),
             category = 0,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_P,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S976 /*"Go to file"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1086 /*"Go to file"*/),
             category = 1,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_G,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1216 /*"Go to line"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1350 /*"Go to line"*/),
             category = 1,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S182 /*"Find"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S209 /*"Find"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_H,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1429 /*"Replace"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1584 /*"Replace"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_Z,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1454 /*"Undo"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1611 /*"Undo"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_Y,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S934 /*"Redo"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1039 /*"Redo"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_B,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S939 /*"Build"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1044 /*"Build"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_R,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S301 /*"Run"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S344 /*"Run"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_D,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S94 /*"Debug"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S108 /*"Debug"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_SLASH,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1469 /*"Comment"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1627 /*"Comment"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_E,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S383 /*"Recent files"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S435 /*"Recent files"*/),
             category = 1,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = new()
         {
             combo = new()
             {
                 mods = (int)(__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL),
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_R,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S706 /*"Rename symbol"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S788 /*"Rename symbol"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[16] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[16] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F5,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S134 /*"Continue"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S157 /*"Continue"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[17] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[17] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F9,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S218 /*"Breakpoint"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S248 /*"Breakpoint"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[18] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[18] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F10,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1078 /*"Step over"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1201 /*"Step over"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[19] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[19] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F11,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S550 /*"Step into"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S617 /*"Step into"*/),
             category = 3,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[20] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[20] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F2,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S1635 /*"Rename"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S1806 /*"Rename"*/),
             category = 2,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[21] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[21] = new()
         {
             combo = new()
             {
                 mods = 0,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F12,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S566 /*"Definition"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S636 /*"Definition"*/),
             category = 1,
         };
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[22] = new()
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[22] = new()
         {
             combo = new()
             {
                 mods = (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_P,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S165 /*"Commands"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S192 /*"Commands"*/),
             category = 1,
         };
         };
         {
-            cui_keymap_binding* binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_keymap_binding*)global::Managed.Forms.Gallery.Gallery.Globals.binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[23] = new()
+            cui_keymap_binding* binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_keymap_binding*)global::Managed.Forms.Gallery.Gallery.Globals.binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[23] = new()
         {
             combo = new()
             {
                 mods = (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT,
                 key = __DotCcEnum_6375695F6B6579.CUI_KEY_F,
             },
-            action = (DotCcLiterals.Pointer + DotCcLiterals.S96 /*"Find in files"*/),
+            action = (DotCcLiterals.Pointer + DotCcLiterals.S111 /*"Find in files"*/),
             category = 2,
         };
         };
         {
-            byte** cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S221 /*"File"*/);
-        cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S840 /*"Navigate"*/);
-        cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S6 /*"Edit"*/);
-        cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S468 /*"Run and debug"*/);
+            byte** cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S251 /*"File"*/);
+        cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S933 /*"Navigate"*/);
+        cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S6 /*"Edit"*/);
+        cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S528 /*"Run and debug"*/);
         };
+    }
+    private static unsafe void __DotCcInitializeGlobals_8B6A11F3926DC466FD53F1EDE3F48EE37C11878D03CA90D8F622E2C4C7AA6A70()
+    {
+
         {
             cui_commit* cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_commit*)global::Managed.Forms.Gallery.Gallery.Globals.cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].hash = (DotCcLiterals.Pointer + DotCcLiterals.S89 /*"a91f3c2e"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].message = (DotCcLiterals.Pointer + DotCcLiterals.S491 /*"Merge branch 'feature/trace-viewer'"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].author = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].date = (DotCcLiterals.Pointer + DotCcLiterals.S1098 /*"2 hours ago"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].refs = (DotCcLiterals.Pointer + DotCcLiterals.S851 /*"main, origin/main"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].hash = (DotCcLiterals.Pointer + DotCcLiterals.S103 /*"a91f3c2e"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].message = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Merge branch 'feature/trace-viewer'"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].author = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].date = (DotCcLiterals.Pointer + DotCcLiterals.S1226 /*"2 hours ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].refs = (DotCcLiterals.Pointer + DotCcLiterals.S945 /*"main, origin/main"*/);
         __DotccPrimitiveView_8B856ED59DF9E046B43C426A27A616F1B126771199DC0901577E755EEC560EE0.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1497 /*"7be04d19"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].message = (DotCcLiterals.Pointer + DotCcLiterals.S1552 /*"Docs: the trace viewer and the waterfall"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].author = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].date = (DotCcLiterals.Pointer + DotCcLiterals.S319 /*"3 hours ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1657 /*"7be04d19"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].message = (DotCcLiterals.Pointer + DotCcLiterals.S1715 /*"Docs: the trace viewer and the waterfall"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].author = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].date = (DotCcLiterals.Pointer + DotCcLiterals.S363 /*"3 hours ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].refs = null;
         __DotccPrimitiveView_63DA2839593DE05126BB1C62E4A0085C1C21B22F48AE24F77DC0DDC0A7012F90.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1595 /*"c3d8a7f0"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].message = (DotCcLiterals.Pointer + DotCcLiterals.S1329 /*"Fix the ruler's last tick on narrow panels"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].author = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].date = (DotCcLiterals.Pointer + DotCcLiterals.S981 /*"5 hours ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1763 /*"c3d8a7f0"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].message = (DotCcLiterals.Pointer + DotCcLiterals.S1473 /*"Fix the ruler's last tick on narrow panels"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].author = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].date = (DotCcLiterals.Pointer + DotCcLiterals.S1091 /*"5 hours ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].refs = null;
         __DotccPrimitiveView_864B7D4FF9E72F50EBFF8F5BECDC64B6FCB72104EB9068DD624CDBA037D0339F.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].hash = (DotCcLiterals.Pointer + DotCcLiterals.S941 /*"1f22b9e4"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].message = (DotCcLiterals.Pointer + DotCcLiterals.S1087 /*"Release 1.2"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].author = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].date = (DotCcLiterals.Pointer + DotCcLiterals.S1380 /*"yesterday"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].refs = (DotCcLiterals.Pointer + DotCcLiterals.S1628 /*"tag: v1.2.0"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1046 /*"1f22b9e4"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].message = (DotCcLiterals.Pointer + DotCcLiterals.S1214 /*"Release 1.2"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].author = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].date = (DotCcLiterals.Pointer + DotCcLiterals.S1530 /*"yesterday"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].refs = (DotCcLiterals.Pointer + DotCcLiterals.S1798 /*"tag: v1.2.0"*/);
         __DotccPrimitiveView_01DF269642588D787F3F246451845480F0ECEDC4CD0C33B1D44BB884C46575C3.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].hash = (DotCcLiterals.Pointer + DotCcLiterals.S767 /*"e8a0c55b"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].message = (DotCcLiterals.Pointer + DotCcLiterals.S1626 /*"Trace viewer: measure a range with Shift+drag"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].author = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].date = (DotCcLiterals.Pointer + DotCcLiterals.S1380 /*"yesterday"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].refs = (DotCcLiterals.Pointer + DotCcLiterals.S541 /*"feature/trace-viewer"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].hash = (DotCcLiterals.Pointer + DotCcLiterals.S854 /*"e8a0c55b"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].message = (DotCcLiterals.Pointer + DotCcLiterals.S1796 /*"Trace viewer: measure a range with Shift+drag"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].author = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].date = (DotCcLiterals.Pointer + DotCcLiterals.S1530 /*"yesterday"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].refs = (DotCcLiterals.Pointer + DotCcLiterals.S608 /*"feature/trace-viewer"*/);
         __DotccPrimitiveView_D20D031C6A17DCD6F7FE9C050A15A3324C2C2D81A021E3F31D2B7D7D96DF9792.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1397 /*"4d9e1a77"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].message = (DotCcLiterals.Pointer + DotCcLiterals.S789 /*"Trace viewer: lanes, spans and markers"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].author = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].date = (DotCcLiterals.Pointer + DotCcLiterals.S1211 /*"2 days ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"4d9e1a77"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].message = (DotCcLiterals.Pointer + DotCcLiterals.S878 /*"Trace viewer: lanes, spans and markers"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].author = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].date = (DotCcLiterals.Pointer + DotCcLiterals.S1345 /*"2 days ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].refs = null;
         __DotccPrimitiveView_01DF269642588D787F3F246451845480F0ECEDC4CD0C33B1D44BB884C46575C3.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].hash = (DotCcLiterals.Pointer + DotCcLiterals.S426 /*"90b7f3c1"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].message = (DotCcLiterals.Pointer + DotCcLiterals.S51 /*"Merge pull request #21 from fix/atlas"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].author = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].date = (DotCcLiterals.Pointer + DotCcLiterals.S114 /*"3 days ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].hash = (DotCcLiterals.Pointer + DotCcLiterals.S482 /*"90b7f3c1"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].message = (DotCcLiterals.Pointer + DotCcLiterals.S63 /*"Merge pull request #21 from fix/atlas"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].author = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].date = (DotCcLiterals.Pointer + DotCcLiterals.S133 /*"3 days ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].refs = null;
         __DotccPrimitiveView_7470B2F17ADC4CA0F1BEA1555F2FFF0E148041E640DD7A5CB51BBC5B4D3DFD00.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1033 /*"52ce8d0a"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].message = (DotCcLiterals.Pointer + DotCcLiterals.S592 /*"Faster soft shadows in software"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].author = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*"Lena Fischer"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].date = (DotCcLiterals.Pointer + DotCcLiterals.S114 /*"3 days ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].hash = (DotCcLiterals.Pointer + DotCcLiterals.S1149 /*"52ce8d0a"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].message = (DotCcLiterals.Pointer + DotCcLiterals.S663 /*"Faster soft shadows in software"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].author = (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Lena Fischer"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].date = (DotCcLiterals.Pointer + DotCcLiterals.S133 /*"3 days ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].refs = null;
         __DotccPrimitiveView_2C38627EDBA846E085B294CFD24661F6171FC931D4887E3ECF724CC4EBF3CB90.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].hash = (DotCcLiterals.Pointer + DotCcLiterals.S645 /*"b6f1e2d3"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].message = (DotCcLiterals.Pointer + DotCcLiterals.S403 /*"Glyph atlas: compact after a zoom"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].author = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].date = (DotCcLiterals.Pointer + DotCcLiterals.S873 /*"4 days ago"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].refs = (DotCcLiterals.Pointer + DotCcLiterals.S201 /*"fix/atlas"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].hash = (DotCcLiterals.Pointer + DotCcLiterals.S718 /*"b6f1e2d3"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].message = (DotCcLiterals.Pointer + DotCcLiterals.S455 /*"Glyph atlas: compact after a zoom"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].author = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].date = (DotCcLiterals.Pointer + DotCcLiterals.S970 /*"4 days ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].refs = (DotCcLiterals.Pointer + DotCcLiterals.S229 /*"fix/atlas"*/);
         __DotccPrimitiveView_2C38627EDBA846E085B294CFD24661F6171FC931D4887E3ECF724CC4EBF3CB90.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].parent), 2));
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].hash = (DotCcLiterals.Pointer + DotCcLiterals.S159 /*"0aa4c9e8"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].message = (DotCcLiterals.Pointer + DotCcLiterals.S58 /*"Right to left layout"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].author = (DotCcLiterals.Pointer + DotCcLiterals.S876 /*"Omid Saadat"*/);
-        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].date = (DotCcLiterals.Pointer + DotCcLiterals.S1499 /*"5 days ago"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].hash = (DotCcLiterals.Pointer + DotCcLiterals.S185 /*"0aa4c9e8"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].message = (DotCcLiterals.Pointer + DotCcLiterals.S70 /*"Right to left layout"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].author = (DotCcLiterals.Pointer + DotCcLiterals.S974 /*"Omid Saadat"*/);
+        cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].date = (DotCcLiterals.Pointer + DotCcLiterals.S1659 /*"5 days ago"*/);
         cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].refs = null;
         __DotccPrimitiveView_36653151EEB91FFEEA5895C6CCA585F770506559E756FA5F0DA743F5B487D1BD.Values.CopyTo(new global::System.Span<int>((int*)(cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].parent), 2));
         };
@@ -3039,56 +3204,56 @@ public static partial class Gallery
             cui_graph_node* gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_graph_node*)global::Managed.Forms.Gallery.Gallery.Globals.gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S511 /*"app"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S883 /*"executable"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S577 /*"app"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S984 /*"executable"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_VIOLET,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S376 /*"ui"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S43 /*"libcui.a"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S426 /*"ui"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S51 /*"libcui.a"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S514 /*"net"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S529 /*"http client"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S580 /*"net"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S596 /*"http client"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"storage"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1050 /*"sqlite"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1545 /*"storage"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1167 /*"sqlite"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_TEAL,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1285 /*"render"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S488 /*"software, OpenGL"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1424 /*"render"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S552 /*"software, OpenGL"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S633 /*"text"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S297 /*"fonts, shaping"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S704 /*"text"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S340 /*"fonts, shaping"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
             label = (DotCcLiterals.Pointer + DotCcLiterals.S1 /*"tls"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1219 /*"mbedtls"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S1353 /*"mbedtls"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S106 /*"zlib"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S123 /*"zlib"*/),
             detail = null,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_NEUTRAL,
         };
         gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            label = (DotCcLiterals.Pointer + DotCcLiterals.S1349 /*"platform"*/),
-            detail = (DotCcLiterals.Pointer + DotCcLiterals.S176 /*"X11, Win32, Cocoa"*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1493 /*"platform"*/),
+            detail = (DotCcLiterals.Pointer + DotCcLiterals.S203 /*"X11, Win32, Cocoa"*/),
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO,
         };
         };
@@ -3151,79 +3316,75 @@ public static partial class Gallery
         };
         };
         global::Managed.Forms.Gallery.Gallery.Globals.gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-    }
-    private static unsafe void __DotCcInitializeGlobals_DF69E6622651A1857F7066A4C166682EA52FD74CE420D5FFC8675AD3DAD199D7()
-    {
-
         {
             cui_net_request* wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_net_request*)global::Managed.Forms.Gallery.Gallery.Globals.wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].name = (DotCcLiterals.Pointer + DotCcLiterals.S286 /*"https://shop.example.com/"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].name = (DotCcLiterals.Pointer + DotCcLiterals.S326 /*"https://shop.example.com/"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].type = (DotCcLiterals.Pointer + DotCcLiterals.S21 /*"document"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].type = (DotCcLiterals.Pointer + DotCcLiterals.S24 /*"document"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].size = 18400;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].start = 0.000;
         __DotccPrimitiveView_265E76AFD1D8E8EB08EB83CB39EE729795CF4C43F31165FEB121A5EDBED633B4.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].name = (DotCcLiterals.Pointer + DotCcLiterals.S334 /*"https://shop.example.com/assets/app.css"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].name = (DotCcLiterals.Pointer + DotCcLiterals.S378 /*"https://shop.example.com/assets/app.css"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].type = (DotCcLiterals.Pointer + DotCcLiterals.S181 /*"stylesheet"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].type = (DotCcLiterals.Pointer + DotCcLiterals.S208 /*"stylesheet"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].size = 42100;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].start = 0.232;
         __DotccPrimitiveView_651FF5FE428C0615CFEA171AEEC5331C8F77430BA6242D3F8C3AE6CDA475BED4.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].name = (DotCcLiterals.Pointer + DotCcLiterals.S309 /*"https://shop.example.com/assets/app.js"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].name = (DotCcLiterals.Pointer + DotCcLiterals.S352 /*"https://shop.example.com/assets/app.js"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].type = (DotCcLiterals.Pointer + DotCcLiterals.S1014 /*"script"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].type = (DotCcLiterals.Pointer + DotCcLiterals.S1129 /*"script"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].size = 186000;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].start = 0.233;
         __DotccPrimitiveView_734DA0E9A5F84BCE914314843E61D58C43BCE12AEAB1F8B8A86C4A65A0BBBAAE.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].name = (DotCcLiterals.Pointer + DotCcLiterals.S1408 /*"https://cdn.example.net/fonts/inter.woff2"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].name = (DotCcLiterals.Pointer + DotCcLiterals.S1560 /*"https://cdn.example.net/fonts/inter.woff2"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].type = (DotCcLiterals.Pointer + DotCcLiterals.S374 /*"font"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].type = (DotCcLiterals.Pointer + DotCcLiterals.S424 /*"font"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].size = 48200;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].start = 0.241;
         __DotccPrimitiveView_332821D04DFDFC664E5566E9B2B4AFA720AD1F1994FA63B699311CF4442C053C.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].name = (DotCcLiterals.Pointer + DotCcLiterals.S1390 /*"https://shop.example.com/api/session"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].method = (DotCcLiterals.Pointer + DotCcLiterals.S838 /*"POST"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].name = (DotCcLiterals.Pointer + DotCcLiterals.S1541 /*"https://shop.example.com/api/session"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].method = (DotCcLiterals.Pointer + DotCcLiterals.S930 /*"POST"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].status = 401;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].type = (DotCcLiterals.Pointer + DotCcLiterals.S668 /*"fetch"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].type = (DotCcLiterals.Pointer + DotCcLiterals.S746 /*"fetch"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].size = 312;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].start = 0.402;
         __DotccPrimitiveView_715C22470A608664DBC772AD5E31B41E420C024164A9B9D732905F6EF44F6833.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].name = (DotCcLiterals.Pointer + DotCcLiterals.S1558 /*"https://shop.example.com/api/products?page=1"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].name = (DotCcLiterals.Pointer + DotCcLiterals.S1723 /*"https://shop.example.com/api/products?page=1"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].type = (DotCcLiterals.Pointer + DotCcLiterals.S668 /*"fetch"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].type = (DotCcLiterals.Pointer + DotCcLiterals.S746 /*"fetch"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].size = 9600;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].start = 0.404;
         __DotccPrimitiveView_E865D7C9FEC9A2DAC4A3B34189300560755DBC7A56C86C1F954E3226FDAEBE56.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].name = (DotCcLiterals.Pointer + DotCcLiterals.S749 /*"https://shop.example.com/img/hero.avif"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].name = (DotCcLiterals.Pointer + DotCcLiterals.S836 /*"https://shop.example.com/img/hero.avif"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].type = (DotCcLiterals.Pointer + DotCcLiterals.S587 /*"image"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].type = (DotCcLiterals.Pointer + DotCcLiterals.S657 /*"image"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].size = 212000;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].start = 0.410;
         __DotccPrimitiveView_E6AE1271D56E27A2EF8351808FBAFFCBEB5F09B92A2CCE29DE4197DEEE6DC70E.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].name = (DotCcLiterals.Pointer + DotCcLiterals.S686 /*"https://shop.example.com/img/p/1042.webp"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].name = (DotCcLiterals.Pointer + DotCcLiterals.S767 /*"https://shop.example.com/img/p/1042.webp"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].status = 304;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].type = (DotCcLiterals.Pointer + DotCcLiterals.S587 /*"image"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].type = (DotCcLiterals.Pointer + DotCcLiterals.S657 /*"image"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].size = 0;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].start = 0.538;
         __DotccPrimitiveView_14012E5556FFAE0D0AD0CBFAD22FF954DD6B012C522225EAC2F760860643F0DF.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].name = (DotCcLiterals.Pointer + DotCcLiterals.S598 /*"https://shop.example.com/img/p/1043.webp"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].name = (DotCcLiterals.Pointer + DotCcLiterals.S669 /*"https://shop.example.com/img/p/1043.webp"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].status = 200;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].type = (DotCcLiterals.Pointer + DotCcLiterals.S587 /*"image"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].type = (DotCcLiterals.Pointer + DotCcLiterals.S657 /*"image"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].size = 31200;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].start = 0.540;
         __DotccPrimitiveView_90AF1D29FD1E65B97E63EA383BAF8086E75D61A2272CED066B299B5918021FB2.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8].timing), 6));
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].name = (DotCcLiterals.Pointer + DotCcLiterals.S232 /*"https://analytics.example.org/collect"*/);
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].method = (DotCcLiterals.Pointer + DotCcLiterals.S838 /*"POST"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].name = (DotCcLiterals.Pointer + DotCcLiterals.S263 /*"https://analytics.example.org/collect"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].method = (DotCcLiterals.Pointer + DotCcLiterals.S930 /*"POST"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].status = 0;
-        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].type = (DotCcLiterals.Pointer + DotCcLiterals.S1452 /*"ping"*/);
+        wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].type = (DotCcLiterals.Pointer + DotCcLiterals.S1609 /*"ping"*/);
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].size = 0;
         wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].start = 0.702;
         __DotccPrimitiveView_14DCE5B23143AC17858C6E07D4A4D2F5149375895001884A8C26196B0DE9E9D7.Values.CopyTo(new global::System.Span<float>((float*)(wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9].timing), 6));
@@ -3233,23 +3394,23 @@ public static partial class Gallery
             cui_trace_track* tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_trace_track*)global::Managed.Forms.Gallery.Gallery.Globals.tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1436 /*"Main thread"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1593 /*"Main thread"*/),
         };
         tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S717 /*"Render"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S800 /*"Render"*/),
         };
         tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S361 /*"Worker 1"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S410 /*"Worker 1"*/),
         };
         tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S442 /*"Worker 2"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S501 /*"Worker 2"*/),
         };
         tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S927 /*"GPU"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1032 /*"GPU"*/),
         };
         };
         global::Managed.Forms.Gallery.Gallery.Globals.tr_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
@@ -3259,29 +3420,33 @@ public static partial class Gallery
             cui_trace_marker* tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_trace_marker*)global::Managed.Forms.Gallery.Gallery.Globals.tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S166 /*"vsync"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S193 /*"vsync"*/),
             time = 0.0,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_NEUTRAL,
         };
         tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S166 /*"vsync"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S193 /*"vsync"*/),
             time = 0.0166,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_NEUTRAL,
         };
         tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S961 /*"GC pause"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1069 /*"GC pause"*/),
             time = 0.0273,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING,
         };
         tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S166 /*"vsync"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S193 /*"vsync"*/),
             time = 0.0332,
             tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_NEUTRAL,
         };
         };
+    }
+    private static unsafe void __DotCcInitializeGlobals_41495814006E0DC10BE70BB4679E69CEFD69DF634D14D36FDF82ACCB681F4170()
+    {
+
         {
             byte* rx_pat__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.rx_pat__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         DotCcLiterals.B26C32264807FBDFC148CE8F169AB4E71DE0603C9F31BD31D9475044F3CB25757.CopyTo(new global::System.Span<byte>((byte*)(rx_pat__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 128));
@@ -3294,96 +3459,96 @@ public static partial class Gallery
             cui_test_item* tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_test_item*)global::Managed.Forms.Gallery.Gallery.Globals.tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S405 /*"layout"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S457 /*"layout"*/),
             depth = 0,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1450 /*"row distributes extra space"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1607 /*"row distributes extra space"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 0.004f,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1297 /*"wraps to the next line"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1436 /*"wraps to the next line"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 0.006f,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1464 /*"mirrors under right to left"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1621 /*"mirrors under right to left"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_FAILED,
             duration = 0.012f,
-            message = (DotCcLiterals.Pointer + DotCcLiterals.S938 /*"expected x = 412, got 388 (padding not mirrored)"*/),
+            message = (DotCcLiterals.Pointer + DotCcLiterals.S1043 /*"expected x = 412, got 388 (padding not mirrored)"*/),
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S633 /*"text"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S704 /*"text"*/),
             depth = 0,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S944 /*"shapes Persian"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1049 /*"shapes Persian"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 0.210f,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S42 /*"ellipsis keeps whole characters"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S50 /*"ellipsis keeps whole characters"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 0.003f,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S82 /*"bidi brackets"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S97 /*"bidi brackets"*/),
             depth = 1,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_SKIPPED,
             duration = -1,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S613 /*"renderer"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S685 /*"renderer"*/),
             depth = 0,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1314 /*"software"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1457 /*"software"*/),
             depth = 1,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1221 /*"rounded corners"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1355 /*"rounded corners"*/),
             depth = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 0.031f,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1485 /*"soft shadows"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1644 /*"soft shadows"*/),
             depth = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_RUNNING,
             duration = -1,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S673 /*"OpenGL"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S752 /*"OpenGL"*/),
             depth = 1,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S97 /*"atlas growth"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S114 /*"atlas growth"*/),
             depth = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PENDING,
             duration = -1,
         };
         tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S684 /*"slow gradient path"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S765 /*"slow gradient path"*/),
             depth = 2,
             status = __DotCcEnum_6375695F6A6F625F737461747573.CUI_JOB_PASSED,
             duration = 1.42f,
@@ -3391,26 +3556,26 @@ public static partial class Gallery
         };
         {
             byte** st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S75 /*"function total(cart) {"*/);
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S756 /*"  let sum = 0;"*/);
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S363 /*"  for (const item of cart.items) {"*/);
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1521 /*"    sum += item.price * item.qty;"*/);
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1034 /*"  }"*/);
-        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S408 /*"  return sum;"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S90 /*"function total(cart) {"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S843 /*"  let sum = 0;"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S412 /*"  for (const item of cart.items) {"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1682 /*"    sum += item.price * item.qty;"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1150 /*"  }"*/);
+        st_src1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S461 /*"  return sum;"*/);
         };
         {
             byte** st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1530 /*"export function checkout(user) {"*/);
-        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S776 /*"  const cart = carts.get(user.id);"*/);
-        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"  const amount = total(cart);"*/);
-        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1182 /*"  return charge(user, amount);"*/);
+        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1691 /*"export function checkout(user) {"*/);
+        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S863 /*"  const cart = carts.get(user.id);"*/);
+        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1661 /*"  const amount = total(cart);"*/);
+        st_src2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1314 /*"  return charge(user, amount);"*/);
         };
         {
             cui_stack_frame* st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_stack_frame*)global::Managed.Forms.Gallery.Gallery.Globals.st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S1372 /*"total"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S617 /*"src/cart.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S1519 /*"total"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S688 /*"src/cart.js"*/),
             line = 3,
             column = 29,
             external = 0,
@@ -3420,8 +3585,8 @@ public static partial class Gallery
         };
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S229 /*"checkout"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S988 /*"src/checkout.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S259 /*"checkout"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1099 /*"src/checkout.js"*/),
             line = 3,
             column = 18,
             external = 0,
@@ -3431,32 +3596,32 @@ public static partial class Gallery
         };
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S862 /*"handle"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1462 /*"node_modules/express/lib/router/layer.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S958 /*"handle"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1619 /*"node_modules/express/lib/router/layer.js"*/),
             line = 95,
             column = 5,
             external = 1,
         };
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S457 /*"next"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S1569 /*"node_modules/express/lib/router/route.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S516 /*"next"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1736 /*"node_modules/express/lib/router/route.js"*/),
             line = 149,
             column = 13,
             external = 1,
         };
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S323 /*"dispatch"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S324 /*"node_modules/express/lib/router/index.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S367 /*"dispatch"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S368 /*"node_modules/express/lib/router/index.js"*/),
             line = 284,
             column = 15,
             external = 1,
         };
         st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            function = (DotCcLiterals.Pointer + DotCcLiterals.S1362 /*"onRequest"*/),
-            file = (DotCcLiterals.Pointer + DotCcLiterals.S901 /*"src/server.js"*/),
+            function = (DotCcLiterals.Pointer + DotCcLiterals.S1509 /*"onRequest"*/),
+            file = (DotCcLiterals.Pointer + DotCcLiterals.S1002 /*"src/server.js"*/),
             line = 41,
             column = 9,
             external = 0,
@@ -3469,11 +3634,11 @@ public static partial class Gallery
         };
         global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
         {
-            byte** names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S243 /*"API"*/);
-        names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1601 /*"Website"*/);
-        names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1423 /*"Database"*/);
-        names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1024 /*"CDN"*/);
+            byte** names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S274 /*"API"*/);
+        names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1769 /*"Website"*/);
+        names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1578 /*"Database"*/);
+        names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1140 /*"CDN"*/);
         };
         global::Managed.Forms.Gallery.Gallery.Globals.th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1794240000 + 3600 * 5;
         global::Managed.Forms.Gallery.Gallery.Globals.th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1794240000 + 3600 * 7.5;
@@ -3481,7 +3646,7 @@ public static partial class Gallery
             cui_coverage_file* cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_coverage_file*)global::Managed.Forms.Gallery.Gallery.Globals.cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S1036 /*"src/core/layout.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1152 /*"src/core/layout.c"*/),
             lines = 1840,
             lines_hit = 1702,
             branches = 620,
@@ -3491,7 +3656,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S996 /*"src/core/state.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1109 /*"src/core/state.c"*/),
             lines = 420,
             lines_hit = 401,
             branches = 96,
@@ -3501,7 +3666,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S830 /*"src/core/draw.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S922 /*"src/core/draw.c"*/),
             lines = 960,
             lines_hit = 610,
             branches = 300,
@@ -3511,7 +3676,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S142 /*"src/text/shape.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S167 /*"src/text/shape.c"*/),
             lines = 2210,
             lines_hit = 1490,
             branches = 802,
@@ -3521,7 +3686,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S911 /*"src/text/atlas.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1015 /*"src/text/atlas.c"*/),
             lines = 640,
             lines_hit = 598,
             branches = 140,
@@ -3531,7 +3696,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S1555 /*"src/render/gl.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1720 /*"src/render/gl.c"*/),
             lines = 1300,
             lines_hit = 410,
             branches = 260,
@@ -3541,7 +3706,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S258 /*"src/render/software.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S293 /*"src/render/software.c"*/),
             lines = 2400,
             lines_hit = 2210,
             branches = 900,
@@ -3551,7 +3716,7 @@ public static partial class Gallery
         };
         cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S378 /*"src/main.c"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S428 /*"src/main.c"*/),
             lines = 120,
             lines_hit = 120,
             branches = 10,
@@ -3560,27 +3725,23 @@ public static partial class Gallery
             functions_hit = 4,
         };
         };
-    }
-    private static unsafe void __DotCcInitializeGlobals_3852BFCEF879C87107E7699BA103AA308D3D2993BFF5D9D8C5E7766EFFB1758C()
-    {
-
         {
             byte** bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S293 /*"#include \"cui_internal.h\""*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S704 /*""*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1611 /*"\u002F* the width a component asks for *\u002F"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1188 /*"static float measure(cui_node *n) {"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S321 /*"    float w = n->pad[1] + n->pad[3];"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S479 /*"    for (int c = n->first; c >= 0; c = next(c))"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S390 /*"        w += width_of(c) + n->gap;"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S195 /*"    return w - n->gap;"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S401 /*"}"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S704 /*""*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1335 /*"void cui__layout(cui_ctx *ui) {"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1143 /*"    for (int i = 0; i < ui->node_count; i++)"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1643 /*"        measure(&ui->nodes[i]);"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S1268 /*"    place(ui, 0);  \u002F* the root *\u002F"*/);
-        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S401 /*"}"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S335 /*"#include \"cui_internal.h\""*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S786 /*""*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1779 /*"\u002F* the width a component asks for *\u002F"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1320 /*"static float measure(cui_node *n) {"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S365 /*"    float w = n->pad[1] + n->pad[3];"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S542 /*"    for (int c = n->first; c >= 0; c = next(c))"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S442 /*"        w += width_of(c) + n->gap;"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = (DotCcLiterals.Pointer + DotCcLiterals.S223 /*"    return w - n->gap;"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = (DotCcLiterals.Pointer + DotCcLiterals.S453 /*"}"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = (DotCcLiterals.Pointer + DotCcLiterals.S786 /*""*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = (DotCcLiterals.Pointer + DotCcLiterals.S1479 /*"void cui__layout(cui_ctx *ui) {"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = (DotCcLiterals.Pointer + DotCcLiterals.S1275 /*"    for (int i = 0; i < ui->node_count; i++)"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = (DotCcLiterals.Pointer + DotCcLiterals.S1816 /*"        measure(&ui->nodes[i]);"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = (DotCcLiterals.Pointer + DotCcLiterals.S1407 /*"    place(ui, 0);  \u002F* the root *\u002F"*/);
+        bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = (DotCcLiterals.Pointer + DotCcLiterals.S453 /*"}"*/);
         };
         {
             int* bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (int*)global::Managed.Forms.Gallery.Gallery.Globals.bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
@@ -3590,361 +3751,639 @@ public static partial class Gallery
             cui_blame_commit* bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_blame_commit*)global::Managed.Forms.Gallery.Gallery.Globals.bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            hash = (DotCcLiterals.Pointer + DotCcLiterals.S369 /*"a1b2c3d4e5"*/),
-            author = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S474 /*"First layout pass"*/),
+            hash = (DotCcLiterals.Pointer + DotCcLiterals.S418 /*"a1b2c3d4e5"*/),
+            author = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S536 /*"First layout pass"*/),
             time = 1730000000,
         };
         bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            hash = (DotCcLiterals.Pointer + DotCcLiterals.S1233 /*"b2c3d4e5f6"*/),
-            author = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1476 /*"Measure: count padding once"*/),
+            hash = (DotCcLiterals.Pointer + DotCcLiterals.S1367 /*"b2c3d4e5f6"*/),
+            author = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1635 /*"Measure: count padding once"*/),
             time = 1760000000,
         };
         bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            hash = (DotCcLiterals.Pointer + DotCcLiterals.S702 /*"c3d4e5f6a7"*/),
-            author = (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S353 /*"Gaps between children"*/),
+            hash = (DotCcLiterals.Pointer + DotCcLiterals.S784 /*"c3d4e5f6a7"*/),
+            author = (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S398 /*"Gaps between children"*/),
             time = 1790000000,
         };
         bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            hash = (DotCcLiterals.Pointer + DotCcLiterals.S346 /*"d4e5f6a7b8"*/),
-            author = (DotCcLiterals.Pointer + DotCcLiterals.S876 /*"Omid Saadat"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S861 /*"Layout entry point"*/),
+            hash = (DotCcLiterals.Pointer + DotCcLiterals.S390 /*"d4e5f6a7b8"*/),
+            author = (DotCcLiterals.Pointer + DotCcLiterals.S974 /*"Omid Saadat"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S957 /*"Layout entry point"*/),
             time = 1793000000,
         };
         bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            hash = (DotCcLiterals.Pointer + DotCcLiterals.S806 /*"e5f6a7b8c9"*/),
-            author = (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Aiko Tanaka"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S151 /*"Measure every node"*/),
+            hash = (DotCcLiterals.Pointer + DotCcLiterals.S896 /*"e5f6a7b8c9"*/),
+            author = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*"Aiko Tanaka"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S176 /*"Measure every node"*/),
             time = 1794100000,
         };
         };
         {
             cui_feature_flag* ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_feature_flag*)global::Managed.Forms.Gallery.Gallery.Globals.ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].key = (DotCcLiterals.Pointer + DotCcLiterals.S771 /*"new-checkout"*/);
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].description = (DotCcLiterals.Pointer + DotCcLiterals.S264 /*"Single-page checkout with saved cards"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].key = (DotCcLiterals.Pointer + DotCcLiterals.S858 /*"new-checkout"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].description = (DotCcLiterals.Pointer + DotCcLiterals.S302 /*"Single-page checkout with saved cards"*/);
         __DotccPrimitiveView_316FA0BC9925CE0DFDB7B4A496B090E7F93AD733E471484FC72D145B361C996A.Values.CopyTo(new global::System.Span<CBool>((CBool*)(&ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].on), 8));
         __DotccPrimitiveView_86574668559303E352ACE9315191D359D86F1E395A1ADF65A81B821A8F7C22E2.Values.CopyTo(new global::System.Span<int>((int*)(ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0].rollout), 8));
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].key = (DotCcLiterals.Pointer + DotCcLiterals.S820 /*"dark-mode-default"*/);
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].description = (DotCcLiterals.Pointer + DotCcLiterals.S1265 /*"Start new accounts in dark mode"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].key = (DotCcLiterals.Pointer + DotCcLiterals.S910 /*"dark-mode-default"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].description = (DotCcLiterals.Pointer + DotCcLiterals.S1404 /*"Start new accounts in dark mode"*/);
         __DotccPrimitiveView_9BD427D884493AB5D4D36359CA8AA5668B2518598A712892575261586EBF4A76.Values.CopyTo(new global::System.Span<CBool>((CBool*)(&ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1].on), 8));
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].key = (DotCcLiterals.Pointer + DotCcLiterals.S817 /*"search-v2"*/);
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].description = (DotCcLiterals.Pointer + DotCcLiterals.S594 /*"Ranked search with typo tolerance"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].key = (DotCcLiterals.Pointer + DotCcLiterals.S907 /*"search-v2"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].description = (DotCcLiterals.Pointer + DotCcLiterals.S665 /*"Ranked search with typo tolerance"*/);
         __DotccPrimitiveView_69DB6F9A907604E23FB21ED4D78C2A65608D2024C233EA50B5018C23652F58C3.Values.CopyTo(new global::System.Span<CBool>((CBool*)(&ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].on), 8));
         __DotccPrimitiveView_C0E84356B56C6C49249D0DAB942DCA1EC5F78827D641D4917B1BCB6B656E6BEE.Values.CopyTo(new global::System.Span<int>((int*)(ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2].rollout), 8));
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].key = (DotCcLiterals.Pointer + DotCcLiterals.S1472 /*"export-pdf"*/);
-        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].description = (DotCcLiterals.Pointer + DotCcLiterals.S580 /*"Export reports as PDF"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].key = (DotCcLiterals.Pointer + DotCcLiterals.S1631 /*"export-pdf"*/);
+        ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].description = (DotCcLiterals.Pointer + DotCcLiterals.S650 /*"Export reports as PDF"*/);
         __DotccPrimitiveView_1D3BB41595BACDA0BFCF951549FAB0CB8A6450FA3941365730C30E4ABECF4128.Values.CopyTo(new global::System.Span<CBool>((CBool*)(&ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3].on), 8));
         };
         {
-            byte** envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1324 /*"Development"*/);
-        envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1523 /*"Staging"*/);
-        envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1208 /*"Production"*/);
+            byte** envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1468 /*"Development"*/);
+        envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1683 /*"Staging"*/);
+        envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1342 /*"Production"*/);
         };
         {
             cui_api_param* ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_api_param*)global::Managed.Forms.Gallery.Gallery.Globals.ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1133 /*"id"*/),
-            @in = (DotCcLiterals.Pointer + DotCcLiterals.S69 /*"path"*/),
-            type = (DotCcLiterals.Pointer + DotCcLiterals.S672 /*"string"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1264 /*"id"*/),
+            @in = (DotCcLiterals.Pointer + DotCcLiterals.S83 /*"path"*/),
+            type = (DotCcLiterals.Pointer + DotCcLiterals.S751 /*"string"*/),
             required = 1,
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1085 /*"The user's id"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1211 /*"The user's id"*/),
         };
         ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S27 /*"fields"*/),
-            @in = (DotCcLiterals.Pointer + DotCcLiterals.S113 /*"query"*/),
-            type = (DotCcLiterals.Pointer + DotCcLiterals.S672 /*"string"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S30 /*"fields"*/),
+            @in = (DotCcLiterals.Pointer + DotCcLiterals.S132 /*"query"*/),
+            type = (DotCcLiterals.Pointer + DotCcLiterals.S751 /*"string"*/),
             required = 0,
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1632 /*"Comma separated fields to return"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1802 /*"Comma separated fields to return"*/),
         };
         };
         {
             cui_api_param* ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_api_param*)global::Managed.Forms.Gallery.Gallery.Globals.ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S470 /*"limit"*/),
-            @in = (DotCcLiterals.Pointer + DotCcLiterals.S113 /*"query"*/),
-            type = (DotCcLiterals.Pointer + DotCcLiterals.S1226 /*"integer"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S530 /*"limit"*/),
+            @in = (DotCcLiterals.Pointer + DotCcLiterals.S132 /*"query"*/),
+            type = (DotCcLiterals.Pointer + DotCcLiterals.S1360 /*"integer"*/),
             required = 0,
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1170 /*"At most this many, default 20"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1302 /*"At most this many, default 20"*/),
         };
         ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1544 /*"cursor"*/),
-            @in = (DotCcLiterals.Pointer + DotCcLiterals.S113 /*"query"*/),
-            type = (DotCcLiterals.Pointer + DotCcLiterals.S672 /*"string"*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1706 /*"cursor"*/),
+            @in = (DotCcLiterals.Pointer + DotCcLiterals.S132 /*"query"*/),
+            type = (DotCcLiterals.Pointer + DotCcLiterals.S751 /*"string"*/),
             required = 0,
-            description = (DotCcLiterals.Pointer + DotCcLiterals.S1574 /*"From a previous page"*/),
+            description = (DotCcLiterals.Pointer + DotCcLiterals.S1741 /*"From a previous page"*/),
         };
         };
+    }
+    private static unsafe void __DotCcInitializeGlobals_1598A8302ED6F976365DC3DAE7AEB86DBB6057CA7E00936106E40465EAA71340()
+    {
+
         {
             cui_api_endpoint* ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_api_endpoint*)global::Managed.Forms.Gallery.Gallery.Globals.ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S1536 /*"/users"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S416 /*"List users"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Users"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1698 /*"/users"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S472 /*"List users"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"Users"*/),
             deprecated = 0,
             @params = global::Managed.Forms.Gallery.Gallery.Globals.ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             param_count = 2,
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S838 /*"POST"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S1536 /*"/users"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S418 /*"Create a user"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Users"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S930 /*"POST"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S1698 /*"/users"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S474 /*"Create a user"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"Users"*/),
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S670 /*"/users/{id}"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1105 /*"Get a user"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Users"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S749 /*"/users/{id}"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1233 /*"Get a user"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"Users"*/),
             deprecated = 0,
             @params = global::Managed.Forms.Gallery.Gallery.Globals.ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             param_count = 2,
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S1489 /*"PATCH"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S670 /*"/users/{id}"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S49 /*"Update a user"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Users"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1648 /*"PATCH"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S749 /*"/users/{id}"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S60 /*"Update a user"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"Users"*/),
             deprecated = 0,
             @params = global::Managed.Forms.Gallery.Gallery.Globals.ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             param_count = 1,
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S952 /*"DELETE"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S670 /*"/users/{id}"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S23 /*"Delete a user"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S555 /*"Users"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1058 /*"DELETE"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S749 /*"/users/{id}"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S26 /*"Delete a user"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S622 /*"Users"*/),
             deprecated = 0,
             @params = global::Managed.Forms.Gallery.Gallery.Globals.ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             param_count = 1,
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S254 /*"/orders"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S388 /*"List orders"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S290 /*"Orders"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S288 /*"/orders"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S440 /*"List orders"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S332 /*"Orders"*/),
             deprecated = 0,
             @params = global::Managed.Forms.Gallery.Gallery.Globals.ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
             param_count = 2,
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S937 /*"PUT"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S394 /*"/orders/{id}/status"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1582 /*"Set an order's status"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S290 /*"Orders"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1042 /*"PUT"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S446 /*"/orders/{id}/status"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S1749 /*"Set an order's status"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S332 /*"Orders"*/),
         };
         ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            method = (DotCcLiterals.Pointer + DotCcLiterals.S1548 /*"GET"*/),
-            path = (DotCcLiterals.Pointer + DotCcLiterals.S844 /*"/v1/orders"*/),
-            summary = (DotCcLiterals.Pointer + DotCcLiterals.S186 /*"List orders (old)"*/),
-            tag = (DotCcLiterals.Pointer + DotCcLiterals.S290 /*"Orders"*/),
+            method = (DotCcLiterals.Pointer + DotCcLiterals.S1711 /*"GET"*/),
+            path = (DotCcLiterals.Pointer + DotCcLiterals.S938 /*"/v1/orders"*/),
+            summary = (DotCcLiterals.Pointer + DotCcLiterals.S213 /*"List orders (old)"*/),
+            tag = (DotCcLiterals.Pointer + DotCcLiterals.S332 /*"Orders"*/),
             deprecated = 1,
         };
         };
         global::Managed.Forms.Gallery.Gallery.Globals.ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 2;
         {
-            double* cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (double*)global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-        __DotccPrimitiveView_6774A6A9840CC377A4E838E324FA84F9765D609A6C8AEE388881E35EA80A7F93.Values.CopyTo(new global::System.Span<double>((double*)(cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 8));
+            double* cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (double*)global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_6774A6A9840CC377A4E838E324FA84F9765D609A6C8AEE388881E35EA80A7F93.Values.CopyTo(new global::System.Span<double>((double*)(cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 8));
         };
-        global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 3;
-        global::Managed.Forms.Gallery.Gallery.Globals.selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 2;
+        global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 3;
+        global::Managed.Forms.Gallery.Gallery.Globals.selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 2;
+        {
+            byte** tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S118 /*"Pending"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S447 /*"In progress"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S973 /*"Submitted"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S1012 /*"In review"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1071 /*"Success"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = (DotCcLiterals.Pointer + DotCcLiterals.S1007 /*"Failed"*/);
+        tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = (DotCcLiterals.Pointer + DotCcLiterals.S402 /*"Expired"*/);
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.37f;
+        global::Managed.Forms.Gallery.Gallery.Globals.train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.8f;
+        global::Managed.Forms.Gallery.Gallery.Globals.hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 190;
+        global::Managed.Forms.Gallery.Gallery.Globals.kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 5600;
+        global::Managed.Forms.Gallery.Gallery.Globals.opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.72f;
+        global::Managed.Forms.Gallery.Gallery.Globals.variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 3;
+        global::Managed.Forms.Gallery.Gallery.Globals.generated__s204__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        {
+            cui_color* palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_color*)global::Managed.Forms.Gallery.Gallery.Globals.palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+        {
+            r = 238,
+            g = 240,
+            b = 245,
+            a = 255,
+        };
+        palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        {
+            r = 92,
+            g = 99,
+            b = 112,
+            a = 255,
+        };
+        palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        {
+            r = 55,
+            g = 198,
+            b = 208,
+            a = 255,
+        };
+        palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        {
+            r = 31,
+            g = 58,
+            b = 95,
+            a = 255,
+        };
+        palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        {
+            r = 242,
+            g = 189,
+            b = 104,
+            a = 255,
+        };
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.palette_seed__s207__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 7;
+        global::Managed.Forms.Gallery.Gallery.Globals.aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        global::Managed.Forms.Gallery.Gallery.Globals.background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.saved_as__s211__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        global::Managed.Forms.Gallery.Gallery.Globals.seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1234567890u;
+        {
+            byte** bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S403 /*"hidden"*/);
+        bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S495 /*"visible"*/);
+        };
+        {
+            byte** fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S62 /*"png"*/);
+        fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S299 /*"jpg"*/);
+        fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1081 /*"webp"*/);
+        };
+        {
+            byte** sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S780 /*"2.4 MB"*/);
+        sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S919 /*"640 KB"*/);
+        sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1757 /*"410 KB"*/);
+        };
+        {
+            float* hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_A341B728E29DBF0ADA1E3BF602B3B331475D1D7D6A1E69FEA0F97BDC86268BD3.Values.CopyTo(new global::System.Span<float>((float*)(hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 12));
+        };
+        {
+            float* tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_702F58C871A93D37D30FF8F50B3CC00F9E389E6899AC5D9FC480D82719663B1E.Values.CopyTo(new global::System.Span<float>((float*)(tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 9));
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        {
+            byte** modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S672 /*""*/);
+        modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S731 /*""*/);
+        modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S834 /*""*/);
+        };
+        {
+            byte** mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1494 /*"Move"*/);
+        mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1771 /*"Draw"*/);
+        mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1344 /*"Text"*/);
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.fmt__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_text_format { color = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE, bold = 1, underline = 0, link = 0, style = 0, size = 44, align = __DotCcEnum_6375695F666F726D61745F616C69676E.CUI_FORMAT_ALIGN_LEFT, list = __DotCcEnum_6375695F666F726D61745F6C697374.CUI_FORMAT_LIST_NONE };
+        global::Managed.Forms.Gallery.Gallery.Globals.view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = new cui_node_view { x = 10, y = 6, zoom = 1 };
+        {
+            float* nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (float*)global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_9B07E3A17331264BA16C2DA1C8570BFD72D99BFF95DAC61C2F4ECF8EFAC7EE18.Values.CopyTo(new global::System.Span<float>((float*)(nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 6));
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.grid__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        {
+            byte** titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S458 /*"Positive"*/);
+        titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S260 /*"Negative"*/);
+        titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1378 /*"Generate"*/);
+        };
+        {
+            byte** bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1794 /*"A black bear, minimalist style, soft gradients"*/);
+        bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S630 /*"No text, no people"*/);
+        bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1498 /*"Steps 30 · dpm++ 2M"*/);
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        {
+            byte** scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S56 /*"1x"*/);
+        scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1052 /*"2x"*/);
+        scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S469 /*"4x"*/);
+        };
+        {
+            byte** types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S1783 /*"PNG"*/);
+        types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S963 /*"JPG"*/);
+        types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S138 /*"WEBP"*/);
+        };
+        {
+            CBool* picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (CBool*)global::Managed.Forms.Gallery.Gallery.Globals.picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        __DotccPrimitiveView_C2CBD7EF899E9BDEE7193A8E5F3C0B518BDFE066C289DC68AD6603BE446298B9.Values.CopyTo(new global::System.Span<CBool>((CBool*)(picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 5));
+        };
+        {
+            byte** names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S361 /*"hero-dark.png"*/);
+        names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S1333 /*"hero-light.png"*/);
+        names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S420 /*"social-card.png"*/);
+        names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S716 /*"icon-512.png"*/);
+        names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S835 /*"thumb@2x.png"*/);
+        };
+        {
+            byte** sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte**)global::Managed.Forms.Gallery.Gallery.Globals.sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = (DotCcLiterals.Pointer + DotCcLiterals.S780 /*"2.4 MB"*/);
+        sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = (DotCcLiterals.Pointer + DotCcLiterals.S339 /*"2.3 MB"*/);
+        sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = (DotCcLiterals.Pointer + DotCcLiterals.S1586 /*"812 KB"*/);
+        sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = (DotCcLiterals.Pointer + DotCcLiterals.S490 /*"96 KB"*/);
+        sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = (DotCcLiterals.Pointer + DotCcLiterals.S1155 /*"140 KB"*/);
+        };
+        {
+            cui_selection_action* acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (cui_selection_action*)global::Managed.Forms.Gallery.Gallery.Globals.acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+        {
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S672 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1494 /*"Move"*/),
+        };
+        acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        {
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1341 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S1787 /*"Copy"*/),
+        };
+        acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        {
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1523 /*""*/),
+            label = (DotCcLiterals.Pointer + DotCcLiterals.S315 /*"Delete"*/),
+            tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER,
+        };
+        };
+        {
+            voice_turn* voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (voice_turn*)global::Managed.Forms.Gallery.Gallery.Globals.voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_YOU,
+            seconds = 3.2f,
+            thinking = 0,
+            text = (DotCcLiterals.Pointer + DotCcLiterals.S392 /*"What's the weather like tomorrow morning?"*/),
+        };
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY,
+            seconds = 1.4f,
+            thinking = 1,
+            text = null,
+        };
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY,
+            seconds = 4.2f,
+            thinking = 0,
+            text = (DotCcLiterals.Pointer + DotCcLiterals.S129 /*"Clear and cool, about 9 degrees at eight, warming to 15 by noon."*/),
+        };
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_YOU,
+            seconds = 2.4f,
+            thinking = 0,
+            text = (DotCcLiterals.Pointer + DotCcLiterals.S980 /*"Should I bring a jacket?"*/),
+        };
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY,
+            seconds = 1.1f,
+            thinking = 1,
+            text = null,
+        };
+        voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
+        {
+            who = __DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY,
+            seconds = 3.0f,
+            thinking = 0,
+            text = (DotCcLiterals.Pointer + DotCcLiterals.S1177 /*"A light one, yes. It's breezy until around ten."*/),
+        };
+        };
+        {
+            byte* draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (byte*)global::Managed.Forms.Gallery.Gallery.Globals.draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        DotCcLiterals.B5341E6B2646979A70E57653007A1F310169421EC9BDD9F1A5648F75ADE005AF1.CopyTo(new global::System.Span<byte>((byte*)(draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination), 256));
+        };
+        global::Managed.Forms.Gallery.Gallery.Globals.recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.last__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        global::Managed.Forms.Gallery.Gallery.Globals.call_start__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        global::Managed.Forms.Gallery.Gallery.Globals.clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0.3f;
+    }
+    private static unsafe void __DotCcInitializeGlobals_213D453B925D22FD541F38B9EBC909846B499EAFC7935E919658894F34E0310E()
+    {
+
         {
             more_page* pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination = (more_page*)global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[0] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S638 /*"Actions"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S836 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S709 /*"Actions"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S928 /*""*/),
             fn = DotCcPointers.page_actions__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[1] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1570 /*"Smart inputs"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S656 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1737 /*"Smart inputs"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S731 /*""*/),
             fn = DotCcPointers.page_inputs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[2] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1199 /*"Pickers"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1313 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1332 /*"Pickers"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1456 /*""*/),
             fn = DotCcPointers.page_pickers__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[3] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Capture"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1526 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1196 /*"Capture"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1687 /*""*/),
             fn = DotCcPointers.page_capture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[4] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S480 /*"Disclosure"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1567 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S543 /*"Disclosure"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/),
             fn = DotCcPointers.page_disclosure__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[5] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S658 /*"Reader"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S615 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S733 /*"Reader"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S686 /*""*/),
             fn = DotCcPointers.page_reader__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[6] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S552 /*"Data grid"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S584 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S619 /*"Data grid"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S654 /*""*/),
             fn = DotCcPointers.page_grid__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[7] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Code"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S946 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1464 /*"Code"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1051 /*""*/),
             fn = DotCcPointers.page_code__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[8] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1431 /*"Social and media"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S646 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1587 /*"Social and media"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S719 /*""*/),
             fn = DotCcPointers.page_social__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[9] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S39 /*"Planning"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S523 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S47 /*"Planning"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S590 /*""*/),
             fn = DotCcPointers.page_planning__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[10] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1080 /*"More charts"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1134 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1203 /*"More charts"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1266 /*""*/),
             fn = DotCcPointers.page_viz__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[11] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1295 /*"Motion"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1153 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1434 /*"Motion"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1285 /*""*/),
             fn = DotCcPointers.page_motion__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[12] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S779 /*"AI"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S646 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S866 /*"AI"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S719 /*""*/),
             fn = DotCcPointers.page_ai__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[13] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1395 /*"Audio"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1110 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1546 /*"Audio"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1241 /*""*/),
             fn = DotCcPointers.page_audio__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[14] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S467 /*"Files"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S313 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Files"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S356 /*""*/),
             fn = DotCcPointers.page_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[15] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S943 /*"Developer tools"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1527 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1048 /*"Developer tools"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1688 /*""*/),
             fn = DotCcPointers.page_devtools__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[16] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S1579 /*"More developer tools"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1042 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1746 /*"More developer tools"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1159 /*""*/),
             fn = DotCcPointers.page_devtools2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[17] = new()
         {
-            name = (DotCcLiterals.Pointer + DotCcLiterals.S335 /*"Instruments"*/),
-            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1054 /*""*/),
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S379 /*"Instruments"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1173 /*""*/),
             fn = DotCcPointers.page_instruments__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+        };
+        pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[18] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S80 /*"Creative controls"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S169 /*""*/),
+            fn = DotCcPointers.page_creative__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+        };
+        pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[19] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1571 /*"Canvas and bars"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/),
+            fn = DotCcPointers.page_canvas__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
+        };
+        pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2_destination[20] = new()
+        {
+            name = (DotCcLiterals.Pointer + DotCcLiterals.S1207 /*"Voice"*/),
+            icon = (DotCcLiterals.Pointer + DotCcLiterals.S587 /*""*/),
+            fn = DotCcPointers.page_voice__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2,
         };
         };
 
     }
 
-    internal static unsafe CBool* __dotcc_globalAddress_airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe double* __dotcc_globalAddress_amount__s24__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe ulong* __dotcc_globalAddress_avatar__s57__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_blur__s23__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_bold__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe CBool* __dotcc_globalAddress_card1__s60__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe CBool* __dotcc_globalAddress_card2__s61__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe cui_key_combo* __dotcc_globalAddress_combo2__s27__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe cui_key_combo* __dotcc_globalAddress_combo__s26__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe cui_rect* __dotcc_globalAddress_crop__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe cui_rect* __dotcc_globalAddress_crop__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_day__s40__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_dh__s43__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_dm__s44__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_gray__s27__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
     internal static unsafe int* __dotcc_globalAddress_gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_h2__s38__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_height__s45__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_hi__s48__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_hour__s36__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_italic__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_key__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_lo__s47__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_m2__s39__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_minute__s37__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_mode__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_month__s41__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe cui_now_playing* __dotcc_globalAddress_np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe cui_now_playing* __dotcc_globalAddress_np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_opacity__s21__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_open_src__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_open_ui__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_photo__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_radius__s22__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe cui_date_range* __dotcc_globalAddress_range__s34__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_rq_method__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe double* __dotcc_globalAddress_salary__s25__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe float* __dotcc_globalAddress_split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_saved__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe uint* __dotcc_globalAddress_seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_spoiler__s67__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe cui_date_range* __dotcc_globalAddress_stay__s35__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe float* __dotcc_globalAddress_temp__s46__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe cui_terminal_buffer* __dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe cui_terminal_buffer* __dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe double* __dotcc_globalAddress_th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe double* __dotcc_globalAddress_th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_theme_mode__s6__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_tone__s32__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe cui_trace_view* __dotcc_globalAddress_tr_view__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe cui_image_view* __dotcc_globalAddress_view__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe int* __dotcc_globalAddress_vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe float* __dotcc_globalAddress_train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_type__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe cui_node_view* __dotcc_globalAddress_view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe cui_image_view* __dotcc_globalAddress_view__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe int* __dotcc_globalAddress_vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_wf_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    internal static unsafe CBool* __dotcc_globalAddress_wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    internal static unsafe CBool* __dotcc_globalAddress_wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     internal static unsafe int* __dotcc_globalAddress_year__s42__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
 
 
@@ -4123,7 +4562,10 @@ public static partial class Gallery
         public const int CUI_VERSION_MINOR = unchecked((int)(4));
         public const int CUI_VERSION_PATCH = unchecked((int)(0));
         public const string CUI_VERSION_STRING = "1.4.0";
+        public const float CUI_VOICE_SILENT = unchecked((float)(-1.0f));
         public const int PEOPLE = unchecked((int)(2000));
+        public const int VOICE_MAX = unchecked((int)(600));
+        public const float VOICE_RATE = unchecked((float)(20.0f));
 
 
 
@@ -4218,6 +4660,10 @@ internal static class __DotccPrimitiveView_F3FED3F2B0137C0EFFEB17001EA07F04A7945
 {
     public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_C21C29BD3D618108143135172E22BFEB7E637E8EA80E62D3A45F414D63F302BA);
 }
+internal static class __DotccPrimitiveView_0DDCFA0423BA0FED8F8250A45B1BDD1C2380C72AC98F5FAA163BEB3800BF2F33
+{
+    public static global::System.ReadOnlySpan<cui_spinner_style> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, cui_spinner_style>(DotCcLiterals.Puint_B3C056628418FF1E5C7CEEAC0D07883FD6743E728EAF424D774EBA518F3551E9);
+}
 internal static class __DotccPrimitiveView_E6D1A6F9E7B15C3F6300B20FED77F77E1D2B8237EE4A6EF2F6B8E76D91335434
 {
     public static global::System.ReadOnlySpan<int> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, int>(DotCcLiterals.Puint_97F6AA6DD6E79172AD6DA9CBBACD02BB1675493A6A91DC6A48C7305BFCD174B6);
@@ -4241,6 +4687,14 @@ internal static class __DotccPrimitiveView_A7F4BC57FE55AA03FA51D42B27F3828CCBB13
 internal static class __DotccPrimitiveView_6851F9666864D72F5C019202E9F5CB4D67EDC34E9DD050E0949369311F5BC39A
 {
     public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_63ADC310E9E2D915F1CAEA3B0C48FEFF32357F8D5C0F0553C6826A9892CDE207);
+}
+internal static class __DotccPrimitiveView_C6478960F617F118F6298D1F56938F2651084B9740EBB4C80A4814CEC350836D
+{
+    public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_1AAFE7DFD2B2AF0FDAC76E421CFA8877387C82D8B726401994B7694CF6D1ABC0);
+}
+internal static class __DotccPrimitiveView_93A4207F856F80EDD193DB896936DB84D1788E0BF7FAC37AEB7847736883BAFF
+{
+    public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_716032AC23E6F56A0BF88215E8D6E56D0FA9A4767A9416720DD1C90553E3A0EF);
 }
 internal static class __DotccPrimitiveView_C1192FBF15661BC1FDF1B224B28682E8F1EBEECEEB42281C7A82C6EFD79A9BEB
 {
@@ -4279,6 +4733,26 @@ public unsafe partial struct kb_card
     public int comments;
     public int files;
     public float progress;
+}
+
+public unsafe partial struct gallery_canvas_pic
+{
+    public ulong tex;
+}
+
+public unsafe partial struct voice_msg
+{
+    public fixed float levels[64];
+    public cui_voice_note note;
+    public CBool mine;
+}
+
+public unsafe partial struct voice_turn
+{
+    public cui_voice_owner who;
+    public float seconds;
+    public CBool thinking;
+    public byte* text;
 }
 
 public unsafe partial struct more_page
@@ -4436,6 +4910,22 @@ internal static class __DotccPrimitiveView_6774A6A9840CC377A4E838E324FA84F9765D6
 {
     public static global::System.ReadOnlySpan<double> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<ulong, double>(DotCcLiterals.Pulong_4E784CB4A4B86135123A22691C73C93503BC61183CAA1AE782B75D01C415DFDF);
 }
+internal static class __DotccPrimitiveView_A341B728E29DBF0ADA1E3BF602B3B331475D1D7D6A1E69FEA0F97BDC86268BD3
+{
+    public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_ED60C4DF93DAFD35CBFDD8C9C6B1D297C62BD1082B8F418713BAAB054897BBAB);
+}
+internal static class __DotccPrimitiveView_702F58C871A93D37D30FF8F50B3CC00F9E389E6899AC5D9FC480D82719663B1E
+{
+    public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_8AE473DAE186DA82D048F1CD3289F5275EEF3E482BFE6C19D9332415452428A2);
+}
+internal static class __DotccPrimitiveView_9B07E3A17331264BA16C2DA1C8570BFD72D99BFF95DAC61C2F4ECF8EFAC7EE18
+{
+    public static global::System.ReadOnlySpan<float> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<uint, float>(DotCcLiterals.Puint_7EC9990E833CAB4988FBAB0FDEC52ECEE32801B14073F216B1B4D90D23AAE629);
+}
+internal static class __DotccPrimitiveView_C2CBD7EF899E9BDEE7193A8E5F3C0B518BDFE066C289DC68AD6603BE446298B9
+{
+    public static global::System.ReadOnlySpan<CBool> Values => global::System.Runtime.InteropServices.MemoryMarshal.Cast<byte, CBool>(DotCcLiterals.BDE772D9E9442A56E05F62C9287A4D28BCCED41CC527935D26A4EB5E5D94B3DB5);
+}
 public static unsafe class GalleryFunctionPointers
 {
     public static delegate*<cui_ctx*, cui_rect, void*, void> paint_swatch__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680
@@ -4470,6 +4960,14 @@ public static unsafe class GalleryFunctionPointers
             return field;
         }
     }
+    public static delegate*<cui_ctx*, void*, void> gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
+    {
+        get
+        {
+            if (field == null) field = &__DotCcFunctionOwner_67616C6C6572795F63616E7661735F7069635F667265655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632.gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+            return field;
+        }
+    }
     public static delegate*<cui_ctx*, void> page_actions__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
     {
         get
@@ -4494,6 +4992,14 @@ public static unsafe class GalleryFunctionPointers
             return field;
         }
     }
+    public static delegate*<cui_ctx*, void> page_canvas__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
+    {
+        get
+        {
+            if (field == null) field = &__DotCcFunctionOwner_706167655F63616E7661735F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632.page_canvas__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+            return field;
+        }
+    }
     public static delegate*<cui_ctx*, void> page_capture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
     {
         get
@@ -4507,6 +5013,14 @@ public static unsafe class GalleryFunctionPointers
         get
         {
             if (field == null) field = &__DotCcFunctionOwner_706167655F636F64655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632.page_code__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+            return field;
+        }
+    }
+    public static delegate*<cui_ctx*, void> page_creative__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
+    {
+        get
+        {
+            if (field == null) field = &__DotCcFunctionOwner_706167655F63726561746976655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632.page_creative__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
             return field;
         }
     }
@@ -4614,6 +5128,14 @@ public static unsafe class GalleryFunctionPointers
             return field;
         }
     }
+    public static delegate*<cui_ctx*, void> page_voice__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2
+    {
+        get
+        {
+            if (field == null) field = &__DotCcFunctionOwner_706167655F766F6963655F5F756E69745F35313236434331384639464433393646433138343444414446303632313143424336393342353238383539453543394135453044424638323934303142444632.page_voice__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+            return field;
+        }
+    }
 }
 internal static unsafe class GalleryLiterals
 {
@@ -4711,6 +5233,9 @@ internal static unsafe class GalleryLiterals
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
             0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
         ];
+        internal static global::System.ReadOnlySpan<byte> BDE772D9E9442A56E05F62C9287A4D28BCCED41CC527935D26A4EB5E5D94B3DB5 => [
+            0x01, 0x01, 0x01, 0x00, 0x00, 
+        ];
         internal static global::System.ReadOnlySpan<byte> BE46F720C712D7198C43F04AFC11A942C0E788B2AC287CB668340963A5249A0C0 => [
             0x33, 0x30, 0x20, 0x39, 0x20, 0x2A, 0x20, 0x2A, 0x20, 0x31, 0x2D, 0x35, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 
         ];
@@ -4737,6 +5262,9 @@ internal static unsafe class GalleryLiterals
         ];
         internal static global::System.ReadOnlySpan<uint> Puint_12A3AE445661CE5DEE78D0650D33362DEC29C4F82AF05E7E57FB595BBBACF0CA => [
             0xFFFFFFFFU, 0xFFFFFFFFU, 
+        ];
+        internal static global::System.ReadOnlySpan<uint> Puint_1AAFE7DFD2B2AF0FDAC76E421CFA8877387C82D8B726401994B7694CF6D1ABC0 => [
+            0x41B00000U, 0x41980000U, 0x41880000U, 0x41A80000U, 0x41F00000U, 0x42180000U, 0x42240000U, 0x42140000U, 0x42080000U, 0x421C0000U, 0x42040000U, 0x41D00000U, 
         ];
         internal static global::System.ReadOnlySpan<uint> Puint_1CFABFF28E4788390030EDDD710EC196F96CE7F238232080522F0D1E6A70024E => [
             0x00000007U, 0x00000008U, 
@@ -4783,6 +5311,9 @@ internal static unsafe class GalleryLiterals
         internal static global::System.ReadOnlySpan<uint> Puint_6A21E99026EDA324052608AECAF5D095387A72D38F61BD0A6616947E7E9A00D7 => [
             0x41E00000U, 0x42040000U, 0x41F00000U, 0x42240000U, 0x42380000U, 0x42440000U, 
         ];
+        internal static global::System.ReadOnlySpan<uint> Puint_716032AC23E6F56A0BF88215E8D6E56D0FA9A4767A9416720DD1C90553E3A0EF => [
+            0x41900000U, 0x41700000U, 0x41500000U, 0x41800000U, 0x41C00000U, 0x42040000U, 0x42100000U, 0x42200000U, 0x42180000U, 0x42280000U, 0x420C0000U, 0x41E00000U, 
+        ];
         internal static global::System.ReadOnlySpan<uint> Puint_72E08A4CE5307C64E1D56053A62ED3AFE22ABC07ECF4EB466F73EC274CA458E8 => [
             0x3B83126FU, 0x00000000U, 0x00000000U, 0x00000000U, 0x3D79DB23U, 0x3CB43958U, 
         ];
@@ -4798,8 +5329,14 @@ internal static unsafe class GalleryLiterals
         internal static global::System.ReadOnlySpan<uint> Puint_7BDDB078A4833F735D4002D1C8F6688DADBBC0CAE973FACE08CC9827199BCC85 => [
             0x42A40000U, 0x42800000U, 0x42B40000U, 0x42680000U, 0x42960000U, 0x42B00000U, 
         ];
+        internal static global::System.ReadOnlySpan<uint> Puint_7EC9990E833CAB4988FBAB0FDEC52ECEE32801B14073F216B1B4D90D23AAE629 => [
+            0x42100000U, 0x42800000U, 0x42100000U, 0x434E0000U, 0x43A50000U, 0x42F80000U, 
+        ];
         internal static global::System.ReadOnlySpan<uint> Puint_856912F2BE289A6B440A84BEEFC7AF73D14ACBBFD271D1DC1615CE2718AC6115 => [
             0x41400000U, 0x41500000U, 0x41700000U, 0x41600000U, 0x41900000U, 0x41980000U, 0x41A80000U, 0x41B00000U, 0x41C00000U, 0x41C80000U, 0x41D80000U, 0x41E80000U, 
+        ];
+        internal static global::System.ReadOnlySpan<uint> Puint_8AE473DAE186DA82D048F1CD3289F5275EEF3E482BFE6C19D9332415452428A2 => [
+            0x436E0000U, 0x430F0000U, 0x42F00000U, 0x43380000U, 0x42C00000U, 0x42D40000U, 0x42F40000U, 0x427C0000U, 0x42A40000U, 
         ];
         internal static global::System.ReadOnlySpan<uint> Puint_8C40F6CF266FB54227C0D62B04E120310ECBAC48A6560D447C76F6D89F08F73F => [
             0x0000000CU, 0x00000003U, 0x00000000U, 
@@ -4825,6 +5362,9 @@ internal static unsafe class GalleryLiterals
         internal static global::System.ReadOnlySpan<uint> Puint_A8DED093C2DC6295B71E9AA87748B130B18FC4C49F7449A0503436A6BEF7575A => [
             0x42E00000U, 0x42F80000U, 0x43030000U, 0x43000000U, 0x430C0000U, 0x43180000U, 0x43150000U, 0x43210000U, 
         ];
+        internal static global::System.ReadOnlySpan<uint> Puint_B3C056628418FF1E5C7CEEAC0D07883FD6743E728EAF424D774EBA518F3551E9 => [
+            0x00000001U, 0x00000002U, 0x00000003U, 0x00000004U, 0x00000005U, 0x00000008U, 0x00000009U, 0x0000000AU, 0x0000000BU, 0x0000000CU, 0x0000000DU, 0x0000000EU, 
+        ];
         internal static global::System.ReadOnlySpan<uint> Puint_B751D39C472983782174F41DBD68B9F8122928A425B8DF44F1F079F7A2BC23B1 => [
             0x00000006U, 0xFFFFFFFFU, 
         ];
@@ -4848,6 +5388,9 @@ internal static unsafe class GalleryLiterals
         ];
         internal static global::System.ReadOnlySpan<uint> Puint_E9A5960A6088E0615186E962BBFC937BD1E102A636607FD2BF0D8DAA33487B79 => [
             0x0094A3B8U, 0x003B82F6U, 0x00F59E0BU, 0x0022C55EU, 
+        ];
+        internal static global::System.ReadOnlySpan<uint> Puint_ED60C4DF93DAFD35CBFDD8C9C6B1D297C62BD1082B8F418713BAAB054897BBAB => [
+            0x3E3851ECU, 0x3F851EB8U, 0x3F0A3D71U, 0x3E851EB8U, 0x3F6B851FU, 0x3F8A3D71U, 0x3F07AE14U, 0x3E851EB8U, 0x3F000000U, 0x3F970A3DU, 0x3F23D70AU, 0x3E8F5C29U, 
         ];
         internal static global::System.ReadOnlySpan<uint> Puint_F04CB43F0994231AAFAC813DD1B4DA39C438C127695CA76629BFEFA50E24E069 => [
             0x00000000U, 0x00000019U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 0x00000000U, 
@@ -4877,1706 +5420,1889 @@ internal static unsafe class GalleryLiterals
         internal const int S14 = 273;
         internal const int S15 = 286;
         internal const int S16 = 299;
-        internal const int S17 = 311;
-        internal const int S18 = 317;
-        internal const int S19 = 321;
-        internal const int S20 = 381;
-        internal const int S21 = 388;
-        internal const int S22 = 397;
-        internal const int S23 = 476;
-        internal const int S24 = 490;
-        internal const int S25 = 494;
-        internal const int S26 = 510;
-        internal const int S27 = 517;
-        internal const int S28 = 524;
-        internal const int S29 = 559;
-        internal const int S30 = 565;
-        internal const int S31 = 569;
-        internal const int S32 = 578;
-        internal const int S33 = 627;
-        internal const int S34 = 630;
-        internal const int S35 = 635;
-        internal const int S36 = 643;
-        internal const int S37 = 650;
-        internal const int S38 = 735;
-        internal const int S39 = 753;
-        internal const int S40 = 762;
-        internal const int S41 = 791;
-        internal const int S42 = 800;
-        internal const int S43 = 832;
-        internal const int S44 = 841;
-        internal const int S45 = 843;
-        internal const int S46 = 847;
-        internal const int S47 = 902;
-        internal const int S48 = 958;
-        internal const int S49 = 994;
-        internal const int S50 = 1008;
-        internal const int S51 = 1017;
-        internal const int S52 = 1055;
-        internal const int S53 = 1074;
-        internal const int S54 = 1080;
-        internal const int S55 = 1084;
-        internal const int S56 = 1089;
-        internal const int S57 = 1101;
-        internal const int S58 = 1123;
-        internal const int S59 = 1144;
-        internal const int S60 = 1153;
-        internal const int S61 = 1163;
-        internal const int S62 = 1170;
-        internal const int S63 = 1176;
-        internal const int S64 = 1199;
-        internal const int S65 = 1205;
-        internal const int S66 = 1222;
-        internal const int S67 = 1228;
-        internal const int S68 = 1235;
-        internal const int S69 = 1241;
-        internal const int S70 = 1246;
-        internal const int S71 = 1249;
-        internal const int S72 = 1252;
-        internal const int S73 = 1259;
-        internal const int S74 = 1268;
-        internal const int S75 = 1286;
-        internal const int S76 = 1309;
-        internal const int S77 = 1322;
-        internal const int S78 = 1365;
-        internal const int S79 = 1367;
-        internal const int S80 = 1378;
-        internal const int S81 = 1394;
-        internal const int S82 = 1401;
-        internal const int S83 = 1415;
-        internal const int S84 = 1427;
-        internal const int S85 = 1435;
-        internal const int S86 = 1473;
-        internal const int S87 = 1522;
-        internal const int S88 = 1550;
-        internal const int S89 = 1560;
-        internal const int S90 = 1569;
-        internal const int S91 = 1573;
-        internal const int S92 = 1656;
-        internal const int S93 = 1713;
-        internal const int S94 = 1722;
-        internal const int S95 = 1728;
-        internal const int S96 = 1739;
-        internal const int S97 = 1753;
-        internal const int S98 = 1766;
-        internal const int S99 = 1771;
-        internal const int S100 = 1790;
-        internal const int S101 = 1862;
-        internal const int S102 = 1870;
-        internal const int S103 = 1882;
-        internal const int S104 = 1884;
-        internal const int S105 = 1898;
-        internal const int S106 = 1905;
-        internal const int S107 = 1910;
-        internal const int S108 = 1924;
-        internal const int S109 = 1930;
-        internal const int S110 = 1946;
-        internal const int S111 = 2006;
-        internal const int S112 = 2019;
-        internal const int S113 = 2119;
-        internal const int S114 = 2125;
-        internal const int S115 = 2136;
-        internal const int S116 = 2141;
-        internal const int S117 = 2154;
-        internal const int S118 = 2157;
-        internal const int S119 = 2165;
-        internal const int S120 = 2170;
-        internal const int S121 = 2178;
-        internal const int S122 = 2185;
-        internal const int S123 = 2189;
-        internal const int S124 = 2206;
-        internal const int S125 = 2211;
-        internal const int S126 = 2218;
-        internal const int S127 = 2227;
-        internal const int S128 = 2239;
-        internal const int S129 = 2334;
-        internal const int S130 = 2388;
-        internal const int S131 = 2452;
-        internal const int S132 = 2461;
-        internal const int S133 = 2470;
-        internal const int S134 = 2478;
-        internal const int S135 = 2487;
-        internal const int S136 = 2491;
-        internal const int S137 = 2497;
-        internal const int S138 = 2509;
-        internal const int S139 = 2511;
-        internal const int S140 = 2527;
-        internal const int S141 = 2531;
-        internal const int S142 = 2538;
-        internal const int S143 = 2555;
-        internal const int S144 = 2559;
-        internal const int S145 = 2563;
-        internal const int S146 = 2572;
-        internal const int S147 = 2586;
-        internal const int S148 = 2590;
-        internal const int S149 = 2604;
-        internal const int S150 = 2608;
-        internal const int S151 = 2615;
-        internal const int S152 = 2634;
-        internal const int S153 = 2639;
-        internal const int S154 = 2649;
-        internal const int S155 = 2656;
-        internal const int S156 = 2663;
-        internal const int S157 = 2669;
-        internal const int S158 = 2673;
-        internal const int S159 = 2682;
-        internal const int S160 = 2691;
-        internal const int S161 = 2704;
-        internal const int S162 = 2708;
-        internal const int S163 = 2718;
-        internal const int S164 = 2738;
-        internal const int S165 = 2759;
-        internal const int S166 = 2768;
-        internal const int S167 = 2774;
-        internal const int S168 = 2781;
-        internal const int S169 = 2785;
-        internal const int S170 = 2797;
-        internal const int S171 = 2811;
-        internal const int S172 = 2888;
-        internal const int S173 = 2891;
-        internal const int S174 = 2906;
-        internal const int S175 = 2913;
-        internal const int S176 = 2924;
-        internal const int S177 = 2942;
-        internal const int S178 = 2954;
-        internal const int S179 = 2964;
-        internal const int S180 = 2984;
-        internal const int S181 = 2998;
-        internal const int S182 = 3009;
-        internal const int S183 = 3014;
-        internal const int S184 = 3048;
-        internal const int S185 = 3054;
-        internal const int S186 = 3060;
-        internal const int S187 = 3078;
-        internal const int S188 = 3124;
-        internal const int S189 = 3138;
-        internal const int S190 = 3200;
-        internal const int S191 = 3209;
-        internal const int S192 = 3218;
-        internal const int S193 = 3224;
-        internal const int S194 = 3247;
-        internal const int S195 = 3255;
-        internal const int S196 = 3278;
-        internal const int S197 = 3290;
-        internal const int S198 = 3306;
-        internal const int S199 = 3356;
-        internal const int S200 = 3365;
-        internal const int S201 = 3381;
-        internal const int S202 = 3391;
-        internal const int S203 = 3399;
-        internal const int S204 = 3408;
-        internal const int S205 = 3414;
-        internal const int S206 = 3430;
-        internal const int S207 = 3441;
-        internal const int S208 = 3449;
-        internal const int S209 = 3509;
-        internal const int S210 = 3520;
-        internal const int S211 = 3524;
-        internal const int S212 = 3530;
-        internal const int S213 = 3540;
-        internal const int S214 = 3559;
-        internal const int S215 = 3568;
-        internal const int S216 = 3578;
-        internal const int S217 = 3621;
-        internal const int S218 = 3631;
-        internal const int S219 = 3642;
-        internal const int S220 = 3646;
-        internal const int S221 = 3649;
-        internal const int S222 = 3654;
-        internal const int S223 = 3685;
-        internal const int S224 = 3691;
-        internal const int S225 = 3696;
-        internal const int S226 = 3912;
-        internal const int S227 = 3919;
-        internal const int S228 = 3926;
-        internal const int S229 = 3982;
-        internal const int S230 = 3991;
-        internal const int S231 = 3999;
-        internal const int S232 = 4008;
-        internal const int S233 = 4046;
-        internal const int S234 = 4050;
-        internal const int S235 = 4076;
-        internal const int S236 = 4093;
-        internal const int S237 = 4099;
-        internal const int S238 = 4143;
-        internal const int S239 = 4174;
-        internal const int S240 = 4183;
-        internal const int S241 = 4192;
-        internal const int S242 = 4204;
-        internal const int S243 = 4213;
-        internal const int S244 = 4217;
-        internal const int S245 = 4231;
-        internal const int S246 = 4248;
-        internal const int S247 = 4264;
-        internal const int S248 = 4354;
-        internal const int S249 = 4364;
-        internal const int S250 = 4402;
-        internal const int S251 = 4442;
-        internal const int S252 = 4449;
-        internal const int S253 = 4465;
-        internal const int S254 = 4471;
-        internal const int S255 = 4479;
-        internal const int S256 = 4499;
-        internal const int S257 = 4515;
-        internal const int S258 = 4531;
-        internal const int S259 = 4553;
-        internal const int S260 = 4561;
-        internal const int S261 = 4595;
-        internal const int S262 = 4607;
-        internal const int S263 = 4611;
-        internal const int S264 = 4617;
-        internal const int S265 = 4655;
-        internal const int S266 = 4691;
-        internal const int S267 = 4703;
-        internal const int S268 = 4710;
-        internal const int S269 = 4735;
-        internal const int S270 = 4740;
-        internal const int S271 = 4762;
-        internal const int S272 = 4767;
-        internal const int S273 = 4776;
-        internal const int S274 = 4785;
-        internal const int S275 = 4791;
-        internal const int S276 = 4798;
-        internal const int S277 = 4805;
-        internal const int S278 = 4820;
-        internal const int S279 = 4845;
-        internal const int S280 = 4858;
-        internal const int S281 = 4866;
-        internal const int S282 = 4873;
-        internal const int S283 = 4883;
-        internal const int S284 = 4892;
-        internal const int S285 = 4901;
-        internal const int S286 = 4912;
-        internal const int S287 = 4938;
-        internal const int S288 = 4942;
-        internal const int S289 = 4945;
-        internal const int S290 = 4950;
-        internal const int S291 = 4957;
-        internal const int S292 = 4962;
-        internal const int S293 = 4971;
-        internal const int S294 = 4997;
-        internal const int S295 = 5007;
-        internal const int S296 = 5039;
-        internal const int S297 = 5041;
-        internal const int S298 = 5056;
-        internal const int S299 = 5060;
-        internal const int S300 = 5073;
-        internal const int S301 = 5085;
-        internal const int S302 = 5089;
-        internal const int S303 = 5120;
-        internal const int S304 = 5158;
-        internal const int S305 = 5164;
-        internal const int S306 = 5172;
-        internal const int S307 = 5176;
-        internal const int S308 = 5187;
-        internal const int S309 = 5200;
-        internal const int S310 = 5239;
-        internal const int S311 = 5255;
-        internal const int S312 = 5264;
-        internal const int S313 = 5267;
-        internal const int S314 = 5271;
-        internal const int S315 = 5278;
-        internal const int S316 = 5378;
-        internal const int S317 = 5382;
-        internal const int S318 = 5386;
-        internal const int S319 = 5403;
-        internal const int S320 = 5415;
-        internal const int S321 = 5498;
-        internal const int S322 = 5535;
-        internal const int S323 = 5543;
-        internal const int S324 = 5552;
-        internal const int S325 = 5593;
-        internal const int S326 = 5600;
-        internal const int S327 = 5604;
-        internal const int S328 = 5611;
-        internal const int S329 = 5615;
-        internal const int S330 = 5621;
-        internal const int S331 = 5625;
-        internal const int S332 = 5702;
-        internal const int S333 = 5710;
-        internal const int S334 = 5716;
-        internal const int S335 = 5756;
-        internal const int S336 = 5768;
-        internal const int S337 = 5775;
-        internal const int S338 = 5779;
-        internal const int S339 = 5797;
-        internal const int S340 = 5802;
-        internal const int S341 = 5807;
-        internal const int S342 = 5823;
-        internal const int S343 = 5827;
-        internal const int S344 = 5830;
-        internal const int S345 = 5841;
-        internal const int S346 = 5846;
-        internal const int S347 = 5857;
-        internal const int S348 = 5862;
-        internal const int S349 = 5869;
-        internal const int S350 = 5889;
-        internal const int S351 = 5896;
-        internal const int S352 = 6018;
-        internal const int S353 = 6029;
-        internal const int S354 = 6051;
-        internal const int S355 = 6090;
-        internal const int S356 = 6106;
-        internal const int S357 = 6120;
-        internal const int S358 = 6128;
-        internal const int S359 = 6137;
-        internal const int S360 = 6195;
-        internal const int S361 = 6199;
-        internal const int S362 = 6208;
-        internal const int S363 = 6231;
-        internal const int S364 = 6266;
-        internal const int S365 = 6271;
-        internal const int S366 = 6280;
-        internal const int S367 = 6294;
-        internal const int S368 = 6308;
-        internal const int S369 = 6312;
-        internal const int S370 = 6323;
-        internal const int S371 = 6332;
-        internal const int S372 = 6353;
-        internal const int S373 = 6374;
-        internal const int S374 = 6395;
-        internal const int S375 = 6400;
+        internal const int S17 = 392;
+        internal const int S18 = 404;
+        internal const int S19 = 410;
+        internal const int S20 = 525;
+        internal const int S21 = 529;
+        internal const int S22 = 589;
+        internal const int S23 = 593;
+        internal const int S24 = 600;
+        internal const int S25 = 609;
+        internal const int S26 = 688;
+        internal const int S27 = 702;
+        internal const int S28 = 706;
+        internal const int S29 = 722;
+        internal const int S30 = 729;
+        internal const int S31 = 736;
+        internal const int S32 = 771;
+        internal const int S33 = 777;
+        internal const int S34 = 781;
+        internal const int S35 = 794;
+        internal const int S36 = 803;
+        internal const int S37 = 811;
+        internal const int S38 = 816;
+        internal const int S39 = 865;
+        internal const int S40 = 868;
+        internal const int S41 = 873;
+        internal const int S42 = 881;
+        internal const int S43 = 888;
+        internal const int S44 = 914;
+        internal const int S45 = 999;
+        internal const int S46 = 1017;
+        internal const int S47 = 1022;
+        internal const int S48 = 1031;
+        internal const int S49 = 1060;
+        internal const int S50 = 1069;
+        internal const int S51 = 1101;
+        internal const int S52 = 1110;
+        internal const int S53 = 1112;
+        internal const int S54 = 1128;
+        internal const int S55 = 1132;
+        internal const int S56 = 1187;
+        internal const int S57 = 1190;
+        internal const int S58 = 1194;
+        internal const int S59 = 1250;
+        internal const int S60 = 1286;
+        internal const int S61 = 1300;
+        internal const int S62 = 1309;
+        internal const int S63 = 1313;
+        internal const int S64 = 1351;
+        internal const int S65 = 1370;
+        internal const int S66 = 1376;
+        internal const int S67 = 1380;
+        internal const int S68 = 1385;
+        internal const int S69 = 1397;
+        internal const int S70 = 1419;
+        internal const int S71 = 1440;
+        internal const int S72 = 1449;
+        internal const int S73 = 1459;
+        internal const int S74 = 1466;
+        internal const int S75 = 1472;
+        internal const int S76 = 1495;
+        internal const int S77 = 1501;
+        internal const int S78 = 1518;
+        internal const int S79 = 1526;
+        internal const int S80 = 1532;
+        internal const int S81 = 1550;
+        internal const int S82 = 1557;
+        internal const int S83 = 1563;
+        internal const int S84 = 1568;
+        internal const int S85 = 1571;
+        internal const int S86 = 1577;
+        internal const int S87 = 1580;
+        internal const int S88 = 1587;
+        internal const int S89 = 1596;
+        internal const int S90 = 1614;
+        internal const int S91 = 1637;
+        internal const int S92 = 1650;
+        internal const int S93 = 1693;
+        internal const int S94 = 1695;
+        internal const int S95 = 1706;
+        internal const int S96 = 1722;
+        internal const int S97 = 1729;
+        internal const int S98 = 1743;
+        internal const int S99 = 1755;
+        internal const int S100 = 1763;
+        internal const int S101 = 1801;
+        internal const int S102 = 1850;
+        internal const int S103 = 1878;
+        internal const int S104 = 1887;
+        internal const int S105 = 1891;
+        internal const int S106 = 1974;
+        internal const int S107 = 2031;
+        internal const int S108 = 2040;
+        internal const int S109 = 2046;
+        internal const int S110 = 2057;
+        internal const int S111 = 2068;
+        internal const int S112 = 2082;
+        internal const int S113 = 2095;
+        internal const int S114 = 2101;
+        internal const int S115 = 2114;
+        internal const int S116 = 2119;
+        internal const int S117 = 2138;
+        internal const int S118 = 2210;
+        internal const int S119 = 2218;
+        internal const int S120 = 2230;
+        internal const int S121 = 2232;
+        internal const int S122 = 2246;
+        internal const int S123 = 2253;
+        internal const int S124 = 2258;
+        internal const int S125 = 2272;
+        internal const int S126 = 2278;
+        internal const int S127 = 2294;
+        internal const int S128 = 2310;
+        internal const int S129 = 2370;
+        internal const int S130 = 2435;
+        internal const int S131 = 2448;
+        internal const int S132 = 2548;
+        internal const int S133 = 2554;
+        internal const int S134 = 2565;
+        internal const int S135 = 2570;
+        internal const int S136 = 2583;
+        internal const int S137 = 2586;
+        internal const int S138 = 2593;
+        internal const int S139 = 2598;
+        internal const int S140 = 2606;
+        internal const int S141 = 2611;
+        internal const int S142 = 2619;
+        internal const int S143 = 2626;
+        internal const int S144 = 2630;
+        internal const int S145 = 2647;
+        internal const int S146 = 2652;
+        internal const int S147 = 2659;
+        internal const int S148 = 2668;
+        internal const int S149 = 2680;
+        internal const int S150 = 2775;
+        internal const int S151 = 2908;
+        internal const int S152 = 2962;
+        internal const int S153 = 3026;
+        internal const int S154 = 3035;
+        internal const int S155 = 3044;
+        internal const int S156 = 3052;
+        internal const int S157 = 3067;
+        internal const int S158 = 3076;
+        internal const int S159 = 3094;
+        internal const int S160 = 3098;
+        internal const int S161 = 3104;
+        internal const int S162 = 3116;
+        internal const int S163 = 3130;
+        internal const int S164 = 3132;
+        internal const int S165 = 3148;
+        internal const int S166 = 3152;
+        internal const int S167 = 3159;
+        internal const int S168 = 3176;
+        internal const int S169 = 3180;
+        internal const int S170 = 3184;
+        internal const int S171 = 3193;
+        internal const int S172 = 3207;
+        internal const int S173 = 3211;
+        internal const int S174 = 3225;
+        internal const int S175 = 3229;
+        internal const int S176 = 3236;
+        internal const int S177 = 3255;
+        internal const int S178 = 3260;
+        internal const int S179 = 3270;
+        internal const int S180 = 3277;
+        internal const int S181 = 3284;
+        internal const int S182 = 3290;
+        internal const int S183 = 3301;
+        internal const int S184 = 3305;
+        internal const int S185 = 3314;
+        internal const int S186 = 3323;
+        internal const int S187 = 3336;
+        internal const int S188 = 3340;
+        internal const int S189 = 3370;
+        internal const int S190 = 3380;
+        internal const int S191 = 3400;
+        internal const int S192 = 3421;
+        internal const int S193 = 3430;
+        internal const int S194 = 3436;
+        internal const int S195 = 3443;
+        internal const int S196 = 3447;
+        internal const int S197 = 3459;
+        internal const int S198 = 3473;
+        internal const int S199 = 3550;
+        internal const int S200 = 3553;
+        internal const int S201 = 3568;
+        internal const int S202 = 3575;
+        internal const int S203 = 3586;
+        internal const int S204 = 3604;
+        internal const int S205 = 3616;
+        internal const int S206 = 3626;
+        internal const int S207 = 3646;
+        internal const int S208 = 3660;
+        internal const int S209 = 3671;
+        internal const int S210 = 3676;
+        internal const int S211 = 3710;
+        internal const int S212 = 3716;
+        internal const int S213 = 3722;
+        internal const int S214 = 3740;
+        internal const int S215 = 3786;
+        internal const int S216 = 3800;
+        internal const int S217 = 3862;
+        internal const int S218 = 3867;
+        internal const int S219 = 3876;
+        internal const int S220 = 3885;
+        internal const int S221 = 3891;
+        internal const int S222 = 3914;
+        internal const int S223 = 3922;
+        internal const int S224 = 3945;
+        internal const int S225 = 3957;
+        internal const int S226 = 3973;
+        internal const int S227 = 4023;
+        internal const int S228 = 4032;
+        internal const int S229 = 4048;
+        internal const int S230 = 4058;
+        internal const int S231 = 4066;
+        internal const int S232 = 4075;
+        internal const int S233 = 4081;
+        internal const int S234 = 4087;
+        internal const int S235 = 4103;
+        internal const int S236 = 4114;
+        internal const int S237 = 4122;
+        internal const int S238 = 4182;
+        internal const int S239 = 4198;
+        internal const int S240 = 4209;
+        internal const int S241 = 4213;
+        internal const int S242 = 4219;
+        internal const int S243 = 4229;
+        internal const int S244 = 4248;
+        internal const int S245 = 4257;
+        internal const int S246 = 4267;
+        internal const int S247 = 4310;
+        internal const int S248 = 4320;
+        internal const int S249 = 4331;
+        internal const int S250 = 4335;
+        internal const int S251 = 4338;
+        internal const int S252 = 4343;
+        internal const int S253 = 4374;
+        internal const int S254 = 4380;
+        internal const int S255 = 4385;
+        internal const int S256 = 4601;
+        internal const int S257 = 4608;
+        internal const int S258 = 4615;
+        internal const int S259 = 4671;
+        internal const int S260 = 4680;
+        internal const int S261 = 4689;
+        internal const int S262 = 4697;
+        internal const int S263 = 4706;
+        internal const int S264 = 4744;
+        internal const int S265 = 4748;
+        internal const int S266 = 4757;
+        internal const int S267 = 4783;
+        internal const int S268 = 4800;
+        internal const int S269 = 4806;
+        internal const int S270 = 4850;
+        internal const int S271 = 4881;
+        internal const int S272 = 4890;
+        internal const int S273 = 4899;
+        internal const int S274 = 4911;
+        internal const int S275 = 4915;
+        internal const int S276 = 4929;
+        internal const int S277 = 4946;
+        internal const int S278 = 4962;
+        internal const int S279 = 5052;
+        internal const int S280 = 5062;
+        internal const int S281 = 5100;
+        internal const int S282 = 5140;
+        internal const int S283 = 5154;
+        internal const int S284 = 5161;
+        internal const int S285 = 5163;
+        internal const int S286 = 5179;
+        internal const int S287 = 5183;
+        internal const int S288 = 5189;
+        internal const int S289 = 5197;
+        internal const int S290 = 5217;
+        internal const int S291 = 5233;
+        internal const int S292 = 5249;
+        internal const int S293 = 5254;
+        internal const int S294 = 5276;
+        internal const int S295 = 5285;
+        internal const int S296 = 5293;
+        internal const int S297 = 5327;
+        internal const int S298 = 5332;
+        internal const int S299 = 5344;
+        internal const int S300 = 5348;
+        internal const int S301 = 5352;
+        internal const int S302 = 5358;
+        internal const int S303 = 5396;
+        internal const int S304 = 5401;
+        internal const int S305 = 5437;
+        internal const int S306 = 5449;
+        internal const int S307 = 5456;
+        internal const int S308 = 5481;
+        internal const int S309 = 5486;
+        internal const int S310 = 5508;
+        internal const int S311 = 5513;
+        internal const int S312 = 5522;
+        internal const int S313 = 5531;
+        internal const int S314 = 5537;
+        internal const int S315 = 5544;
+        internal const int S316 = 5551;
+        internal const int S317 = 5566;
+        internal const int S318 = 5591;
+        internal const int S319 = 5604;
+        internal const int S320 = 5612;
+        internal const int S321 = 5619;
+        internal const int S322 = 5633;
+        internal const int S323 = 5643;
+        internal const int S324 = 5652;
+        internal const int S325 = 5661;
+        internal const int S326 = 5672;
+        internal const int S327 = 5698;
+        internal const int S328 = 5702;
+        internal const int S329 = 5705;
+        internal const int S330 = 5726;
+        internal const int S331 = 5737;
+        internal const int S332 = 5742;
+        internal const int S333 = 5749;
+        internal const int S334 = 5754;
+        internal const int S335 = 5763;
+        internal const int S336 = 5789;
+        internal const int S337 = 5799;
+        internal const int S338 = 5831;
+        internal const int S339 = 5833;
+        internal const int S340 = 5840;
+        internal const int S341 = 5855;
+        internal const int S342 = 5859;
+        internal const int S343 = 5872;
+        internal const int S344 = 5884;
+        internal const int S345 = 5888;
+        internal const int S346 = 5919;
+        internal const int S347 = 5957;
+        internal const int S348 = 5963;
+        internal const int S349 = 5971;
+        internal const int S350 = 5975;
+        internal const int S351 = 5986;
+        internal const int S352 = 5999;
+        internal const int S353 = 6038;
+        internal const int S354 = 6054;
+        internal const int S355 = 6063;
+        internal const int S356 = 6066;
+        internal const int S357 = 6070;
+        internal const int S358 = 6077;
+        internal const int S359 = 6177;
+        internal const int S360 = 6181;
+        internal const int S361 = 6185;
+        internal const int S362 = 6199;
+        internal const int S363 = 6216;
+        internal const int S364 = 6228;
+        internal const int S365 = 6311;
+        internal const int S366 = 6348;
+        internal const int S367 = 6356;
+        internal const int S368 = 6365;
+        internal const int S369 = 6406;
+        internal const int S370 = 6413;
+        internal const int S371 = 6417;
+        internal const int S372 = 6424;
+        internal const int S373 = 6428;
+        internal const int S374 = 6434;
+        internal const int S375 = 6438;
         internal const int S376 = 6515;
-        internal const int S377 = 6518;
-        internal const int S378 = 6524;
-        internal const int S379 = 6535;
-        internal const int S380 = 6546;
-        internal const int S381 = 6551;
-        internal const int S382 = 6575;
-        internal const int S383 = 6579;
-        internal const int S384 = 6592;
-        internal const int S385 = 6599;
-        internal const int S386 = 6616;
-        internal const int S387 = 6630;
-        internal const int S388 = 6634;
-        internal const int S389 = 6646;
-        internal const int S390 = 6697;
-        internal const int S391 = 6732;
-        internal const int S392 = 6746;
-        internal const int S393 = 6763;
-        internal const int S394 = 6766;
-        internal const int S395 = 6786;
-        internal const int S396 = 6798;
-        internal const int S397 = 6806;
-        internal const int S398 = 6810;
-        internal const int S399 = 6857;
-        internal const int S400 = 6893;
-        internal const int S401 = 6944;
-        internal const int S402 = 6946;
-        internal const int S403 = 6952;
-        internal const int S404 = 6986;
-        internal const int S405 = 7056;
-        internal const int S406 = 7063;
-        internal const int S407 = 7077;
-        internal const int S408 = 7108;
-        internal const int S409 = 7122;
-        internal const int S410 = 7128;
-        internal const int S411 = 7163;
-        internal const int S412 = 7176;
-        internal const int S413 = 7183;
-        internal const int S414 = 7191;
-        internal const int S415 = 7204;
-        internal const int S416 = 7208;
-        internal const int S417 = 7219;
-        internal const int S418 = 7224;
-        internal const int S419 = 7238;
-        internal const int S420 = 7242;
-        internal const int S421 = 7247;
-        internal const int S422 = 7285;
-        internal const int S423 = 7289;
-        internal const int S424 = 7293;
-        internal const int S425 = 7300;
-        internal const int S426 = 7305;
-        internal const int S427 = 7314;
-        internal const int S428 = 7322;
-        internal const int S429 = 7331;
-        internal const int S430 = 7340;
-        internal const int S431 = 7347;
-        internal const int S432 = 7376;
-        internal const int S433 = 7381;
-        internal const int S434 = 7385;
-        internal const int S435 = 7514;
-        internal const int S436 = 7529;
-        internal const int S437 = 7536;
-        internal const int S438 = 7547;
-        internal const int S439 = 7555;
-        internal const int S440 = 7559;
-        internal const int S441 = 7572;
-        internal const int S442 = 7589;
-        internal const int S443 = 7598;
-        internal const int S444 = 7676;
-        internal const int S445 = 7688;
-        internal const int S446 = 7721;
-        internal const int S447 = 7727;
-        internal const int S448 = 7754;
-        internal const int S449 = 7912;
-        internal const int S450 = 7920;
-        internal const int S451 = 7933;
-        internal const int S452 = 7945;
-        internal const int S453 = 7963;
-        internal const int S454 = 7968;
-        internal const int S455 = 8024;
-        internal const int S456 = 8032;
-        internal const int S457 = 8049;
-        internal const int S458 = 8054;
-        internal const int S459 = 8061;
-        internal const int S460 = 8068;
-        internal const int S461 = 8122;
-        internal const int S462 = 8126;
-        internal const int S463 = 8133;
-        internal const int S464 = 8137;
-        internal const int S465 = 8141;
-        internal const int S466 = 8149;
-        internal const int S467 = 8157;
-        internal const int S468 = 8163;
-        internal const int S469 = 8177;
-        internal const int S470 = 8238;
-        internal const int S471 = 8244;
-        internal const int S472 = 8256;
-        internal const int S473 = 8263;
-        internal const int S474 = 8268;
-        internal const int S475 = 8286;
-        internal const int S476 = 8313;
-        internal const int S477 = 8317;
-        internal const int S478 = 8352;
-        internal const int S479 = 8408;
-        internal const int S480 = 8456;
-        internal const int S481 = 8467;
-        internal const int S482 = 8475;
-        internal const int S483 = 8483;
-        internal const int S484 = 8493;
-        internal const int S485 = 8513;
-        internal const int S486 = 8527;
-        internal const int S487 = 8538;
-        internal const int S488 = 8544;
-        internal const int S489 = 8561;
-        internal const int S490 = 8629;
-        internal const int S491 = 8633;
-        internal const int S492 = 8669;
-        internal const int S493 = 8674;
-        internal const int S494 = 8687;
-        internal const int S495 = 8690;
-        internal const int S496 = 8697;
-        internal const int S497 = 8703;
-        internal const int S498 = 8754;
-        internal const int S499 = 8763;
-        internal const int S500 = 8767;
-        internal const int S501 = 8773;
-        internal const int S502 = 8777;
-        internal const int S503 = 8787;
-        internal const int S504 = 8791;
-        internal const int S505 = 8796;
-        internal const int S506 = 8850;
-        internal const int S507 = 8867;
-        internal const int S508 = 8877;
-        internal const int S509 = 8893;
-        internal const int S510 = 8897;
-        internal const int S511 = 8923;
-        internal const int S512 = 8927;
-        internal const int S513 = 8958;
-        internal const int S514 = 8978;
-        internal const int S515 = 8982;
-        internal const int S516 = 9014;
-        internal const int S517 = 9029;
-        internal const int S518 = 9063;
-        internal const int S519 = 9069;
-        internal const int S520 = 9091;
-        internal const int S521 = 9095;
-        internal const int S522 = 9099;
-        internal const int S523 = 9110;
-        internal const int S524 = 9114;
-        internal const int S525 = 9119;
-        internal const int S526 = 9124;
-        internal const int S527 = 9165;
-        internal const int S528 = 9171;
-        internal const int S529 = 9178;
-        internal const int S530 = 9190;
-        internal const int S531 = 9194;
-        internal const int S532 = 9200;
-        internal const int S533 = 9212;
-        internal const int S534 = 9219;
-        internal const int S535 = 9224;
-        internal const int S536 = 9231;
-        internal const int S537 = 9240;
-        internal const int S538 = 9302;
-        internal const int S539 = 9320;
-        internal const int S540 = 9329;
-        internal const int S541 = 9381;
-        internal const int S542 = 9402;
-        internal const int S543 = 9406;
-        internal const int S544 = 9413;
-        internal const int S545 = 9416;
-        internal const int S546 = 9423;
-        internal const int S547 = 9427;
-        internal const int S548 = 9438;
-        internal const int S549 = 9454;
-        internal const int S550 = 9483;
-        internal const int S551 = 9493;
-        internal const int S552 = 9501;
-        internal const int S553 = 9511;
-        internal const int S554 = 9516;
-        internal const int S555 = 9539;
-        internal const int S556 = 9545;
-        internal const int S557 = 9550;
-        internal const int S558 = 9556;
-        internal const int S559 = 9565;
-        internal const int S560 = 9582;
-        internal const int S561 = 9590;
-        internal const int S562 = 9609;
-        internal const int S563 = 9616;
-        internal const int S564 = 9621;
-        internal const int S565 = 9629;
-        internal const int S566 = 9633;
-        internal const int S567 = 9644;
-        internal const int S568 = 9649;
-        internal const int S569 = 9691;
-        internal const int S570 = 9700;
-        internal const int S571 = 9705;
-        internal const int S572 = 9774;
-        internal const int S573 = 9780;
-        internal const int S574 = 9808;
-        internal const int S575 = 9812;
-        internal const int S576 = 9815;
-        internal const int S577 = 9820;
-        internal const int S578 = 9824;
-        internal const int S579 = 9886;
-        internal const int S580 = 9896;
-        internal const int S581 = 9918;
-        internal const int S582 = 9922;
-        internal const int S583 = 9927;
-        internal const int S584 = 9931;
-        internal const int S585 = 9935;
-        internal const int S586 = 9942;
-        internal const int S587 = 9946;
-        internal const int S588 = 9952;
-        internal const int S589 = 9956;
-        internal const int S590 = 9976;
-        internal const int S591 = 9988;
-        internal const int S592 = 9996;
-        internal const int S593 = 10028;
-        internal const int S594 = 10041;
-        internal const int S595 = 10075;
-        internal const int S596 = 10082;
-        internal const int S597 = 10090;
-        internal const int S598 = 10105;
-        internal const int S599 = 10146;
-        internal const int S600 = 10182;
-        internal const int S601 = 10188;
-        internal const int S602 = 10194;
-        internal const int S603 = 10205;
-        internal const int S604 = 10214;
-        internal const int S605 = 10225;
-        internal const int S606 = 10232;
-        internal const int S607 = 10240;
-        internal const int S608 = 10249;
-        internal const int S609 = 10262;
-        internal const int S610 = 10269;
-        internal const int S611 = 10277;
-        internal const int S612 = 10283;
-        internal const int S613 = 10371;
-        internal const int S614 = 10380;
-        internal const int S615 = 10471;
-        internal const int S616 = 10475;
-        internal const int S617 = 10485;
-        internal const int S618 = 10497;
-        internal const int S619 = 10504;
-        internal const int S620 = 10507;
-        internal const int S621 = 10512;
-        internal const int S622 = 10592;
-        internal const int S623 = 10602;
-        internal const int S624 = 10608;
-        internal const int S625 = 10617;
-        internal const int S626 = 10620;
-        internal const int S627 = 10626;
-        internal const int S628 = 10632;
-        internal const int S629 = 10636;
-        internal const int S630 = 10643;
-        internal const int S631 = 10650;
-        internal const int S632 = 10657;
-        internal const int S633 = 10668;
-        internal const int S634 = 10673;
-        internal const int S635 = 10678;
-        internal const int S636 = 10686;
-        internal const int S637 = 10693;
-        internal const int S638 = 10702;
-        internal const int S639 = 10710;
-        internal const int S640 = 10713;
-        internal const int S641 = 10746;
-        internal const int S642 = 10752;
-        internal const int S643 = 10797;
-        internal const int S644 = 10837;
-        internal const int S645 = 10874;
-        internal const int S646 = 10883;
-        internal const int S647 = 10887;
-        internal const int S648 = 10892;
-        internal const int S649 = 10899;
-        internal const int S650 = 10917;
-        internal const int S651 = 10925;
-        internal const int S652 = 10930;
-        internal const int S653 = 10938;
-        internal const int S654 = 10949;
-        internal const int S655 = 10960;
-        internal const int S656 = 10967;
-        internal const int S657 = 10971;
-        internal const int S658 = 10978;
-        internal const int S659 = 10985;
-        internal const int S660 = 10988;
-        internal const int S661 = 10993;
-        internal const int S662 = 11002;
-        internal const int S663 = 11076;
-        internal const int S664 = 11086;
-        internal const int S665 = 11096;
-        internal const int S666 = 11118;
-        internal const int S667 = 11122;
-        internal const int S668 = 11125;
-        internal const int S669 = 11131;
-        internal const int S670 = 11191;
-        internal const int S671 = 11203;
-        internal const int S672 = 11219;
-        internal const int S673 = 11226;
-        internal const int S674 = 11233;
-        internal const int S675 = 11238;
-        internal const int S676 = 11270;
-        internal const int S677 = 11281;
-        internal const int S678 = 11285;
-        internal const int S679 = 11291;
-        internal const int S680 = 11297;
-        internal const int S681 = 11312;
-        internal const int S682 = 11317;
-        internal const int S683 = 11346;
-        internal const int S684 = 11355;
-        internal const int S685 = 11374;
-        internal const int S686 = 11385;
-        internal const int S687 = 11426;
-        internal const int S688 = 11476;
-        internal const int S689 = 11499;
-        internal const int S690 = 11503;
-        internal const int S691 = 11511;
-        internal const int S692 = 11526;
-        internal const int S693 = 11538;
-        internal const int S694 = 11551;
-        internal const int S695 = 11562;
-        internal const int S696 = 11574;
-        internal const int S697 = 11592;
-        internal const int S698 = 11599;
-        internal const int S699 = 11608;
-        internal const int S700 = 11616;
-        internal const int S701 = 11681;
-        internal const int S702 = 11703;
-        internal const int S703 = 11714;
-        internal const int S704 = 11721;
-        internal const int S705 = 11722;
-        internal const int S706 = 11728;
-        internal const int S707 = 11742;
-        internal const int S708 = 11749;
-        internal const int S709 = 11820;
-        internal const int S710 = 11835;
-        internal const int S711 = 11900;
-        internal const int S712 = 11908;
-        internal const int S713 = 11912;
-        internal const int S714 = 11916;
-        internal const int S715 = 11920;
-        internal const int S716 = 11933;
-        internal const int S717 = 11997;
-        internal const int S718 = 12004;
-        internal const int S719 = 12013;
-        internal const int S720 = 12020;
-        internal const int S721 = 12033;
-        internal const int S722 = 12050;
-        internal const int S723 = 12373;
-        internal const int S724 = 12433;
-        internal const int S725 = 12471;
-        internal const int S726 = 12488;
-        internal const int S727 = 12492;
-        internal const int S728 = 12507;
-        internal const int S729 = 12566;
-        internal const int S730 = 12579;
-        internal const int S731 = 12586;
-        internal const int S732 = 12596;
-        internal const int S733 = 12622;
-        internal const int S734 = 12625;
-        internal const int S735 = 12657;
-        internal const int S736 = 12666;
-        internal const int S737 = 12673;
-        internal const int S738 = 12730;
-        internal const int S739 = 12741;
-        internal const int S740 = 12753;
-        internal const int S741 = 12807;
-        internal const int S742 = 12814;
-        internal const int S743 = 12830;
-        internal const int S744 = 12840;
-        internal const int S745 = 12908;
-        internal const int S746 = 12912;
-        internal const int S747 = 12920;
-        internal const int S748 = 12931;
-        internal const int S749 = 12935;
-        internal const int S750 = 12974;
-        internal const int S751 = 12996;
-        internal const int S752 = 13000;
-        internal const int S753 = 13007;
-        internal const int S754 = 13076;
-        internal const int S755 = 13080;
-        internal const int S756 = 13085;
-        internal const int S757 = 13100;
-        internal const int S758 = 13109;
-        internal const int S759 = 13117;
-        internal const int S760 = 13125;
-        internal const int S761 = 13129;
-        internal const int S762 = 13134;
-        internal const int S763 = 13194;
-        internal const int S764 = 13204;
-        internal const int S765 = 13230;
-        internal const int S766 = 13277;
-        internal const int S767 = 13282;
-        internal const int S768 = 13291;
-        internal const int S769 = 13301;
-        internal const int S770 = 13311;
-        internal const int S771 = 13315;
-        internal const int S772 = 13328;
-        internal const int S773 = 13333;
-        internal const int S774 = 13337;
-        internal const int S775 = 13341;
-        internal const int S776 = 13347;
-        internal const int S777 = 13382;
-        internal const int S778 = 13406;
-        internal const int S779 = 13413;
-        internal const int S780 = 13416;
-        internal const int S781 = 13424;
-        internal const int S782 = 13428;
-        internal const int S783 = 13438;
-        internal const int S784 = 13464;
-        internal const int S785 = 13468;
-        internal const int S786 = 13474;
-        internal const int S787 = 13486;
-        internal const int S788 = 13495;
-        internal const int S789 = 13505;
-        internal const int S790 = 13544;
-        internal const int S791 = 13554;
-        internal const int S792 = 13571;
-        internal const int S793 = 13578;
-        internal const int S794 = 13605;
-        internal const int S795 = 13612;
-        internal const int S796 = 13620;
-        internal const int S797 = 13731;
-        internal const int S798 = 13742;
-        internal const int S799 = 13761;
-        internal const int S800 = 13767;
-        internal const int S801 = 13769;
-        internal const int S802 = 13774;
-        internal const int S803 = 13779;
-        internal const int S804 = 13784;
-        internal const int S805 = 13788;
-        internal const int S806 = 13806;
-        internal const int S807 = 13817;
-        internal const int S808 = 13831;
-        internal const int S809 = 13882;
-        internal const int S810 = 13887;
-        internal const int S811 = 13894;
-        internal const int S812 = 13912;
-        internal const int S813 = 13931;
-        internal const int S814 = 13951;
-        internal const int S815 = 13969;
-        internal const int S816 = 13978;
-        internal const int S817 = 13993;
-        internal const int S818 = 14003;
-        internal const int S819 = 14007;
-        internal const int S820 = 14021;
-        internal const int S821 = 14039;
-        internal const int S822 = 14071;
-        internal const int S823 = 14076;
-        internal const int S824 = 14082;
-        internal const int S825 = 14093;
-        internal const int S826 = 14100;
-        internal const int S827 = 14125;
-        internal const int S828 = 14132;
-        internal const int S829 = 14138;
-        internal const int S830 = 14146;
-        internal const int S831 = 14162;
-        internal const int S832 = 14180;
-        internal const int S833 = 14193;
-        internal const int S834 = 14200;
-        internal const int S835 = 14212;
-        internal const int S836 = 14243;
-        internal const int S837 = 14247;
-        internal const int S838 = 14724;
-        internal const int S839 = 14729;
-        internal const int S840 = 14738;
-        internal const int S841 = 14747;
-        internal const int S842 = 14770;
-        internal const int S843 = 14782;
-        internal const int S844 = 14834;
-        internal const int S845 = 14845;
-        internal const int S846 = 14850;
-        internal const int S847 = 14854;
-        internal const int S848 = 14865;
-        internal const int S849 = 14875;
-        internal const int S850 = 14904;
-        internal const int S851 = 14912;
-        internal const int S852 = 14930;
-        internal const int S853 = 14932;
-        internal const int S854 = 14943;
-        internal const int S855 = 14954;
-        internal const int S856 = 15244;
-        internal const int S857 = 15268;
-        internal const int S858 = 15272;
-        internal const int S859 = 15282;
-        internal const int S860 = 15289;
-        internal const int S861 = 15294;
-        internal const int S862 = 15313;
-        internal const int S863 = 15320;
-        internal const int S864 = 15325;
-        internal const int S865 = 15334;
-        internal const int S866 = 15367;
-        internal const int S867 = 15372;
-        internal const int S868 = 15377;
-        internal const int S869 = 15381;
-        internal const int S870 = 15394;
-        internal const int S871 = 15456;
-        internal const int S872 = 15469;
-        internal const int S873 = 15473;
-        internal const int S874 = 15484;
-        internal const int S875 = 15491;
-        internal const int S876 = 15555;
-        internal const int S877 = 15567;
-        internal const int S878 = 15573;
-        internal const int S879 = 15584;
-        internal const int S880 = 15592;
-        internal const int S881 = 15636;
-        internal const int S882 = 15647;
-        internal const int S883 = 15669;
-        internal const int S884 = 15680;
-        internal const int S885 = 15702;
-        internal const int S886 = 15707;
-        internal const int S887 = 15719;
+        internal const int S377 = 6523;
+        internal const int S378 = 6529;
+        internal const int S379 = 6569;
+        internal const int S380 = 6581;
+        internal const int S381 = 6588;
+        internal const int S382 = 6592;
+        internal const int S383 = 6610;
+        internal const int S384 = 6615;
+        internal const int S385 = 6620;
+        internal const int S386 = 6636;
+        internal const int S387 = 6640;
+        internal const int S388 = 6643;
+        internal const int S389 = 6654;
+        internal const int S390 = 6659;
+        internal const int S391 = 6670;
+        internal const int S392 = 6675;
+        internal const int S393 = 6717;
+        internal const int S394 = 6724;
+        internal const int S395 = 6744;
+        internal const int S396 = 6751;
+        internal const int S397 = 6873;
+        internal const int S398 = 6884;
+        internal const int S399 = 6906;
+        internal const int S400 = 6945;
+        internal const int S401 = 6953;
+        internal const int S402 = 6969;
+        internal const int S403 = 6977;
+        internal const int S404 = 6984;
+        internal const int S405 = 6998;
+        internal const int S406 = 7012;
+        internal const int S407 = 7020;
+        internal const int S408 = 7029;
+        internal const int S409 = 7087;
+        internal const int S410 = 7091;
+        internal const int S411 = 7100;
+        internal const int S412 = 7123;
+        internal const int S413 = 7158;
+        internal const int S414 = 7163;
+        internal const int S415 = 7172;
+        internal const int S416 = 7186;
+        internal const int S417 = 7200;
+        internal const int S418 = 7204;
+        internal const int S419 = 7215;
+        internal const int S420 = 7224;
+        internal const int S421 = 7240;
+        internal const int S422 = 7261;
+        internal const int S423 = 7282;
+        internal const int S424 = 7303;
+        internal const int S425 = 7308;
+        internal const int S426 = 7423;
+        internal const int S427 = 7426;
+        internal const int S428 = 7432;
+        internal const int S429 = 7443;
+        internal const int S430 = 7454;
+        internal const int S431 = 7487;
+        internal const int S432 = 7492;
+        internal const int S433 = 7497;
+        internal const int S434 = 7521;
+        internal const int S435 = 7525;
+        internal const int S436 = 7538;
+        internal const int S437 = 7545;
+        internal const int S438 = 7562;
+        internal const int S439 = 7576;
+        internal const int S440 = 7580;
+        internal const int S441 = 7592;
+        internal const int S442 = 7643;
+        internal const int S443 = 7678;
+        internal const int S444 = 7692;
+        internal const int S445 = 7709;
+        internal const int S446 = 7712;
+        internal const int S447 = 7732;
+        internal const int S448 = 7744;
+        internal const int S449 = 7752;
+        internal const int S450 = 7756;
+        internal const int S451 = 7803;
+        internal const int S452 = 7839;
+        internal const int S453 = 7890;
+        internal const int S454 = 7892;
+        internal const int S455 = 7898;
+        internal const int S456 = 7932;
+        internal const int S457 = 8002;
+        internal const int S458 = 8009;
+        internal const int S459 = 8018;
+        internal const int S460 = 8032;
+        internal const int S461 = 8063;
+        internal const int S462 = 8077;
+        internal const int S463 = 8083;
+        internal const int S464 = 8093;
+        internal const int S465 = 8128;
+        internal const int S466 = 8141;
+        internal const int S467 = 8148;
+        internal const int S468 = 8155;
+        internal const int S469 = 8163;
+        internal const int S470 = 8166;
+        internal const int S471 = 8179;
+        internal const int S472 = 8183;
+        internal const int S473 = 8194;
+        internal const int S474 = 8199;
+        internal const int S475 = 8213;
+        internal const int S476 = 8217;
+        internal const int S477 = 8222;
+        internal const int S478 = 8260;
+        internal const int S479 = 8264;
+        internal const int S480 = 8268;
+        internal const int S481 = 8275;
+        internal const int S482 = 8280;
+        internal const int S483 = 8289;
+        internal const int S484 = 8297;
+        internal const int S485 = 8306;
+        internal const int S486 = 8315;
+        internal const int S487 = 8326;
+        internal const int S488 = 8333;
+        internal const int S489 = 8362;
+        internal const int S490 = 8367;
+        internal const int S491 = 8373;
+        internal const int S492 = 8377;
+        internal const int S493 = 8506;
+        internal const int S494 = 8521;
+        internal const int S495 = 8528;
+        internal const int S496 = 8536;
+        internal const int S497 = 8547;
+        internal const int S498 = 8555;
+        internal const int S499 = 8559;
+        internal const int S500 = 8572;
+        internal const int S501 = 8589;
+        internal const int S502 = 8598;
+        internal const int S503 = 8676;
+        internal const int S504 = 8688;
+        internal const int S505 = 8721;
+        internal const int S506 = 8727;
+        internal const int S507 = 8754;
+        internal const int S508 = 8912;
+        internal const int S509 = 8920;
+        internal const int S510 = 8933;
+        internal const int S511 = 8945;
+        internal const int S512 = 8963;
+        internal const int S513 = 8968;
+        internal const int S514 = 9024;
+        internal const int S515 = 9032;
+        internal const int S516 = 9049;
+        internal const int S517 = 9054;
+        internal const int S518 = 9061;
+        internal const int S519 = 9068;
+        internal const int S520 = 9122;
+        internal const int S521 = 9126;
+        internal const int S522 = 9133;
+        internal const int S523 = 9137;
+        internal const int S524 = 9141;
+        internal const int S525 = 9149;
+        internal const int S526 = 9157;
+        internal const int S527 = 9163;
+        internal const int S528 = 9191;
+        internal const int S529 = 9205;
+        internal const int S530 = 9266;
+        internal const int S531 = 9272;
+        internal const int S532 = 9358;
+        internal const int S533 = 9394;
+        internal const int S534 = 9406;
+        internal const int S535 = 9413;
+        internal const int S536 = 9418;
+        internal const int S537 = 9436;
+        internal const int S538 = 9463;
+        internal const int S539 = 9467;
+        internal const int S540 = 9502;
+        internal const int S541 = 9558;
+        internal const int S542 = 9577;
+        internal const int S543 = 9625;
+        internal const int S544 = 9636;
+        internal const int S545 = 9644;
+        internal const int S546 = 9652;
+        internal const int S547 = 9662;
+        internal const int S548 = 9673;
+        internal const int S549 = 9693;
+        internal const int S550 = 9707;
+        internal const int S551 = 9718;
+        internal const int S552 = 9724;
+        internal const int S553 = 9741;
+        internal const int S554 = 9809;
+        internal const int S555 = 9813;
+        internal const int S556 = 9849;
+        internal const int S557 = 9854;
+        internal const int S558 = 9867;
+        internal const int S559 = 9872;
+        internal const int S560 = 9875;
+        internal const int S561 = 9882;
+        internal const int S562 = 9888;
+        internal const int S563 = 9939;
+        internal const int S564 = 9948;
+        internal const int S565 = 9952;
+        internal const int S566 = 9958;
+        internal const int S567 = 9962;
+        internal const int S568 = 9972;
+        internal const int S569 = 9976;
+        internal const int S570 = 9981;
+        internal const int S571 = 10035;
+        internal const int S572 = 10052;
+        internal const int S573 = 10062;
+        internal const int S574 = 10078;
+        internal const int S575 = 10090;
+        internal const int S576 = 10094;
+        internal const int S577 = 10120;
+        internal const int S578 = 10124;
+        internal const int S579 = 10155;
+        internal const int S580 = 10175;
+        internal const int S581 = 10179;
+        internal const int S582 = 10211;
+        internal const int S583 = 10226;
+        internal const int S584 = 10260;
+        internal const int S585 = 10266;
+        internal const int S586 = 10288;
+        internal const int S587 = 10294;
+        internal const int S588 = 10298;
+        internal const int S589 = 10302;
+        internal const int S590 = 10313;
+        internal const int S591 = 10317;
+        internal const int S592 = 10322;
+        internal const int S593 = 10327;
+        internal const int S594 = 10368;
+        internal const int S595 = 10374;
+        internal const int S596 = 10381;
+        internal const int S597 = 10393;
+        internal const int S598 = 10397;
+        internal const int S599 = 10403;
+        internal const int S600 = 10415;
+        internal const int S601 = 10422;
+        internal const int S602 = 10427;
+        internal const int S603 = 10434;
+        internal const int S604 = 10443;
+        internal const int S605 = 10505;
+        internal const int S606 = 10523;
+        internal const int S607 = 10532;
+        internal const int S608 = 10584;
+        internal const int S609 = 10605;
+        internal const int S610 = 10609;
+        internal const int S611 = 10616;
+        internal const int S612 = 10619;
+        internal const int S613 = 10626;
+        internal const int S614 = 10630;
+        internal const int S615 = 10641;
+        internal const int S616 = 10657;
+        internal const int S617 = 10686;
+        internal const int S618 = 10696;
+        internal const int S619 = 10704;
+        internal const int S620 = 10714;
+        internal const int S621 = 10719;
+        internal const int S622 = 10742;
+        internal const int S623 = 10748;
+        internal const int S624 = 10753;
+        internal const int S625 = 10759;
+        internal const int S626 = 10768;
+        internal const int S627 = 10772;
+        internal const int S628 = 10789;
+        internal const int S629 = 10797;
+        internal const int S630 = 10816;
+        internal const int S631 = 10835;
+        internal const int S632 = 10842;
+        internal const int S633 = 10847;
+        internal const int S634 = 10858;
+        internal const int S635 = 10866;
+        internal const int S636 = 10870;
+        internal const int S637 = 10881;
+        internal const int S638 = 10886;
+        internal const int S639 = 10928;
+        internal const int S640 = 10937;
+        internal const int S641 = 10942;
+        internal const int S642 = 11011;
+        internal const int S643 = 11017;
+        internal const int S644 = 11045;
+        internal const int S645 = 11049;
+        internal const int S646 = 11052;
+        internal const int S647 = 11057;
+        internal const int S648 = 11061;
+        internal const int S649 = 11123;
+        internal const int S650 = 11133;
+        internal const int S651 = 11155;
+        internal const int S652 = 11159;
+        internal const int S653 = 11164;
+        internal const int S654 = 11168;
+        internal const int S655 = 11172;
+        internal const int S656 = 11179;
+        internal const int S657 = 11183;
+        internal const int S658 = 11189;
+        internal const int S659 = 11201;
+        internal const int S660 = 11205;
+        internal const int S661 = 11225;
+        internal const int S662 = 11237;
+        internal const int S663 = 11245;
+        internal const int S664 = 11277;
+        internal const int S665 = 11290;
+        internal const int S666 = 11324;
+        internal const int S667 = 11331;
+        internal const int S668 = 11339;
+        internal const int S669 = 11354;
+        internal const int S670 = 11395;
+        internal const int S671 = 11431;
+        internal const int S672 = 11437;
+        internal const int S673 = 11441;
+        internal const int S674 = 11447;
+        internal const int S675 = 11458;
+        internal const int S676 = 11467;
+        internal const int S677 = 11478;
+        internal const int S678 = 11485;
+        internal const int S679 = 11493;
+        internal const int S680 = 11502;
+        internal const int S681 = 11515;
+        internal const int S682 = 11522;
+        internal const int S683 = 11530;
+        internal const int S684 = 11536;
+        internal const int S685 = 11624;
+        internal const int S686 = 11633;
+        internal const int S687 = 11637;
+        internal const int S688 = 11647;
+        internal const int S689 = 11659;
+        internal const int S690 = 11666;
+        internal const int S691 = 11669;
+        internal const int S692 = 11674;
+        internal const int S693 = 11754;
+        internal const int S694 = 11764;
+        internal const int S695 = 11770;
+        internal const int S696 = 11779;
+        internal const int S697 = 11782;
+        internal const int S698 = 11788;
+        internal const int S699 = 11794;
+        internal const int S700 = 11798;
+        internal const int S701 = 11805;
+        internal const int S702 = 11812;
+        internal const int S703 = 11819;
+        internal const int S704 = 11830;
+        internal const int S705 = 11835;
+        internal const int S706 = 11840;
+        internal const int S707 = 11848;
+        internal const int S708 = 11855;
+        internal const int S709 = 11864;
+        internal const int S710 = 11872;
+        internal const int S711 = 11875;
+        internal const int S712 = 11881;
+        internal const int S713 = 11914;
+        internal const int S714 = 11920;
+        internal const int S715 = 11965;
+        internal const int S716 = 12005;
+        internal const int S717 = 12018;
+        internal const int S718 = 12055;
+        internal const int S719 = 12064;
+        internal const int S720 = 12068;
+        internal const int S721 = 12073;
+        internal const int S722 = 12080;
+        internal const int S723 = 12098;
+        internal const int S724 = 12106;
+        internal const int S725 = 12111;
+        internal const int S726 = 12119;
+        internal const int S727 = 12130;
+        internal const int S728 = 12135;
+        internal const int S729 = 12146;
+        internal const int S730 = 12153;
+        internal const int S731 = 12159;
+        internal const int S732 = 12163;
+        internal const int S733 = 12170;
+        internal const int S734 = 12177;
+        internal const int S735 = 12180;
+        internal const int S736 = 12185;
+        internal const int S737 = 12194;
+        internal const int S738 = 12208;
+        internal const int S739 = 12282;
+        internal const int S740 = 12292;
+        internal const int S741 = 12375;
+        internal const int S742 = 12385;
+        internal const int S743 = 12407;
+        internal const int S744 = 12420;
+        internal const int S745 = 12424;
+        internal const int S746 = 12427;
+        internal const int S747 = 12433;
+        internal const int S748 = 12464;
+        internal const int S749 = 12524;
+        internal const int S750 = 12536;
+        internal const int S751 = 12552;
+        internal const int S752 = 12559;
+        internal const int S753 = 12566;
+        internal const int S754 = 12571;
+        internal const int S755 = 12603;
+        internal const int S756 = 12611;
+        internal const int S757 = 12708;
+        internal const int S758 = 12719;
+        internal const int S759 = 12723;
+        internal const int S760 = 12729;
+        internal const int S761 = 12735;
+        internal const int S762 = 12750;
+        internal const int S763 = 12755;
+        internal const int S764 = 12784;
+        internal const int S765 = 12793;
+        internal const int S766 = 12812;
+        internal const int S767 = 12823;
+        internal const int S768 = 12864;
+        internal const int S769 = 12914;
+        internal const int S770 = 12937;
+        internal const int S771 = 12941;
+        internal const int S772 = 12949;
+        internal const int S773 = 12964;
+        internal const int S774 = 12976;
+        internal const int S775 = 12989;
+        internal const int S776 = 13000;
+        internal const int S777 = 13012;
+        internal const int S778 = 13030;
+        internal const int S779 = 13037;
+        internal const int S780 = 13041;
+        internal const int S781 = 13048;
+        internal const int S782 = 13056;
+        internal const int S783 = 13121;
+        internal const int S784 = 13143;
+        internal const int S785 = 13154;
+        internal const int S786 = 13161;
+        internal const int S787 = 13162;
+        internal const int S788 = 13168;
+        internal const int S789 = 13182;
+        internal const int S790 = 13297;
+        internal const int S791 = 13304;
+        internal const int S792 = 13375;
+        internal const int S793 = 13390;
+        internal const int S794 = 13455;
+        internal const int S795 = 13463;
+        internal const int S796 = 13467;
+        internal const int S797 = 13471;
+        internal const int S798 = 13475;
+        internal const int S799 = 13488;
+        internal const int S800 = 13552;
+        internal const int S801 = 13559;
+        internal const int S802 = 13568;
+        internal const int S803 = 13575;
+        internal const int S804 = 13588;
+        internal const int S805 = 13605;
+        internal const int S806 = 13928;
+        internal const int S807 = 13988;
+        internal const int S808 = 14026;
+        internal const int S809 = 14043;
+        internal const int S810 = 14047;
+        internal const int S811 = 14062;
+        internal const int S812 = 14121;
+        internal const int S813 = 14134;
+        internal const int S814 = 14141;
+        internal const int S815 = 14151;
+        internal const int S816 = 14177;
+        internal const int S817 = 14180;
+        internal const int S818 = 14212;
+        internal const int S819 = 14221;
+        internal const int S820 = 14228;
+        internal const int S821 = 14389;
+        internal const int S822 = 14446;
+        internal const int S823 = 14457;
+        internal const int S824 = 14469;
+        internal const int S825 = 14523;
+        internal const int S826 = 14530;
+        internal const int S827 = 14546;
+        internal const int S828 = 14556;
+        internal const int S829 = 14572;
+        internal const int S830 = 14640;
+        internal const int S831 = 14650;
+        internal const int S832 = 14654;
+        internal const int S833 = 14662;
+        internal const int S834 = 14673;
+        internal const int S835 = 14677;
+        internal const int S836 = 14690;
+        internal const int S837 = 14729;
+        internal const int S838 = 14751;
+        internal const int S839 = 14755;
+        internal const int S840 = 14762;
+        internal const int S841 = 14831;
+        internal const int S842 = 14835;
+        internal const int S843 = 14840;
+        internal const int S844 = 14855;
+        internal const int S845 = 14864;
+        internal const int S846 = 14872;
+        internal const int S847 = 14880;
+        internal const int S848 = 14884;
+        internal const int S849 = 14889;
+        internal const int S850 = 14949;
+        internal const int S851 = 14959;
+        internal const int S852 = 14985;
+        internal const int S853 = 15032;
+        internal const int S854 = 15037;
+        internal const int S855 = 15046;
+        internal const int S856 = 15056;
+        internal const int S857 = 15066;
+        internal const int S858 = 15070;
+        internal const int S859 = 15083;
+        internal const int S860 = 15088;
+        internal const int S861 = 15092;
+        internal const int S862 = 15096;
+        internal const int S863 = 15102;
+        internal const int S864 = 15137;
+        internal const int S865 = 15161;
+        internal const int S866 = 15168;
+        internal const int S867 = 15171;
+        internal const int S868 = 15179;
+        internal const int S869 = 15294;
+        internal const int S870 = 15298;
+        internal const int S871 = 15308;
+        internal const int S872 = 15399;
+        internal const int S873 = 15425;
+        internal const int S874 = 15429;
+        internal const int S875 = 15435;
+        internal const int S876 = 15447;
+        internal const int S877 = 15456;
+        internal const int S878 = 15466;
+        internal const int S879 = 15505;
+        internal const int S880 = 15515;
+        internal const int S881 = 15532;
+        internal const int S882 = 15539;
+        internal const int S883 = 15566;
+        internal const int S884 = 15573;
+        internal const int S885 = 15581;
+        internal const int S886 = 15692;
+        internal const int S887 = 15703;
         internal const int S888 = 15722;
-        internal const int S889 = 15734;
-        internal const int S890 = 15776;
-        internal const int S891 = 15782;
-        internal const int S892 = 15795;
-        internal const int S893 = 15801;
-        internal const int S894 = 15851;
-        internal const int S895 = 15921;
-        internal const int S896 = 15925;
-        internal const int S897 = 15931;
-        internal const int S898 = 15941;
-        internal const int S899 = 15955;
-        internal const int S900 = 15959;
-        internal const int S901 = 15969;
-        internal const int S902 = 15983;
-        internal const int S903 = 15996;
-        internal const int S904 = 16004;
-        internal const int S905 = 16011;
-        internal const int S906 = 16024;
-        internal const int S907 = 16028;
-        internal const int S908 = 16038;
-        internal const int S909 = 16044;
-        internal const int S910 = 16055;
-        internal const int S911 = 16162;
-        internal const int S912 = 16179;
-        internal const int S913 = 16183;
-        internal const int S914 = 16195;
-        internal const int S915 = 16203;
-        internal const int S916 = 16212;
-        internal const int S917 = 16225;
-        internal const int S918 = 16268;
-        internal const int S919 = 16282;
-        internal const int S920 = 16350;
-        internal const int S921 = 16355;
-        internal const int S922 = 16361;
-        internal const int S923 = 16369;
-        internal const int S924 = 16378;
-        internal const int S925 = 16382;
-        internal const int S926 = 16389;
-        internal const int S927 = 16456;
-        internal const int S928 = 16460;
-        internal const int S929 = 16465;
-        internal const int S930 = 16467;
-        internal const int S931 = 16473;
-        internal const int S932 = 16509;
-        internal const int S933 = 16578;
-        internal const int S934 = 16592;
-        internal const int S935 = 16597;
-        internal const int S936 = 16611;
-        internal const int S937 = 16615;
-        internal const int S938 = 16619;
-        internal const int S939 = 16668;
-        internal const int S940 = 16674;
-        internal const int S941 = 16678;
-        internal const int S942 = 16687;
-        internal const int S943 = 16691;
-        internal const int S944 = 16707;
-        internal const int S945 = 16722;
-        internal const int S946 = 16735;
-        internal const int S947 = 16739;
-        internal const int S948 = 16797;
-        internal const int S949 = 16803;
-        internal const int S950 = 16867;
-        internal const int S951 = 16875;
-        internal const int S952 = 16879;
-        internal const int S953 = 16886;
-        internal const int S954 = 16897;
-        internal const int S955 = 16903;
-        internal const int S956 = 16908;
-        internal const int S957 = 16912;
-        internal const int S958 = 16917;
-        internal const int S959 = 16922;
-        internal const int S960 = 16939;
-        internal const int S961 = 16982;
-        internal const int S962 = 16991;
-        internal const int S963 = 16998;
-        internal const int S964 = 17011;
-        internal const int S965 = 17022;
-        internal const int S966 = 17030;
-        internal const int S967 = 17047;
-        internal const int S968 = 17073;
-        internal const int S969 = 17149;
-        internal const int S970 = 17157;
-        internal const int S971 = 17161;
-        internal const int S972 = 17169;
-        internal const int S973 = 17173;
-        internal const int S974 = 17188;
-        internal const int S975 = 17195;
-        internal const int S976 = 17202;
-        internal const int S977 = 17213;
-        internal const int S978 = 17218;
-        internal const int S979 = 17226;
-        internal const int S980 = 17255;
-        internal const int S981 = 17266;
-        internal const int S982 = 17278;
-        internal const int S983 = 17285;
-        internal const int S984 = 17293;
-        internal const int S985 = 17307;
-        internal const int S986 = 17317;
-        internal const int S987 = 17327;
-        internal const int S988 = 17335;
-        internal const int S989 = 17351;
-        internal const int S990 = 17358;
-        internal const int S991 = 17368;
-        internal const int S992 = 17389;
-        internal const int S993 = 17396;
-        internal const int S994 = 17420;
-        internal const int S995 = 17424;
-        internal const int S996 = 17428;
-        internal const int S997 = 17445;
-        internal const int S998 = 17451;
-        internal const int S999 = 17461;
-        internal const int S1000 = 17474;
-        internal const int S1001 = 17479;
-        internal const int S1002 = 17483;
-        internal const int S1003 = 17489;
-        internal const int S1004 = 17494;
-        internal const int S1005 = 17500;
-        internal const int S1006 = 17532;
-        internal const int S1007 = 17559;
-        internal const int S1008 = 17564;
-        internal const int S1009 = 17568;
-        internal const int S1010 = 17574;
-        internal const int S1011 = 17579;
-        internal const int S1012 = 17592;
-        internal const int S1013 = 17598;
-        internal const int S1014 = 17643;
-        internal const int S1015 = 17650;
-        internal const int S1016 = 17657;
-        internal const int S1017 = 17668;
-        internal const int S1018 = 17704;
-        internal const int S1019 = 17710;
-        internal const int S1020 = 17713;
-        internal const int S1021 = 17721;
-        internal const int S1022 = 17724;
-        internal const int S1023 = 17730;
-        internal const int S1024 = 17738;
-        internal const int S1025 = 17742;
-        internal const int S1026 = 17746;
-        internal const int S1027 = 17758;
-        internal const int S1028 = 17800;
-        internal const int S1029 = 17872;
-        internal const int S1030 = 17910;
-        internal const int S1031 = 17917;
-        internal const int S1032 = 17924;
-        internal const int S1033 = 17932;
-        internal const int S1034 = 17941;
-        internal const int S1035 = 17945;
-        internal const int S1036 = 17956;
-        internal const int S1037 = 17974;
-        internal const int S1038 = 17987;
-        internal const int S1039 = 18025;
-        internal const int S1040 = 18029;
-        internal const int S1041 = 18035;
-        internal const int S1042 = 18044;
-        internal const int S1043 = 18048;
-        internal const int S1044 = 18052;
-        internal const int S1045 = 18055;
-        internal const int S1046 = 18062;
-        internal const int S1047 = 18070;
-        internal const int S1048 = 18077;
-        internal const int S1049 = 18086;
-        internal const int S1050 = 18091;
-        internal const int S1051 = 18098;
-        internal const int S1052 = 18101;
-        internal const int S1053 = 18110;
-        internal const int S1054 = 18119;
-        internal const int S1055 = 18123;
-        internal const int S1056 = 18175;
-        internal const int S1057 = 18180;
-        internal const int S1058 = 18224;
-        internal const int S1059 = 18229;
-        internal const int S1060 = 18236;
-        internal const int S1061 = 18246;
-        internal const int S1062 = 18263;
-        internal const int S1063 = 18275;
-        internal const int S1064 = 18288;
-        internal const int S1065 = 18295;
-        internal const int S1066 = 18306;
-        internal const int S1067 = 18316;
-        internal const int S1068 = 18322;
-        internal const int S1069 = 18500;
-        internal const int S1070 = 18504;
-        internal const int S1071 = 18515;
-        internal const int S1072 = 18522;
-        internal const int S1073 = 18542;
-        internal const int S1074 = 18550;
-        internal const int S1075 = 18562;
-        internal const int S1076 = 18583;
-        internal const int S1077 = 18590;
-        internal const int S1078 = 18599;
-        internal const int S1079 = 18609;
-        internal const int S1080 = 18651;
-        internal const int S1081 = 18663;
-        internal const int S1082 = 18666;
-        internal const int S1083 = 18718;
-        internal const int S1084 = 18724;
-        internal const int S1085 = 18726;
-        internal const int S1086 = 18740;
-        internal const int S1087 = 18746;
-        internal const int S1088 = 18758;
-        internal const int S1089 = 18764;
-        internal const int S1090 = 18780;
-        internal const int S1091 = 18784;
-        internal const int S1092 = 18792;
-        internal const int S1093 = 18801;
-        internal const int S1094 = 18808;
-        internal const int S1095 = 18815;
-        internal const int S1096 = 18820;
-        internal const int S1097 = 18822;
-        internal const int S1098 = 18836;
-        internal const int S1099 = 18848;
-        internal const int S1100 = 18854;
-        internal const int S1101 = 18868;
-        internal const int S1102 = 18875;
-        internal const int S1103 = 18890;
-        internal const int S1104 = 18945;
-        internal const int S1105 = 18947;
-        internal const int S1106 = 18958;
-        internal const int S1107 = 18972;
-        internal const int S1108 = 18981;
-        internal const int S1109 = 18985;
-        internal const int S1110 = 18993;
-        internal const int S1111 = 18997;
-        internal const int S1112 = 19022;
-        internal const int S1113 = 19026;
-        internal const int S1114 = 19032;
-        internal const int S1115 = 19036;
-        internal const int S1116 = 19049;
-        internal const int S1117 = 19054;
-        internal const int S1118 = 19068;
-        internal const int S1119 = 19077;
-        internal const int S1120 = 19084;
-        internal const int S1121 = 19091;
-        internal const int S1122 = 19101;
-        internal const int S1123 = 19116;
-        internal const int S1124 = 19120;
-        internal const int S1125 = 19134;
-        internal const int S1126 = 19150;
-        internal const int S1127 = 19154;
-        internal const int S1128 = 19172;
-        internal const int S1129 = 19177;
-        internal const int S1130 = 19190;
-        internal const int S1131 = 19197;
-        internal const int S1132 = 19201;
-        internal const int S1133 = 19206;
-        internal const int S1134 = 19209;
-        internal const int S1135 = 19213;
-        internal const int S1136 = 19217;
-        internal const int S1137 = 19227;
-        internal const int S1138 = 19232;
-        internal const int S1139 = 19236;
-        internal const int S1140 = 19289;
-        internal const int S1141 = 19326;
-        internal const int S1142 = 19338;
-        internal const int S1143 = 19350;
-        internal const int S1144 = 19395;
-        internal const int S1145 = 19401;
-        internal const int S1146 = 19410;
-        internal const int S1147 = 19428;
-        internal const int S1148 = 19437;
-        internal const int S1149 = 19452;
-        internal const int S1150 = 19459;
-        internal const int S1151 = 19468;
-        internal const int S1152 = 19473;
-        internal const int S1153 = 19476;
-        internal const int S1154 = 19480;
-        internal const int S1155 = 19493;
-        internal const int S1156 = 19515;
-        internal const int S1157 = 19617;
-        internal const int S1158 = 19627;
-        internal const int S1159 = 19635;
-        internal const int S1160 = 19649;
-        internal const int S1161 = 19673;
-        internal const int S1162 = 19706;
-        internal const int S1163 = 19714;
-        internal const int S1164 = 19721;
-        internal const int S1165 = 19731;
-        internal const int S1166 = 19743;
-        internal const int S1167 = 19747;
-        internal const int S1168 = 19749;
-        internal const int S1169 = 19757;
-        internal const int S1170 = 19764;
-        internal const int S1171 = 19794;
-        internal const int S1172 = 19832;
-        internal const int S1173 = 19837;
-        internal const int S1174 = 19849;
-        internal const int S1175 = 19861;
-        internal const int S1176 = 19869;
-        internal const int S1177 = 19884;
-        internal const int S1178 = 19891;
-        internal const int S1179 = 19908;
-        internal const int S1180 = 19937;
-        internal const int S1181 = 19946;
-        internal const int S1182 = 19954;
-        internal const int S1183 = 19985;
-        internal const int S1184 = 19989;
-        internal const int S1185 = 20000;
-        internal const int S1186 = 20006;
-        internal const int S1187 = 20020;
-        internal const int S1188 = 20027;
-        internal const int S1189 = 20063;
-        internal const int S1190 = 20075;
-        internal const int S1191 = 20101;
-        internal const int S1192 = 20109;
-        internal const int S1193 = 20177;
-        internal const int S1194 = 20190;
-        internal const int S1195 = 20197;
-        internal const int S1196 = 20215;
-        internal const int S1197 = 20222;
-        internal const int S1198 = 20226;
-        internal const int S1199 = 20229;
-        internal const int S1200 = 20237;
-        internal const int S1201 = 20244;
-        internal const int S1202 = 20397;
-        internal const int S1203 = 20401;
-        internal const int S1204 = 20408;
-        internal const int S1205 = 20415;
-        internal const int S1206 = 20422;
-        internal const int S1207 = 20440;
-        internal const int S1208 = 20444;
-        internal const int S1209 = 20455;
-        internal const int S1210 = 20459;
-        internal const int S1211 = 20464;
-        internal const int S1212 = 20475;
-        internal const int S1213 = 20479;
-        internal const int S1214 = 20559;
-        internal const int S1215 = 20570;
-        internal const int S1216 = 20572;
-        internal const int S1217 = 20583;
-        internal const int S1218 = 20588;
-        internal const int S1219 = 20595;
-        internal const int S1220 = 20603;
-        internal const int S1221 = 20609;
-        internal const int S1222 = 20625;
-        internal const int S1223 = 20641;
-        internal const int S1224 = 20646;
-        internal const int S1225 = 20653;
-        internal const int S1226 = 20655;
-        internal const int S1227 = 20663;
-        internal const int S1228 = 20668;
-        internal const int S1229 = 20677;
-        internal const int S1230 = 20685;
-        internal const int S1231 = 20705;
-        internal const int S1232 = 20725;
-        internal const int S1233 = 20744;
-        internal const int S1234 = 20755;
-        internal const int S1235 = 20793;
-        internal const int S1236 = 20797;
-        internal const int S1237 = 20804;
-        internal const int S1238 = 20813;
-        internal const int S1239 = 20864;
-        internal const int S1240 = 20870;
-        internal const int S1241 = 20881;
-        internal const int S1242 = 20890;
-        internal const int S1243 = 20974;
-        internal const int S1244 = 21011;
-        internal const int S1245 = 21049;
-        internal const int S1246 = 21060;
-        internal const int S1247 = 21076;
-        internal const int S1248 = 21084;
-        internal const int S1249 = 21143;
-        internal const int S1250 = 21156;
-        internal const int S1251 = 21171;
-        internal const int S1252 = 21186;
-        internal const int S1253 = 21195;
-        internal const int S1254 = 21216;
-        internal const int S1255 = 21237;
-        internal const int S1256 = 21242;
-        internal const int S1257 = 21252;
-        internal const int S1258 = 21257;
-        internal const int S1259 = 21263;
-        internal const int S1260 = 21294;
-        internal const int S1261 = 21325;
-        internal const int S1262 = 21331;
-        internal const int S1263 = 21337;
-        internal const int S1264 = 21342;
-        internal const int S1265 = 21351;
-        internal const int S1266 = 21383;
-        internal const int S1267 = 21389;
-        internal const int S1268 = 21395;
-        internal const int S1269 = 21429;
-        internal const int S1270 = 21472;
-        internal const int S1271 = 21486;
-        internal const int S1272 = 21491;
-        internal const int S1273 = 21509;
-        internal const int S1274 = 21513;
-        internal const int S1275 = 21565;
-        internal const int S1276 = 21578;
-        internal const int S1277 = 21586;
-        internal const int S1278 = 21593;
-        internal const int S1279 = 21599;
-        internal const int S1280 = 21616;
-        internal const int S1281 = 21621;
-        internal const int S1282 = 21653;
-        internal const int S1283 = 21663;
-        internal const int S1284 = 21712;
-        internal const int S1285 = 21719;
-        internal const int S1286 = 21726;
-        internal const int S1287 = 21729;
-        internal const int S1288 = 21736;
-        internal const int S1289 = 21746;
-        internal const int S1290 = 21754;
-        internal const int S1291 = 21759;
-        internal const int S1292 = 21767;
-        internal const int S1293 = 21778;
-        internal const int S1294 = 21793;
-        internal const int S1295 = 21806;
-        internal const int S1296 = 21813;
-        internal const int S1297 = 21823;
-        internal const int S1298 = 21846;
-        internal const int S1299 = 21863;
-        internal const int S1300 = 21866;
-        internal const int S1301 = 21871;
-        internal const int S1302 = 21881;
-        internal const int S1303 = 21903;
-        internal const int S1304 = 21913;
-        internal const int S1305 = 21927;
-        internal const int S1306 = 21937;
-        internal const int S1307 = 21940;
-        internal const int S1308 = 21949;
-        internal const int S1309 = 21963;
-        internal const int S1310 = 21968;
-        internal const int S1311 = 21972;
-        internal const int S1312 = 21982;
-        internal const int S1313 = 22000;
-        internal const int S1314 = 22004;
-        internal const int S1315 = 22013;
-        internal const int S1316 = 22019;
-        internal const int S1317 = 22070;
-        internal const int S1318 = 22079;
-        internal const int S1319 = 22100;
-        internal const int S1320 = 22160;
-        internal const int S1321 = 22167;
-        internal const int S1322 = 22172;
-        internal const int S1323 = 22185;
-        internal const int S1324 = 22189;
-        internal const int S1325 = 22201;
-        internal const int S1326 = 22232;
-        internal const int S1327 = 22256;
-        internal const int S1328 = 22266;
-        internal const int S1329 = 22287;
-        internal const int S1330 = 22330;
-        internal const int S1331 = 22335;
-        internal const int S1332 = 22341;
-        internal const int S1333 = 22354;
-        internal const int S1334 = 22358;
-        internal const int S1335 = 22371;
-        internal const int S1336 = 22403;
-        internal const int S1337 = 22409;
-        internal const int S1338 = 22425;
-        internal const int S1339 = 22435;
-        internal const int S1340 = 22442;
-        internal const int S1341 = 22474;
-        internal const int S1342 = 22485;
-        internal const int S1343 = 22488;
-        internal const int S1344 = 22493;
-        internal const int S1345 = 22500;
-        internal const int S1346 = 22534;
-        internal const int S1347 = 22541;
-        internal const int S1348 = 22549;
-        internal const int S1349 = 22574;
-        internal const int S1350 = 22583;
-        internal const int S1351 = 22588;
-        internal const int S1352 = 22595;
-        internal const int S1353 = 22604;
-        internal const int S1354 = 22609;
-        internal const int S1355 = 22614;
-        internal const int S1356 = 22621;
-        internal const int S1357 = 22626;
-        internal const int S1358 = 22630;
-        internal const int S1359 = 22637;
-        internal const int S1360 = 22645;
-        internal const int S1361 = 22680;
-        internal const int S1362 = 22684;
-        internal const int S1363 = 22694;
-        internal const int S1364 = 22703;
-        internal const int S1365 = 22720;
-        internal const int S1366 = 22736;
-        internal const int S1367 = 22740;
-        internal const int S1368 = 22746;
-        internal const int S1369 = 22760;
-        internal const int S1370 = 22766;
-        internal const int S1371 = 22797;
-        internal const int S1372 = 22802;
-        internal const int S1373 = 22808;
-        internal const int S1374 = 22870;
-        internal const int S1375 = 22879;
-        internal const int S1376 = 22883;
-        internal const int S1377 = 22896;
-        internal const int S1378 = 22930;
-        internal const int S1379 = 22936;
-        internal const int S1380 = 22971;
-        internal const int S1381 = 22981;
-        internal const int S1382 = 22987;
-        internal const int S1383 = 23052;
-        internal const int S1384 = 23057;
-        internal const int S1385 = 23063;
-        internal const int S1386 = 23085;
-        internal const int S1387 = 23088;
-        internal const int S1388 = 23099;
-        internal const int S1389 = 23108;
-        internal const int S1390 = 23115;
-        internal const int S1391 = 23152;
-        internal const int S1392 = 23166;
-        internal const int S1393 = 23169;
-        internal const int S1394 = 23176;
-        internal const int S1395 = 23184;
-        internal const int S1396 = 23190;
-        internal const int S1397 = 23217;
-        internal const int S1398 = 23226;
-        internal const int S1399 = 23276;
-        internal const int S1400 = 23349;
-        internal const int S1401 = 23357;
-        internal const int S1402 = 23367;
-        internal const int S1403 = 23381;
-        internal const int S1404 = 23433;
-        internal const int S1405 = 23440;
-        internal const int S1406 = 23444;
-        internal const int S1407 = 23459;
-        internal const int S1408 = 23462;
-        internal const int S1409 = 23504;
-        internal const int S1410 = 23509;
-        internal const int S1411 = 23517;
-        internal const int S1412 = 23521;
-        internal const int S1413 = 23537;
-        internal const int S1414 = 23541;
-        internal const int S1415 = 23548;
-        internal const int S1416 = 23555;
-        internal const int S1417 = 23638;
-        internal const int S1418 = 23643;
-        internal const int S1419 = 23651;
-        internal const int S1420 = 23676;
-        internal const int S1421 = 23703;
-        internal const int S1422 = 23711;
-        internal const int S1423 = 23778;
-        internal const int S1424 = 23787;
-        internal const int S1425 = 23809;
-        internal const int S1426 = 23812;
-        internal const int S1427 = 23838;
-        internal const int S1428 = 23855;
-        internal const int S1429 = 23876;
-        internal const int S1430 = 23884;
-        internal const int S1431 = 23927;
-        internal const int S1432 = 23944;
-        internal const int S1433 = 23984;
-        internal const int S1434 = 24028;
-        internal const int S1435 = 24050;
-        internal const int S1436 = 24067;
-        internal const int S1437 = 24079;
-        internal const int S1438 = 24090;
-        internal const int S1439 = 24140;
-        internal const int S1440 = 24170;
-        internal const int S1441 = 24194;
-        internal const int S1442 = 24207;
-        internal const int S1443 = 24216;
-        internal const int S1444 = 24222;
-        internal const int S1445 = 24226;
-        internal const int S1446 = 24235;
-        internal const int S1447 = 24242;
-        internal const int S1448 = 24251;
-        internal const int S1449 = 24258;
-        internal const int S1450 = 24261;
-        internal const int S1451 = 24289;
-        internal const int S1452 = 24295;
-        internal const int S1453 = 24300;
-        internal const int S1454 = 24332;
-        internal const int S1455 = 24337;
-        internal const int S1456 = 24343;
-        internal const int S1457 = 24348;
-        internal const int S1458 = 24361;
-        internal const int S1459 = 24371;
-        internal const int S1460 = 24377;
-        internal const int S1461 = 24392;
-        internal const int S1462 = 24401;
-        internal const int S1463 = 24442;
-        internal const int S1464 = 24445;
-        internal const int S1465 = 24473;
-        internal const int S1466 = 24477;
-        internal const int S1467 = 24481;
-        internal const int S1468 = 24495;
-        internal const int S1469 = 24499;
-        internal const int S1470 = 24507;
-        internal const int S1471 = 24513;
-        internal const int S1472 = 24538;
-        internal const int S1473 = 24549;
-        internal const int S1474 = 24553;
-        internal const int S1475 = 24559;
-        internal const int S1476 = 24576;
-        internal const int S1477 = 24604;
-        internal const int S1478 = 24620;
-        internal const int S1479 = 24627;
-        internal const int S1480 = 24633;
-        internal const int S1481 = 24667;
-        internal const int S1482 = 24686;
-        internal const int S1483 = 24716;
-        internal const int S1484 = 24719;
-        internal const int S1485 = 24726;
-        internal const int S1486 = 24739;
-        internal const int S1487 = 24745;
-        internal const int S1488 = 24747;
-        internal const int S1489 = 24753;
-        internal const int S1490 = 24759;
-        internal const int S1491 = 24794;
-        internal const int S1492 = 24826;
-        internal const int S1493 = 24835;
-        internal const int S1494 = 24841;
-        internal const int S1495 = 24845;
-        internal const int S1496 = 24861;
-        internal const int S1497 = 24882;
-        internal const int S1498 = 24891;
-        internal const int S1499 = 24901;
-        internal const int S1500 = 24912;
-        internal const int S1501 = 24914;
-        internal const int S1502 = 24944;
-        internal const int S1503 = 24948;
-        internal const int S1504 = 24952;
-        internal const int S1505 = 24959;
-        internal const int S1506 = 24966;
-        internal const int S1507 = 24984;
-        internal const int S1508 = 24996;
-        internal const int S1509 = 25031;
-        internal const int S1510 = 25037;
-        internal const int S1511 = 25050;
-        internal const int S1512 = 25063;
-        internal const int S1513 = 25068;
-        internal const int S1514 = 25071;
-        internal const int S1515 = 25078;
-        internal const int S1516 = 25084;
-        internal const int S1517 = 25088;
-        internal const int S1518 = 25105;
-        internal const int S1519 = 25170;
-        internal const int S1520 = 25173;
-        internal const int S1521 = 25181;
-        internal const int S1522 = 25215;
-        internal const int S1523 = 25255;
-        internal const int S1524 = 25263;
-        internal const int S1525 = 25270;
-        internal const int S1526 = 25272;
-        internal const int S1527 = 25276;
-        internal const int S1528 = 25280;
-        internal const int S1529 = 25292;
-        internal const int S1530 = 25305;
-        internal const int S1531 = 25338;
-        internal const int S1532 = 25357;
-        internal const int S1533 = 25371;
-        internal const int S1534 = 25378;
-        internal const int S1535 = 25386;
-        internal const int S1536 = 25391;
-        internal const int S1537 = 25398;
-        internal const int S1538 = 25413;
-        internal const int S1539 = 25430;
-        internal const int S1540 = 25433;
-        internal const int S1541 = 25437;
-        internal const int S1542 = 25492;
-        internal const int S1543 = 25499;
-        internal const int S1544 = 25547;
-        internal const int S1545 = 25554;
-        internal const int S1546 = 25597;
-        internal const int S1547 = 25602;
-        internal const int S1548 = 25606;
-        internal const int S1549 = 25610;
-        internal const int S1550 = 25627;
-        internal const int S1551 = 25650;
-        internal const int S1552 = 25656;
-        internal const int S1553 = 25697;
-        internal const int S1554 = 25739;
-        internal const int S1555 = 25755;
-        internal const int S1556 = 25771;
-        internal const int S1557 = 25791;
-        internal const int S1558 = 25797;
-        internal const int S1559 = 25842;
-        internal const int S1560 = 25846;
-        internal const int S1561 = 25858;
-        internal const int S1562 = 25862;
-        internal const int S1563 = 25876;
-        internal const int S1564 = 25907;
-        internal const int S1565 = 25915;
-        internal const int S1566 = 25922;
-        internal const int S1567 = 25933;
-        internal const int S1568 = 25937;
-        internal const int S1569 = 25982;
-        internal const int S1570 = 26023;
-        internal const int S1571 = 26036;
-        internal const int S1572 = 26113;
-        internal const int S1573 = 26117;
-        internal const int S1574 = 26164;
-        internal const int S1575 = 26185;
-        internal const int S1576 = 26200;
-        internal const int S1577 = 26208;
-        internal const int S1578 = 26225;
-        internal const int S1579 = 26236;
-        internal const int S1580 = 26257;
-        internal const int S1581 = 26312;
-        internal const int S1582 = 26316;
-        internal const int S1583 = 26338;
-        internal const int S1584 = 26374;
-        internal const int S1585 = 26398;
-        internal const int S1586 = 26403;
-        internal const int S1587 = 26419;
-        internal const int S1588 = 26424;
-        internal const int S1589 = 26429;
-        internal const int S1590 = 26443;
-        internal const int S1591 = 26461;
-        internal const int S1592 = 26468;
-        internal const int S1593 = 26473;
-        internal const int S1594 = 26480;
-        internal const int S1595 = 26484;
-        internal const int S1596 = 26493;
-        internal const int S1597 = 26520;
-        internal const int S1598 = 26529;
-        internal const int S1599 = 26536;
-        internal const int S1600 = 26594;
-        internal const int S1601 = 26601;
-        internal const int S1602 = 26609;
-        internal const int S1603 = 26630;
-        internal const int S1604 = 26635;
-        internal const int S1605 = 26650;
-        internal const int S1606 = 26942;
-        internal const int S1607 = 26951;
-        internal const int S1608 = 26963;
-        internal const int S1609 = 26981;
-        internal const int S1610 = 26989;
-        internal const int S1611 = 26996;
-        internal const int S1612 = 27033;
-        internal const int S1613 = 27040;
-        internal const int S1614 = 27054;
-        internal const int S1615 = 27083;
-        internal const int S1616 = 27136;
-        internal const int S1617 = 27151;
-        internal const int S1618 = 27159;
-        internal const int S1619 = 27164;
-        internal const int S1620 = 27176;
-        internal const int S1621 = 27188;
-        internal const int S1622 = 27196;
-        internal const int S1623 = 27209;
-        internal const int S1624 = 27212;
-        internal const int S1625 = 27242;
-        internal const int S1626 = 27246;
-        internal const int S1627 = 27292;
-        internal const int S1628 = 27298;
-        internal const int S1629 = 27310;
-        internal const int S1630 = 27329;
-        internal const int S1631 = 27335;
-        internal const int S1632 = 27342;
-        internal const int S1633 = 27375;
-        internal const int S1634 = 27391;
-        internal const int S1635 = 27410;
-        internal const int S1636 = 27417;
-        internal const int S1637 = 27421;
-        internal const int S1638 = 27443;
-        internal const int S1639 = 27447;
-        internal const int S1640 = 27461;
-        internal const int S1641 = 27469;
-        internal const int S1642 = 27476;
-        internal const int S1643 = 27513;
-        internal const int S1644 = 27545;
-        internal const int S1645 = 27609;
-        internal const int S1646 = 27653;
-        internal const int S1647 = 27661;
-        internal const int S1648 = 27669;
+        internal const int S889 = 15728;
+        internal const int S890 = 15730;
+        internal const int S891 = 15734;
+        internal const int S892 = 15739;
+        internal const int S893 = 15744;
+        internal const int S894 = 15749;
+        internal const int S895 = 15753;
+        internal const int S896 = 15771;
+        internal const int S897 = 15782;
+        internal const int S898 = 15796;
+        internal const int S899 = 15847;
+        internal const int S900 = 15852;
+        internal const int S901 = 15859;
+        internal const int S902 = 15877;
+        internal const int S903 = 15896;
+        internal const int S904 = 15916;
+        internal const int S905 = 15934;
+        internal const int S906 = 15943;
+        internal const int S907 = 15958;
+        internal const int S908 = 15968;
+        internal const int S909 = 15972;
+        internal const int S910 = 15986;
+        internal const int S911 = 16004;
+        internal const int S912 = 16036;
+        internal const int S913 = 16041;
+        internal const int S914 = 16047;
+        internal const int S915 = 16058;
+        internal const int S916 = 16063;
+        internal const int S917 = 16070;
+        internal const int S918 = 16075;
+        internal const int S919 = 16100;
+        internal const int S920 = 16107;
+        internal const int S921 = 16113;
+        internal const int S922 = 16121;
+        internal const int S923 = 16137;
+        internal const int S924 = 16155;
+        internal const int S925 = 16168;
+        internal const int S926 = 16175;
+        internal const int S927 = 16187;
+        internal const int S928 = 16218;
+        internal const int S929 = 16222;
+        internal const int S930 = 16699;
+        internal const int S931 = 16704;
+        internal const int S932 = 16730;
+        internal const int S933 = 16739;
+        internal const int S934 = 16748;
+        internal const int S935 = 16771;
+        internal const int S936 = 16778;
+        internal const int S937 = 16790;
+        internal const int S938 = 16842;
+        internal const int S939 = 16853;
+        internal const int S940 = 16858;
+        internal const int S941 = 16862;
+        internal const int S942 = 16873;
+        internal const int S943 = 16883;
+        internal const int S944 = 16912;
+        internal const int S945 = 16920;
+        internal const int S946 = 16938;
+        internal const int S947 = 16940;
+        internal const int S948 = 16951;
+        internal const int S949 = 16962;
+        internal const int S950 = 16969;
+        internal const int S951 = 17259;
+        internal const int S952 = 17283;
+        internal const int S953 = 17287;
+        internal const int S954 = 17297;
+        internal const int S955 = 17304;
+        internal const int S956 = 17313;
+        internal const int S957 = 17318;
+        internal const int S958 = 17337;
+        internal const int S959 = 17344;
+        internal const int S960 = 17349;
+        internal const int S961 = 17358;
+        internal const int S962 = 17391;
+        internal const int S963 = 17396;
+        internal const int S964 = 17400;
+        internal const int S965 = 17404;
+        internal const int S966 = 17417;
+        internal const int S967 = 17479;
+        internal const int S968 = 17601;
+        internal const int S969 = 17614;
+        internal const int S970 = 17618;
+        internal const int S971 = 17629;
+        internal const int S972 = 17636;
+        internal const int S973 = 17700;
+        internal const int S974 = 17710;
+        internal const int S975 = 17722;
+        internal const int S976 = 17728;
+        internal const int S977 = 17739;
+        internal const int S978 = 17747;
+        internal const int S979 = 17760;
+        internal const int S980 = 17804;
+        internal const int S981 = 17829;
+        internal const int S982 = 17840;
+        internal const int S983 = 17862;
+        internal const int S984 = 17937;
+        internal const int S985 = 17948;
+        internal const int S986 = 17970;
+        internal const int S987 = 17975;
+        internal const int S988 = 17987;
+        internal const int S989 = 17990;
+        internal const int S990 = 18002;
+        internal const int S991 = 18044;
+        internal const int S992 = 18050;
+        internal const int S993 = 18063;
+        internal const int S994 = 18069;
+        internal const int S995 = 18119;
+        internal const int S996 = 18189;
+        internal const int S997 = 18193;
+        internal const int S998 = 18199;
+        internal const int S999 = 18209;
+        internal const int S1000 = 18223;
+        internal const int S1001 = 18227;
+        internal const int S1002 = 18237;
+        internal const int S1003 = 18251;
+        internal const int S1004 = 18257;
+        internal const int S1005 = 18270;
+        internal const int S1006 = 18278;
+        internal const int S1007 = 18282;
+        internal const int S1008 = 18289;
+        internal const int S1009 = 18302;
+        internal const int S1010 = 18306;
+        internal const int S1011 = 18316;
+        internal const int S1012 = 18322;
+        internal const int S1013 = 18332;
+        internal const int S1014 = 18343;
+        internal const int S1015 = 18450;
+        internal const int S1016 = 18467;
+        internal const int S1017 = 18473;
+        internal const int S1018 = 18477;
+        internal const int S1019 = 18489;
+        internal const int S1020 = 18497;
+        internal const int S1021 = 18506;
+        internal const int S1022 = 18519;
+        internal const int S1023 = 18562;
+        internal const int S1024 = 18576;
+        internal const int S1025 = 18644;
+        internal const int S1026 = 18649;
+        internal const int S1027 = 18655;
+        internal const int S1028 = 18663;
+        internal const int S1029 = 18672;
+        internal const int S1030 = 18676;
+        internal const int S1031 = 18683;
+        internal const int S1032 = 18750;
+        internal const int S1033 = 18754;
+        internal const int S1034 = 18759;
+        internal const int S1035 = 18761;
+        internal const int S1036 = 18767;
+        internal const int S1037 = 18803;
+        internal const int S1038 = 18872;
+        internal const int S1039 = 18886;
+        internal const int S1040 = 18891;
+        internal const int S1041 = 18905;
+        internal const int S1042 = 18909;
+        internal const int S1043 = 18913;
+        internal const int S1044 = 18962;
+        internal const int S1045 = 18968;
+        internal const int S1046 = 18972;
+        internal const int S1047 = 18981;
+        internal const int S1048 = 18985;
+        internal const int S1049 = 19001;
+        internal const int S1050 = 19016;
+        internal const int S1051 = 19029;
+        internal const int S1052 = 19033;
+        internal const int S1053 = 19036;
+        internal const int S1054 = 19094;
+        internal const int S1055 = 19100;
+        internal const int S1056 = 19164;
+        internal const int S1057 = 19172;
+        internal const int S1058 = 19176;
+        internal const int S1059 = 19183;
+        internal const int S1060 = 19282;
+        internal const int S1061 = 19293;
+        internal const int S1062 = 19299;
+        internal const int S1063 = 19304;
+        internal const int S1064 = 19311;
+        internal const int S1065 = 19315;
+        internal const int S1066 = 19320;
+        internal const int S1067 = 19325;
+        internal const int S1068 = 19342;
+        internal const int S1069 = 19385;
+        internal const int S1070 = 19394;
+        internal const int S1071 = 19401;
+        internal const int S1072 = 19409;
+        internal const int S1073 = 19422;
+        internal const int S1074 = 19433;
+        internal const int S1075 = 19441;
+        internal const int S1076 = 19458;
+        internal const int S1077 = 19484;
+        internal const int S1078 = 19560;
+        internal const int S1079 = 19568;
+        internal const int S1080 = 19572;
+        internal const int S1081 = 19580;
+        internal const int S1082 = 19585;
+        internal const int S1083 = 19589;
+        internal const int S1084 = 19604;
+        internal const int S1085 = 19611;
+        internal const int S1086 = 19618;
+        internal const int S1087 = 19629;
+        internal const int S1088 = 19634;
+        internal const int S1089 = 19642;
+        internal const int S1090 = 19671;
+        internal const int S1091 = 19682;
+        internal const int S1092 = 19694;
+        internal const int S1093 = 19701;
+        internal const int S1094 = 19709;
+        internal const int S1095 = 19723;
+        internal const int S1096 = 19733;
+        internal const int S1097 = 19743;
+        internal const int S1098 = 19751;
+        internal const int S1099 = 19767;
+        internal const int S1100 = 19783;
+        internal const int S1101 = 19790;
+        internal const int S1102 = 19800;
+        internal const int S1103 = 19816;
+        internal const int S1104 = 19837;
+        internal const int S1105 = 19844;
+        internal const int S1106 = 19868;
+        internal const int S1107 = 19875;
+        internal const int S1108 = 19879;
+        internal const int S1109 = 19883;
+        internal const int S1110 = 19900;
+        internal const int S1111 = 19906;
+        internal const int S1112 = 19916;
+        internal const int S1113 = 19926;
+        internal const int S1114 = 19939;
+        internal const int S1115 = 19944;
+        internal const int S1116 = 19948;
+        internal const int S1117 = 19954;
+        internal const int S1118 = 19959;
+        internal const int S1119 = 19965;
+        internal const int S1120 = 19997;
+        internal const int S1121 = 20024;
+        internal const int S1122 = 20029;
+        internal const int S1123 = 20034;
+        internal const int S1124 = 20038;
+        internal const int S1125 = 20044;
+        internal const int S1126 = 20049;
+        internal const int S1127 = 20062;
+        internal const int S1128 = 20068;
+        internal const int S1129 = 20113;
+        internal const int S1130 = 20120;
+        internal const int S1131 = 20127;
+        internal const int S1132 = 20138;
+        internal const int S1133 = 20174;
+        internal const int S1134 = 20180;
+        internal const int S1135 = 20194;
+        internal const int S1136 = 20197;
+        internal const int S1137 = 20205;
+        internal const int S1138 = 20208;
+        internal const int S1139 = 20214;
+        internal const int S1140 = 20222;
+        internal const int S1141 = 20226;
+        internal const int S1142 = 20230;
+        internal const int S1143 = 20242;
+        internal const int S1144 = 20284;
+        internal const int S1145 = 20356;
+        internal const int S1146 = 20394;
+        internal const int S1147 = 20401;
+        internal const int S1148 = 20408;
+        internal const int S1149 = 20416;
+        internal const int S1150 = 20425;
+        internal const int S1151 = 20429;
+        internal const int S1152 = 20440;
+        internal const int S1153 = 20458;
+        internal const int S1154 = 20471;
+        internal const int S1155 = 20509;
+        internal const int S1156 = 20516;
+        internal const int S1157 = 20520;
+        internal const int S1158 = 20526;
+        internal const int S1159 = 20535;
+        internal const int S1160 = 20539;
+        internal const int S1161 = 20543;
+        internal const int S1162 = 20546;
+        internal const int S1163 = 20553;
+        internal const int S1164 = 20561;
+        internal const int S1165 = 20568;
+        internal const int S1166 = 20577;
+        internal const int S1167 = 20582;
+        internal const int S1168 = 20589;
+        internal const int S1169 = 20592;
+        internal const int S1170 = 20599;
+        internal const int S1171 = 20608;
+        internal const int S1172 = 20617;
+        internal const int S1173 = 20725;
+        internal const int S1174 = 20729;
+        internal const int S1175 = 20781;
+        internal const int S1176 = 20786;
+        internal const int S1177 = 20830;
+        internal const int S1178 = 20878;
+        internal const int S1179 = 20883;
+        internal const int S1180 = 20890;
+        internal const int S1181 = 20900;
+        internal const int S1182 = 20917;
+        internal const int S1183 = 20929;
+        internal const int S1184 = 20942;
+        internal const int S1185 = 20949;
+        internal const int S1186 = 20960;
+        internal const int S1187 = 20970;
+        internal const int S1188 = 20976;
+        internal const int S1189 = 21154;
+        internal const int S1190 = 21158;
+        internal const int S1191 = 21164;
+        internal const int S1192 = 21168;
+        internal const int S1193 = 21179;
+        internal const int S1194 = 21186;
+        internal const int S1195 = 21192;
+        internal const int S1196 = 21212;
+        internal const int S1197 = 21220;
+        internal const int S1198 = 21232;
+        internal const int S1199 = 21253;
+        internal const int S1200 = 21260;
+        internal const int S1201 = 21269;
+        internal const int S1202 = 21279;
+        internal const int S1203 = 21321;
+        internal const int S1204 = 21333;
+        internal const int S1205 = 21336;
+        internal const int S1206 = 21388;
+        internal const int S1207 = 21401;
+        internal const int S1208 = 21407;
+        internal const int S1209 = 21413;
+        internal const int S1210 = 21438;
+        internal const int S1211 = 21440;
+        internal const int S1212 = 21454;
+        internal const int S1213 = 21459;
+        internal const int S1214 = 21465;
+        internal const int S1215 = 21477;
+        internal const int S1216 = 21483;
+        internal const int S1217 = 21499;
+        internal const int S1218 = 21503;
+        internal const int S1219 = 21511;
+        internal const int S1220 = 21520;
+        internal const int S1221 = 21527;
+        internal const int S1222 = 21534;
+        internal const int S1223 = 21539;
+        internal const int S1224 = 21541;
+        internal const int S1225 = 21546;
+        internal const int S1226 = 21560;
+        internal const int S1227 = 21572;
+        internal const int S1228 = 21578;
+        internal const int S1229 = 21592;
+        internal const int S1230 = 21599;
+        internal const int S1231 = 21614;
+        internal const int S1232 = 21669;
+        internal const int S1233 = 21671;
+        internal const int S1234 = 21682;
+        internal const int S1235 = 21776;
+        internal const int S1236 = 21790;
+        internal const int S1237 = 21796;
+        internal const int S1238 = 21805;
+        internal const int S1239 = 21809;
+        internal const int S1240 = 21822;
+        internal const int S1241 = 21830;
+        internal const int S1242 = 21834;
+        internal const int S1243 = 21859;
+        internal const int S1244 = 21863;
+        internal const int S1245 = 21869;
+        internal const int S1246 = 21873;
+        internal const int S1247 = 21886;
+        internal const int S1248 = 21891;
+        internal const int S1249 = 21905;
+        internal const int S1250 = 21914;
+        internal const int S1251 = 21921;
+        internal const int S1252 = 21928;
+        internal const int S1253 = 21938;
+        internal const int S1254 = 21953;
+        internal const int S1255 = 21957;
+        internal const int S1256 = 21971;
+        internal const int S1257 = 21987;
+        internal const int S1258 = 21991;
+        internal const int S1259 = 22009;
+        internal const int S1260 = 22014;
+        internal const int S1261 = 22027;
+        internal const int S1262 = 22034;
+        internal const int S1263 = 22038;
+        internal const int S1264 = 22043;
+        internal const int S1265 = 22046;
+        internal const int S1266 = 22058;
+        internal const int S1267 = 22062;
+        internal const int S1268 = 22066;
+        internal const int S1269 = 22076;
+        internal const int S1270 = 22081;
+        internal const int S1271 = 22085;
+        internal const int S1272 = 22138;
+        internal const int S1273 = 22175;
+        internal const int S1274 = 22187;
+        internal const int S1275 = 22199;
+        internal const int S1276 = 22244;
+        internal const int S1277 = 22250;
+        internal const int S1278 = 22259;
+        internal const int S1279 = 22277;
+        internal const int S1280 = 22286;
+        internal const int S1281 = 22301;
+        internal const int S1282 = 22308;
+        internal const int S1283 = 22317;
+        internal const int S1284 = 22322;
+        internal const int S1285 = 22325;
+        internal const int S1286 = 22329;
+        internal const int S1287 = 22342;
+        internal const int S1288 = 22364;
+        internal const int S1289 = 22466;
+        internal const int S1290 = 22476;
+        internal const int S1291 = 22484;
+        internal const int S1292 = 22498;
+        internal const int S1293 = 22522;
+        internal const int S1294 = 22555;
+        internal const int S1295 = 22563;
+        internal const int S1296 = 22570;
+        internal const int S1297 = 22580;
+        internal const int S1298 = 22592;
+        internal const int S1299 = 22596;
+        internal const int S1300 = 22598;
+        internal const int S1301 = 22606;
+        internal const int S1302 = 22613;
+        internal const int S1303 = 22643;
+        internal const int S1304 = 22681;
+        internal const int S1305 = 22686;
+        internal const int S1306 = 22698;
+        internal const int S1307 = 22710;
+        internal const int S1308 = 22718;
+        internal const int S1309 = 22733;
+        internal const int S1310 = 22740;
+        internal const int S1311 = 22757;
+        internal const int S1312 = 22786;
+        internal const int S1313 = 22795;
+        internal const int S1314 = 22803;
+        internal const int S1315 = 22834;
+        internal const int S1316 = 22838;
+        internal const int S1317 = 22849;
+        internal const int S1318 = 22855;
+        internal const int S1319 = 22869;
+        internal const int S1320 = 22876;
+        internal const int S1321 = 22912;
+        internal const int S1322 = 22924;
+        internal const int S1323 = 22950;
+        internal const int S1324 = 22958;
+        internal const int S1325 = 23026;
+        internal const int S1326 = 23039;
+        internal const int S1327 = 23046;
+        internal const int S1328 = 23064;
+        internal const int S1329 = 23071;
+        internal const int S1330 = 23075;
+        internal const int S1331 = 23078;
+        internal const int S1332 = 23092;
+        internal const int S1333 = 23100;
+        internal const int S1334 = 23115;
+        internal const int S1335 = 23122;
+        internal const int S1336 = 23275;
+        internal const int S1337 = 23279;
+        internal const int S1338 = 23286;
+        internal const int S1339 = 23293;
+        internal const int S1340 = 23300;
+        internal const int S1341 = 23318;
+        internal const int S1342 = 23322;
+        internal const int S1343 = 23333;
+        internal const int S1344 = 23337;
+        internal const int S1345 = 23342;
+        internal const int S1346 = 23353;
+        internal const int S1347 = 23433;
+        internal const int S1348 = 23441;
+        internal const int S1349 = 23452;
+        internal const int S1350 = 23454;
+        internal const int S1351 = 23465;
+        internal const int S1352 = 23470;
+        internal const int S1353 = 23477;
+        internal const int S1354 = 23485;
+        internal const int S1355 = 23491;
+        internal const int S1356 = 23507;
+        internal const int S1357 = 23523;
+        internal const int S1358 = 23528;
+        internal const int S1359 = 23535;
+        internal const int S1360 = 23537;
+        internal const int S1361 = 23545;
+        internal const int S1362 = 23550;
+        internal const int S1363 = 23559;
+        internal const int S1364 = 23567;
+        internal const int S1365 = 23587;
+        internal const int S1366 = 23607;
+        internal const int S1367 = 23626;
+        internal const int S1368 = 23637;
+        internal const int S1369 = 23675;
+        internal const int S1370 = 23679;
+        internal const int S1371 = 23689;
+        internal const int S1372 = 23696;
+        internal const int S1373 = 23705;
+        internal const int S1374 = 23756;
+        internal const int S1375 = 23762;
+        internal const int S1376 = 23773;
+        internal const int S1377 = 23782;
+        internal const int S1378 = 23866;
+        internal const int S1379 = 23875;
+        internal const int S1380 = 23912;
+        internal const int S1381 = 23950;
+        internal const int S1382 = 23961;
+        internal const int S1383 = 23977;
+        internal const int S1384 = 23985;
+        internal const int S1385 = 24044;
+        internal const int S1386 = 24054;
+        internal const int S1387 = 24067;
+        internal const int S1388 = 24082;
+        internal const int S1389 = 24097;
+        internal const int S1390 = 24106;
+        internal const int S1391 = 24127;
+        internal const int S1392 = 24133;
+        internal const int S1393 = 24154;
+        internal const int S1394 = 24159;
+        internal const int S1395 = 24169;
+        internal const int S1396 = 24174;
+        internal const int S1397 = 24180;
+        internal const int S1398 = 24211;
+        internal const int S1399 = 24242;
+        internal const int S1400 = 24248;
+        internal const int S1401 = 24254;
+        internal const int S1402 = 24259;
+        internal const int S1403 = 24264;
+        internal const int S1404 = 24273;
+        internal const int S1405 = 24305;
+        internal const int S1406 = 24311;
+        internal const int S1407 = 24317;
+        internal const int S1408 = 24351;
+        internal const int S1409 = 24394;
+        internal const int S1410 = 24408;
+        internal const int S1411 = 24413;
+        internal const int S1412 = 24431;
+        internal const int S1413 = 24435;
+        internal const int S1414 = 24487;
+        internal const int S1415 = 24500;
+        internal const int S1416 = 24508;
+        internal const int S1417 = 24515;
+        internal const int S1418 = 24521;
+        internal const int S1419 = 24538;
+        internal const int S1420 = 24543;
+        internal const int S1421 = 24575;
+        internal const int S1422 = 24585;
+        internal const int S1423 = 24634;
+        internal const int S1424 = 24641;
+        internal const int S1425 = 24648;
+        internal const int S1426 = 24651;
+        internal const int S1427 = 24658;
+        internal const int S1428 = 24668;
+        internal const int S1429 = 24676;
+        internal const int S1430 = 24681;
+        internal const int S1431 = 24689;
+        internal const int S1432 = 24700;
+        internal const int S1433 = 24715;
+        internal const int S1434 = 24728;
+        internal const int S1435 = 24735;
+        internal const int S1436 = 24745;
+        internal const int S1437 = 24768;
+        internal const int S1438 = 24785;
+        internal const int S1439 = 24788;
+        internal const int S1440 = 24793;
+        internal const int S1441 = 24799;
+        internal const int S1442 = 24821;
+        internal const int S1443 = 24831;
+        internal const int S1444 = 24845;
+        internal const int S1445 = 24855;
+        internal const int S1446 = 24866;
+        internal const int S1447 = 24952;
+        internal const int S1448 = 24955;
+        internal const int S1449 = 24964;
+        internal const int S1450 = 24978;
+        internal const int S1451 = 24983;
+        internal const int S1452 = 24987;
+        internal const int S1453 = 24997;
+        internal const int S1454 = 25015;
+        internal const int S1455 = 25036;
+        internal const int S1456 = 25053;
+        internal const int S1457 = 25057;
+        internal const int S1458 = 25066;
+        internal const int S1459 = 25072;
+        internal const int S1460 = 25123;
+        internal const int S1461 = 25132;
+        internal const int S1462 = 25153;
+        internal const int S1463 = 25213;
+        internal const int S1464 = 25220;
+        internal const int S1465 = 25225;
+        internal const int S1466 = 25238;
+        internal const int S1467 = 25242;
+        internal const int S1468 = 25246;
+        internal const int S1469 = 25258;
+        internal const int S1470 = 25289;
+        internal const int S1471 = 25313;
+        internal const int S1472 = 25323;
+        internal const int S1473 = 25344;
+        internal const int S1474 = 25387;
+        internal const int S1475 = 25392;
+        internal const int S1476 = 25398;
+        internal const int S1477 = 25411;
+        internal const int S1478 = 25415;
+        internal const int S1479 = 25428;
+        internal const int S1480 = 25460;
+        internal const int S1481 = 25466;
+        internal const int S1482 = 25482;
+        internal const int S1483 = 25492;
+        internal const int S1484 = 25499;
+        internal const int S1485 = 25531;
+        internal const int S1486 = 25542;
+        internal const int S1487 = 25545;
+        internal const int S1488 = 25550;
+        internal const int S1489 = 25557;
+        internal const int S1490 = 25591;
+        internal const int S1491 = 25598;
+        internal const int S1492 = 25606;
+        internal const int S1493 = 25631;
+        internal const int S1494 = 25640;
+        internal const int S1495 = 25645;
+        internal const int S1496 = 25652;
+        internal const int S1497 = 25661;
+        internal const int S1498 = 25666;
+        internal const int S1499 = 25687;
+        internal const int S1500 = 25692;
+        internal const int S1501 = 25699;
+        internal const int S1502 = 25712;
+        internal const int S1503 = 25717;
+        internal const int S1504 = 25721;
+        internal const int S1505 = 25728;
+        internal const int S1506 = 25735;
+        internal const int S1507 = 25743;
+        internal const int S1508 = 25778;
+        internal const int S1509 = 25782;
+        internal const int S1510 = 25792;
+        internal const int S1511 = 25801;
+        internal const int S1512 = 25818;
+        internal const int S1513 = 25834;
+        internal const int S1514 = 25838;
+        internal const int S1515 = 25844;
+        internal const int S1516 = 25858;
+        internal const int S1517 = 25864;
+        internal const int S1518 = 25895;
+        internal const int S1519 = 25900;
+        internal const int S1520 = 25906;
+        internal const int S1521 = 25968;
+        internal const int S1522 = 25977;
+        internal const int S1523 = 25991;
+        internal const int S1524 = 25995;
+        internal const int S1525 = 26008;
+        internal const int S1526 = 26027;
+        internal const int S1527 = 26061;
+        internal const int S1528 = 26067;
+        internal const int S1529 = 26102;
+        internal const int S1530 = 26165;
+        internal const int S1531 = 26175;
+        internal const int S1532 = 26181;
+        internal const int S1533 = 26246;
+        internal const int S1534 = 26251;
+        internal const int S1535 = 26257;
+        internal const int S1536 = 26279;
+        internal const int S1537 = 26282;
+        internal const int S1538 = 26293;
+        internal const int S1539 = 26302;
+        internal const int S1540 = 26309;
+        internal const int S1541 = 26316;
+        internal const int S1542 = 26353;
+        internal const int S1543 = 26367;
+        internal const int S1544 = 26370;
+        internal const int S1545 = 26377;
+        internal const int S1546 = 26385;
+        internal const int S1547 = 26391;
+        internal const int S1548 = 26418;
+        internal const int S1549 = 26427;
+        internal const int S1550 = 26477;
+        internal const int S1551 = 26550;
+        internal const int S1552 = 26558;
+        internal const int S1553 = 26568;
+        internal const int S1554 = 26574;
+        internal const int S1555 = 26588;
+        internal const int S1556 = 26640;
+        internal const int S1557 = 26647;
+        internal const int S1558 = 26651;
+        internal const int S1559 = 26666;
+        internal const int S1560 = 26669;
+        internal const int S1561 = 26711;
+        internal const int S1562 = 26716;
+        internal const int S1563 = 26724;
+        internal const int S1564 = 26728;
+        internal const int S1565 = 26744;
+        internal const int S1566 = 26748;
+        internal const int S1567 = 26755;
+        internal const int S1568 = 26762;
+        internal const int S1569 = 26845;
+        internal const int S1570 = 26850;
+        internal const int S1571 = 26858;
+        internal const int S1572 = 26874;
+        internal const int S1573 = 26899;
+        internal const int S1574 = 26926;
+        internal const int S1575 = 26942;
+        internal const int S1576 = 26950;
+        internal const int S1577 = 27017;
+        internal const int S1578 = 27021;
+        internal const int S1579 = 27030;
+        internal const int S1580 = 27052;
+        internal const int S1581 = 27055;
+        internal const int S1582 = 27081;
+        internal const int S1583 = 27098;
+        internal const int S1584 = 27119;
+        internal const int S1585 = 27127;
+        internal const int S1586 = 27170;
+        internal const int S1587 = 27177;
+        internal const int S1588 = 27194;
+        internal const int S1589 = 27234;
+        internal const int S1590 = 27278;
+        internal const int S1591 = 27300;
+        internal const int S1592 = 27304;
+        internal const int S1593 = 27321;
+        internal const int S1594 = 27333;
+        internal const int S1595 = 27344;
+        internal const int S1596 = 27394;
+        internal const int S1597 = 27424;
+        internal const int S1598 = 27448;
+        internal const int S1599 = 27461;
+        internal const int S1600 = 27470;
+        internal const int S1601 = 27476;
+        internal const int S1602 = 27480;
+        internal const int S1603 = 27489;
+        internal const int S1604 = 27496;
+        internal const int S1605 = 27505;
+        internal const int S1606 = 27512;
+        internal const int S1607 = 27515;
+        internal const int S1608 = 27543;
+        internal const int S1609 = 27549;
+        internal const int S1610 = 27554;
+        internal const int S1611 = 27586;
+        internal const int S1612 = 27591;
+        internal const int S1613 = 27597;
+        internal const int S1614 = 27602;
+        internal const int S1615 = 27615;
+        internal const int S1616 = 27625;
+        internal const int S1617 = 27631;
+        internal const int S1618 = 27646;
+        internal const int S1619 = 27655;
+        internal const int S1620 = 27696;
+        internal const int S1621 = 27699;
+        internal const int S1622 = 27727;
+        internal const int S1623 = 27734;
+        internal const int S1624 = 27738;
+        internal const int S1625 = 27742;
+        internal const int S1626 = 27756;
+        internal const int S1627 = 27760;
+        internal const int S1628 = 27768;
+        internal const int S1629 = 27774;
+        internal const int S1630 = 27799;
+        internal const int S1631 = 27821;
+        internal const int S1632 = 27832;
+        internal const int S1633 = 27836;
+        internal const int S1634 = 27842;
+        internal const int S1635 = 27859;
+        internal const int S1636 = 27887;
+        internal const int S1637 = 27903;
+        internal const int S1638 = 27910;
+        internal const int S1639 = 27916;
+        internal const int S1640 = 27950;
+        internal const int S1641 = 27969;
+        internal const int S1642 = 27999;
+        internal const int S1643 = 28002;
+        internal const int S1644 = 28009;
+        internal const int S1645 = 28022;
+        internal const int S1646 = 28028;
+        internal const int S1647 = 28030;
+        internal const int S1648 = 28036;
+        internal const int S1649 = 28042;
+        internal const int S1650 = 28077;
+        internal const int S1651 = 28109;
+        internal const int S1652 = 28118;
+        internal const int S1653 = 28124;
+        internal const int S1654 = 28129;
+        internal const int S1655 = 28133;
+        internal const int S1656 = 28149;
+        internal const int S1657 = 28170;
+        internal const int S1658 = 28179;
+        internal const int S1659 = 28189;
+        internal const int S1660 = 28200;
+        internal const int S1661 = 28202;
+        internal const int S1662 = 28232;
+        internal const int S1663 = 28236;
+        internal const int S1664 = 28240;
+        internal const int S1665 = 28247;
+        internal const int S1666 = 28254;
+        internal const int S1667 = 28272;
+        internal const int S1668 = 28286;
+        internal const int S1669 = 28298;
+        internal const int S1670 = 28333;
+        internal const int S1671 = 28339;
+        internal const int S1672 = 28352;
+        internal const int S1673 = 28365;
+        internal const int S1674 = 28370;
+        internal const int S1675 = 28373;
+        internal const int S1676 = 28380;
+        internal const int S1677 = 28386;
+        internal const int S1678 = 28390;
+        internal const int S1679 = 28407;
+        internal const int S1680 = 28472;
+        internal const int S1681 = 28475;
+        internal const int S1682 = 28483;
+        internal const int S1683 = 28517;
+        internal const int S1684 = 28525;
+        internal const int S1685 = 28531;
+        internal const int S1686 = 28538;
+        internal const int S1687 = 28540;
+        internal const int S1688 = 28544;
+        internal const int S1689 = 28548;
+        internal const int S1690 = 28560;
+        internal const int S1691 = 28573;
+        internal const int S1692 = 28606;
+        internal const int S1693 = 28625;
+        internal const int S1694 = 28639;
+        internal const int S1695 = 28646;
+        internal const int S1696 = 28654;
+        internal const int S1697 = 28659;
+        internal const int S1698 = 28665;
+        internal const int S1699 = 28672;
+        internal const int S1700 = 28687;
+        internal const int S1701 = 28704;
+        internal const int S1702 = 28707;
+        internal const int S1703 = 28711;
+        internal const int S1704 = 28766;
+        internal const int S1705 = 28773;
+        internal const int S1706 = 28821;
+        internal const int S1707 = 28828;
+        internal const int S1708 = 28878;
+        internal const int S1709 = 28921;
+        internal const int S1710 = 28926;
+        internal const int S1711 = 28930;
+        internal const int S1712 = 28934;
+        internal const int S1713 = 28951;
+        internal const int S1714 = 28974;
+        internal const int S1715 = 28980;
+        internal const int S1716 = 29021;
+        internal const int S1717 = 29063;
+        internal const int S1718 = 29069;
+        internal const int S1719 = 29075;
+        internal const int S1720 = 29091;
+        internal const int S1721 = 29107;
+        internal const int S1722 = 29127;
+        internal const int S1723 = 29133;
+        internal const int S1724 = 29178;
+        internal const int S1725 = 29193;
+        internal const int S1726 = 29197;
+        internal const int S1727 = 29204;
+        internal const int S1728 = 29216;
+        internal const int S1729 = 29220;
+        internal const int S1730 = 29234;
+        internal const int S1731 = 29265;
+        internal const int S1732 = 29273;
+        internal const int S1733 = 29280;
+        internal const int S1734 = 29291;
+        internal const int S1735 = 29295;
+        internal const int S1736 = 29340;
+        internal const int S1737 = 29381;
+        internal const int S1738 = 29394;
+        internal const int S1739 = 29471;
+        internal const int S1740 = 29475;
+        internal const int S1741 = 29522;
+        internal const int S1742 = 29543;
+        internal const int S1743 = 29558;
+        internal const int S1744 = 29566;
+        internal const int S1745 = 29583;
+        internal const int S1746 = 29594;
+        internal const int S1747 = 29615;
+        internal const int S1748 = 29670;
+        internal const int S1749 = 29674;
+        internal const int S1750 = 29696;
+        internal const int S1751 = 29732;
+        internal const int S1752 = 29756;
+        internal const int S1753 = 29761;
+        internal const int S1754 = 29777;
+        internal const int S1755 = 29782;
+        internal const int S1756 = 29787;
+        internal const int S1757 = 29801;
+        internal const int S1758 = 29808;
+        internal const int S1759 = 29826;
+        internal const int S1760 = 29833;
+        internal const int S1761 = 29838;
+        internal const int S1762 = 29845;
+        internal const int S1763 = 29849;
+        internal const int S1764 = 29858;
+        internal const int S1765 = 29885;
+        internal const int S1766 = 29894;
+        internal const int S1767 = 29901;
+        internal const int S1768 = 29959;
+        internal const int S1769 = 29966;
+        internal const int S1770 = 29974;
+        internal const int S1771 = 29995;
+        internal const int S1772 = 30000;
+        internal const int S1773 = 30015;
+        internal const int S1774 = 30307;
+        internal const int S1775 = 30316;
+        internal const int S1776 = 30328;
+        internal const int S1777 = 30346;
+        internal const int S1778 = 30354;
+        internal const int S1779 = 30361;
+        internal const int S1780 = 30398;
+        internal const int S1781 = 30405;
+        internal const int S1782 = 30419;
+        internal const int S1783 = 30448;
+        internal const int S1784 = 30452;
+        internal const int S1785 = 30505;
+        internal const int S1786 = 30520;
+        internal const int S1787 = 30528;
+        internal const int S1788 = 30533;
+        internal const int S1789 = 30545;
+        internal const int S1790 = 30557;
+        internal const int S1791 = 30565;
+        internal const int S1792 = 30578;
+        internal const int S1793 = 30581;
+        internal const int S1794 = 30611;
+        internal const int S1795 = 30658;
+        internal const int S1796 = 30662;
+        internal const int S1797 = 30708;
+        internal const int S1798 = 30714;
+        internal const int S1799 = 30726;
+        internal const int S1800 = 30745;
+        internal const int S1801 = 30751;
+        internal const int S1802 = 30758;
+        internal const int S1803 = 30791;
+        internal const int S1804 = 30807;
+        internal const int S1805 = 30826;
+        internal const int S1806 = 30834;
+        internal const int S1807 = 30841;
+        internal const int S1808 = 30845;
+        internal const int S1809 = 30867;
+        internal const int S1810 = 30886;
+        internal const int S1811 = 30890;
+        internal const int S1812 = 30904;
+        internal const int S1813 = 30913;
+        internal const int S1814 = 30921;
+        internal const int S1815 = 30928;
+        internal const int S1816 = 30965;
+        internal const int S1817 = 30997;
+        internal const int S1818 = 31003;
+        internal const int S1819 = 31067;
+        internal const int S1820 = 31111;
+        internal const int S1821 = 31119;
+        internal const int S1822 = 31127;
+        internal const int S1823 = 31158;
         static GalleryLiterals()
         {
-            Storage = GC.AllocateUninitializedArray<byte>(27673, pinned: true);
+            Storage = GC.AllocateUninitializedArray<byte>(31162, pinned: true);
             Span<byte> storage = Storage;
             ReadOnlySpan<byte> utf8 =
-                "new-pw\0tls\0Navigation\0The branch and its 12 commits are removed from the remote.\0Germany\0{\"results\": [{\"title\": \"Immediate mode GUIs\", \"url\": \"https://fieldnotes.dev/immediate-mode\"}], \"took_ms\": 1380}\0Edit\0August\0TypeError\0ls\0Your profile is up to date.\0Paste\0Saved\0title\0New password\0Data display\0Release 1.0\0think\0\0Tree cells inside a table: disclosure, indentation, totals.\0Rivera\0document\0A label, a value with its unit, and a line of con"u8 +
-                "text, in the monospaced font.\0Delete a user\0New\0Ask a follow up\0Record\0fields\0Dots, bars, pulse, orbit and grid.\0Novak\0Feb\0Extended\0Synced to your company server every few minutes.\0js\0Test\0Loaders\0Growth\0Bars for days off and trips, timed events in time order, +N more when a day is full.\0Analyze a dataset\0Planning\0Priya invited you to Engines\0Messages\0ellipsis keeps whole characters\0libcui.a\0.\0big\0Double-click to open; type to jump; Backspace goes up"u8 +
-                ".\0{\"query\": \"immediate mode gui performance\", \"limit\": 5}\0Audit the color tokens for contrast\0Update a user\0Feedback\0Merge pull request #21 from fix/atlas\0-Wfloat-conversion\0Stand\0\0echo\0Bold##group\0Turns off all radios.\0Right to left layout\0%.0f req\0Milestone\0Search\0Trial\0Click or drag to seek.\0blame\0Underline##group\0Priya\0reader\0Gantt\0path\0%d\0FX\0Vocals\0c-sample\0Check for updates\0function total(cart) {\0Kwame Asante\0Nothing is written un"u8 +
-                "til you press Ctrl S.\08\0onboarding\0Cancel##confirm\0Charts\0bidi brackets\0integration\0country\0Click an endpoint for its parameters.\0For choices that need a sentence of explanation.\0At least 256 by 256 pixels.\0Listening\0a91f3c2e\0CPU\0Drag cards within and between columns. Columns can carry a work-in-progress limit.\0Sortable columns, row selection and components in cells.\0Referral\0Debug\0With CMake\0Find in files\0atlas growth\0Elif\0\r\u001B[32m%s\u001B[0m %3d%"u8 +
-                "%\0Drag sideways to change the value, Shift for fine steps, click to type.\0Pending\0Only active\0\n\0release notes\099.98%\0zlib\0Customer call\0brand\0No projects yet\0A continuous strip of figures. It pauses under the pointer.\0PEAK %.0f MG\0The new numbers match the staging run. I would still test the import on a large file before Friday.\0query\03 days ago\0Mail\0Save profile\0rv\0Ship it\0stay\07 of 10\0places\01:1\0Key-value editor\0Size\0Kanban\0Disabled\0Donut char"u8 +
-                "t\0Mathematician and writer. I like engines that compute and interfaces that stay out of the way.\0Shortcuts on a keyboard; keys bound twice are marked.\0Hold the button until it fills to confirm a destructive action.\0Calendar\0Pipeline\0October\0Continue\0\0board\0No meetings\05\0Command palette\0\0Asante\0src/text/shape.c\0\0\0Exercise\0Airplane mode\0bio\0Board meeting\0\0Mobile\0Measure every node\0name\0Bluetooth\0Kotlin\0search\0Right\0end\0Password\00aa4c9e8\0G"u8 +
-                "o to Inputs\0req\0Platforms\0OVER THE 50 MG LINE\0Delete this project?\0Commands\0vsync\0Deploy\0EUR\0Team server\0Sam Whitfield\0This removes the project and its history for everyone. You cannot undo this.\0px\0tomas@kiln.app\03h ago\0Subscribed\0X11, Win32, Cocoa\0Change plan\0Bar chart\0Storage almost full\0Avatar upload\0stylesheet\0Find\0Gradient text and spotlight cards\0Kwame\0tasks\0List orders (old)\0Drag the corners; the square keeps its shape.\0Feature flags\0Hov"u8 +
-                "er to inspect values. The crosshair glides between points.\0Low Tide\0Mentions\0langs\0Book the offsite venue\0filters\0    return w - n->gap;\0Invite team\0Wheels and dial\0Immediate mode GUIs and why they keep coming back\0New card\0Tag version 1.0\0fix/atlas\0Tab bar\0New note\0Today\0Sizes and icons\0Q1 roadmap\0Outline\0Hover a bar for its timing; Up and Down move the selection.\0Parse JSON\0\0Linux\0All hands\0Search for sources\0dlg-name\0Selection\0A draining line "u8 +
-                "shows how long Undo stays.\0Workspace\0Breakpoint\0\0GB\0File\0Usually replies within an hour\0tabs2\0main\0Components are functions. They draw themselves, handle input and return what happened. Your variables are the source of truth, so there is nothing to keep in sync, and conditional interface is just an if statement. \0broken\0Haddad\0Esc or a click outside closes them. Focus stays inside.\0checkout\0Scatter\0Due date\0https://analytics.example.org/collect\0\0UNDER TH"u8 +
-                "E LINE AT BEDTIME\0Before and after\0Ghost\0function 'measure' could be declared static\0Pro plan, renews on December 1\0Settings\0Progress\0Engineering\0Speaking\0API\0Save as draft\0Components for C\0%s.%c%u@cui.dev\0A shimmer for pending work, a typewriter for streamed text, words that settle into place.\0Secondary\0Labels above, hints and errors below.\0Threads with replies, likes and badges.\0Switch\0Ride the faders\01,204\0/orders\0jonas@northlight.io\0\u001B[1;34m%s/"u8 +
-                "\u001B[0m\n\0Expandable text\0src/render/software.c\0January\0A good balance for most projects.\0Aiko Tanaka\0mem\0/docs\0Single-page checkout with saved cards\0Product news, at most once a month.\0Preferences\0Memory\0Find trends and outliers\0Beta\0Right click this area\0tags\0Selected\0dialog.c\0Retro\0Center\0Delete\0Go to Overview\0Popover and context menu\0Active users\0Finance\0$1,962\0September\0Coverage\0staging.\0Frame time\0https://shop.example.com/\0Ben\0%s\0Zoo"u8 +
-                "m\0Orders\0help\0activity\0#include \"cui_internal.h\"\0Reykjavik\0Thinking about your question…\04\0fonts, shaping\0\0Regex tester\0JSON viewer\0Run\0https://motionbook.dev/springs\0\u001B[31mls: cannot read this folder\u001B[0m\n\0Light\0Invited\0\0Speed dial\0X-Request-Id\0https://shop.example.com/assets/app.js\0Every 5 minutes\0February\0py\0\0$%.0fk\0CUI draws a full frame in a fraction of a millisecond, so text can stream in as fast as it arrives.\0\0\0priya@harb"u8 +
-                "or.dev\03 hours ago\0Every animation has a reduced motion path that keeps the final state and feedback.\0    float w = n->pad[1] + n->pad[3];\0%.0f KB\0dispatch\0node_modules/express/lib/router/index.js\0Funnel\0\0Author\0\0Paint\0\0Colors, \\r progress, history on Up and Down, Ctrl+C, Ctrl+L, drag to select.\0traffic\0Sales\0https://shop.example.com/assets/app.css\0Instruments\0Danger\0\0Prefix and suffix\0Keys\0view\0Project created\0°C\0dB\0web_search\0wave\0d4e5f6a7"u8 +
-                "b8\0Grid\012,408\0Email notifications\0Cutoff\0The question is about perceived speed. Two parts: how little work a frame does, and how quickly input shows up on screen.\0Filter bar\0Gaps between children\0The default on desktop. Deploying now.\0GPU temperature\0Authorization\0Primary\0November\0A field with hour and minute columns, 24 hour or 12 hour.\0\0Worker 1\0Scheduled it for 3 pm.\0  for (const item of cart.items) {\0flow\0Everyone\0Without CMake\0Take the tour\0\0a"u8 +
-                "1b2c3d4e5\0Assignee\0Connect a repository\0For compact layouts.\0quarterly-report.pdf\0font\0Yes. The core is plain C99. Windows uses Win32, macOS uses Cocoa and Linux uses X11. Fonts and icons are embedded.\0ui\0Table\0src/main.c\0Focus time\0open\0Stacked bars and gauges\0rev\0Recent files\0Import\0Uploading assets\0Upload failed\0\0List orders\0A main action with related actions one click away.\0        w += width_of(c) + n->gap;\0Design system\0Include archived\0> \0/o"u8 +
-                "rders/{id}/status\0In progress\0ov-name\0Jan\0Drag a row sideways or swipe with two fingers.\0One bar per day; hover for the day.\0implicit conversion loses floating-point precision\0}\0C++17\0Glyph atlas: compact after a zoom\0Wheel to zoom around the pointer, drag to pan, double-click for 100%.\0layout\0United States\0Jonas commented on Release 1.0\0  return sum;\0Snare\0Notes on subpixel text positioning\0On this page\0Ctrl D\0Profile\0Trace viewer\0\0List users\0tick\0"u8 +
-                "Create a user\0\0Time\0A year of activity, one square a day.\0\0\0fib.py\0Left\090b7f3c1\0sources\0https://\0Platform\0online\0When someone replies to you.\0Week\0run\0git clone https://github.com/yappologistic/CUI.git\ncmake -S CUI -B build\ncmake --build build\n./build/examples/gallery  # run it\n\0Branch deleted\0System\0Priya Nair\0Denmark\0\0Upload image\0Toggle dark mode\0Worker 2\0Why spring physics feel more natural than cubic beziers for interface motion.\0Inte"u8 +
-                "rrupted\0Version 1.1 is ready to install.\0radar\0IME composition on Windows\0def fib(n: int) -> int:\n    # the slow way, on purpose\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(k) for k in range(10)])\n\0Loading\0all regions.\0Now playing\0Network waterfall\09:43\0A floating action button that fans out related actions.\0Hotspot\0application/json\0next\0Canada\0Enable\0A switch per environment; click a share to change it.\082%\0AT BED"u8 +
-                "\0\015h\0table.c\0Fischer\0Files\0Run and debug\0Type in the empty row to add a pair; the lock hides a value.\0limit\0Turn a knob\0Closed\0tree\0First layout pass\0Can I use my own renderer?\0day\0Rows selected. Press Esc to clear.\0Link GitHub or GitLab to sync issues and pull requests.\0    for (int c = n->first; c >= 0; c = next(c))\0Disclosure\0headers\0Sign up\0cover.png\0design, c99, native\0Go to Buttons\0Next steps\0clang\0software, OpenGL\0Drag up and down. Hold S"u8 +
-                "hift for fine steps, double-click to reset.\0\0Merge branch 'feature/trace-viewer'\0deps\0Decode image\02h\0Oaxaca\0Speed\0Engineer on the rendering team. Joined March 2024.\0AirShare\0░\0Email\0\0Close tab\0\0Next\0Cannot read properties of undefined (reading 'items')\0Release planning\0dlg-email\0Project deleted\0Off\0misc-use-internal-linkage\0app\0Drop files on the window, too.\0Ruler and histogram\0net\0Digits roll as the time passes.\0Gross per year\0Changes are vi"u8 +
-                "sible to your team.\0Japan\0Show the banner again\0\0Jun\0components\0\0runs\0Name\0Agreed. I have a 2 GB export we can use.\0Nodes\0States\0http client\0\0Wi-Fi\0Radio group\0Accept\0Rosa\0viewer\0Waveform\0Hover a node to light up its neighbours; wheel zooms, F fits.\0Segmented control\0eu-west.\0Frame time against node count, sized by draw calls.\0feature/trace-viewer\0CUI\0backup\0W1\01h ago\0Wed\0Align left\0Record shortcut\0Reading quarterly-report.pdf\0Step into\0"u8 +
-                "Headers\0Data grid\0year\0Markdown is supported.\0Users\0Info\0Inbox\0Projects\0png;jpg;jpeg;pdf\0staging\0Dialogs and sheets\0Invite\0Berg\0Billing\0\0Definition\0tour\0Stages of jobs; a stage sums up its jobs.\0ov-email\09:41\0Wheel zooms, drag pans, Shift+drag measures, a lane's name folds it.\0start\0Rest the pointer on a name.\0Due\0W4\0sale\0src\0Click the text to edit it in place. Enter saves, Esc cancels.\0User menu\0Export reports as PDF\0\0busy\0€\0\0images\0"u8 +
-                "\0image\0Oct\0Check the citations\0Omar Haddad\0Measure\0Faster soft shadows in software\0Toggle group\0Ranked search with typo tolerance\0Medium\0Storage\0Time histogram\0https://shop.example.com/img/p/1043.webp\0Did the data grid make it into 1.1?\0about\0Other\0OpenGL 3.3\0Download\0production\0Upload\0Package\0December\0Every change\0Ctrl U\0Opacity\0Owner\0Drag a cup along the axis, click the chart to add one, double-click a cup to remove it.\0renderer\0Drag bars to re"u8 +
-                "schedule, pull either end to change the length. Arrows follow dependencies.\0\0/download\0src/cart.js\07d1c0a\0c3\00:42\0Drag events to move them in 15 minute steps, or pull the bottom edge to resize.\01:1 Jonas\0Kyoto\0Controls\0c2\0split\0Quota\0\0Update\0Room 2\0%.0f%%\0Next track\0text\0dial\0Archive\0Height\0Checkbox\0Actions\0W5\0Dot-matrix chart and event track\0About\0Bring tasks over from a CSV or another tool.\0Flick the top card away, left or right.\0Type "u8 +
-                "\u001B[1mhelp\u001B[0m for the commands.\n\0b6f1e2d3\0\0Paid\0Amount\0Smaller downloads\0Cropper\0%s: \0Warning\0Atlas Mini\01 hour ago\0filter\0\0window\0Reader\0F2\0%.1f\0logo.png\0Search by name, jump by group, pick a skin tone. Recent emoji come first.\0Accordion\0Languages\0Record the demo video\0Day\06h\0fetch\0Presets on the left, two months to pick a start and an end.\0/users/{id}\0Profile updated\0string\0OpenGL\0Demo\0Short answers in about a second\0Brightness"u8 +
-                "\0cpu\0Apply\0Synth\0Debug an error\0Open\0-Wincompatible-pointer-types\0Dropzone\0slow gradient path\0Wireframes\0https://shop.example.com/img/p/1042.webp\0Drop files from your desktop, or click to browse.\0Update the screenshots\0\0Windows\0Faster exports\0Price range\0Virtual list\0Add a sale\0Suggestions\0Invoice 2026-%05d\0Salary\0Thinking\0Physics\0A project holds your screens, their builds and who can see them.\0Create your workspace\0c3d4e5f6a7\0people\0\0Score\0Re"u8 +
-                "name symbol\0Export\0Tabs switch between views of the same thing. Content changes in place.\0Immediate mode\0Confirm before destroying, and show the result of work in place.\0Overdue\0Cut\0url\0\0Text effects\0Branch lanes, merges and refs; only the rows in view are built.\0Render\0Invoices\0Ctrl V\0Dependencies\0Morphing buttons\0They do very little work per frame: the interface is rebuilt from your data, laid out once and drawn in a handful of batches, so there is no tre"u8 +
-                "e of objects to keep in sync. Text is the expensive part, which is why glyphs are cached in an atlas, and motion feels quick when it is driven by springs instead of fixed curves.\0One primary action per view. Secondary for everything else.\0You can invite people once it exists.\0Import your data\0\0Filter results\0incompatible pointer types passing 'float *' to 'double *'\0Go to Charts\0$84.00\0Suspended\0Breadcrumb and pagination\0W6\0Past one, a ring keeps winding.\0New "u8 +
-                "file\0params\0Drag, flick, scroll sideways or use the arrows and dots.\0Code block\0metrics.csv\0They stack, expand on hover and pause while you read.\0$7,215\0Confirm popover\0framework\0Every action in the editor has a key, listed under Help, Shortcuts.\0Sat\0Holiday\0Components\0\0https://shop.example.com/img/hero.avif\0At least 8 characters\0Jul\0Editor\0The desktop app is 38 MB lighter after dropping the bundled browser.\0\0Link\0  let sum = 0;\0Research\0Default\0De"u8 +
-                "leted\0\01.7%\0Click a row, Shift+click to select a range, Ctrl+A for all.\0npm i cui\0Email me a weekly summary\0Jonas asked you to review the theming changes.\0Docs\0e8a0c55b\0README.md\0platforms\0█\0new-checkout\0logs\0\0Aug\0Large\0  const cart = carts.get(user.id);\0Write the release notes\0Builds\0AI\0of goal\0\0Underline\0Offers from our partners.\0api\0theme\0Order saved\0problems\03 results\0Trace viewer: lanes, spans and markers\0linux-x64\0Calendar heatmap\0S"u8 +
-                "ubmit\0We never share your email.\0v%d.%d\0Options\0CUI outputs vertices and draw commands. Port the 60 line shader to Vulkan, Metal or Direct3D and you are done.\0This month\0Create a workspace\0price\0C\0week\0tabs\0June\0ctx\0Explain this code\0e5f6a7b8c9\0Design review\0Click, then press a combination. Backspace clears.\0Both\0launch\0Workspace created\0/blog/fast-ui-in-c\0src/render/timing.c\0Tomorrow at 10:00\0Readouts\0Hold to delete\0search-v2\0\0contributions\0dar"u8 +
-                "k-mode-default\0\u001B[31m%s: command not found\u001B[0m\n\0Bass\0cmake\0clang-tidy\0Tanaka\0Read the attached report\0640 KB\0%+.2f\0actions\0src/core/draw.c\0Archive a message\0untitled.txt\0182 ms\0macos-arm64\0Choose what we tell you about.\0\0CUI is a component library for C. It draws everything itself, so an app looks the same on Windows, macOS and Linux, and it ships the parts most apps need: inputs, pickers, menus, dialogs, tables, charts and a command palette. Eve"u8 +
-                "ry component supports the keyboard, light and dark themes and reduced motion. The core is plain C99 with no dependencies, and it renders through OpenGL or a built-in software rasterizer, so it also runs in virtual machines and over remote desktop.\0POST\0Demo day\0Navigate\0Bundle size by module.\0Stack trace\0The release build finished in 3 minutes 42 seconds.\0/v1/orders\0away\0\0audio-tour\0notes.txt\0Drop an image on the avatar.\0%d days\0main, origin/main\0 \0search-k"u8 +
-                "ey\0report.pdf\0#include <cui/cui.h>\n\n/* A counter with a button */\nstatic int clicks = 0;\n\nvoid frame(cui_ctx *ui) {\n    if (cui_button(ui, \"Click me\", .variant = CUI_BUTTON_PRIMARY)) clicks++;\n    cui_textf(ui, \"Clicked %d times\", clicks);\n    float ratio = clicks / 10.0f;   // grows with each click\n}\n\0Four people, one owner.\0\0accent-%d\0Layout\0Tabs\0Layout entry point\0handle\0dock\0Tooltips\0Groups, copy and hold to confirm\0Done\0Idle\0USD\0png;jpg;j"u8 +
-                "peg\0Linux and macOS jobs can run on ARM64 machines in every plan.\0Tomas Rivera\0\04 days ago\0Cancel\0Any text field can carry muted text before and after the value.\0Omid Saadat\0Price\0Add images\0Inflate\0Drag a row. The others make room as you go.\0Northlight\0Turn on notifications\0executable\0Post the announcement\0Dark\0Schedule…\0W3\0Netherlands\0use of undeclared identifier 'frame_time'\0Jonas\0Deploying to\012 KB\0It did. 2,000 rows scroll at 60 fps on my lapto"u8 +
-                "p.\0A 900 file project now exports in 40 seconds, down from four minutes.\0\0Small\0Signature\0Weekly digest\0C99\0Full name\0src/server.js\0Image viewer\0$12,384\0Failed\0Build failed\0Thu\0Activated\0%s %s\0Tree table\02,000 rows, virtualized. Sort, resize columns, select with Shift and Ctrl, edit names with a double click.\0src/text/atlas.c\0\0Inline edit\0Standup\0button.c\0API explorer\0It is empty for now. Start with a project.\0Dropdown menu\0A tape that slides und"u8 +
-                "er a fixed marker, and a range over its data.\0sugg\0Frame\0Filters\0Terminal\0C++\0Ctrl J\0Independent toggles for toolbars, or exclusive like radio buttons.\0GPU\0read\02\0Month\0Platforms of the last 100 installs.\0Drag, scroll or use the arrow keys. Several wheels make a date reel.\0Swipe actions\0Redo\0Contacts only\0\0PUT\0expected x = 412, got 388 (padding not mirrored)\0Build\0cov\01f22b9e4\0\0Developer tools\0shapes Persian\0-18% vs v0.9\0\0Grouped by file; filt"u8 +
-                "er by severity or text, Enter opens.\0Input\0Library frames fold; a frame with source opens; copy the trace.\0compact\0418\0DELETE\0Card stack\0Draft\0cups\0C17\0Kick\0Hana\0Payment received\0Who is here now. Hover to spread them out.\0GC pause\0Carter\0Emoji picker\0Jonas Berg\0Scripts\0Chips and rating\0Restart to update to 1.1.\0Ranked, keyed by label: press Shuffle and the rows slide to their new rank.\0Install\0Fri\0Sources\0Nov\0Public profile\0Has PR\0salary\0Go to f"u8 +
-                "ile\0Odin\0Shuffle\0Virtualize the activity feed\0Open sheet\05 hours ago\0Ctrl C\0history\0Notifications\0Lindqvist\0Duplicate\0Project\0src/checkout.js\0$9,846\0read_file\0Where the time goes.\0@jonas\0A summary every Monday.\0due\0Apr\0src/core/state.c\024 KB\0BED 23:00\0Multi-select\0Blog\0\0Focus\0Home\0Hanoi\0Does it respect reduced motion?\0performance-for-range-copy\0Nair\0Pan\0Goals\0keys\0Edit profile\0range\0The core emits triangles; bring any GPU API.\0script\0"u8 +
-                "Engine\0Agent plan\0They do very little work per frame.\0Money\0ms\0Heatmap\018\0Radar\0Connect\0CDN\0Gym\0Recommended\0A header that opens a body with a spring.\0Hover the gutter to mark a commit's lines; click it to open the commit.\0Compare the numbers with last quarter\0master\0avatar\0Desktop\052ce8d0a\0  }\095 MG EACH\0src/core/layout.c\0Scrub fields\0Save as you type. Uses the most disk.\0\0files\0Kiln 2.4\0\0\0Hz\0Inputs\0Churned\0colors\0$%u.%02u\0Role\0sqlite\0"u8 +
-                "kg\0/gallery\0/pricing\0\0Folders sum up their files; click a column to sort.\0unit\0Plain C into a pixel buffer. No GPU needed.\0Blur\0bundle\0Whitfield\0Message archived\0Insert link\0inline-range\01.2 MB\0Undo toast\0Analytics\0trace\0  \u001B[36mls\u001B[0m      the folder above\n  \u001B[36mcolors\u001B[0m  the 16 colors\n  \u001B[36mbuild\u001B[0m   a progress bar\n  \u001B[36mecho\u001B[0m    prints its words\n  \u001B[36mclear\u001B[0m   empties the screen\n\0row\0"u8 +
-                "Onboarding\0amount\0Swipe right to save\0Capture\0New project\0Onboarding checklist\0Italic\0Activity\0Step over\0Account trigger for sidebars and headers.\0More charts\0c1\0Chips for the chosen items, checkboxes in the list.\0Voice\06\0The user's id\0Costs\0Release 1.2\0macOS\0Lunch with Maya\0gcc\0Backlog\0Software\0Volume\00.4 ms\0lint\03\0Page 12 of 40\02 hours ago\0emoji\0Control tiles\0Status\0Spring presets\0Drag past either end: the track stretches like rubber.\0/\0"u8 +
-                "Get a user\0Profile photo\040 pages\0\0cropper\0\03 conversations archived\018h\0Theme\0\0Lena Fischer\0save\0Daniel Mensah\0Security\0Polish\0status\0signature\0-Wsign-compare\021h\02 minutes ago\0Frame time (ms)\0\0Drag the divider.\0Chat\0Introduction\0python\0\0Away\0id\0\045m\0Resonance\0Year\0\0Click a fader, then use the wheel or the arrow keys.\0Get pinged when something needs you.\0Text fields\0Core engine\0    for (int i = 0; i < ui->node_count; i++)\0Kenya"u8 +
-                "\0composer\0Verification code\0Carousel\0Month calendar\0Encode\0Bar list\08 KB\0np\0\0Add an owner\0Bearer 4f9c2e81d0b7a6\0A light follows the pointer across a card and along its edge. A beam marks the one card that is live.\0Reactions\0Delgado\0Attach a file\01,204 listings in range\0Reply to Jonas about the release\0nocmake\0waffle\0reactions\0Assigned to\0C23\09\0message\0Member\0At most this many, default 20\0Keyboard nav in the date range picker\0Back\0Record memo\0A"u8 +
-                "dd a topic\0Buttons\0confirm-delete\0Lisbon\0Update available\0{\"ok\": true, \"oops\": [1, 2,}\0Problems\0Treemap\0  return charge(user, amount);\0\0grace-card\0clear\0This computer\0rating\0static float measure(cui_node *n) {\0Maya Okafor\0Use 8 or more characters.\0Latency\0Draw with the mouse or a pen. Faster strokes are thinner, like ink.\0File browser\0$48.2k\0Platform backends\0Replay\0\09h\0Pickers\02m ago\0Forms, tables, charts, planning boards and chat pieces th"u8 +
-                "at draw themselves the same way on Windows, macOS and Linux. Every one works from the keyboard.\0Mon\0Active\0Uptime\0Toasts\0\u001B[%dm██\u001B[0m%s\0\0Production\0May\0Text\02 days ago\0orb\0A look at retained and immediate mode toolkits and the trade offs between them.\0Until 6 pm\07\0Go to line\0spot\0Keymap\0mbedtls\0Video\0rounded corners\0Disabled option\0%.2f\0Mensah\0%\0integer\0Bold\0Language\0Offsite\0Upload a 30 MB file\0Change accent color\0Retina screenshots"u8 +
-                "\0b2c3d4e5f6\0Release 1.0.3 is live in all regions.\0C11\0Create\0caffeine\0Grouped digits at rest, plain digits while typing.\0$%.0f\0Date range\0Comments\0Look for sources on retained versus immediate mode, text rendering cost and motion.\0Your invoice was paid on November 5.\0https://fieldnotes.dev/immediate-mode\0Hover card\0Dark appearance\0Reports\0loop variable copied on each iteration; consider a pointer\0Conversation\0src/app/main.c\0Reset##loading\0Timeline\0%.0f "u8 +
-                "MG STILL IN YOU\0UNDER THE 50 MG LINE\0Omar\0text/html\0%.0f\0intro\0The file is larger than 25 MB.\0Opened from the month calendar\0Lunch\0Music\0Dock\0slider.c\0Start new accounts in dark mode\0tests\0Tests\0    place(ui, 0);  /* the root */\0Drag to select a range; click to clear it.\0Italic##group\0Aiko\0Shortcut recorder\0\0Collapsible, with counts. Click a brace to fold it.\0docker image\0install\0Viewer\0Atlas\0Review requested\0Nora\0You have used 92% of your plan."u8 +
-                "\0Animation\0Shift and Ctrl clicks select like a spreadsheet.\0Ctrl B\0render\0rx\0Ctrl I\0Countdown\0Commits\0A11y\0Stepper\0Atlas Fast\0Activity rings\0Split button\0Motion\0Elif Kaya\0wraps to the next line\0HTTP request bar\0MG\0Maya\0orb-state\0maya@fieldwork.studio\0Your name\0Minimum score\0Split bar\0cm\0Priority\0Bulleted list\0July\0qty\0Marketing\0-Wunused-variable\0\0software\0Board\0Text in a 5 by 7 dot font; a long line can scroll.\0Overview\0Open command pal"u8 +
-                "ette\0CUI 1.1 is out: data grid, kanban and forty new components.\0Topics\0Code\0Code entered\0\0Development\0Ask right where the action is.\0unused variable 'scale'\0emoji-pop\0Price, 2,000 periods\0Fix the ruler's last tick on narrow panels\0Kaya\0Swift\0Save changes\0Sun\0More actions\0void cui__layout(cui_ctx *ui) {\0shell\0and due Friday.\0Tree view\0Review\0I need it for the billing page.\0PNG or JPG\0W2\0temp\0Ctrl P\0Icons grow as the pointer passes.\0Radius\0Count"u8 +
-                "ry\0Review the design tokens\0platform\0Move\0Ticker\0Portugal\0List\0CUPS\0Waffle\0deck\0150\0Ctrl ,\0All set\0Artwork, a scrubber and transport.\0otp\0onRequest\0us-east.\0Expandable cards\0Pick a language\0Zig\0rings\0Research plan\0March\0immediate mode gui performance\0Save\0total\0Suites fold; hover a row to run it; filter by status or name.\0ctx-area\0\0Iris Coleman\0Tags, codes and password strength\0align\0Two releases across six qualities.\0yesterday\0Blame\0Reas"u8 +
-                "oning, tool calls, an answer with sources, and the composer.\0Rust\0owner\0Opening release notes\0Go\0Ben Carter\0Variants\0Saving\0https://shop.example.com/api/session\0Week calendar\050\0weight\0storage\0Audio\0A new version is available\04d9e1a77\0A local copy, uploaded to the server every night.\0A compact switcher and a single toggle that morphs between sun and moon.\0Sliders\0Signed up\0Delete branch\0Ten thousand rows. Only the visible ones are built.\0main.c\0\0Dra"u8 +
-                "ft an email\0tw\0https://cdn.example.net/fonts/inter.woff2\0Lena\0Visited\0Dec\0Invite teammate\0\0answer\0Ctrl N\0Highlighting for C, C++, JavaScript, TypeScript, Python, Rust, Go, JSON and shell.\0plan\0Release\0OVER THE LINE AT BEDTIME\0When someone mentions you.\0Skipped\0Shaping, hinting and subpixel positioning explained with examples.\0Database\0Set up your workspace\0W8\0Walk through what it does\0Create workspace\0Shortcuts everywhere\0Replace\0A highlight glides "u8 +
-                "to the selected option.\0Social and media\0The indicator slides to the active tab.\0Recovery codes were generated 3 months ago.\0Paste the stack trace\0Save and publish\0Main thread\0Save as…\0Writes a cron expression and shows the next runs.\0Requests by weekday and hour.\0Archive 3 conversations\0cmp-textures\0Your own\0Trash\012h\0Overlays\0Alerts\0password\0Social\042\0row distributes extra space\0Seats\0ping\0Big toggles for quick settings.\0Undo\0Share\0Read\0Rosa Del"u8 +
-                "gado\0%02d:%02d\0flags\0Read the notes\0Any type\0node_modules/express/lib/router/layer.js\03h\0mirrors under right to left\0\0\0Query builder\0Tue\0Comment\0pages\0Runs on your own machine\0export-pdf\0\0Tomas\0Watch the levels\0Measure: count padding once\0Docs and launch\0$3,127\0month\0Pick a name and invite your team.\0Clear and friendly\0Counts roll when they change.\0W7\0Daniel\0soft shadows\0Felix\00\0Error\0PATCH\0Progress, with the next step open.\0Two-factor a"u8 +
-                "uthentication is on\0Archived\0Icons\0\0Schedule picker\0Delete feature/grid?\07be04d19\0counter.c\05 days ago\01\0  const amount = total(cart);\040m\0\0Finish\0Passed\0Browse components\0windows-x64\0https://glyphlab.io/notes/subpixel\0Admin\0Commit graph\0First window\0json\01h\0Room 1\0April\0imm\0Dependency graph\0Why do immediate mode toolkits feel so fast? Cite a few sources.\00h\0scatter\0    sum += item.price * item.qty;\0Idle, listening, thinking and speaking.\0S"u8 +
-                "taging\0format\0c\0\0\0Objective-C\0Felix Moreau\0export function checkout(user) {\0aiko@tanaka.design\0Changes saved\0Moreau\0Retried\0Like\0/users\0Delete project\0Only when I save\0sh\0nav\0Grouped bubbles, read receipts and a typing indicator.\0funnel\0Where sign ups come from and where they end up.\0cursor\0Matches and groups are marked as you type.\0Team\0rot\0GET\0lena@fischer.dev\0Deployed to production\0build\0Docs: the trace viewer and the waterfall\0comparison "u8 +
-                "of integers of different signs\0you@company.com\0src/render/gl.c\0Sign up conversion.\0Emoji\0https://shop.example.com/api/products?page=1\0\0Temperature\0Sep\0Open settings\0Dark mode screenshots for docs\0Support\0Ctrl X\0Hana Novak\0\0Long text clamps to a few lines with a fade.\0node_modules/express/lib/router/route.js\0Smart inputs\0Bars fall back after each peak; the mark above them holds the peak a moment.\01.1\0The parameters table and the URL stay in step.\0From "u8 +
-                "a previous page\0undeclared-var\0%.0f ms\0Reorderable list\0Line chart\0More developer tools\0Saved next to the project. Nothing leaves the machine.\0Mar\0Set an order's status\0Spring physics for interface motion\0Steps and their status.\0Perf\0Search projects\0PEAK\0here\0Test explorer\0Search everything\0Attack\0Iran\0Recent\0%s\n\0c3d8a7f0\0Nested all and any groups.\0Indexing\0Design\0Chips for active filters, values in a list, and a search.\0Okafor\0Website\0Glyph atl"u8 +
-                "as eviction\0Draw\0Marked as done\0{\"name\": \"cui\", \"version\": \"1.1.0\", \"private\": false, \"downloads\": 128400,\n \"platforms\": [\"windows\", \"macos\", \"linux\"],\n \"renderer\": {\"backend\": \"opengl\", \"fallback\": \"software\", \"vsync\": true, \"msaa\": null},\n \"authors\": [{\"name\": \"Maya\", \"commits\": 412}, {\"name\": \"Jonas\", \"commits\": 388}]}\0Presence\0palette-key\0Draft the summary\0Log out\0visits\0/* the width a component asks for */\0Sa"u8 +
-                "nkey\0ARM64 runners\0PNG, JPG or PDF, up to 25 MB\0Loading keeps the label so the layout does not jump.\0Ways to start.\0Open…\0Copy\0Radio cards\0Brand color\0Bounced\0Attach files\05+\0Is it really dependency free?\0Sam\0Trace viewer: measure a range with Shift+drag\0email\0tag: v1.2.0\0Badges and avatars\0Churn\0assets\0Comma separated fields to return\0\n\u001B[32mdone\u001B[0m\n\0Dot-matrix display\0Rename\01.0\0Try a long passphrase\0\0Marlow Avenue\0Revenue\0Ctrl K"u8 +
-                "\0Longer answers, reads files and code\0        measure(&ui->nodes[i]);\0Color only when something succeeded, needs attention or failed.\0Missing symbol cui_frame in main.c line 42.\0Account\0revenue\0cmp\0"u8;
-            utf8.CopyTo(storage.Slice(0, 27673));
+                "new-pw\0tls\0Navigation\0The branch and its 12 commits are removed from the remote.\0Germany\0{\"results\": [{\"title\": \"Immediate mode GUIs\", \"url\": \"https://fieldnotes.dev/immediate-mode\"}], \"took_ms\": 1380}\0Edit\0August\0TypeError\0ls\0Your profile is up to date.\0Paste\0Saved\0title\0New password\0Data display\0Each ratio drawn as its own shape, a choice with the action it feeds, and a seed that rolls.\0Release 1.0\0think\0Both voices on one timeline, with the"u8 +
+                " live transcript. While it thinks there is no sound, so the strip stays flat.\0\0Tree cells inside a table: disclosure, indentation, totals.\0\0Rivera\0document\0A label, a value with its unit, and a line of context, in the monospaced font.\0Delete a user\0New\0Ask a follow up\0Record\0fields\0Dots, bars, pulse, orbit and grid.\0Novak\0Feb\0Ctrl Shift Z\0Extended\0spoiler\0type\0Synced to your company server every few minutes.\0js\0Test\0Loaders\0Growth\0Gradient and step"u8 +
+                " sliders\0Bars for days off and trips, timed events in time order, +N more when a day is full.\0Analyze a dataset\0mode\0Planning\0Priya invited you to Engines\0Messages\0ellipsis keeps whole characters\0libcui.a\0.\0Dither spinners\0big\0Double-click to open; type to jump; Backspace goes up.\01x\0Hue\0{\"query\": \"immediate mode gui performance\", \"limit\": 5}\0Audit the color tokens for contrast\0Update a user\0Feedback\0png\0Merge pull request #21 from fix/atlas\0-Wflo"u8 +
+                "at-conversion\0Stand\0\0echo\0Bold##group\0Turns off all radios.\0Right to left layout\0%.0f req\0Milestone\0Search\0Trial\0Click or drag to seek.\0blame\0Underline##group\0Message\0Priya\0Creative controls\0reader\0Gantt\0path\0%d\000:00\0FX\0Vocals\0c-sample\0Check for updates\0function total(cart) {\0Kwame Asante\0Nothing is written until you press Ctrl S.\08\0onboarding\0Cancel##confirm\0Charts\0bidi brackets\0integration\0country\0Click an endpoint for its parameters."u8 +
+                "\0For choices that need a sentence of explanation.\0At least 256 by 256 pixels.\0a91f3c2e\0CPU\0Drag cards within and between columns. Columns can carry a work-in-progress limit.\0Sortable columns, row selection and components in cells.\0Referral\0Debug\0With CMake\0Call ended\0Find in files\0canvas-tools\018:00\0atlas growth\0Elif\0\r\u001B[32m%s\u001B[0m %3d%%\0Drag sideways to change the value, Shift for fine steps, click to type.\0Pending\0Only active\0\n\0release notes"u8 +
+                "\099.98%\0zlib\0Customer call\0brand\0No projects yet\0Syncing library\0A continuous strip of figures. It pauses under the pointer.\0Clear and cool, about 9 degrees at eight, warming to 15 by noon.\0PEAK %.0f MG\0The new numbers match the staging run. I would still test the import on a large file before Friday.\0query\03 days ago\0Mail\0Save profile\0rv\0Expand\0WEBP\0Ship it\0stay\07 of 10\0places\01:1\0Key-value editor\0Size\0Kanban\0Disabled\0Donut chart\0Mathematician a"u8 +
+                "nd writer. I like engines that compute and interfaces that stay out of the way.\0Raised groups in one pill, an inset set of modes and a primary action. Narrow the window and the end folds into the “more” menu.\0Shortcuts on a keyboard; keys bound twice are marked.\0Hold the button until it fills to confirm a destructive action.\0Calendar\0Pipeline\0October\0Voice messages\0Continue\0Dither area chart\0\0board\0No meetings\0Palette strip\05\0Command palette\0\0Asante\0src/"u8 +
+                "text/shape.c\0\0\0Exercise\0Airplane mode\0bio\0Board meeting\0\0Mobile\0Measure every node\0name\0Bluetooth\0Kotlin\0search\0Right\0Overloaded\0end\0Password\00aa4c9e8\0Go to Inputs\0req\0Result card and selection bar\0Platforms\0OVER THE 50 MG LINE\0Delete this project?\0Commands\0vsync\0Deploy\0EUR\0Team server\0Sam Whitfield\0This removes the project and its history for everyone. You cannot undo this.\0px\0tomas@kiln.app\03h ago\0Subscribed\0X11, Win32, Cocoa\0Change"u8 +
+                " plan\0Bar chart\0Storage almost full\0Avatar upload\0stylesheet\0Find\0Gradient text and spotlight cards\0Kwame\0tasks\0List orders (old)\0Drag the corners; the square keeps its shape.\0Feature flags\0Hover to inspect values. The crosshair glides between points.\0note\0Low Tide\0Mentions\0langs\0Book the offsite venue\0filters\0    return w - n->gap;\0Invite team\0Wheels and dial\0Immediate mode GUIs and why they keep coming back\0New card\0Tag version 1.0\0fix/atlas\0Tab "u8 +
+                "bar\0New note\006:00\0Today\0Sizes and icons\0Q1 roadmap\0Outline\0Hover a bar for its timing; Up and Down move the selection.\0Random each run\0Parse JSON\0\0Linux\0All hands\0Search for sources\0dlg-name\0Selection\0A draining line shows how long Undo stays.\0Workspace\0Breakpoint\0\0GB\0File\0Usually replies within an hour\0tabs2\0main\0Components are functions. They draw themselves, handle input and return what happened. Your variables are the source of truth, so ther"u8 +
+                "e is nothing to keep in sync, and conditional interface is just an if statement. \0broken\0Haddad\0Esc or a click outside closes them. Focus stays inside.\0checkout\0Negative\0Scatter\0Due date\0https://analytics.example.org/collect\0\0of 32 GB\0UNDER THE LINE AT BEDTIME\0Before and after\0Ghost\0function 'measure' could be declared static\0Pro plan, renews on December 1\0Settings\0Progress\0Engineering\0API\0Save as draft\0Components for C\0%s.%c%u@cui.dev\0A shimmer for "u8 +
+                "pending work, a typewriter for streamed text, words that settle into place.\0Secondary\0Labels above, hints and errors below.\0Threads with replies, likes and badges.\0canvas-people\0Switch\0s\0Ride the faders\0\01,204\0/orders\0jonas@northlight.io\0\u001B[1;34m%s/\u001B[0m\n\0Expandable text\0MILK\0src/render/software.c\0Uploaded\0January\0A good balance for most projects.\0Apps\0Aiko Tanaka\0jpg\0mem\0/docs\0Single-page checkout with saved cards\0clip\0Product news, at m"u8 +
+                "ost once a month.\0Preferences\0Memory\0Find trends and outliers\0Beta\0Right click this area\0tags\0Selected\0dialog.c\0Retro\0Center\0Delete\0Go to Overview\0Popover and context menu\0Active users\0Finance\0$1,962\0Pattern meter\0September\0Coverage\0staging.\0Frame time\0https://shop.example.com/\0Ben\0%s\0Bumping steps to 40?\0Status tag\0Zoom\0Orders\0help\0activity\0#include \"cui_internal.h\"\0Reykjavik\0Thinking about your question…\04\02.3 MB\0fonts, shaping\0\0Re"u8 +
+                "gex tester\0JSON viewer\0Run\0https://motionbook.dev/springs\0\u001B[31mls: cannot read this folder\u001B[0m\n\0Light\0Invited\0\0Speed dial\0X-Request-Id\0https://shop.example.com/assets/app.js\0Every 5 minutes\0February\0py\0\0$%.0fk\0CUI draws a full frame in a fraction of a millisecond, so text can stream in as fast as it arrives.\0\0\0hero-dark.png\0priya@harbor.dev\03 hours ago\0Every animation has a reduced motion path that keeps the final state and feedback.\0  "u8 +
+                "  float w = n->pad[1] + n->pad[3];\0%.0f KB\0dispatch\0node_modules/express/lib/router/index.js\0Funnel\0\0Author\0\0Paint\0\0Colors, \\r progress, history on Up and Down, Ctrl+C, Ctrl+L, drag to select.\0traffic\0Sales\0https://shop.example.com/assets/app.css\0Instruments\0Danger\0\0Prefix and suffix\0Keys\0view\0Project created\0°C\0dB\0web_search\0wave\0d4e5f6a7b8\0Grid\0What's the weather like tomorrow morning?\012,408\0Email notifications\0Cutoff\0The question is a"u8 +
+                "bout perceived speed. Two parts: how little work a frame does, and how quickly input shows up on screen.\0Filter bar\0Gaps between children\0The default on desktop. Deploying now.\0Numbers\0GPU temperature\0Expired\0hidden\0Authorization\0Click to show\0Primary\0November\0A field with hour and minute columns, 24 hour or 12 hour.\0\0Worker 1\0Scheduled it for 3 pm.\0  for (const item of cart.items) {\0flow\0Everyone\0Without CMake\0Take the tour\0\0a1b2c3d4e5\0Assignee\0so"u8 +
+                "cial-card.png\0Connect a repository\0For compact layouts.\0quarterly-report.pdf\0font\0Yes. The core is plain C99. Windows uses Win32, macOS uses Cocoa and Linux uses X11. Fonts and icons are embedded.\0ui\0Table\0src/main.c\0Focus time\0Live cursors and canvas controls\0open\0TEST\0Stacked bars and gauges\0rev\0Recent files\0Import\0Uploading assets\0Upload failed\0\0List orders\0A main action with related actions one click away.\0        w += width_of(c) + n->gap;\0Desig"u8 +
+                "n system\0Include archived\0> \0/orders/{id}/status\0In progress\0ov-name\0Jan\0Drag a row sideways or swipe with two fingers.\0One bar per day; hover for the day.\0implicit conversion loses floating-point precision\0}\0C++17\0Glyph atlas: compact after a zoom\0Wheel to zoom around the pointer, drag to pan, double-click for 100%.\0layout\0Positive\0United States\0Jonas commented on Release 1.0\0  return sum;\0Snare\0Grayscale\0Notes on subpixel text positioning\0On this pag"u8 +
+                "e\0Ctrl Z\0Ctrl D\0Profile\04x\0Trace viewer\0\0List users\0tick\0Create a user\0\0Time\0A year of activity, one square a day.\0\0\0fib.py\0Left\090b7f3c1\0sources\0https://\0Platform\0Variations\0online\0When someone replies to you.\0Week\096 KB\0run\0git clone https://github.com/yappologistic/CUI.git\ncmake -S CUI -B build\ncmake --build build\n./build/examples/gallery  # run it\n\0Branch deleted\0System\0visible\0Priya Nair\0Denmark\0\0Upload image\0Toggle dark mode"u8 +
+                "\0Worker 2\0Why spring physics feel more natural than cubic beziers for interface motion.\0Interrupted\0Version 1.1 is ready to install.\0radar\0IME composition on Windows\0def fib(n: int) -> int:\n    # the slow way, on purpose\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(k) for k in range(10)])\n\0Loading\0all regions.\0Now playing\0Network waterfall\09:43\0A floating action button that fans out related actions.\0Hotspot\0application/"u8 +
+                "json\0next\0Canada\0Enable\0A switch per environment; click a share to change it.\082%\0AT BED\0\015h\0table.c\0Fischer\0Files\0the keeper was the narrator\0Run and debug\0Type in the empty row to add a pair; the lock hides a value.\0limit\0Covers a picture, a secret or a spoiler with moving dots, and dissolves when clicked.\0Finished it last night. The ending:\0Turn a knob\0Closed\0tree\0First layout pass\0Can I use my own renderer?\0day\0Rows selected. Press Esc to clear"u8 +
+                ".\0Link GitHub or GitLab to sync issues and pull requests.\0Exporting clip.mp4\0    for (int c = n->first; c >= 0; c = next(c))\0Disclosure\0headers\0Sign up\0cover.png\0Background\0design, c99, native\0Go to Buttons\0Next steps\0clang\0software, OpenGL\0Drag up and down. Hold Shift for fine steps, double-click to reset.\0\0Merge branch 'feature/trace-viewer'\0deps\0Decode image\0call\02h\0Oaxaca\0Speed\0Engineer on the rendering team. Joined March 2024.\0AirShare\0░\0Emai"u8 +
+                "l\0\0Close tab\0\0Next\0Cannot read properties of undefined (reading 'items')\0Release planning\0dlg-email\0Project deleted\0canvas-here\0Off\0misc-use-internal-linkage\0app\0Drop files on the window, too.\0Ruler and histogram\0net\0Digits roll as the time passes.\0Gross per year\0Changes are visible to your team.\0Japan\0Show the banner again\012:00\0\0Jun\0components\0\0runs\0Name\0Agreed. I have a 2 GB export we can use.\0Nodes\0States\0http client\0\0Wi-Fi\0Radio g"u8 +
+                "roup\0Accept\0Rosa\0viewer\0Waveform\0Hover a node to light up its neighbours; wheel zooms, F fits.\0Segmented control\0eu-west.\0Frame time against node count, sized by draw calls.\0feature/trace-viewer\0CUI\0backup\0W1\01h ago\0Wed\0Align left\0Record shortcut\0Reading quarterly-report.pdf\0Step into\0Headers\0Data grid\0year\0Markdown is supported.\0Users\0Info\0Inbox\0Projects\0Web\0png;jpg;jpeg;pdf\0staging\0Dialogs and sheets\0No text, no people\0Invite\0Berg\0Connect"u8 +
+                "ing\0Billing\0\0Definition\0tour\0Stages of jobs; a stage sums up its jobs.\0ov-email\09:41\0Wheel zooms, drag pans, Shift+drag measures, a lane's name folds it.\0start\0Rest the pointer on a name.\0Due\0W4\0sale\0src\0Click the text to edit it in place. Enter saves, Esc cancels.\0User menu\0Export reports as PDF\0\0busy\0€\0\0images\0\0image\0canvas-zoom\0Oct\0Check the citations\0Omar Haddad\0Measure\0Faster soft shadows in software\0Toggle group\0Ranked search with t"u8 +
+                "ypo tolerance\0Medium\0Storage\0Time histogram\0https://shop.example.com/img/p/1043.webp\0Did the data grid make it into 1.1?\0about\0\0Other\0OpenGL 3.3\0Download\0production\0Upload\0Package\0December\0Every change\0Ctrl U\0Opacity\0Owner\0Drag a cup along the axis, click the chart to add one, double-click a cup to remove it.\0renderer\0\0/download\0src/cart.js\07d1c0a\0c3\00:42\0Drag events to move them in 15 minute steps, or pull the bottom edge to resize.\01:1 Jonas"u8 +
+                "\0Kyoto\0Controls\0c2\0split\0Quota\0\0Update\0Room 2\0%.0f%%\0Next track\0text\0dial\0Archive\0Height\0Checkbox\0Actions\0W5\0Avoid\0Dot-matrix chart and event track\0About\0Bring tasks over from a CSV or another tool.\0Flick the top card away, left or right.\0icon-512.png\0Type \u001B[1mhelp\u001B[0m for the commands.\n\0b6f1e2d3\0\0Paid\0Amount\0Smaller downloads\0Cropper\0%s: \0Warning\0Atlas Mini\0Hide\01 hour ago\0filter\0erase\0\0window\0Reader\0F2\0%.1f\0logo.png"u8 +
+                "\0Color palette\0Search by name, jump by group, pick a skin tone. Recent emoji come first.\0Accordion\0An icon, a label and a tinted fill for each state. Click a small tag to remove it.\0Languages\0Record the demo video\0canvas-files\0Day\06h\0fetch\0A new one starts from the top.\0Presets on the left, two months to pick a start and an end.\0/users/{id}\0Profile updated\0string\0OpenGL\0Demo\0Short answers in about a second\0Save as\0Two named parts with a bar between them."u8 +
+                " Drag it or use the arrow keys (Shift for steps of ten).\0Brightness\0cpu\0Apply\0Synth\0Debug an error\0Open\0-Wincompatible-pointer-types\0Dropzone\0slow gradient path\0Wireframes\0https://shop.example.com/img/p/1042.webp\0Drop files from your desktop, or click to browse.\0Update the screenshots\0\0Windows\0Faster exports\0Price range\0Virtual list\0Add a sale\0Suggestions\0Invoice 2026-%05d\0Salary\0\02.4 MB\0Physics\0A project holds your screens, their builds and who "u8 +
+                "can see them.\0Create your workspace\0c3d4e5f6a7\0people\0\0Score\0Rename symbol\0Press the microphone to record: the strip scrolls with the level. Cancel throws the take away, send adds it below.\0Export\0Tabs switch between views of the same thing. Content changes in place.\0Immediate mode\0Confirm before destroying, and show the result of work in place.\0Overdue\0Cut\0url\0\0Text effects\0Branch lanes, merges and refs; only the rows in view are built.\0Render\0Invoices"u8 +
+                "\0Ctrl V\0Dependencies\0Morphing buttons\0They do very little work per frame: the interface is rebuilt from your data, laid out once and drawn in a handful of batches, so there is no tree of objects to keep in sync. Text is the expensive part, which is why glyphs are cached in an atlas, and motion feels quick when it is driven by springs instead of fixed curves.\0One primary action per view. Secondary for everything else.\0You can invite people once it exists.\0Import your "u8 +
+                "data\0\0Filter results\0incompatible pointer types passing 'float *' to 'double *'\0Go to Charts\0$84.00\0Suspended\0Breadcrumb and pagination\0W6\0Past one, a ring keeps winding.\0New file\0params\0Three people on one canvas: their pointers glide to where they move, one talks, one has a node selected. The rail zooms in steps; click the percentage to reset.\0Drag, flick, scroll sideways or use the arrows and dots.\0Code block\0metrics.csv\0They stack, expand on hover and p"u8 +
+                "ause while you read.\0$7,215\0Confirm popover\0framework\0Grouped toolbar\0Every action in the editor has a key, listed under Help, Shortcuts.\0Uploading\0Sat\0Holiday\0Components\0\0thumb@2x.png\0https://shop.example.com/img/hero.avif\0At least 8 characters\0Jul\0Editor\0The desktop app is 38 MB lighter after dropping the bundled browser.\0\0Link\0  let sum = 0;\0Research\0Default\0Deleted\0\01.7%\0Click a row, Shift+click to select a range, Ctrl+A for all.\0npm i cui\0"u8 +
+                "Email me a weekly summary\0Jonas asked you to review the theming changes.\0Docs\0e8a0c55b\0README.md\0platforms\0█\0new-checkout\0logs\0\0Aug\0Large\0  const cart = carts.get(user.id);\0Write the release notes\0Builds\0AI\0of goal\0Color, bold, underline, link, the text style (each previewed at its size), alignment and lists. Delete asks first.\0\0Underline\0Drag bars to reschedule, pull either end to change the length. Curves follow dependencies.\0Offers from our partner"u8 +
+                "s.\0api\0theme\0Order saved\0problems\03 results\0Trace viewer: lanes, spans and markers\0linux-x64\0Calendar heatmap\0Submit\0We never share your email.\0v%d.%d\0Options\0CUI outputs vertices and draw commands. Port the 60 line shader to Vulkan, Metal or Direct3D and you are done.\0This month\0Create a workspace\0price\0C\0\0week\0tabs\0June\0ctx\0Explain this code\0e5f6a7b8c9\0Design review\0Click, then press a combination. Backspace clears.\0Both\0launch\0Workspace crea"u8 +
+                "ted\0/blog/fast-ui-in-c\0src/render/timing.c\0Tomorrow at 10:00\0Readouts\0Hold to delete\0search-v2\0\0contributions\0dark-mode-default\0\u001B[31m%s: command not found\u001B[0m\n\0Bass\0cmake\0clang-tidy\0live\0Tanaka\0Seed\0Read the attached report\0640 KB\0%+.2f\0actions\0src/core/draw.c\0Archive a message\0untitled.txt\0182 ms\0macos-arm64\0Choose what we tell you about.\0\0CUI is a component library for C. It draws everything itself, so an app looks the same on Wind"u8 +
+                "ows, macOS and Linux, and it ships the parts most apps need: inputs, pickers, menus, dialogs, tables, charts and a command palette. Every component supports the keyboard, light and dark themes and reduced motion. The core is plain C99 with no dependencies, and it renders through OpenGL or a built-in software rasterizer, so it also runs in virtual machines and over remote desktop.\0POST\0Click a swatch to lock it\0Demo day\0Navigate\0Bundle size by module.\0Prompt\0Stack tra"u8 +
+                "ce\0The release build finished in 3 minutes 42 seconds.\0/v1/orders\0away\0\0audio-tour\0notes.txt\0Drop an image on the avatar.\0%d days\0main, origin/main\0 \0search-key\0report.pdf\0Photos\0#include <cui/cui.h>\n\n/* A counter with a button */\nstatic int clicks = 0;\n\nvoid frame(cui_ctx *ui) {\n    if (cui_button(ui, \"Click me\", .variant = CUI_BUTTON_PRIMARY)) clicks++;\n    cui_textf(ui, \"Clicked %d times\", clicks);\n    float ratio = clicks / 10.0f;   // grows w"u8 +
+                "ith each click\n}\n\0Four people, one owner.\0\0accent-%d\0Layout\0requests\0Tabs\0Layout entry point\0handle\0dock\0Tooltips\0Groups, copy and hold to confirm\0Done\0JPG\0USD\0png;jpg;jpeg\0Linux and macOS jobs can run on ARM64 machines in every plan.\0A picture with its status and caption, and its actions in a floating toolbar. Tick files and a bar slides up; Esc clears.\0Tomas Rivera\0\04 days ago\0Cancel\0Any text field can carry muted text before and after the value."u8 +
+                "\0Submitted\0Omid Saadat\0Price\0Add images\0Inflate\0Ratio slider\0Drag a row. The others make room as you go.\0Should I bring a jacket?\0Northlight\0Turn on notifications\0Minimal illustration, soft gradients and smooth shapes against a clear sky\0executable\0Post the announcement\0Dark\0Schedule…\0W3\0Netherlands\0use of undeclared identifier 'frame_time'\0Jonas\0Deploying to\012 KB\0It did. 2,000 rows scroll at 60 fps on my laptop.\0A 900 file project now exports in 40 "u8 +
+                "seconds, down from four minutes.\0\0Small\0Signature\0Weekly digest\0C99\0Full name\0src/server.js\004:00\0Image viewer\0$12,384\0\0Failed\0Build failed\0Thu\0Activated\0%s %s\0In review\0Tree table\02,000 rows, virtualized. Sort, resize columns, select with Shift and Ctrl, edit names with a double click.\0src/text/atlas.c\0Mario\0\0Inline edit\0Standup\0button.c\0API explorer\0It is empty for now. Start with a project.\0Dropdown menu\0A tape that slides under a fixed ma"u8 +
+                "rker, and a range over its data.\0sugg\0Frame\0Filters\0Terminal\0C++\0Ctrl J\0Independent toggles for toolbars, or exclusive like radio buttons.\0GPU\0read\02\0Month\0Platforms of the last 100 installs.\0Drag, scroll or use the arrow keys. Several wheels make a date reel.\0Swipe actions\0Redo\0Contacts only\0\0PUT\0expected x = 412, got 388 (padding not mirrored)\0Build\0cov\01f22b9e4\0\0Developer tools\0shapes Persian\0-18% vs v0.9\0\02x\0Grouped by file; filter by sev"u8 +
+                "erity or text, Enter opens.\0Input\0Library frames fold; a frame with source opens; copy the trace.\0compact\0418\0DELETE\0Each part has a color and a density, so it reads in grayscale too. Hover a part or a legend entry.\0Card stack\0Draft\0cups\0##pick\0C17\0Kick\0Hana\0Payment received\0Who is here now. Hover to spread them out.\0GC pause\0Carter\0Success\0Emoji picker\0Jonas Berg\0Scripts\0Chips and rating\0Restart to update to 1.1.\0Ranked, keyed by label: press Shuffl"u8 +
+                "e and the rows slide to their new rank.\0Install\0Fri\0Sources\0webp\0Nov\0Public profile\0Has PR\0salary\0Go to file\0Odin\0Shuffle\0Virtualize the activity feed\0Open sheet\05 hours ago\0Ctrl C\0history\0Notifications\0Lindqvist\0Duplicate\0Project\0Bring them back\0src/checkout.js\0$9,846\0read_file\0Pick from image\0Where the time goes.\0@jonas\0A summary every Monday.\0COFFEE\0due\0Apr\0src/core/state.c\024 KB\0BED 23:00\0Show grid\0Multi-select\0Blog\0\0Focus\0Home\0"u8 +
+                "Hanoi\0Does it respect reduced motion?\0performance-for-range-copy\0Nair\0Veil\0Pan\0Goals\0keys\0Edit profile\0range\0The core emits triangles; bring any GPU API.\0script\0Engine\0Agent plan\0They do very little work per frame.\0Money\0Voice session\0ms\0Heatmap\018\0Radar\0Connect\0CDN\0Gym\0Recommended\0A header that opens a body with a spring.\0Hover the gutter to mark a commit's lines; click it to open the commit.\0Compare the numbers with last quarter\0master\0avatar"u8 +
+                "\0Desktop\052ce8d0a\0  }\095 MG EACH\0src/core/layout.c\0Scrub fields\0Save as you type. Uses the most disk.\0140 KB\0\0files\0Kiln 2.4\0\0\0Hz\0Inputs\0Churned\0colors\0$%u.%02u\0Role\0sqlite\0kg\0Normal\0/gallery\0/pricing\0The strip on its own: the newest levels scroll in from the right, a finished clip fits the width and seeks.\0\0Folders sum up their files; click a column to sort.\0unit\0Plain C into a pixel buffer. No GPU needed.\0A light one, yes. It's breezy unt"u8 +
+                "il around ten.\0Blur\0bundle\0Whitfield\0Message archived\0Insert link\0inline-range\01.2 MB\0Undo toast\0Analytics\0trace\0  \u001B[36mls\u001B[0m      the folder above\n  \u001B[36mcolors\u001B[0m  the 16 colors\n  \u001B[36mbuild\u001B[0m   a progress bar\n  \u001B[36mecho\u001B[0m    prints its words\n  \u001B[36mclear\u001B[0m   empties the screen\n\0123\0%.0fk\0row\0Onboarding\0amount\014:00\0Swipe right to save\0Capture\0New project\0Onboarding checklist\0Italic\0Act"u8 +
+                "ivity\0Step over\0Account trigger for sidebars and headers.\0More charts\0c1\0Chips for the chosen items, checkboxes in the list.\0Aspect ratio\0Voice\002:00\0%d · generated %d times\06\0The user's id\0Paul\0Costs\0Release 1.2\0macOS\0Lunch with Maya\0gcc\0Backlog\0Software\0Volume\00.4 ms\0lint\03\0Busy\0Page 12 of 40\02 hours ago\0emoji\0Control tiles\0Status\0Spring presets\0Drag past either end: the track stretches like rubber.\0/\0Get a user\0The track is the value: a "u8 +
+                "hue, a white balance, an opacity. Step sliders snap to a few stops.\0Profile photo\008:00\040 pages\0\0canvas-graph\0cropper\0\03 conversations archived\018h\0Theme\0\0Lena Fischer\0save\0Daniel Mensah\0Security\0Polish\0status\0signature\0-Wsign-compare\021h\02 minutes ago\0Frame time (ms)\0\0Drag the divider.\0Chat\0Introduction\0python\0\0Away\0id\0canvas-bulk\0\045m\0Resonance\0Year\0\0Click a fader, then use the wheel or the arrow keys.\0Get pinged when somethin"u8 +
+                "g needs you.\0Text fields\0Core engine\0    for (int i = 0; i < ui->node_count; i++)\0Kenya\0composer\0Verification code\0Carousel\0Month calendar\0Encode\0Bar list\08 KB\0np\0\0Add an owner\0Bearer 4f9c2e81d0b7a6\0A light follows the pointer across a card and along its edge. A beam marks the one card that is live.\0Reactions\0Delgado\0Attach a file\01,204 listings in range\0Reply to Jonas about the release\0nocmake\0waffle\0reactions\0Assigned to\0C23\09\0message\0Member"u8 +
+                "\0At most this many, default 20\0Keyboard nav in the date range picker\0Back\0Record memo\0Add a topic\0Buttons\0confirm-delete\0Lisbon\0Update available\0{\"ok\": true, \"oops\": [1, 2,}\0Problems\0Treemap\0  return charge(user, amount);\0\0grace-card\0clear\0This computer\0rating\0static float measure(cui_node *n) {\0Maya Okafor\0Use 8 or more characters.\0Latency\0Draw with the mouse or a pen. Faster strokes are thinner, like ink.\0File browser\0$48.2k\0Platform backend"u8 +
+                "s\0Replay\0\09h\0White balance\0Pickers\0hero-light.png\02m ago\0Forms, tables, charts, planning boards and chat pieces that draw themselves the same way on Windows, macOS and Linux. Every one works from the keyboard.\0Mon\0Active\0Uptime\0Toasts\0\u001B[%dm██\u001B[0m%s\0\0Production\0May\0Text\02 days ago\0A look at retained and immediate mode toolkits and the trade offs between them.\0Cut out\0Until 6 pm\07\0Go to line\0spot\0Keymap\0mbedtls\0Video\0rounded corners\0Di"u8 +
+                "sabled option\0%.2f\0Mensah\0%\0integer\0Bold\0Language\0Offsite\0Upload a 30 MB file\0Change accent color\0Retina screenshots\0b2c3d4e5f6\0Release 1.0.3 is live in all regions.\0C11\0Saving…\0Create\0caffeine\0Grouped digits at rest, plain digits while typing.\0$%.0f\0Date range\0Comments\0Look for sources on retained versus immediate mode, text rendering cost and motion.\0Generate\0Your invoice was paid on November 5.\0https://fieldnotes.dev/immediate-mode\0Hover card\0Da"u8 +
+                "rk appearance\0Reports\0loop variable copied on each iteration; consider a pointer\0saved, %s\0Conversation\0src/app/main.c\0Reset##loading\0Timeline\0%.0f MG STILL IN YOU\010:00\0UNDER THE 50 MG LINE\0Omar\0text/html\0%.0f\0intro\0The file is larger than 25 MB.\0Opened from the month calendar\0Lunch\0Music\0%.*s\0Dock\0slider.c\0Start new accounts in dark mode\0tests\0Tests\0    place(ui, 0);  /* the root */\0Drag to select a range; click to clear it.\0Italic##group\0Aiko"u8 +
+                "\0Shortcut recorder\0\0Collapsible, with counts. Click a brace to fold it.\0docker image\0install\0Viewer\0Atlas\0Review requested\0Nora\0You have used 92% of your plan.\0Animation\0Shift and Ctrl clicks select like a spreadsheet.\0Ctrl B\0render\0rx\0Ctrl I\0Countdown\0Commits\0A11y\0Stepper\0Atlas Fast\0Activity rings\0Split button\0Motion\0Elif Kaya\0wraps to the next line\0HTTP request bar\0MG\0Maya\016:00\0maya@fieldwork.studio\0Your name\0Minimum score\0Split bar\0Fo"u8 +
+                "rmat bar\0Fills made of dots that thin out toward the base; stacked bands keep their own color.\0cm\0Priority\0Bulleted list\0July\0qty\0Marketing\0-Wunused-variable\0Same image every run\0Syncing 24 files\0\0software\0Board\0Text in a 5 by 7 dot font; a long line can scroll.\0Overview\0Open command palette\0CUI 1.1 is out: data grid, kanban and forty new components.\0Topics\0Code\0Code entered\0\0\0Development\0Ask right where the action is.\0unused variable 'scale'\0em"u8 +
+                "oji-pop\0Price, 2,000 periods\0Fix the ruler's last tick on narrow panels\0Kaya\0Swift\0Save changes\0Sun\0More actions\0void cui__layout(cui_ctx *ui) {\0shell\0and due Friday.\0Tree view\0Review\0I need it for the billing page.\0PNG or JPG\0W2\0temp\0Ctrl P\0Icons grow as the pointer passes.\0Radius\0Country\0Review the design tokens\0platform\0Move\0Ticker\0Portugal\0List\0Steps 30 · dpm++ 2M\0CUPS\0Waffle\0Final result\0deck\0150\0Ctrl ,\0upload\0All set\0Artwork, a scru"u8 +
+                "bber and transport.\0otp\0onRequest\0us-east.\0Expandable cards\0Pick a language\0Zig\0rings\0Research plan\0March\0immediate mode gui performance\0Save\0total\0Suites fold; hover a row to run it; filter by status or name.\0ctx-area\0Done in 4.2 s\0\0Iris Coleman\0Deleted %d time%s.\0Tags, codes and password strength\0align\0Two releases across six qualities.\0The bar edits one struct; the app applies it to the selection.\0yesterday\0Blame\0Reasoning, tool calls, an answer"u8 +
+                " with sources, and the composer.\0Rust\0owner\0Opening release notes\0Go\0Ben Carter\0Variants\0Reveal\0Saving\0https://shop.example.com/api/session\0Week calendar\050\0weight\0storage\0Audio\0A new version is available\04d9e1a77\0A local copy, uploaded to the server every night.\0A compact switcher and a single toggle that morphs between sun and moon.\0Sliders\0Signed up\0TRAIN\0Delete branch\0Ten thousand rows. Only the visible ones are built.\0main.c\0\0Draft an email\0"u8 +
+                "tw\0https://cdn.example.net/fonts/inter.woff2\0Lena\0Visited\0Dec\0Invite teammate\0\0answer\0Ctrl N\0Highlighting for C, C++, JavaScript, TypeScript, Python, Rust, Go, JSON and shell.\0plan\0Release\0Canvas and bars\0OVER THE LINE AT BEDTIME\0When someone mentions you.\0Sensitive image\0Skipped\0Shaping, hinting and subpixel positioning explained with examples.\0key\0Database\0Set up your workspace\0W8\0Walk through what it does\0Create workspace\0Shortcuts everywhere\0Re"u8 +
+                "place\0A highlight glides to the selected option.\0812 KB\0Social and media\0The indicator slides to the active tab.\0Recovery codes were generated 3 months ago.\0Paste the stack trace\0\0Save and publish\0Main thread\0Save as…\0Writes a cron expression and shows the next runs.\0Requests by weekday and hour.\0Archive 3 conversations\0cmp-textures\0Your own\0Trash\012h\0Overlays\0Alerts\0password\0Social\042\0row distributes extra space\0Seats\0ping\0Big toggles for quick s"u8 +
+                "ettings.\0Undo\0Share\0Read\0Rosa Delgado\0%02d:%02d\0flags\0Read the notes\0Any type\0node_modules/express/lib/router/layer.js\03h\0mirrors under right to left\0Layers\0\0\0Query builder\0Tue\0Comment\0pages\0Runs on your own machine\0canvas-result-actions\0export-pdf\0\0Tomas\0Watch the levels\0Measure: count padding once\0Docs and launch\0$3,127\0month\0Pick a name and invite your team.\0Clear and friendly\0Counts roll when they change.\0W7\0Daniel\0soft shadows\0Feli"u8 +
+                "x\00\0Error\0PATCH\0Progress, with the next step open.\0Two-factor authentication is on\0Archived\0Icons\0Kate\0\0Schedule picker\0Delete feature/grid?\07be04d19\0counter.c\05 days ago\01\0  const amount = total(cart);\040m\0\0Finish\0Passed\0Browse components\0canvas-result\0windows-x64\0https://glyphlab.io/notes/subpixel\0Admin\0Commit graph\0First window\0json\01h\0Room 1\0April\0imm\0Dependency graph\0Why do immediate mode toolkits feel so fast? Cite a few sources.\00"u8 +
+                "h\0scatter\0    sum += item.price * item.qty;\0Staging\0Scale\0format\0c\0\0\0Objective-C\0Felix Moreau\0export function checkout(user) {\0aiko@tanaka.design\0Changes saved\0Moreau\0Retried\0Like\022:00\0/users\0Delete project\0Only when I save\0sh\0nav\0Grouped bubbles, read receipts and a typing indicator.\0funnel\0Where sign ups come from and where they end up.\0cursor\0Click a swatch to lock it, then shuffle the rest.\0Matches and groups are marked as you type.\0Team"u8 +
+                "\0rot\0GET\0lena@fischer.dev\0Deployed to production\0build\0Docs: the trace viewer and the waterfall\0comparison of integers of different signs\0photo\0scale\0you@company.com\0src/render/gl.c\0Sign up conversion.\0Emoji\0https://shop.example.com/api/products?page=1\0Voice waveform\0\0Format\0Temperature\0Sep\0Open settings\0Dark mode screenshots for docs\0Support\0Ctrl X\0Hana Novak\0\0Long text clamps to a few lines with a fade.\0node_modules/express/lib/router/route.js"u8 +
+                "\0Smart inputs\0Bars fall back after each peak; the mark above them holds the peak a moment.\01.1\0The parameters table and the URL stay in step.\0From a previous page\0undeclared-var\0%.0f ms\0Reorderable list\0Line chart\0More developer tools\0Saved next to the project. Nothing leaves the machine.\0Mar\0Set an order's status\0Spring physics for interface motion\0Steps and their status.\0Perf\0Search projects\0PEAK\0here\0Test explorer\0410 KB\0Search everything\0Attack\0I"u8 +
+                "ran\0Recent\0%s\n\0c3d8a7f0\0Nested all and any groups.\0Indexing\0Design\0Chips for active filters, values in a list, and a search.\0Okafor\0Website\0Glyph atlas eviction\0Draw\0Marked as done\0{\"name\": \"cui\", \"version\": \"1.1.0\", \"private\": false, \"downloads\": 128400,\n \"platforms\": [\"windows\", \"macos\", \"linux\"],\n \"renderer\": {\"backend\": \"opengl\", \"fallback\": \"software\", \"vsync\": true, \"msaa\": null},\n \"authors\": [{\"name\": \"Maya\", "u8 +
+                "\"commits\": 412}, {\"name\": \"Jonas\", \"commits\": 388}]}\0Presence\0palette-key\0Draft the summary\0Log out\0visits\0/* the width a component asks for */\0Sankey\0ARM64 runners\0PNG, JPG or PDF, up to 25 MB\0PNG\0Loading keeps the label so the layout does not jump.\0Ways to start.\0Open…\0Copy\0Radio cards\0Brand color\0Bounced\0Attach files\05+\0Is it really dependency free?\0A black bear, minimalist style, soft gradients\0Sam\0Trace viewer: measure a range with Shift+"u8 +
+                "drag\0email\0tag: v1.2.0\0Badges and avatars\0Churn\0assets\0Comma separated fields to return\0\n\u001B[32mdone\u001B[0m\n\0Dot-matrix display\0Compare\0Rename\01.0\0Try a long passphrase\04f9a82c1e07d55b3a9\0\0Marlow Avenue\0sk-live-\0Revenue\0Ctrl K\0Longer answers, reads files and code\0        measure(&ui->nodes[i]);\020:00\0Color only when something succeeded, needs attention or failed.\0Missing symbol cui_frame in main.c line 42.\0Account\0revenue\0Aspect ratio, opti"u8 +
+                "ons and seed\0cmp\0"u8;
+            utf8.CopyTo(storage.Slice(0, 31162));
             Pointer = (byte*)Unsafe.AsPointer(ref MemoryMarshal.GetArrayDataReference(Storage));
         }
 }
@@ -6594,24 +7320,32 @@ public unsafe struct GalleryGlobals
     public byte** frameworks__s4__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
     public cui_choice* places__s5__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
     public byte** chips__s6__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** team__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public person_row* rows__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** files__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** tasks__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public int* tones__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** labels__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** months__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* revenue__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* costs__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* a__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* b__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* shares__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** labels__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* x__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* y__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public float* z__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public byte** weeks__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
-    public cui_command* commands__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public cui_spinner_style* styles__s7__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public double started__s8__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public int runs__s9__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** team__s10__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public person_row* rows__s11__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** files__s12__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** tasks__s13__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public int* tones__s14__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** labels__s15__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** months__s16__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* revenue__s17__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* costs__s18__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* a__s19__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* b__s20__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* shares__s21__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** labels__s22__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** hours__s23__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* api__s24__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* web__s25__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public cui_meter_part* parts__s26__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public CBool gray__s27__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* x__s28__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* y__s29__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public float* z__s30__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public byte** weeks__s31__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
+    public cui_command* commands__s32__unit_3410B44B44CEB8FF96E34A59451C15F887B57944C56E46E7D9644480E2429680;
     public CBool* fmt__s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public CBool* align__s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_status save_status__s2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
@@ -6677,144 +7411,145 @@ public unsafe struct GalleryGlobals
     public cui_check_step* steps__s62__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int deleted__s63__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public double target__s64__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_toc_item* toc__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public nint para__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool photo__s65__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool key__s66__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool spoiler__s67__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_toc_item* toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public nint para__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public person* people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int* order_ix__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public CBool* people_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_table_sort people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool init__s67__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_table_sort last_sort__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** first__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** last__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** teams__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** team_opts__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** status_opts__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** role_opts__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_filter_field* fields__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public uint* filters__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* search__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_grid_column* cols__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool open_src__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool open_ui__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int* likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool* liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int slide__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public ulong before__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public ulong after__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int deck__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public double revenue__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_presence_user* who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* a__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* b__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_ticker_item* tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public uint* tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_image_view view__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_rect crop__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public uint* cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool init__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_table_sort last_sort__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** team_opts__s75__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** status_opts__s76__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** role_opts__s77__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_filter_field* fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint* filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* search__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_grid_column* cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int* likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool* liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int slide__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public ulong before__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public ulong after__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int deck__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double revenue__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_presence_user* who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* a__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* b__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_ticker_item* tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint* tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_image_view view__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_rect crop__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint* cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public kb_card* kb_cards__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int* kb_cols__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int* kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public uint* col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_cal_event* events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_gantt_task* tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* dur__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_date month__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_date picked__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_month_event* mev__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* traffic__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* days__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool init__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_sankey_link* links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_vec2* a__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_vec2* b__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* sa__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* sb__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool pinit__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_gauge_band* bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_candle* candles__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool cinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int replay__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* peaks__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_now_playing np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_tab_bar_item* tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public double started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_model* models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_source* sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_viz_item* parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_prompt_suggestion* sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int tick__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int tour__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_tour_step* steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool open_dlg__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool save_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_terminal_buffer term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* term_text__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_terminal_line* term_lines__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_file_entry* ents__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte* names__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint* col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_cal_event* events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_gantt_task* tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* dur__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_date month__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_date picked__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_month_event* mev__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* traffic__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* days__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool init__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_sankey_link* links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_vec2* a__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_vec2* b__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* sa__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* sb__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool pinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_gauge_band* bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_candle* candles__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool cinit__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int replay__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* peaks__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_now_playing np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_tab_bar_item* tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_model* models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_source* sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_viz_item* parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_prompt_suggestion* sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int tick__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int tour__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_tour_step* steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool open_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool save_dlg__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_terminal_buffer term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* term_text__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_terminal_line* term_lines__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_file_entry* ents__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* names__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_kv_pair* kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_diagnostic* pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_pipeline_job* jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_pipeline_job* jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public byte** qb_status__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_query_field* qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_query_node* qb_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public byte* sc_cron__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public cui_keymap_binding* binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_keymap_binding* binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_commit* cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_graph_node* gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
@@ -6842,28 +7577,92 @@ public unsafe struct GalleryGlobals
     public float* up_web__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public float* up_db__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public float* up_cdn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool init__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool init__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public float* th_info__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public float* th_warn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public float* th_err__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public double th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public double th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public CBool init__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool init__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_coverage_file* cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public byte** bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int* bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_blame_commit* bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_feature_flag* ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public byte** envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_api_param* ax_p1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_api_param* ax_p2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public cui_api_endpoint* ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public int ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public double* cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public int selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
-    public float* curve__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double* cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* curve__s194__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool* tag_gone__s196__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool picking__s202__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int generated__s204__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_color* palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool* locked__s206__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint palette_seed__s207__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int saved_as__s211__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public uint seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* px__s217__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool bold__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool italic__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int mode__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_text_format fmt__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_node_view view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool grid__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool layers__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool saved__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int type__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool* picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte** sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public cui_selection_action* acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public voice_turn* voice_script__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* draft__s243__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool recording__s244__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public CBool muted__s245__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* take__s246__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int take_n__s247__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public voice_msg* msgs__s248__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int msg_n__s249__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* call__s250__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public byte* call_who__s251__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public int call_n__s252__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double last__s253__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double call_start__s254__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public double next_level__s255__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float* clip__s256__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+    public float clip_progress__s257__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
     public more_page* pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
 }
 

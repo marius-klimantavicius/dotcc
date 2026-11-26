@@ -22,6 +22,8 @@ using __DotCcEnum_6375695F646972 = global::Managed.Forms.Cui.cui_dir;
 using __DotCcEnum_6375695F6A757374696679 = global::Managed.Forms.Cui.cui_justify;
 using __DotCcEnum_6375695F73697A655F6B696E64 = global::Managed.Forms.Cui.cui_size_kind;
 using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
+using __DotCcEnum_6375695F7370696E6E65725F7374796C65 = global::Managed.Forms.Cui.cui_spinner_style;
+using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
 using __DotCcEnum_6375695F627574746F6E5F76617269616E74 = global::Managed.Forms.Cui.cui_button_variant;
 using __DotCcEnum_6375695F746F6E65 = global::Managed.Forms.Cui.cui_tone;
 using __DotCcEnum_6375695F746162735F76617269616E74 = global::Managed.Forms.Cui.cui_tabs_variant;
@@ -33,11 +35,17 @@ using __DotCcEnum_6375695F636F6E74726F6C5F73697A65 = global::Managed.Forms.Cui.c
 using __DotCcEnum_6375695F6B6579 = global::Managed.Forms.Cui.cui_key;
 using __DotCcEnum_6375695F746578745F616C69676E = global::Managed.Forms.Cui.cui_text_align;
 using __DotCcEnum_6375695F6D6F64 = global::Managed.Forms.Cui.cui_mod;
+using __DotCcEnum_6375695F67617567655F7374796C65 = global::Managed.Forms.Cui.cui_gauge_style;
+using __DotCcEnum_6375695F766F6963655F6F776E6572 = global::Managed.Forms.Cui.cui_voice_owner;
+using __DotCcEnum_6375695F766F6963655F7374617465 = global::Managed.Forms.Cui.cui_voice_state;
 using __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64 = global::Managed.Forms.Cui.cui_annotation_kind;
+using __DotCcEnum_6375695F6772616469656E745F747261636B = global::Managed.Forms.Cui.cui_gradient_track;
+using __DotCcEnum_6375695F746F6F6C6261725F7374796C65 = global::Managed.Forms.Cui.cui_toolbar_style;
+using __DotCcEnum_6375695F666F726D61745F616C69676E = global::Managed.Forms.Cui.cui_format_align;
 using __DotCcEnum_6375695F7461736B5F737461747573 = global::Managed.Forms.Cui.cui_task_status;
 using __DotCcEnum_6375695F71756572795F74797065 = global::Managed.Forms.Cui.cui_query_type;
 using __DotCcEnum_6375695F706C6163656D656E74 = global::Managed.Forms.Cui.cui_placement;
-using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
+using __DotCcEnum_6375695F666F726D61745F6C697374 = global::Managed.Forms.Cui.cui_format_list;
 using __DotCcEnum_6375695F6C6F616465725F7374796C65 = global::Managed.Forms.Cui.cui_loader_style;
 using __DotCcEnum_6375695F617869735F756E697473 = global::Managed.Forms.Cui.cui_axis_units;
 using __DotCcEnum_6375695F6A6F625F737461747573 = global::Managed.Forms.Cui.cui_job_status;
@@ -53,6 +61,8 @@ using cui_api_endpoint = global::Managed.Forms.Cui.cui_api_endpoint;
 using cui_api_explorer_opts = global::Managed.Forms.Cui.cui_api_explorer_opts;
 using cui_api_explorer_result = global::Managed.Forms.Cui.cui_api_explorer_result;
 using cui_api_param = global::Managed.Forms.Cui.cui_api_param;
+using cui_aspect = global::Managed.Forms.Cui.cui_aspect;
+using cui_aspect_picker_opts = global::Managed.Forms.Cui.cui_aspect_picker_opts;
 using cui_avatar_opts = global::Managed.Forms.Cui.cui_avatar_opts;
 using cui_axis_units = global::Managed.Forms.Cui.cui_axis_units;
 using cui_badge_opts = global::Managed.Forms.Cui.cui_badge_opts;
@@ -68,7 +78,10 @@ using cui_cal_event = global::Managed.Forms.Cui.cui_cal_event;
 using cui_calendar_heatmap_opts = global::Managed.Forms.Cui.cui_calendar_heatmap_opts;
 using cui_candle = global::Managed.Forms.Cui.cui_candle;
 using cui_candlestick_opts = global::Managed.Forms.Cui.cui_candlestick_opts;
+using cui_canvas_controls_opts = global::Managed.Forms.Cui.cui_canvas_controls_opts;
+using cui_canvas_opts = global::Managed.Forms.Cui.cui_canvas_opts;
 using cui_canvas_result = global::Managed.Forms.Cui.cui_canvas_result;
+using cui_canvas_toggle = global::Managed.Forms.Cui.cui_canvas_toggle;
 using cui_card_opts = global::Managed.Forms.Cui.cui_card_opts;
 using cui_card_stack_opts = global::Managed.Forms.Cui.cui_card_stack_opts;
 using cui_carousel_opts = global::Managed.Forms.Cui.cui_carousel_opts;
@@ -159,14 +172,21 @@ using cui_flame_opts = global::Managed.Forms.Cui.cui_flame_opts;
 using cui_flame_result = global::Managed.Forms.Cui.cui_flame_result;
 using cui_flame_span = global::Managed.Forms.Cui.cui_flame_span;
 using cui_flame_view = global::Managed.Forms.Cui.cui_flame_view;
+using cui_format_align = global::Managed.Forms.Cui.cui_format_align;
+using cui_format_bar_opts = global::Managed.Forms.Cui.cui_format_bar_opts;
+using cui_format_list = global::Managed.Forms.Cui.cui_format_list;
 using cui_funnel_opts = global::Managed.Forms.Cui.cui_funnel_opts;
 using cui_gantt_opts = global::Managed.Forms.Cui.cui_gantt_opts;
+using cui_gantt_state = global::Managed.Forms.Cui.cui_gantt_state;
 using cui_gantt_task = global::Managed.Forms.Cui.cui_gantt_task;
 using cui_gauge_band = global::Managed.Forms.Cui.cui_gauge_band;
+using cui_gauge_style = global::Managed.Forms.Cui.cui_gauge_style;
 using cui_gradient_opts = global::Managed.Forms.Cui.cui_gradient_opts;
 using cui_gradient_result = global::Managed.Forms.Cui.cui_gradient_result;
+using cui_gradient_slider_opts = global::Managed.Forms.Cui.cui_gradient_slider_opts;
 using cui_gradient_stop = global::Managed.Forms.Cui.cui_gradient_stop;
 using cui_gradient_text_opts = global::Managed.Forms.Cui.cui_gradient_text_opts;
+using cui_gradient_track = global::Managed.Forms.Cui.cui_gradient_track;
 using cui_graph_edge = global::Managed.Forms.Cui.cui_graph_edge;
 using cui_graph_node = global::Managed.Forms.Cui.cui_graph_node;
 using cui_graph_opts = global::Managed.Forms.Cui.cui_graph_opts;
@@ -187,6 +207,8 @@ using cui_image_opts = global::Managed.Forms.Cui.cui_image_opts;
 using cui_image_view = global::Managed.Forms.Cui.cui_image_view;
 using cui_image_viewer_opts = global::Managed.Forms.Cui.cui_image_viewer_opts;
 using cui_inline_edit_opts = global::Managed.Forms.Cui.cui_inline_edit_opts;
+using cui_input_event = global::Managed.Forms.Cui.cui_input_event;
+using cui_input_event_kind = global::Managed.Forms.Cui.cui_input_event_kind;
 using cui_input_opts = global::Managed.Forms.Cui.cui_input_opts;
 using cui_inspector_opts = global::Managed.Forms.Cui.cui_inspector_opts;
 using cui_job_status = global::Managed.Forms.Cui.cui_job_status;
@@ -204,6 +226,8 @@ using cui_kv_editor_opts = global::Managed.Forms.Cui.cui_kv_editor_opts;
 using cui_kv_pair = global::Managed.Forms.Cui.cui_kv_pair;
 using cui_level_meter_opts = global::Managed.Forms.Cui.cui_level_meter_opts;
 using cui_list_item_opts = global::Managed.Forms.Cui.cui_list_item_opts;
+using cui_live_cursors_opts = global::Managed.Forms.Cui.cui_live_cursors_opts;
+using cui_live_user = global::Managed.Forms.Cui.cui_live_user;
 using cui_loader_opts = global::Managed.Forms.Cui.cui_loader_opts;
 using cui_loader_style = global::Managed.Forms.Cui.cui_loader_style;
 using cui_log_buffer = global::Managed.Forms.Cui.cui_log_buffer;
@@ -216,6 +240,7 @@ using cui_menu_bar_menu_opts = global::Managed.Forms.Cui.cui_menu_bar_menu_opts;
 using cui_menu_bar_opts = global::Managed.Forms.Cui.cui_menu_bar_opts;
 using cui_menu_item_opts = global::Managed.Forms.Cui.cui_menu_item_opts;
 using cui_menu_opts = global::Managed.Forms.Cui.cui_menu_opts;
+using cui_meter_part = global::Managed.Forms.Cui.cui_meter_part;
 using cui_metric_opts = global::Managed.Forms.Cui.cui_metric_opts;
 using cui_mod = global::Managed.Forms.Cui.cui_mod;
 using cui_model = global::Managed.Forms.Cui.cui_model;
@@ -234,8 +259,11 @@ using cui_node_view = global::Managed.Forms.Cui.cui_node_view;
 using cui_now_playing = global::Managed.Forms.Cui.cui_now_playing;
 using cui_now_playing_opts = global::Managed.Forms.Cui.cui_now_playing_opts;
 using cui_number_opts = global::Managed.Forms.Cui.cui_number_opts;
+using cui_option_action_opts = global::Managed.Forms.Cui.cui_option_action_opts;
+using cui_palette_strip_opts = global::Managed.Forms.Cui.cui_palette_strip_opts;
 using cui_path_bar_opts = global::Managed.Forms.Cui.cui_path_bar_opts;
 using cui_path_bar_result = global::Managed.Forms.Cui.cui_path_bar_result;
+using cui_pattern_meter_opts = global::Managed.Forms.Cui.cui_pattern_meter_opts;
 using cui_pin_opts = global::Managed.Forms.Cui.cui_pin_opts;
 using cui_pipeline_job = global::Managed.Forms.Cui.cui_pipeline_job;
 using cui_pipeline_opts = global::Managed.Forms.Cui.cui_pipeline_opts;
@@ -244,6 +272,7 @@ using cui_placement = global::Managed.Forms.Cui.cui_placement;
 using cui_plan_step = global::Managed.Forms.Cui.cui_plan_step;
 using cui_platform_iface = global::Managed.Forms.Cui.cui_platform_iface;
 using cui_popover_opts = global::Managed.Forms.Cui.cui_popover_opts;
+using cui_presence_pill_opts = global::Managed.Forms.Cui.cui_presence_pill_opts;
 using cui_presence_user = global::Managed.Forms.Cui.cui_presence_user;
 using cui_problems_opts = global::Managed.Forms.Cui.cui_problems_opts;
 using cui_problems_result = global::Managed.Forms.Cui.cui_problems_result;
@@ -258,6 +287,7 @@ using cui_query_type = global::Managed.Forms.Cui.cui_query_type;
 using cui_radar_opts = global::Managed.Forms.Cui.cui_radar_opts;
 using cui_radial_gauge_opts = global::Managed.Forms.Cui.cui_radial_gauge_opts;
 using cui_radio_cards_opts = global::Managed.Forms.Cui.cui_radio_cards_opts;
+using cui_ratio_slider_opts = global::Managed.Forms.Cui.cui_ratio_slider_opts;
 using cui_reaction = global::Managed.Forms.Cui.cui_reaction;
 using cui_readout_opts = global::Managed.Forms.Cui.cui_readout_opts;
 using cui_reasoning_opts = global::Managed.Forms.Cui.cui_reasoning_opts;
@@ -269,6 +299,7 @@ using cui_renderer_iface = global::Managed.Forms.Cui.cui_renderer_iface;
 using cui_request_bar_opts = global::Managed.Forms.Cui.cui_request_bar_opts;
 using cui_request_bar_result = global::Managed.Forms.Cui.cui_request_bar_result;
 using cui_response_actions_opts = global::Managed.Forms.Cui.cui_response_actions_opts;
+using cui_result_card_opts = global::Managed.Forms.Cui.cui_result_card_opts;
 using cui_rings_opts = global::Managed.Forms.Cui.cui_rings_opts;
 using cui_ruler_opts = global::Managed.Forms.Cui.cui_ruler_opts;
 using cui_sankey_link = global::Managed.Forms.Cui.cui_sankey_link;
@@ -279,8 +310,12 @@ using cui_schedule_opts = global::Managed.Forms.Cui.cui_schedule_opts;
 using cui_schedule_result = global::Managed.Forms.Cui.cui_schedule_result;
 using cui_scroll_opts = global::Managed.Forms.Cui.cui_scroll_opts;
 using cui_scrub_opts = global::Managed.Forms.Cui.cui_scrub_opts;
+using cui_seed_field_opts = global::Managed.Forms.Cui.cui_seed_field_opts;
 using cui_segmented_opts = global::Managed.Forms.Cui.cui_segmented_opts;
 using cui_select_opts = global::Managed.Forms.Cui.cui_select_opts;
+using cui_selection_action = global::Managed.Forms.Cui.cui_selection_action;
+using cui_selection_bar_opts = global::Managed.Forms.Cui.cui_selection_bar_opts;
+using cui_selection_ring_opts = global::Managed.Forms.Cui.cui_selection_ring_opts;
 using cui_series = global::Managed.Forms.Cui.cui_series;
 using cui_severity = global::Managed.Forms.Cui.cui_severity;
 using cui_shadow = global::Managed.Forms.Cui.cui_shadow;
@@ -290,10 +325,13 @@ using cui_side = global::Managed.Forms.Cui.cui_side;
 using cui_signature_opts = global::Managed.Forms.Cui.cui_signature_opts;
 using cui_size = global::Managed.Forms.Cui.cui_size;
 using cui_size_kind = global::Managed.Forms.Cui.cui_size_kind;
+using cui_skeleton_group_opts = global::Managed.Forms.Cui.cui_skeleton_group_opts;
 using cui_slider_opts = global::Managed.Forms.Cui.cui_slider_opts;
 using cui_source = global::Managed.Forms.Cui.cui_source;
 using cui_speed_action = global::Managed.Forms.Cui.cui_speed_action;
 using cui_speed_dial_opts = global::Managed.Forms.Cui.cui_speed_dial_opts;
+using cui_spinner_opts = global::Managed.Forms.Cui.cui_spinner_opts;
+using cui_spinner_style = global::Managed.Forms.Cui.cui_spinner_style;
 using cui_split_bar_opts = global::Managed.Forms.Cui.cui_split_bar_opts;
 using cui_split_button_opts = global::Managed.Forms.Cui.cui_split_button_opts;
 using cui_split_opts = global::Managed.Forms.Cui.cui_split_opts;
@@ -306,6 +344,9 @@ using cui_status_bar_opts = global::Managed.Forms.Cui.cui_status_bar_opts;
 using cui_status_button_opts = global::Managed.Forms.Cui.cui_status_button_opts;
 using cui_status_item_opts = global::Managed.Forms.Cui.cui_status_item_opts;
 using cui_status_progress_opts = global::Managed.Forms.Cui.cui_status_progress_opts;
+using cui_status_spinner_opts = global::Managed.Forms.Cui.cui_status_spinner_opts;
+using cui_status_tag_opts = global::Managed.Forms.Cui.cui_status_tag_opts;
+using cui_step_slider_opts = global::Managed.Forms.Cui.cui_step_slider_opts;
 using cui_strings = global::Managed.Forms.Cui.cui_strings;
 using cui_swipe_action = global::Managed.Forms.Cui.cui_swipe_action;
 using cui_tab_bar_item = global::Managed.Forms.Cui.cui_tab_bar_item;
@@ -316,6 +357,7 @@ using cui_table_sort = global::Managed.Forms.Cui.cui_table_sort;
 using cui_tabs_opts = global::Managed.Forms.Cui.cui_tabs_opts;
 using cui_tabs_variant = global::Managed.Forms.Cui.cui_tabs_variant;
 using cui_tag_opts = global::Managed.Forms.Cui.cui_tag_opts;
+using cui_tag_status = global::Managed.Forms.Cui.cui_tag_status;
 using cui_task_status = global::Managed.Forms.Cui.cui_task_status;
 using cui_terminal_buffer = global::Managed.Forms.Cui.cui_terminal_buffer;
 using cui_terminal_line = global::Managed.Forms.Cui.cui_terminal_line;
@@ -325,10 +367,12 @@ using cui_test_explorer_opts = global::Managed.Forms.Cui.cui_test_explorer_opts;
 using cui_test_explorer_result = global::Managed.Forms.Cui.cui_test_explorer_result;
 using cui_test_item = global::Managed.Forms.Cui.cui_test_item;
 using cui_text_align = global::Managed.Forms.Cui.cui_text_align;
+using cui_text_format = global::Managed.Forms.Cui.cui_text_format;
 using cui_text_fx_opts = global::Managed.Forms.Cui.cui_text_fx_opts;
 using cui_text_mark = global::Managed.Forms.Cui.cui_text_mark;
 using cui_text_metrics = global::Managed.Forms.Cui.cui_text_metrics;
 using cui_text_opts = global::Managed.Forms.Cui.cui_text_opts;
+using cui_text_style = global::Managed.Forms.Cui.cui_text_style;
 using cui_texture_format = global::Managed.Forms.Cui.cui_texture_format;
 using cui_theme = global::Managed.Forms.Cui.cui_theme;
 using cui_theme_mode = global::Managed.Forms.Cui.cui_theme_mode;
@@ -353,8 +397,11 @@ using cui_tone = global::Managed.Forms.Cui.cui_tone;
 using cui_tool_call_opts = global::Managed.Forms.Cui.cui_tool_call_opts;
 using cui_tool_opts = global::Managed.Forms.Cui.cui_tool_opts;
 using cui_toolbar_opts = global::Managed.Forms.Cui.cui_toolbar_opts;
+using cui_toolbar_radio_opts = global::Managed.Forms.Cui.cui_toolbar_radio_opts;
+using cui_toolbar_style = global::Managed.Forms.Cui.cui_toolbar_style;
 using cui_tour_opts = global::Managed.Forms.Cui.cui_tour_opts;
 using cui_tour_step = global::Managed.Forms.Cui.cui_tour_step;
+using cui_trace_link = global::Managed.Forms.Cui.cui_trace_link;
 using cui_trace_marker = global::Managed.Forms.Cui.cui_trace_marker;
 using cui_trace_opts = global::Managed.Forms.Cui.cui_trace_opts;
 using cui_trace_result = global::Managed.Forms.Cui.cui_trace_result;
@@ -371,10 +418,16 @@ using cui_uptime_result = global::Managed.Forms.Cui.cui_uptime_result;
 using cui_uptime_service = global::Managed.Forms.Cui.cui_uptime_service;
 using cui_user_menu_opts = global::Managed.Forms.Cui.cui_user_menu_opts;
 using cui_vec2 = global::Managed.Forms.Cui.cui_vec2;
+using cui_veil_opts = global::Managed.Forms.Cui.cui_veil_opts;
 using cui_vertex = global::Managed.Forms.Cui.cui_vertex;
 using cui_viz_item = global::Managed.Forms.Cui.cui_viz_item;
+using cui_voice_note = global::Managed.Forms.Cui.cui_voice_note;
+using cui_voice_note_opts = global::Managed.Forms.Cui.cui_voice_note_opts;
 using cui_voice_orb_opts = global::Managed.Forms.Cui.cui_voice_orb_opts;
+using cui_voice_owner = global::Managed.Forms.Cui.cui_voice_owner;
+using cui_voice_session_opts = global::Managed.Forms.Cui.cui_voice_session_opts;
 using cui_voice_state = global::Managed.Forms.Cui.cui_voice_state;
+using cui_voice_wave_opts = global::Managed.Forms.Cui.cui_voice_wave_opts;
 using cui_waffle_opts = global::Managed.Forms.Cui.cui_waffle_opts;
 using cui_waterfall_opts = global::Managed.Forms.Cui.cui_waterfall_opts;
 using cui_waterfall_result = global::Managed.Forms.Cui.cui_waterfall_result;
@@ -387,6 +440,248 @@ using DotCcPointers = global::Managed.Forms.Gallery.Gallery.GalleryFunctionPoint
 
 public static unsafe partial class Gallery
 {
+    public static unsafe void page_reader__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+        {
+            cui_box __cl160 = new cui_box { _ = 0, gap = 28, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl160);
+            int cui__scope_377 = 0;
+            for (; Cond.B((Cond.B(cui__scope_377) ? 0 : 1)); cui__scope_377 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_scroll_opts __cl161 = new cui_scroll_opts { _ = 0, id = (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"reader"*/), height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)560 }, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, gap = 14, fade_edges = 1 };
+                    cui_scroll_begin(ui, &__cl161);
+                    int cui__scope_378 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_378) ? 0 : 1)); cui__scope_378 = 1, cui_scroll_end(ui))
+                    {
+                        for (int k = 0; Cond.B(((CBool)(k < 8))); k++)
+                        {
+                            cui_toc_anchor(ui, global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].anchor);
+                            cui_heading(ui, global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].title, ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].level) ? 4 : 3)));
+                            for (int p = 0; Cond.B(((CBool)(p < 3))); p++)
+                            {
+                                cui_push_id_int(ui, k * 10 + p);
+                                cui_text_opts __cl162 = new cui_text_opts { _ = 0, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, (byte*)global::Managed.Forms.Gallery.Gallery.Globals.para__s69__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl162);
+                                cui_pop_id(ui);
+                            }
+                        }
+                        cui_gap(ui, 200);
+                    }
+                }
+                {
+                    cui_box __cl163 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)200 }, gap = 10 };
+                    cui_column_begin(ui, &__cl163);
+                    int cui__scope_386 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_386) ? 0 : 1)); cui__scope_386 = 1, cui_box_end(ui))
+                    {
+                        cui_text_opts __cl164 = new cui_text_opts { _ = 0, size = 12, font = 1, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                        cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S465 /*"On this page"*/), &__cl164);
+                        cui_toc(ui, (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"reader"*/), global::Managed.Forms.Gallery.Gallery.Globals.toc__s68__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8);
+                    }
+                }
+            }
+        }
+    }
+
+
+
+    public static unsafe int cmp_people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(void* a, void* b)
+    {
+        person* x = &global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[*(int*)a], y = &global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[*(int*)b];
+        int r = 0;
+        switch (global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.column)
+        {
+            case 0:
+                r = strcmp(x->name, y->name);
+                break;
+            case 2:
+                r = strcmp(x->team, y->team);
+                break;
+            case 3:
+                r = x->commits - y->commits;
+                break;
+            default:
+                r = ((int)(Cond.B(((CBool)(x->score < y->score))) ? -1 : (int)((int)(((CBool)(x->score > y->score))))));
+                break;
+        }
+        return ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.descending) ? -r : r));
+    }
+
+
+
+    public static unsafe void page_grid__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+    byte* __dotcc_array_storage165 = null;
+    byte* __dotcc_array_storage166 = null;
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+        {
+            for (int k = 0; Cond.B(((CBool)(k < 2000))); k++)
+            {
+                uint h = (uint)k * 2654435761u;
+                h ^= h >> 15;
+                h *= 2246822519u;
+                h ^= h >> 13;
+                byte* fn = global::Managed.Forms.Gallery.Gallery.Globals.first__s72__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[h % (uint)(16)], ln = global::Managed.Forms.Gallery.Gallery.Globals.last__s73__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[(h >> 4) % (uint)(16)];
+                snprintf(global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].name, unchecked((int)(((ulong)((48 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1011 /*"%s %s"*/)).Arg(fn).Arg(ln).Done();
+                snprintf(global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].email, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S277 /*"%s.%c%u@cui.dev"*/)).Arg(fn).Arg((int)(ln[0])).Arg((h >> 8) % (uint)(90) + (uint)(10)).Done();
+                for (byte* c = global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].email; Cond.B(*c); c++)
+                    if (Cond.B(((CBool)(Cond.B(((CBool)(*c >= 65))) && Cond.B(((CBool)(*c <= 90)))))))
+                        *c += (byte)(32);
+                global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].team = global::Managed.Forms.Gallery.Gallery.Globals.teams__s74__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[(h >> 12) % (uint)(5)];
+                global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].commits = (int)((h >> 16) % (uint)(1400)) + 12;
+                global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].score = (float)((h >> 3) % (uint)(1000)) / 10.0f;
+                global::Managed.Forms.Gallery.Gallery.Globals.order_ix__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] = k;
+            }
+            global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.column = 3;
+            global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.descending = 1;
+            global::Managed.Forms.Gallery.Gallery.Globals.init__s70__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+        }
+        if (Cond.B(((CBool)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.column != global::Managed.Forms.Gallery.Gallery.Globals.last_sort__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.column))) || Cond.B(((CBool)((int)((int)(global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.descending)) != (int)((int)(global::Managed.Forms.Gallery.Gallery.Globals.last_sort__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.descending)))))))))
+        {
+            qsort(global::Managed.Forms.Gallery.Gallery.Globals.order_ix__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 2000, (int)(4UL), DotCcPointers.cmp_people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+            global::Managed.Forms.Gallery.Gallery.Globals.last_sort__s71__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S397 /*"Filter bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1767 /*"Chips for active filters, values in a list, and a search."*/));
+        _ = cui_filter_bar(ui, (DotCcLiterals.Pointer + DotCcLiterals.S222 /*"filters"*/), global::Managed.Forms.Gallery.Gallery.Globals.fields__s78__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.Globals.filters__s79__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.search__s80__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((64 * sizeof(byte)))));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S619 /*"Data grid"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1014 /*"2,000 rows, virtualized. Sort, resize columns, select with Shift and Ctrl, edit names with a double click."*/));
+        int n_sel = 0;
+        for (int k__1 = 0; Cond.B(((CBool)(k__1 < 2000))); k__1++)
+            n_sel += (int)((int)(global::Managed.Forms.Gallery.Gallery.Globals.people_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]));
+        int f0 = default, l0 = default;
+        cui_grid_opts __cl169 = new cui_grid_opts { _ = 0, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)420 }, selected = global::Managed.Forms.Gallery.Gallery.Globals.people_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, sort = ((cui_table_sort*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.people_sort__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
+        if (Cond.B(cui_data_grid_begin_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S785 /*"people"*/), global::Managed.Forms.Gallery.Gallery.Globals.cols__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, 2000, &f0, &l0, &__cl169)))
+        {
+            for (int r = f0; Cond.B(((CBool)(r < l0))); r++)
+            {
+                person* p = &global::Managed.Forms.Gallery.Gallery.Globals.people__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.order_ix__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[r]];
+                _ = cui_data_grid_row(ui, r);
+                cui_data_grid_cell(ui);
+                cui_avatar_opts __cl170 = new cui_avatar_opts { _ = 0, size = 24 };
+                cui_avatar_ex(ui, p->name, &__cl170);
+                _ = cui_data_grid_edit(ui, p->name, ((ulong)((48 * sizeof(byte)))));
+                cui_data_grid_cell_text(ui, p->email);
+                cui_data_grid_cell(ui);
+                cui_badge_opts __cl171 = new cui_badge_opts { _ = 0 };
+                cui_badge_ex(ui, p->team, &__cl171);
+                {
+                    if (__dotcc_array_storage165 == null)
+                    {
+                        byte* __dotcc_array_storage165_new = stackalloc byte[checked(sizeof(byte) * 16)];
+                        __dotcc_array_storage165 = __dotcc_array_storage165_new;
+                    }
+                    byte* buf = (byte*)__dotcc_array_storage165;
+                    new global::System.Span<byte>((void*)buf, checked(sizeof(byte) * 16)).Clear();
+                    snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S84 /*"%d"*/)).Arg(p->commits).Done();
+                    cui_data_grid_cell_text(ui, buf);
+                }
+                cui_data_grid_cell(ui);
+                cui_progress_opts __cl172 = new cui_progress_opts { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)70 }, height = 5 };
+                cui_progress_ex(ui, p->score / 100, &__cl172);
+                {
+                    if (__dotcc_array_storage166 == null)
+                    {
+                        byte* __dotcc_array_storage166_new = stackalloc byte[checked(sizeof(byte) * 16)];
+                        __dotcc_array_storage166 = __dotcc_array_storage166_new;
+                    }
+                    byte* buf__1 = (byte*)__dotcc_array_storage166;
+                    new global::System.Span<byte>((void*)buf__1, checked(sizeof(byte) * 16)).Clear();
+                    snprintf(buf__1, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S735 /*"%.1f"*/)).Arg((double)p->score).Done();
+                    cui_text_opts __cl173 = new cui_text_opts { _ = 0, tabular = 1, size = 13, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                    cui_text_ex(ui, buf__1, &__cl173);
+                }
+            }
+            cui_data_grid_end(ui);
+        }
+        cui_muted(ui, ((byte*)(Cond.B(n_sel) ? (DotCcLiterals.Pointer + DotCcLiterals.S539 /*"Rows selected. Press Esc to clear."*/) : (DotCcLiterals.Pointer + DotCcLiterals.S849 /*"Click a row, Shift+click to select a range, Ctrl+A for all."*/))));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1013 /*"Tree table"*/), (DotCcLiterals.Pointer + DotCcLiterals.S21 /*"Tree cells inside a table: disclosure, indentation, totals."*/));
+        {
+            cui_table_column* tc = stackalloc cui_table_column[]{ new cui_table_column { title = (DotCcLiterals.Pointer + DotCcLiterals.S592 /*"Name"*/), width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_LEFT, sortable = 0 }, new cui_table_column { title = (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Files"*/), width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)80 }, align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_RIGHT, sortable = 0 }, new cui_table_column { title = (DotCcLiterals.Pointer + DotCcLiterals.S145 /*"Size"*/), width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)100 }, align = __DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_RIGHT, sortable = 0 } };
+            {
+                cui_table_opts __cl174 = new cui_table_opts { _ = 0 };
+                int cui__scope_496 = (Cond.B(cui_table_begin_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S535 /*"tree"*/), tc, 3, &__cl174)) ? 0 : 1);
+                for (; Cond.B((Cond.B(cui__scope_496) ? 0 : 1)); cui__scope_496 = 1, cui_table_end(ui))
+                {
+                    _ = cui_table_row(ui, 0);
+                    cui_table_cell(ui);
+                    _ = cui_tree_cell(ui, (DotCcLiterals.Pointer + DotCcLiterals.S647 /*"src"*/), 0, 1, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S356 /*""*/));
+                    cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1606 /*"42"*/));
+                    cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1184 /*"1.2 MB"*/));
+                    if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.open_src__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+                    {
+                        _ = cui_table_row(ui, 0);
+                        cui_table_cell(ui);
+                        _ = cui_tree_cell(ui, (DotCcLiterals.Pointer + DotCcLiterals.S426 /*"ui"*/), 1, 1, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S356 /*""*/));
+                        cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1137 /*"18"*/));
+                        cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S919 /*"640 KB"*/));
+                        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.open_ui__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+                        {
+                            _ = cui_table_row(ui, 0);
+                            cui_table_cell(ui);
+                            _ = cui_tree_cell(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1020 /*"button.c"*/), 2, 0, null, (DotCcLiterals.Pointer + DotCcLiterals.S249 /*""*/));
+                            cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1660 /*"1"*/));
+                            cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1110 /*"24 KB"*/));
+                        }
+                        _ = cui_table_row(ui, 0);
+                        cui_table_cell(ui);
+                        _ = cui_tree_cell(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1556 /*"main.c"*/), 1, 0, null, (DotCcLiterals.Pointer + DotCcLiterals.S249 /*""*/));
+                        cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1660 /*"1"*/));
+                        cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1283 /*"8 KB"*/));
+                    }
+                    _ = cui_table_row(ui, 0);
+                    cui_table_cell(ui);
+                    _ = cui_tree_cell(ui, (DotCcLiterals.Pointer + DotCcLiterals.S855 /*"README.md"*/), 0, 0, null, (DotCcLiterals.Pointer + DotCcLiterals.S686 /*""*/));
+                    cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1660 /*"1"*/));
+                    cui_table_cell_text(ui, (DotCcLiterals.Pointer + DotCcLiterals.S993 /*"12 KB"*/));
+                }
+            }
+        }
+    }
+
+
+
+    public static unsafe void page_code__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S822 /*"Code block"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1568 /*"Highlighting for C, C++, JavaScript, TypeScript, Python, Rust, Go, JSON and shell."*/));
+        cui_code_opts __cl175 = new cui_code_opts { _ = 0, lang = (DotCcLiterals.Pointer + DotCcLiterals.S1686 /*"c"*/), title = (DotCcLiterals.Pointer + DotCcLiterals.S1658 /*"counter.c"*/), line_numbers = 1, highlight_from = 7 };
+        cui_code_block_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S88 /*"c-sample"*/), (DotCcLiterals.Pointer + DotCcLiterals.S950 /*"#include <cui/cui.h>\n\n\u002F* A counter with a button *\u002F\nstatic int clicks = 0;\n\nvoid frame(cui_ctx *ui) {\n    if (cui_button(ui, \"Click me\", .vari"…*/), &__cl175);
+        {
+            cui_box __cl176 = new cui_box { _ = 0, gap = 16, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl176);
+            int cui__scope_534 = 0;
+            for (; Cond.B((Cond.B(cui__scope_534) ? 0 : 1)); cui__scope_534 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_box __cl177 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 } };
+                    cui_box_begin(ui, &__cl177);
+                    int cui__scope_535 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_535) ? 0 : 1)); cui__scope_535 = 1, cui_box_end(ui))
+                    {
+                        cui_code_opts __cl178 = new cui_code_opts { _ = 0, lang = (DotCcLiterals.Pointer + DotCcLiterals.S1261 /*"python"*/), title = (DotCcLiterals.Pointer + DotCcLiterals.S480 /*"fib.py"*/) };
+                        cui_code_block_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S355 /*"py"*/), (DotCcLiterals.Pointer + DotCcLiterals.S507 /*"def fib(n: int) -> int:\n    # the slow way, on purpose\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(k) for k in range(10)"…*/), &__cl178);
+                    }
+                }
+                {
+                    cui_box __cl179 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 } };
+                    cui_box_begin(ui, &__cl179);
+                    int cui__scope_539 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_539) ? 0 : 1)); cui__scope_539 = 1, cui_box_end(ui))
+                    {
+                        cui_code_opts __cl180 = new cui_code_opts { _ = 0, lang = (DotCcLiterals.Pointer + DotCcLiterals.S1480 /*"shell"*/) };
+                        cui_code_block_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1701 /*"sh"*/), (DotCcLiterals.Pointer + DotCcLiterals.S492 /*"git clone https://github.com/yappologistic/CUI.git\ncmake -S CUI -B build\ncmake --build build\n./build/examples/gallery  # run it\n"*/), &__cl180);
+                    }
+                }
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S343 /*"JSON viewer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1413 /*"Collapsible, with counts. Click a brace to fold it."*/));
+        cui_json_opts __cl181 = new cui_json_opts { _ = 0, expand_depth = 2 };
+        _ = cui_json_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1673 /*"json"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1773 /*"{\"name\": \"cui\", \"version\": \"1.1.0\", \"private\": false, \"downloads\": 128400,\n \"platforms\": [\"windows\", \"macos\", \"linux\"],\n \"renderer\": {\""…*/), &__cl181);
+        cui_json_opts __cl182 = new cui_json_opts { _ = 0 };
+        _ = cui_json_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S256 /*"broken"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1311 /*"{\"ok\": true, \"oops\": [1, 2,}"*/), &__cl182);
+    }
+
+
+
     public static unsafe void make_scene(byte* px, int w, int h, CBool color)
     {
         for (int y = 0; Cond.B(((CBool)(y < h))); y++)
@@ -442,118 +737,118 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_social__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        uint tid = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1441 /*"cmp-textures"*/));
+        uint tid = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"cmp-textures"*/));
         cmp_textures* tx = (cmp_textures*)(cui_state(ui, tid, ((ulong)(sizeof(cmp_textures)))));
         if (Cond.B((Cond.B(tx->before) ? 0 : 1)))
         {
-            make_scene(global::Managed.Forms.Gallery.Gallery.Globals.a__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, 0);
-            make_scene(global::Managed.Forms.Gallery.Gallery.Globals.b__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, 1);
-            tx->before = cui_image_create(ui, 640, 400, global::Managed.Forms.Gallery.Gallery.Globals.a__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-            tx->after = cui_image_create(ui, 640, 400, global::Managed.Forms.Gallery.Gallery.Globals.b__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+            make_scene(global::Managed.Forms.Gallery.Gallery.Globals.a__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, 0);
+            make_scene(global::Managed.Forms.Gallery.Gallery.Globals.b__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, 1);
+            tx->before = cui_image_create(ui, 640, 400, global::Managed.Forms.Gallery.Gallery.Globals.a__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+            tx->after = cui_image_create(ui, 640, 400, global::Managed.Forms.Gallery.Gallery.Globals.b__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
             cui_state_on_free(ui, tid, DotCcPointers.cmp_textures_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
         }
-        global::Managed.Forms.Gallery.Gallery.Globals.before__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = tx->before;
-        global::Managed.Forms.Gallery.Gallery.Globals.after__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = tx->after;
+        global::Managed.Forms.Gallery.Gallery.Globals.before__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = tx->before;
+        global::Managed.Forms.Gallery.Gallery.Globals.after__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = tx->after;
         {
-            cui_box __cl170 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl170);
-            int cui__scope_586 = 0;
-            for (; Cond.B((Cond.B(cui__scope_586) ? 0 : 1)); cui__scope_586 = 1, cui_box_end(ui))
+            cui_box __cl186 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl186);
+            int cui__scope_609 = 0;
+            for (; Cond.B((Cond.B(cui__scope_609) ? 0 : 1)); cui__scope_609 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl171 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl171);
-                    int cui__scope_587 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_587) ? 0 : 1)); cui__scope_587 = 1, cui_box_end(ui))
+                    cui_box __cl187 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl187);
+                    int cui__scope_610 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_610) ? 0 : 1)); cui__scope_610 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1128 /*"Chat"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1541 /*"Grouped bubbles, read receipts and a typing indicator."*/));
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1259 /*"Chat"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1703 /*"Grouped bubbles, read receipts and a typing indicator."*/));
                         {
-                            cui_card_opts __cl172 = new cui_card_opts { _ = 0, gap = 0, pad = 16 };
-                            _ = cui_card_begin(ui, &__cl172);
-                            int cui__scope_589 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_589) ? 0 : 1)); cui__scope_589 = 1, cui_card_end(ui))
+                            cui_card_opts __cl188 = new cui_card_opts { _ = 0, gap = 0, pad = 16 };
+                            _ = cui_card_begin(ui, &__cl188);
+                            int cui__scope_612 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_612) ? 0 : 1)); cui__scope_612 = 1, cui_card_end(ui))
                             {
-                                cui_chat_divider(ui, (DotCcLiterals.Pointer + DotCcLiterals.S204 /*"Today"*/));
-                                cui_chat_opts __cl173 = new cui_chat_opts { _ = 0, author = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/), time = (DotCcLiterals.Pointer + DotCcLiterals.S570 /*"9:41"*/), last_in_group = 0 };
-                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S599 /*"Did the data grid make it into 1.1?"*/), &__cl173);
-                                cui_chat_opts __cl174 = new cui_chat_opts { _ = 0, author = (DotCcLiterals.Pointer + DotCcLiterals.S964 /*"Jonas Berg"*/), grouped = 1, last_in_group = 1 };
-                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1340 /*"I need it for the billing page."*/), &__cl174);
-                                cui_chat_opts __cl175 = new cui_chat_opts { _ = 0, mine = 1 };
-                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S893 /*"It did. 2,000 rows scroll at 60 fps on my laptop."*/), &__cl175);
-                                cui_chat_opts __cl176 = new cui_chat_opts { _ = 0, mine = 1, grouped = 1, last_in_group = 1, status = (DotCcLiterals.Pointer + DotCcLiterals.S1456 /*"Read"*/), time = (DotCcLiterals.Pointer + DotCcLiterals.S453 /*"9:43"*/) };
-                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1283 /*"Shift and Ctrl clicks select like a spreadsheet."*/), &__cl176);
-                                cui_typing_indicator(ui, (DotCcLiterals.Pointer + DotCcLiterals.S890 /*"Jonas"*/));
+                                cui_chat_divider(ui, (DotCcLiterals.Pointer + DotCcLiterals.S233 /*"Today"*/));
+                                cui_chat_opts __cl189 = new cui_chat_opts { _ = 0, author = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/), time = (DotCcLiterals.Pointer + DotCcLiterals.S640 /*"9:41"*/), last_in_group = 0 };
+                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S670 /*"Did the data grid make it into 1.1?"*/), &__cl189);
+                                cui_chat_opts __cl190 = new cui_chat_opts { _ = 0, author = (DotCcLiterals.Pointer + DotCcLiterals.S1073 /*"Jonas Berg"*/), grouped = 1, last_in_group = 1 };
+                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1484 /*"I need it for the billing page."*/), &__cl190);
+                                cui_chat_opts __cl191 = new cui_chat_opts { _ = 0, mine = 1 };
+                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S994 /*"It did. 2,000 rows scroll at 60 fps on my laptop."*/), &__cl191);
+                                cui_chat_opts __cl192 = new cui_chat_opts { _ = 0, mine = 1, grouped = 1, last_in_group = 1, status = (DotCcLiterals.Pointer + DotCcLiterals.S1613 /*"Read"*/), time = (DotCcLiterals.Pointer + DotCcLiterals.S512 /*"9:43"*/) };
+                                cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1422 /*"Shift and Ctrl clicks select like a spreadsheet."*/), &__cl192);
+                                cui_typing_indicator(ui, (DotCcLiterals.Pointer + DotCcLiterals.S991 /*"Jonas"*/));
                             }
                         }
                     }
                 }
                 {
-                    cui_box __cl177 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl177);
-                    int cui__scope_598 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_598) ? 0 : 1)); cui__scope_598 = 1, cui_box_end(ui))
+                    cui_box __cl193 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl193);
+                    int cui__scope_621 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_621) ? 0 : 1)); cui__scope_621 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1241 /*"Comments"*/), (DotCcLiterals.Pointer + DotCcLiterals.S250 /*"Threads with replies, likes and badges."*/));
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1376 /*"Comments"*/), (DotCcLiterals.Pointer + DotCcLiterals.S281 /*"Threads with replies, likes and badges."*/));
                         {
-                            cui_card_opts __cl178 = new cui_card_opts { _ = 0, gap = 4, pad = 14 };
-                            _ = cui_card_begin(ui, &__cl178);
-                            int cui__scope_600 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_600) ? 0 : 1)); cui__scope_600 = 1, cui_card_end(ui))
+                            cui_card_opts __cl194 = new cui_card_opts { _ = 0, gap = 4, pad = 14 };
+                            _ = cui_card_begin(ui, &__cl194);
+                            int cui__scope_623 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_623) ? 0 : 1)); cui__scope_623 = 1, cui_card_end(ui))
                             {
-                                cui_comment_opts __cl179 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S494 /*"2h"*/), likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], badge = (DotCcLiterals.Pointer + DotCcLiterals.S327 /*"Author"*/) };
-                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1081 /*"c1"*/), (DotCcLiterals.Pointer + DotCcLiterals.S871 /*"Tomas Rivera"*/), (DotCcLiterals.Pointer + DotCcLiterals.S112 /*"The new numbers match the staging run. I would still test the import on a large file before Friday."*/), &__cl179);
-                                cui_comment_opts __cl180 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S1513 /*"1h"*/), depth = 1, likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1] };
-                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S625 /*"c2"*/), (DotCcLiterals.Pointer + DotCcLiterals.S437 /*"Priya Nair"*/), (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Agreed. I have a 2 GB export we can use."*/), &__cl180);
-                                cui_comment_opts __cl181 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S1502 /*"40m"*/), depth = 1, likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s81__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s82__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], edited = 1 };
-                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S619 /*"c3"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"Maya Okafor"*/), (DotCcLiterals.Pointer + DotCcLiterals.S362 /*"Scheduled it for 3 pm."*/), &__cl181);
+                                cui_comment_opts __cl195 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S559 /*"2h"*/), likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], badge = (DotCcLiterals.Pointer + DotCcLiterals.S371 /*"Author"*/) };
+                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1204 /*"c1"*/), (DotCcLiterals.Pointer + DotCcLiterals.S968 /*"Tomas Rivera"*/), (DotCcLiterals.Pointer + DotCcLiterals.S131 /*"The new numbers match the staging run. I would still test the import on a large file before Friday."*/), &__cl195);
+                                cui_comment_opts __cl196 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S1674 /*"1h"*/), depth = 1, likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1] };
+                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S696 /*"c2"*/), (DotCcLiterals.Pointer + DotCcLiterals.S496 /*"Priya Nair"*/), (DotCcLiterals.Pointer + DotCcLiterals.S593 /*"Agreed. I have a 2 GB export we can use."*/), &__cl196);
+                                cui_comment_opts __cl197 = new cui_comment_opts { _ = 0, time = (DotCcLiterals.Pointer + DotCcLiterals.S1662 /*"40m"*/), depth = 1, likes = &global::Managed.Forms.Gallery.Gallery.Globals.likes__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], liked = &global::Managed.Forms.Gallery.Gallery.Globals.liked__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], edited = 1 };
+                                cui_comment_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S690 /*"c3"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"Maya Okafor"*/), (DotCcLiterals.Pointer + DotCcLiterals.S411 /*"Scheduled it for 3 pm."*/), &__cl197);
                             }
                         }
                     }
                 }
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1606 /*"Presence"*/), (DotCcLiterals.Pointer + DotCcLiterals.S960 /*"Who is here now. Hover to spread them out."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1774 /*"Presence"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1068 /*"Who is here now. Hover to spread them out."*/));
         {
-            cui_box __cl182 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-            cui_row_begin(ui, &__cl182);
-            int cui__scope_608 = 0;
-            for (; Cond.B((Cond.B(cui__scope_608) ? 0 : 1)); cui__scope_608 = 1, cui_box_end(ui))
+            cui_box __cl198 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+            cui_row_begin(ui, &__cl198);
+            int cui__scope_631 = 0;
+            for (; Cond.B((Cond.B(cui__scope_631) ? 0 : 1)); cui__scope_631 = 1, cui_box_end(ui))
             {
-                cui_presence(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1588 /*"here"*/), global::Managed.Forms.Gallery.Gallery.Globals.who__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 7, 5, 30);
-                cui_counter_opts __cl183 = new cui_counter_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1239 /*"$%.0f"*/), size = 34, group_thousands = 1 };
-                cui_counter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S382 /*"rev"*/), global::Managed.Forms.Gallery.Gallery.Globals.revenue__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl183);
-                cui_button_opts __cl184 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S490 /*""*/) };
-                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S694 /*"Add a sale"*/), &__cl184)))
-                    global::Managed.Forms.Gallery.Gallery.Globals.revenue__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 += 1287;
+                cui_presence(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1755 /*"here"*/), global::Managed.Forms.Gallery.Gallery.Globals.who__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 7, 5, 30);
+                cui_counter_opts __cl199 = new cui_counter_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1374 /*"$%.0f"*/), size = 34, group_thousands = 1 };
+                cui_counter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S434 /*"rev"*/), global::Managed.Forms.Gallery.Gallery.Globals.revenue__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl199);
+                cui_button_opts __cl200 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S554 /*""*/) };
+                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S775 /*"Add a sale"*/), &__cl200)))
+                    global::Managed.Forms.Gallery.Gallery.Globals.revenue__s91__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 += 1287;
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1351 /*"Ticker"*/), (DotCcLiterals.Pointer + DotCcLiterals.S110 /*"A continuous strip of figures. It pauses under the pointer."*/));
-        cui_ticker_opts __cl185 = new cui_ticker_opts { _ = 0 };
-        cui_ticker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S417 /*"tick"*/), global::Managed.Forms.Gallery.Gallery.Globals.tick__s92__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl185);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1147 /*"Carousel"*/), (DotCcLiterals.Pointer + DotCcLiterals.S737 /*"Drag, flick, scroll sideways or use the arrows and dots."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1495 /*"Ticker"*/), (DotCcLiterals.Pointer + DotCcLiterals.S128 /*"A continuous strip of figures. It pauses under the pointer."*/));
+        cui_ticker_opts __cl201 = new cui_ticker_opts { _ = 0 };
+        cui_ticker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S473 /*"tick"*/), global::Managed.Forms.Gallery.Gallery.Globals.tick__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl201);
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1279 /*"Carousel"*/), (DotCcLiterals.Pointer + DotCcLiterals.S821 /*"Drag, flick, scroll sideways or use the arrows and dots."*/));
         {
-            cui_carousel_opts __cl186 = new cui_carousel_opts { _ = 0, height = 200, auto_advance = 6 };
-            _ = cui_carousel_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S567 /*"tour"*/), 4, ((int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.slide__s83__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl186);
-            int cui__scope_622 = 0;
-            for (; Cond.B((Cond.B(cui__scope_622) ? 0 : 1)); cui__scope_622 = 1, cui_carousel_end(ui))
+            cui_carousel_opts __cl202 = new cui_carousel_opts { _ = 0, height = 200, auto_advance = 6 };
+            _ = cui_carousel_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S637 /*"tour"*/), 4, ((int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.slide__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl202);
+            int cui__scope_645 = 0;
+            for (; Cond.B((Cond.B(cui__scope_645) ? 0 : 1)); cui__scope_645 = 1, cui_carousel_end(ui))
             {
                 for (int k = 0; Cond.B(((CBool)(k < 4))); k++)
                 {
                     {
                         cui_carousel_slide_begin(ui);
-                        int cui__scope_629 = 0;
-                        for (; Cond.B((Cond.B(cui__scope_629) ? 0 : 1)); cui__scope_629 = 1, cui_carousel_slide_end(ui))
+                        int cui__scope_652 = 0;
+                        for (; Cond.B((Cond.B(cui__scope_652) ? 0 : 1)); cui__scope_652 = 1, cui_carousel_slide_end(ui))
                         {
                             {
-                                cui_box __cl187 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, bg = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s95__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] & (uint)(0xff)), a = 255 }, radius = 16, pad = 28, gap = 8, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_END };
-                                cui_box_begin(ui, &__cl187);
-                                int cui__scope_630 = 0;
-                                for (; Cond.B((Cond.B(cui__scope_630) ? 0 : 1)); cui__scope_630 = 1, cui_box_end(ui))
+                                cui_box __cl203 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, bg = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.tops__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] & (uint)(0xff)), a = 255 }, radius = 16, pad = 28, gap = 8, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_END };
+                                cui_box_begin(ui, &__cl203);
+                                int cui__scope_653 = 0;
+                                for (; Cond.B((Cond.B(cui__scope_653) ? 0 : 1)); cui__scope_653 = 1, cui_box_end(ui))
                                 {
-                                    cui_text_opts __cl188 = new cui_text_opts { _ = 0, font = 2, size = 24, color = new cui_color { r = unchecked((byte)(0xffffff >> 16 & 0xff)), g = unchecked((byte)(0xffffff >> 8 & 0xff)), b = unchecked((byte)(0xffffff & 0xff)), a = 255 } };
-                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.titles__s93__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], &__cl188);
-                                    cui_text_opts __cl189 = new cui_text_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xffffffc0u >> 24 & (uint)(0xff))), g = unchecked((byte)(0xffffffc0u >> 16 & (uint)(0xff))), b = unchecked((byte)(0xffffffc0u >> 8 & (uint)(0xff))), a = unchecked((byte)(0xffffffc0u & (uint)(0xff))) } };
-                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.descs__s94__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], &__cl189);
+                                    cui_text_opts __cl204 = new cui_text_opts { _ = 0, font = 2, size = 24, color = new cui_color { r = unchecked((byte)(0xffffff >> 16 & 0xff)), g = unchecked((byte)(0xffffff >> 8 & 0xff)), b = unchecked((byte)(0xffffff & 0xff)), a = 255 } };
+                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.titles__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], &__cl204);
+                                    cui_text_opts __cl205 = new cui_text_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xffffffc0u >> 24 & (uint)(0xff))), g = unchecked((byte)(0xffffffc0u >> 16 & (uint)(0xff))), b = unchecked((byte)(0xffffffc0u >> 8 & (uint)(0xff))), a = unchecked((byte)(0xffffffc0u & (uint)(0xff))) } };
+                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.descs__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], &__cl205);
                                 }
                             }
                         }
@@ -562,79 +857,79 @@ public static unsafe partial class Gallery
             }
         }
         {
-            cui_box __cl190 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, wrap = 1 };
-            cui_row_begin(ui, &__cl190);
-            int cui__scope_639 = 0;
-            for (; Cond.B((Cond.B(cui__scope_639) ? 0 : 1)); cui__scope_639 = 1, cui_box_end(ui))
+            cui_box __cl206 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, wrap = 1 };
+            cui_row_begin(ui, &__cl206);
+            int cui__scope_662 = 0;
+            for (; Cond.B((Cond.B(cui__scope_662) ? 0 : 1)); cui__scope_662 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl191 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)3 }, min_width = 280, gap = 10 };
-                    cui_column_begin(ui, &__cl191);
-                    int cui__scope_640 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_640) ? 0 : 1)); cui__scope_640 = 1, cui_box_end(ui))
+                    cui_box __cl207 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)3 }, min_width = 280, gap = 10 };
+                    cui_column_begin(ui, &__cl207);
+                    int cui__scope_663 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_663) ? 0 : 1)); cui__scope_663 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S902 /*"Image viewer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S404 /*"Wheel to zoom around the pointer, drag to pan, double-click for 100%."*/));
-                        cui_image_viewer_opts __cl192 = new cui_image_viewer_opts { _ = 0, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 } };
-                        _ = cui_image_viewer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S535 /*"viewer"*/), global::Managed.Forms.Gallery.Gallery.Globals.after__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s96__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl192);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1004 /*"Image viewer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S456 /*"Wheel to zoom around the pointer, drag to pan, double-click for 100%."*/));
+                        cui_image_viewer_opts __cl208 = new cui_image_viewer_opts { _ = 0, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 } };
+                        _ = cui_image_viewer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S602 /*"viewer"*/), global::Managed.Forms.Gallery.Gallery.Globals.after__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl208);
                     }
                 }
                 {
-                    cui_box __cl193 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)2 }, min_width = 240, gap = 10 };
-                    cui_column_begin(ui, &__cl193);
-                    int cui__scope_644 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_644) ? 0 : 1)); cui__scope_644 = 1, cui_box_end(ui))
+                    cui_box __cl209 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)2 }, min_width = 240, gap = 10 };
+                    cui_column_begin(ui, &__cl209);
+                    int cui__scope_667 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_667) ? 0 : 1)); cui__scope_667 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S650 /*"Cropper"*/), (DotCcLiterals.Pointer + DotCcLiterals.S187 /*"Drag the corners; the square keeps its shape."*/));
-                        cui_cropper_opts __cl194 = new cui_cropper_opts { _ = 0, aspect = 1, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 } };
-                        _ = cui_cropper_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1109 /*"cropper"*/), global::Managed.Forms.Gallery.Gallery.Globals.after__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_crop__s97__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl194);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S723 /*"Cropper"*/), (DotCcLiterals.Pointer + DotCcLiterals.S214 /*"Drag the corners; the square keeps its shape."*/));
+                        cui_cropper_opts __cl210 = new cui_cropper_opts { _ = 0, aspect = 1, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 } };
+                        _ = cui_cropper_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1240 /*"cropper"*/), global::Managed.Forms.Gallery.Gallery.Globals.after__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 640, 400, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_crop__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl210);
                     }
                 }
             }
         }
         {
-            cui_box __cl195 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl195);
-            int cui__scope_649 = 0;
-            for (; Cond.B((Cond.B(cui__scope_649) ? 0 : 1)); cui__scope_649 = 1, cui_box_end(ui))
+            cui_box __cl211 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl211);
+            int cui__scope_672 = 0;
+            for (; Cond.B((Cond.B(cui__scope_672) ? 0 : 1)); cui__scope_672 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl196 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl196);
-                    int cui__scope_650 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_650) ? 0 : 1)); cui__scope_650 = 1, cui_box_end(ui))
+                    cui_box __cl212 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl212);
+                    int cui__scope_673 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_673) ? 0 : 1)); cui__scope_673 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S235 /*"Before and after"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1127 /*"Drag the divider."*/));
-                        cui_compare_opts __cl197 = new cui_compare_opts { _ = 0, height = 230, aspect = 640.0f / 400.0f };
-                        _ = cui_image_compare_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1648 /*"cmp"*/), global::Managed.Forms.Gallery.Gallery.Globals.before__s84__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.after__s85__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_split__s86__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl197);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S267 /*"Before and after"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1258 /*"Drag the divider."*/));
+                        cui_compare_opts __cl213 = new cui_compare_opts { _ = 0, height = 230, aspect = 640.0f / 400.0f };
+                        _ = cui_image_compare_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1823 /*"cmp"*/), global::Managed.Forms.Gallery.Gallery.Globals.before__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.after__s88__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_split__s89__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl213);
                     }
                 }
                 {
-                    cui_box __cl198 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                    cui_column_begin(ui, &__cl198);
-                    int cui__scope_654 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_654) ? 0 : 1)); cui__scope_654 = 1, cui_box_end(ui))
+                    cui_box __cl214 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_column_begin(ui, &__cl214);
+                    int cui__scope_677 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_677) ? 0 : 1)); cui__scope_677 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S953 /*"Card stack"*/), (DotCcLiterals.Pointer + DotCcLiterals.S643 /*"Flick the top card away, left or right."*/));
-                        cui_card_stack_opts __cl199 = new cui_card_stack_opts { width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 }, height = 200 };
-                        cui_card_stack_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1356 /*"deck"*/), 3, &__cl199);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1060 /*"Card stack"*/), (DotCcLiterals.Pointer + DotCcLiterals.S715 /*"Flick the top card away, left or right."*/));
+                        cui_card_stack_opts __cl215 = new cui_card_stack_opts { width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)260 }, height = 200 };
+                        cui_card_stack_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1502 /*"deck"*/), 3, &__cl215);
                         for (int k__1 = 0; Cond.B(((CBool)(k__1 < 3))); k__1++)
                         {
-                            int idx = (global::Managed.Forms.Gallery.Gallery.Globals.deck__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + k__1) % 5;
+                            int idx = (global::Managed.Forms.Gallery.Gallery.Globals.deck__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + k__1) % 5;
                             {
                                 cui_card_stack_item_begin(ui, k__1);
-                                int cui__scope_661 = 0;
-                                for (; Cond.B((Cond.B(cui__scope_661) ? 0 : 1)); cui__scope_661 = 1, cui_card_stack_item_end(ui))
+                                int cui__scope_684 = 0;
+                                for (; Cond.B((Cond.B(cui__scope_684) ? 0 : 1)); cui__scope_684 = 1, cui_card_stack_item_end(ui))
                                 {
                                     {
-                                        cui_box __cl200 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, bg = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s99__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] & (uint)(0xff)), a = 255 }, radius = 25, pad = 20, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_END, gap = 4 };
-                                        cui_box_begin(ui, &__cl200);
-                                        int cui__scope_662 = 0;
-                                        for (; Cond.B((Cond.B(cui__scope_662) ? 0 : 1)); cui__scope_662 = 1, cui_box_end(ui))
+                                        cui_box __cl216 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, bg = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.cols__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx] & (uint)(0xff)), a = 255 }, radius = 25, pad = 20, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_END, gap = 4 };
+                                        cui_box_begin(ui, &__cl216);
+                                        int cui__scope_685 = 0;
+                                        for (; Cond.B((Cond.B(cui__scope_685) ? 0 : 1)); cui__scope_685 = 1, cui_box_end(ui))
                                         {
-                                            cui_text_opts __cl201 = new cui_text_opts { _ = 0, font = 2, size = 22, color = new cui_color { r = unchecked((byte)(0xffffff >> 16 & 0xff)), g = unchecked((byte)(0xffffff >> 8 & 0xff)), b = unchecked((byte)(0xffffff & 0xff)), a = 255 } };
-                                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s98__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx], &__cl201);
-                                            cui_text_opts __cl202 = new cui_text_opts { _ = 0, size = 13, font = 1, color = new cui_color { r = unchecked((byte)(0xfffffff0u >> 24 & (uint)(0xff))), g = unchecked((byte)(0xfffffff0u >> 16 & (uint)(0xff))), b = unchecked((byte)(0xfffffff0u >> 8 & (uint)(0xff))), a = unchecked((byte)(0xfffffff0u & (uint)(0xff))) } };
-                                            cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1072 /*"Swipe right to save"*/), &__cl202);
+                                            cui_text_opts __cl217 = new cui_text_opts { _ = 0, font = 2, size = 22, color = new cui_color { r = unchecked((byte)(0xffffff >> 16 & 0xff)), g = unchecked((byte)(0xffffff >> 8 & 0xff)), b = unchecked((byte)(0xffffff & 0xff)), a = 255 } };
+                                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[idx], &__cl217);
+                                            cui_text_opts __cl218 = new cui_text_opts { _ = 0, size = 13, font = 1, color = new cui_color { r = unchecked((byte)(0xfffffff0u >> 24 & (uint)(0xff))), g = unchecked((byte)(0xfffffff0u >> 16 & (uint)(0xff))), b = unchecked((byte)(0xfffffff0u >> 8 & (uint)(0xff))), a = unchecked((byte)(0xfffffff0u & (uint)(0xff))) } };
+                                            cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1195 /*"Swipe right to save"*/), &__cl218);
                                         }
                                     }
                                 }
@@ -643,9 +938,9 @@ public static unsafe partial class Gallery
                         int dir = cui_card_stack_end(ui);
                         if (Cond.B(dir))
                         {
-                            global::Managed.Forms.Gallery.Gallery.Globals.deck__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (global::Managed.Forms.Gallery.Gallery.Globals.deck__s87__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1) % 5;
-                            cui_toast_opts __cl203 = new cui_toast_opts { _ = 0 };
-                            cui_toast_ex(ui, ((byte*)(Cond.B(((CBool)(dir > 0))) ? (DotCcLiterals.Pointer + DotCcLiterals.S12 /*"Saved"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1421 /*"Skipped"*/))), &__cl203);
+                            global::Managed.Forms.Gallery.Gallery.Globals.deck__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (global::Managed.Forms.Gallery.Gallery.Globals.deck__s90__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 1) % 5;
+                            cui_toast_opts __cl219 = new cui_toast_opts { _ = 0 };
+                            cui_toast_ex(ui, ((byte*)(Cond.B(((CBool)(dir > 0))) ? (DotCcLiterals.Pointer + DotCcLiterals.S12 /*"Saved"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1575 /*"Skipped"*/))), &__cl219);
                         }
                     }
                 }
@@ -688,15 +983,15 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_planning__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S125 /*"Kanban"*/), (DotCcLiterals.Pointer + DotCcLiterals.S91 /*"Drag cards within and between columns. Columns can carry a work-in-progress limit."*/));
-        cui_kanban_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S136 /*"board"*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S146 /*"Kanban"*/), (DotCcLiterals.Pointer + DotCcLiterals.S105 /*"Drag cards within and between columns. Columns can carry a work-in-progress limit."*/));
+        cui_kanban_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S160 /*"board"*/));
         for (int c = 0; Cond.B(((CBool)(c < 4))); c++)
         {
-            cui_kanban_column_opts __cl204 = new cui_kanban_column_opts { _ = 0, dot = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s101__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] & (uint)(0xff)), a = 255 }, limit = ((int)(Cond.B(((CBool)(c == 1))) ? 3 : 0)), width = 264 };
-            if (Cond.B(cui_kanban_column_begin_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c], global::Managed.Forms.Gallery.Gallery.Globals.kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c], &__cl204)))
+            cui_kanban_column_opts __cl220 = new cui_kanban_column_opts { _ = 0, dot = new cui_color { r = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] >> 16 & (uint)(0xff)), g = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] >> 8 & (uint)(0xff)), b = (byte)(global::Managed.Forms.Gallery.Gallery.Globals.col_dots__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] & (uint)(0xff)), a = 255 }, limit = ((int)(Cond.B(((CBool)(c == 1))) ? 3 : 0)), width = 264 };
+            if (Cond.B(cui_kanban_column_begin_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c], global::Managed.Forms.Gallery.Gallery.Globals.kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c], &__cl220)))
             {
-                cui_toast_opts __cl205 = new cui_toast_opts { _ = 0, description = global::Managed.Forms.Gallery.Gallery.Globals.col_names__s100__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] };
-                cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S199 /*"New card"*/), &__cl205);
+                cui_toast_opts __cl221 = new cui_toast_opts { _ = 0, description = global::Managed.Forms.Gallery.Gallery.Globals.col_names__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c] };
+                cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S227 /*"New card"*/), &__cl221);
             }
             for (int k = 0; Cond.B(((CBool)(k < global::Managed.Forms.Gallery.Gallery.Globals.kb_len__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c]))); k++)
             {
@@ -705,41 +1000,41 @@ public static unsafe partial class Gallery
                     continue;
                 if (Cond.B(cui_kanban_card_begin(ui, cd->id)))
                 {
-                    cui_toast_opts __cl206 = new cui_toast_opts { _ = 0 };
-                    cui_toast_ex(ui, cd->title, &__cl206);
+                    cui_toast_opts __cl222 = new cui_toast_opts { _ = 0 };
+                    cui_toast_ex(ui, cd->title, &__cl222);
                 }
-                cui_badge_opts __cl207 = new cui_badge_opts { _ = 0, tone = cd->tone, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM };
-                cui_badge_ex(ui, cd->tag, &__cl207);
-                cui_text_opts __cl208 = new cui_text_opts { _ = 0, font = 1, size = 13.5f, line_height = 1.35f };
-                cui_text_ex(ui, cd->title, &__cl208);
+                cui_badge_opts __cl223 = new cui_badge_opts { _ = 0, tone = cd->tone, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM };
+                cui_badge_ex(ui, cd->tag, &__cl223);
+                cui_text_opts __cl224 = new cui_text_opts { _ = 0, font = 1, size = 13.5f, line_height = 1.35f };
+                cui_text_ex(ui, cd->title, &__cl224);
                 if (Cond.B(((CBool)(Cond.B(((CBool)(cd->progress > 0))) && Cond.B(((CBool)(cd->progress < 1)))))))
                 {
-                    cui_progress_opts __cl209 = new cui_progress_opts { _ = 0, height = 4 };
-                    cui_progress_ex(ui, cd->progress, &__cl209);
+                    cui_progress_opts __cl225 = new cui_progress_opts { _ = 0, height = 4 };
+                    cui_progress_ex(ui, cd->progress, &__cl225);
                 }
                 {
-                    cui_box __cl210 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                    cui_row_begin(ui, &__cl210);
-                    int cui__scope_724 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_724) ? 0 : 1)); cui__scope_724 = 1, cui_box_end(ui))
+                    cui_box __cl226 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                    cui_row_begin(ui, &__cl226);
+                    int cui__scope_747 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_747) ? 0 : 1)); cui__scope_747 = 1, cui_box_end(ui))
                     {
-                        cui_avatar_opts __cl211 = new cui_avatar_opts { _ = 0, size = 22 };
-                        cui_avatar_ex(ui, cd->who, &__cl211);
+                        cui_avatar_opts __cl227 = new cui_avatar_opts { _ = 0, size = 22 };
+                        cui_avatar_ex(ui, cd->who, &__cl227);
                         cui_spacer(ui);
                         if (Cond.B(cd->files))
                         {
-                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S895 /*""*/), 12, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 });
-                            cui_text_opts __cl212 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
-                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[cd->files % 10], &__cl212);
+                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S996 /*""*/), 12, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 });
+                            cui_text_opts __cl228 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[cd->files % 10], &__cl228);
                         }
                         if (Cond.B(cd->comments))
                         {
-                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S646 /*""*/), 12, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 });
-                            cui_text_opts __cl213 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
-                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.nums__s102__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[cd->comments % 10], &__cl213);
+                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S719 /*""*/), 12, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 });
+                            cui_text_opts __cl229 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.nums__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[cd->comments % 10], &__cl229);
                         }
                         if (Cond.B(((CBool)(cd->progress >= 1))))
-                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S846 /*""*/), 14, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SUCCESS, g = 0xC5, b = 0x1D, a = 0 });
+                            cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S940 /*""*/), 14, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SUCCESS, g = 0xC5, b = 0x1D, a = 0 });
                     }
                 }
                 cui_kanban_card_end(ui);
@@ -749,41 +1044,41 @@ public static unsafe partial class Gallery
         cui_kanban_move mv = default;
         if (Cond.B(cui_kanban_end(ui, &mv)))
             kb_apply__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(&mv);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1391 /*"Week calendar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S621 /*"Drag events to move them in 15 minute steps, or pull the bottom edge to resize."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1542 /*"Week calendar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S692 /*"Drag events to move them in 15 minute steps, or pull the bottom edge to resize."*/));
         cui_date today = cui_date_today();
         int td = cui_date_to_days(today);
         int monday = td - ((td + 3) % 7 + 7) % 7;
-        cui_week_opts __cl214 = new cui_week_opts { _ = 0, start_hour = 8, end_hour = 19, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)420 } };
-        int ev = cui_week_calendar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S801 /*"week"*/), cui_date_from_days(monday), global::Managed.Forms.Gallery.Gallery.Globals.events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((11 * sizeof(cui_cal_event)))) / ((ulong)(sizeof(cui_cal_event))))), &__cl214);
+        cui_week_opts __cl230 = new cui_week_opts { _ = 0, start_hour = 8, end_hour = 19, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)420 } };
+        int ev = cui_week_calendar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S891 /*"week"*/), cui_date_from_days(monday), global::Managed.Forms.Gallery.Gallery.Globals.events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((11 * sizeof(cui_cal_event)))) / ((ulong)(sizeof(cui_cal_event))))), &__cl230);
         if (Cond.B(((CBool)(ev >= 0))))
         {
-            cui_toast_opts __cl215 = new cui_toast_opts { _ = 0, description = global::Managed.Forms.Gallery.Gallery.Globals.events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[ev].detail };
-            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.events__s103__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[ev].title, &__cl215);
+            cui_toast_opts __cl231 = new cui_toast_opts { _ = 0, description = global::Managed.Forms.Gallery.Gallery.Globals.events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[ev].detail };
+            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.events__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[ev].title, &__cl231);
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S68 /*"Gantt"*/), (DotCcLiterals.Pointer + DotCcLiterals.S614 /*"Drag bars to reschedule, pull either end to change the length. Arrows follow dependencies."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S82 /*"Gantt"*/), (DotCcLiterals.Pointer + DotCcLiterals.S871 /*"Drag bars to reschedule, pull either end to change the length. Curves follow dependencies."*/));
         cui_date origin = cui_date_from_days(monday - 7);
-        cui_gantt_opts __cl216 = new cui_gantt_opts { _ = 0, today = 7 + (td - monday) };
-        int tk = cui_gantt_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1417 /*"plan"*/), global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((7 * sizeof(cui_gantt_task)))) / ((ulong)(sizeof(cui_gantt_task))))), origin, 42, &__cl216);
+        cui_gantt_opts __cl232 = new cui_gantt_opts { _ = 0, today = 7 + (td - monday) };
+        int tk = cui_gantt_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1569 /*"plan"*/), global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((7 * sizeof(cui_gantt_task)))) / ((ulong)(sizeof(cui_gantt_task))))), origin, 42, &__cl232);
         if (Cond.B(((CBool)(tk >= 0))))
         {
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.dur__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S850 /*"%d days"*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].end - global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].start).Done();
-            cui_toast_opts __cl217 = new cui_toast_opts { _ = 0, description = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].milestone) ? (DotCcLiterals.Pointer + DotCcLiterals.S60 /*"Milestone"*/) : global::Managed.Forms.Gallery.Gallery.Globals.dur__s105__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
-            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.tasks__s104__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].name, &__cl217);
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.dur__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S944 /*"%d days"*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].end - global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].start).Done();
+            cui_toast_opts __cl233 = new cui_toast_opts { _ = 0, description = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].milestone) ? (DotCcLiterals.Pointer + DotCcLiterals.S72 /*"Milestone"*/) : global::Managed.Forms.Gallery.Gallery.Globals.dur__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
+            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.tasks__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[tk].name, &__cl233);
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1148 /*"Month calendar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S37 /*"Bars for days off and trips, timed events in time order, +N more when a day is full."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1280 /*"Month calendar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S44 /*"Bars for days off and trips, timed events in time order, +N more when a day is full."*/));
         cui_date now = cui_date_today();
         int @base = cui_date_to_days(new cui_date { year = now.year, month = now.month, day = 1 });
         for (int k__1 = 0; Cond.B(((CBool)(k__1 < 12))); k__1++)
         {
             CBool span = ((CBool)(Cond.B(((CBool)(k__1 == 2))) || Cond.B(((CBool)(k__1 == 9)))));
-            global::Managed.Forms.Gallery.Gallery.Globals.mev__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1] = new cui_month_event { title = global::Managed.Forms.Gallery.Gallery.Globals.titles__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], start = cui_date_from_days(@base + k__1 * 5 % 27), end = (Cond.B(span) ? cui_date_from_days(@base + k__1 * 5 % 27 + 2) : new cui_date {  }), time = 9.0f + (float)(k__1 % 8), all_day = ((CBool)(Cond.B(span) || Cond.B(((CBool)(k__1 == 4))))), tone = (cui_tone)(1 + k__1 % 8) };
+            global::Managed.Forms.Gallery.Gallery.Globals.mev__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1] = new cui_month_event { title = global::Managed.Forms.Gallery.Gallery.Globals.titles__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], start = cui_date_from_days(@base + k__1 * 5 % 27), end = (Cond.B(span) ? cui_date_from_days(@base + k__1 * 5 % 27 + 2) : new cui_date {  }), time = 9.0f + (float)(k__1 % 8), all_day = ((CBool)(Cond.B(span) || Cond.B(((CBool)(k__1 == 4))))), tone = (cui_tone)(1 + k__1 % 8) };
         }
-        cui_month_opts __cl218 = new cui_month_opts { _ = 0, selected = ((cui_date*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.picked__s107__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
-        cui_month_result mr = cui_month_calendar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1479 /*"month"*/), ((cui_date*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.month__s106__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.mev__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 12, &__cl218);
+        cui_month_opts __cl234 = new cui_month_opts { _ = 0, selected = ((cui_date*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.picked__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
+        cui_month_result mr = cui_month_calendar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1638 /*"month"*/), ((cui_date*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.month__s109__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.mev__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 12, &__cl234);
         if (Cond.B(((CBool)(mr.@event >= 0))))
         {
-            cui_toast_opts __cl219 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S1260 /*"Opened from the month calendar"*/) };
-            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.mev__s108__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[mr.@event].title, &__cl219);
+            cui_toast_opts __cl235 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S1398 /*"Opened from the month calendar"*/) };
+            cui_toast_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.mev__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[mr.@event].title, &__cl235);
         }
     }
 
@@ -791,15 +1086,15 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_viz__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-    byte* __dotcc_array_storage220 = null;
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+    byte* __dotcc_array_storage236 = null;
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
         {
             for (int d = 0; Cond.B(((CBool)(d < 7))); d++)
                 for (int h = 0; Cond.B(((CBool)(h < 24))); h++)
                 {
                     float work = ((float)(Cond.B(((CBool)(d < 5))) ? 1.0f : 0.45f));
                     float day = expf(-powf((h - 13.5f) / 4.2f, (float)(2))) * 90 * work + expf(-powf((h - 20.5f) / 2.0f, (float)(2))) * 35;
-                    global::Managed.Forms.Gallery.Gallery.Globals.traffic__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[d * 24 + h] = day + (float)((d * 31 + h * 17) % 11);
+                    global::Managed.Forms.Gallery.Gallery.Globals.traffic__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[d * 24 + h] = day + (float)((d * 31 + h * 17) % 11);
                 }
             uint s = 7;
             for (int k = 0; Cond.B(((CBool)(k < 364))); k++)
@@ -808,228 +1103,228 @@ public static unsafe partial class Gallery
                 int wd = (k + ((cui_date_to_days(cui_date_today()) - 363) % 7 + 10) % 7) % 7;
                 float @base = ((float)(Cond.B(((CBool)(wd >= 5))) ? 0.6f : 3.2f)) * (0.6f + 0.4f * sinf(k / 40.0f) * sinf(k / 40.0f));
                 float r = (float)((s >> 16) % (uint)(1000)) / 1000.0f;
-                global::Managed.Forms.Gallery.Gallery.Globals.days__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] = ((float)(Cond.B(((CBool)(r < 0.18f))) ? (float)(0) : floorf(@base * r * 4)));
+                global::Managed.Forms.Gallery.Gallery.Globals.days__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] = ((float)(Cond.B(((CBool)(r < 0.18f))) ? (float)(0) : floorf(@base * r * 4)));
             }
-            global::Managed.Forms.Gallery.Gallery.Globals.init__s112__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+            global::Managed.Forms.Gallery.Gallery.Globals.init__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
         }
         {
-            cui_box __cl221 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl221);
-            int cui__scope_812 = 0;
-            for (; Cond.B((Cond.B(cui__scope_812) ? 0 : 1)); cui__scope_812 = 1, cui_box_end(ui))
+            cui_box __cl237 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl237);
+            int cui__scope_836 = 0;
+            for (; Cond.B((Cond.B(cui__scope_836) ? 0 : 1)); cui__scope_836 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl222 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl222);
-                    int cui__scope_813 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_813) ? 0 : 1)); cui__scope_813 = 1, cui_box_end(ui))
+                    cui_box __cl238 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl238);
+                    int cui__scope_837 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_837) ? 0 : 1)); cui__scope_837 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1020 /*"Heatmap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1439 /*"Requests by weekday and hour."*/));
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1136 /*"Heatmap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1596 /*"Requests by weekday and hour."*/));
                         {
-                            cui_card_opts __cl223 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                            _ = cui_card_begin(ui, &__cl223);
-                            int cui__scope_815 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_815) ? 0 : 1)); cui__scope_815 = 1, cui_card_end(ui))
+                            cui_card_opts __cl239 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                            _ = cui_card_begin(ui, &__cl239);
+                            int cui__scope_839 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_839) ? 0 : 1)); cui__scope_839 = 1, cui_card_end(ui))
                             {
-                                cui_heatmap_opts __cl224 = new cui_heatmap_opts { _ = 0, row_labels = global::Managed.Forms.Gallery.Gallery.Globals.wd__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, col_labels = global::Managed.Forms.Gallery.Gallery.Globals.hours__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, format = (DotCcLiterals.Pointer + DotCcLiterals.S59 /*"%.0f req"*/) };
-                                cui_heatmap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S332 /*"traffic"*/), global::Managed.Forms.Gallery.Gallery.Globals.traffic__s110__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 7, 24, &__cl224);
+                                cui_heatmap_opts __cl240 = new cui_heatmap_opts { _ = 0, row_labels = global::Managed.Forms.Gallery.Gallery.Globals.wd__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, col_labels = global::Managed.Forms.Gallery.Gallery.Globals.hours__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, format = (DotCcLiterals.Pointer + DotCcLiterals.S71 /*"%.0f req"*/) };
+                                cui_heatmap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S376 /*"traffic"*/), global::Managed.Forms.Gallery.Gallery.Globals.traffic__s113__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 7, 24, &__cl240);
                             }
                         }
                     }
                 }
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S791 /*"Calendar heatmap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S421 /*"A year of activity, one square a day."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S880 /*"Calendar heatmap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S477 /*"A year of activity, one square a day."*/));
         {
-            cui_card_opts __cl225 = new cui_card_opts { _ = 0, pad = 18 };
-            _ = cui_card_begin(ui, &__cl225);
-            int cui__scope_819 = 0;
-            for (; Cond.B((Cond.B(cui__scope_819) ? 0 : 1)); cui__scope_819 = 1, cui_card_end(ui))
+            cui_card_opts __cl241 = new cui_card_opts { _ = 0, pad = 18 };
+            _ = cui_card_begin(ui, &__cl241);
+            int cui__scope_843 = 0;
+            for (; Cond.B((Cond.B(cui__scope_843) ? 0 : 1)); cui__scope_843 = 1, cui_card_end(ui))
             {
                 cui_date start = cui_date_from_days(cui_date_to_days(cui_date_today()) - 363);
-                cui_calendar_heatmap_opts __cl226 = new cui_calendar_heatmap_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S819 /*"contributions"*/) };
-                cui_calendar_heatmap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S292 /*"activity"*/), start, global::Managed.Forms.Gallery.Gallery.Globals.days__s111__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 364, &__cl226);
+                cui_calendar_heatmap_opts __cl242 = new cui_calendar_heatmap_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S909 /*"contributions"*/) };
+                cui_calendar_heatmap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S334 /*"activity"*/), start, global::Managed.Forms.Gallery.Gallery.Globals.days__s114__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 364, &__cl242);
             }
         }
         {
-            cui_box __cl227 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl227);
-            int cui__scope_823 = 0;
-            for (; Cond.B((Cond.B(cui__scope_823) ? 0 : 1)); cui__scope_823 = 1, cui_box_end(ui))
+            cui_box __cl243 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl243);
+            int cui__scope_847 = 0;
+            for (; Cond.B((Cond.B(cui__scope_847) ? 0 : 1)); cui__scope_847 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl228 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.3f }, gap = 10 };
-                    cui_column_begin(ui, &__cl228);
-                    int cui__scope_824 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_824) ? 0 : 1)); cui__scope_824 = 1, cui_box_end(ui))
-                    {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1181 /*"Treemap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S841 /*"Bundle size by module."*/));
-                        cui_treemap_opts __cl229 = new cui_treemap_opts { _ = 0, height = 280, format = (DotCcLiterals.Pointer + DotCcLiterals.S322 /*"%.0f KB"*/) };
-                        cui_treemap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1059 /*"bundle"*/), global::Managed.Forms.Gallery.Gallery.Globals.mods__s115__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 10, &__cl229);
-                    }
-                }
-                {
-                    cui_box __cl230 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                    cui_column_begin(ui, &__cl230);
-                    int cui__scope_832 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_832) ? 0 : 1)); cui__scope_832 = 1, cui_box_end(ui))
-                    {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1022 /*"Radar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1379 /*"Two releases across six qualities."*/));
-                        if (__dotcc_array_storage220 == null)
-                        {
-                            byte* __dotcc_array_storage220_new = stackalloc byte[checked(sizeof(cui_series) * 2)];
-                            __dotcc_array_storage220 = __dotcc_array_storage220_new;
-                        }
-                        cui_series* rs = (cui_series*)__dotcc_array_storage220;
-                        new global::System.Span<byte>((void*)rs, checked(sizeof(cui_series) * 2)).Clear();
-                        rs[0] = new cui_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1636 /*"1.0"*/), values = global::Managed.Forms.Gallery.Gallery.Globals.a__s116__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 6, color = new cui_color {  } };
-                        rs[1] = new cui_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1572 /*"1.1"*/), values = global::Managed.Forms.Gallery.Gallery.Globals.b__s117__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 6, color = new cui_color {  } };
-                        cui_radar_opts __cl231 = new cui_radar_opts { _ = 0, size = 220, max = 100 };
-                        cui_radar_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S446 /*"radar"*/), rs, 2, global::Managed.Forms.Gallery.Gallery.Globals.axes__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl231);
-                    }
-                }
-            }
-        }
-        {
-            cui_box __cl232 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl232);
-            int cui__scope_840 = 0;
-            for (; Cond.B((Cond.B(cui__scope_840) ? 0 : 1)); cui__scope_840 = 1, cui_box_end(ui))
-            {
-                {
-                    cui_box __cl233 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl233);
-                    int cui__scope_841 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_841) ? 0 : 1)); cui__scope_841 = 1, cui_box_end(ui))
-                    {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S325 /*"Funnel"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1556 /*"Sign up conversion."*/));
-                        cui_funnel_opts __cl234 = new cui_funnel_opts { _ = 0 };
-                        cui_funnel_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1542 /*"funnel"*/), global::Managed.Forms.Gallery.Gallery.Globals.stages__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, &__cl234);
-                    }
-                }
-                {
-                    cui_box __cl235 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl235);
-                    int cui__scope_846 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_846) ? 0 : 1)); cui__scope_846 = 1, cui_box_end(ui))
-                    {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1305 /*"Split bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S991 /*"Where the time goes."*/));
-                        cui_split_bar_opts __cl236 = new cui_split_bar_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1576 /*"%.0f ms"*/) };
-                        cui_split_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S626 /*"split"*/), global::Managed.Forms.Gallery.Gallery.Globals.parts__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, &__cl236);
-                        cui_gap(ui, 18);
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1355 /*"Waffle"*/), (DotCcLiterals.Pointer + DotCcLiterals.S931 /*"Platforms of the last 100 installs."*/));
-                        cui_waffle_opts __cl237 = new cui_waffle_opts { _ = 0, cell = 14 };
-                        cui_waffle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1163 /*"waffle"*/), global::Managed.Forms.Gallery.Gallery.Globals.plats__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl237);
-                    }
-                }
-            }
-        }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1612 /*"Sankey"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1543 /*"Where sign ups come from and where they end up."*/));
-        {
-            cui_card_opts __cl238 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            _ = cui_card_begin(ui, &__cl238);
-            int cui__scope_862 = 0;
-            for (; Cond.B((Cond.B(cui__scope_862) ? 0 : 1)); cui__scope_862 = 1, cui_card_end(ui))
-            {
-                cui_sankey_opts __cl239 = new cui_sankey_opts { _ = 0, height = 280 };
-                cui_sankey_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S364 /*"flow"*/), global::Managed.Forms.Gallery.Gallery.Globals.nodes__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, global::Managed.Forms.Gallery.Gallery.Globals.links__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl239);
-            }
-        }
-        {
-            cui_box __cl240 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl240);
-            int cui__scope_863 = 0;
-            for (; Cond.B((Cond.B(cui__scope_863) ? 0 : 1)); cui__scope_863 = 1, cui_box_end(ui))
-            {
-                {
-                    cui_box __cl241 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.4f }, gap = 10 };
-                    cui_column_begin(ui, &__cl241);
-                    int cui__scope_864 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_864) ? 0 : 1)); cui__scope_864 = 1, cui_box_end(ui))
-                    {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1150 /*"Bar list"*/), (DotCcLiterals.Pointer + DotCcLiterals.S968 /*"Ranked, keyed by label: press Shuffle and the rows slide to their new rank."*/));
-                        cui_bar_list_opts __cl242 = new cui_bar_list_opts { _ = 0 };
-                        cui_bar_list_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1470 /*"pages"*/), global::Managed.Forms.Gallery.Gallery.Globals.pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl242);
-                        cui_button_opts __cl243 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1108 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
-                        if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S978 /*"Shuffle"*/), &__cl243)))
-                            for (int k__1 = 0; Cond.B(((CBool)(k__1 < 6))); k__1++)
-                                global::Managed.Forms.Gallery.Gallery.Globals.pages__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1].value = (float)(500 + rand() % 5000);
-                    }
-                }
-                {
-                    cui_box __cl244 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_box __cl244 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.3f }, gap = 10 };
                     cui_column_begin(ui, &__cl244);
-                    int cui__scope_871 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_871) ? 0 : 1)); cui__scope_871 = 1, cui_box_end(ui))
+                    int cui__scope_848 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_848) ? 0 : 1)); cui__scope_848 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1293 /*"Activity rings"*/), (DotCcLiterals.Pointer + DotCcLiterals.S734 /*"Past one, a ring keeps winding."*/));
-                        cui_rings_opts __cl245 = new cui_rings_opts { _ = 0, size = 170, center = (DotCcLiterals.Pointer + DotCcLiterals.S461 /*"82%"*/), caption = (DotCcLiterals.Pointer + DotCcLiterals.S780 /*"of goal"*/) };
-                        cui_activity_rings_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1367 /*"rings"*/), global::Managed.Forms.Gallery.Gallery.Globals.rings__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl245);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1313 /*"Treemap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S934 /*"Bundle size by module."*/));
+                        cui_treemap_opts __cl245 = new cui_treemap_opts { _ = 0, height = 280, format = (DotCcLiterals.Pointer + DotCcLiterals.S366 /*"%.0f KB"*/) };
+                        cui_treemap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1179 /*"bundle"*/), global::Managed.Forms.Gallery.Gallery.Globals.mods__s118__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 10, &__cl245);
+                    }
+                }
+                {
+                    cui_box __cl246 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_column_begin(ui, &__cl246);
+                    int cui__scope_856 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_856) ? 0 : 1)); cui__scope_856 = 1, cui_box_end(ui))
+                    {
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1138 /*"Radar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1528 /*"Two releases across six qualities."*/));
+                        if (__dotcc_array_storage236 == null)
+                        {
+                            byte* __dotcc_array_storage236_new = stackalloc byte[checked(sizeof(cui_series) * 2)];
+                            __dotcc_array_storage236 = __dotcc_array_storage236_new;
+                        }
+                        cui_series* rs = (cui_series*)__dotcc_array_storage236;
+                        new global::System.Span<byte>((void*)rs, checked(sizeof(cui_series) * 2)).Clear();
+                        rs[0] = new cui_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1807 /*"1.0"*/), values = global::Managed.Forms.Gallery.Gallery.Globals.a__s119__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 6, color = new cui_color {  } };
+                        rs[1] = new cui_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1739 /*"1.1"*/), values = global::Managed.Forms.Gallery.Gallery.Globals.b__s120__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 6, color = new cui_color {  } };
+                        cui_radar_opts __cl247 = new cui_radar_opts { _ = 0, size = 220, max = 100 };
+                        cui_radar_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S505 /*"radar"*/), rs, 2, global::Managed.Forms.Gallery.Gallery.Globals.axes__s121__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl247);
                     }
                 }
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S230 /*"Scatter"*/), (DotCcLiterals.Pointer + DotCcLiterals.S540 /*"Frame time against node count, sized by draw calls."*/));
         {
-            if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.pinit__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+            cui_box __cl248 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl248);
+            int cui__scope_864 = 0;
+            for (; Cond.B((Cond.B(cui__scope_864) ? 0 : 1)); cui__scope_864 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_box __cl249 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl249);
+                    int cui__scope_865 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_865) ? 0 : 1)); cui__scope_865 = 1, cui_box_end(ui))
+                    {
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S369 /*"Funnel"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1721 /*"Sign up conversion."*/));
+                        cui_funnel_opts __cl250 = new cui_funnel_opts { _ = 0 };
+                        cui_funnel_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1704 /*"funnel"*/), global::Managed.Forms.Gallery.Gallery.Globals.stages__s122__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, &__cl250);
+                    }
+                }
+                {
+                    cui_box __cl251 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl251);
+                    int cui__scope_870 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_870) ? 0 : 1)); cui__scope_870 = 1, cui_box_end(ui))
+                    {
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1444 /*"Split bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1103 /*"Where the time goes."*/));
+                        cui_split_bar_opts __cl252 = new cui_split_bar_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1743 /*"%.0f ms"*/) };
+                        cui_split_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S697 /*"split"*/), global::Managed.Forms.Gallery.Gallery.Globals.parts__s123__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, &__cl252);
+                        cui_gap(ui, 18);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1500 /*"Waffle"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1036 /*"Platforms of the last 100 installs."*/));
+                        cui_waffle_opts __cl253 = new cui_waffle_opts { _ = 0, cell = 14 };
+                        cui_waffle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1295 /*"waffle"*/), global::Managed.Forms.Gallery.Gallery.Globals.plats__s124__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl253);
+                    }
+                }
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1780 /*"Sankey"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1705 /*"Where sign ups come from and where they end up."*/));
+        {
+            cui_card_opts __cl254 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            _ = cui_card_begin(ui, &__cl254);
+            int cui__scope_886 = 0;
+            for (; Cond.B((Cond.B(cui__scope_886) ? 0 : 1)); cui__scope_886 = 1, cui_card_end(ui))
+            {
+                cui_sankey_opts __cl255 = new cui_sankey_opts { _ = 0, height = 280 };
+                cui_sankey_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S413 /*"flow"*/), global::Managed.Forms.Gallery.Gallery.Globals.nodes__s125__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, global::Managed.Forms.Gallery.Gallery.Globals.links__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl255);
+            }
+        }
+        {
+            cui_box __cl256 = new cui_box { _ = 0, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl256);
+            int cui__scope_887 = 0;
+            for (; Cond.B((Cond.B(cui__scope_887) ? 0 : 1)); cui__scope_887 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_box __cl257 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.4f }, gap = 10 };
+                    cui_column_begin(ui, &__cl257);
+                    int cui__scope_888 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_888) ? 0 : 1)); cui__scope_888 = 1, cui_box_end(ui))
+                    {
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1282 /*"Bar list"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1077 /*"Ranked, keyed by label: press Shuffle and the rows slide to their new rank."*/));
+                        cui_bar_list_opts __cl258 = new cui_bar_list_opts { _ = 0 };
+                        cui_bar_list_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1628 /*"pages"*/), global::Managed.Forms.Gallery.Gallery.Globals.pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl258);
+                        cui_button_opts __cl259 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1238 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
+                        if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1088 /*"Shuffle"*/), &__cl259)))
+                            for (int k__1 = 0; Cond.B(((CBool)(k__1 < 6))); k__1++)
+                                global::Managed.Forms.Gallery.Gallery.Globals.pages__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1].value = (float)(500 + rand() % 5000);
+                    }
+                }
+                {
+                    cui_box __cl260 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_column_begin(ui, &__cl260);
+                    int cui__scope_895 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_895) ? 0 : 1)); cui__scope_895 = 1, cui_box_end(ui))
+                    {
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1432 /*"Activity rings"*/), (DotCcLiterals.Pointer + DotCcLiterals.S817 /*"Past one, a ring keeps winding."*/));
+                        cui_rings_opts __cl261 = new cui_rings_opts { _ = 0, size = 170, center = (DotCcLiterals.Pointer + DotCcLiterals.S520 /*"82%"*/), caption = (DotCcLiterals.Pointer + DotCcLiterals.S867 /*"of goal"*/) };
+                        cui_activity_rings_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1514 /*"rings"*/), global::Managed.Forms.Gallery.Gallery.Globals.rings__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl261);
+                    }
+                }
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S261 /*"Scatter"*/), (DotCcLiterals.Pointer + DotCcLiterals.S607 /*"Frame time against node count, sized by draw calls."*/));
+        {
+            if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.pinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
             {
                 for (int k__2 = 0; Cond.B(((CBool)(k__2 < 40))); k__2++)
                 {
                     float n = 200 + k__2 * 95.0f;
-                    global::Managed.Forms.Gallery.Gallery.Globals.a__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = new cui_vec2 { x = n, y = 0.08f + n * 0.00006f + (float)(k__2 * 37 % 13) * 0.004f };
-                    global::Managed.Forms.Gallery.Gallery.Globals.b__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = new cui_vec2 { x = n * 0.9f + 150, y = 0.15f + n * 0.00011f + (float)(k__2 * 53 % 17) * 0.006f };
-                    global::Managed.Forms.Gallery.Gallery.Globals.sa__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = (float)(10 + k__2 * 7 % 40);
-                    global::Managed.Forms.Gallery.Gallery.Globals.sb__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = (float)(20 + k__2 * 11 % 50);
+                    global::Managed.Forms.Gallery.Gallery.Globals.a__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = new cui_vec2 { x = n, y = 0.08f + n * 0.00006f + (float)(k__2 * 37 % 13) * 0.004f };
+                    global::Managed.Forms.Gallery.Gallery.Globals.b__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = new cui_vec2 { x = n * 0.9f + 150, y = 0.15f + n * 0.00011f + (float)(k__2 * 53 % 17) * 0.006f };
+                    global::Managed.Forms.Gallery.Gallery.Globals.sa__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = (float)(10 + k__2 * 7 % 40);
+                    global::Managed.Forms.Gallery.Gallery.Globals.sb__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__2] = (float)(20 + k__2 * 11 % 50);
                 }
-                global::Managed.Forms.Gallery.Gallery.Globals.pinit__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                global::Managed.Forms.Gallery.Gallery.Globals.pinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
             }
-            cui_scatter_series* ss = stackalloc cui_scatter_series[]{ new cui_scatter_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1092 /*"Software"*/), points = global::Managed.Forms.Gallery.Gallery.Globals.a__s126__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, sizes = global::Managed.Forms.Gallery.Gallery.Globals.sa__s128__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 40, color = new cui_color {  } }, new cui_scatter_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S673 /*"OpenGL"*/), points = global::Managed.Forms.Gallery.Gallery.Globals.b__s127__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, sizes = global::Managed.Forms.Gallery.Gallery.Globals.sb__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 40, color = new cui_color {  } } };
+            cui_scatter_series* ss = stackalloc cui_scatter_series[]{ new cui_scatter_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1219 /*"Software"*/), points = global::Managed.Forms.Gallery.Gallery.Globals.a__s129__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, sizes = global::Managed.Forms.Gallery.Gallery.Globals.sa__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 40, color = new cui_color {  } }, new cui_scatter_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S752 /*"OpenGL"*/), points = global::Managed.Forms.Gallery.Gallery.Globals.b__s130__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, sizes = global::Managed.Forms.Gallery.Gallery.Globals.sb__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, count = 40, color = new cui_color {  } } };
             {
-                cui_card_opts __cl246 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                _ = cui_card_begin(ui, &__cl246);
-                int cui__scope_892 = 0;
-                for (; Cond.B((Cond.B(cui__scope_892) ? 0 : 1)); cui__scope_892 = 1, cui_card_end(ui))
+                cui_card_opts __cl262 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                _ = cui_card_begin(ui, &__cl262);
+                int cui__scope_916 = 0;
+                for (; Cond.B((Cond.B(cui__scope_916) ? 0 : 1)); cui__scope_916 = 1, cui_card_end(ui))
                 {
-                    cui_scatter_opts __cl247 = new cui_scatter_opts { _ = 0, height = 300, x_label = (DotCcLiterals.Pointer + DotCcLiterals.S527 /*"Nodes"*/), y_label = (DotCcLiterals.Pointer + DotCcLiterals.S1125 /*"Frame time (ms)"*/), y_format = (DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"%.2f"*/) };
-                    cui_scatter_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1520 /*"scatter"*/), ss, 2, &__cl247);
+                    cui_scatter_opts __cl263 = new cui_scatter_opts { _ = 0, height = 300, x_label = (DotCcLiterals.Pointer + DotCcLiterals.S594 /*"Nodes"*/), y_label = (DotCcLiterals.Pointer + DotCcLiterals.S1256 /*"Frame time (ms)"*/), y_format = (DotCcLiterals.Pointer + DotCcLiterals.S1357 /*"%.2f"*/) };
+                    cui_scatter_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1681 /*"scatter"*/), ss, 2, &__cl263);
                 }
             }
             {
-                cui_card_opts __cl248 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, dir = __DotCcEnum_6375695F646972.CUI_ROW, wrap = 1, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                _ = cui_card_begin(ui, &__cl248);
-                int cui__scope_896 = 0;
-                for (; Cond.B((Cond.B(cui__scope_896) ? 0 : 1)); cui__scope_896 = 1, cui_card_end(ui))
+                cui_card_opts __cl264 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, dir = __DotCcEnum_6375695F646972.CUI_ROW, wrap = 1, gap = 24, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                _ = cui_card_begin(ui, &__cl264);
+                int cui__scope_920 = 0;
+                for (; Cond.B((Cond.B(cui__scope_920) ? 0 : 1)); cui__scope_920 = 1, cui_card_end(ui))
                 {
-                    cui_radial_gauge_opts __cl249 = new cui_radial_gauge_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1225 /*"%"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S90 /*"CPU"*/), bands = global::Managed.Forms.Gallery.Gallery.Globals.bands__s131__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, band_count = 3, size = 180 };
-                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S677 /*"cpu"*/), 64, 0, 100, &__cl249);
-                    cui_radial_gauge_opts __cl250 = new cui_radial_gauge_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S800 /*"C"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S355 /*"GPU temperature"*/), show_target = 1, target = 85, size = 180 };
-                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1343 /*"temp"*/), 71, 20, 100, &__cl250);
-                    cui_radial_gauge_opts __cl251 = new cui_radial_gauge_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S660 /*"%.1f"*/), unit = (DotCcLiterals.Pointer + DotCcLiterals.S220 /*"GB"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S267 /*"Memory"*/), no_needle = 1, ticks = -1, size = 150 };
-                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S262 /*"mem"*/), 0.62f * 32, 0, 32, &__cl251);
+                    cui_radial_gauge_opts __cl265 = new cui_radial_gauge_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1359 /*"%"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S104 /*"CPU"*/), bands = global::Managed.Forms.Gallery.Gallery.Globals.bands__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, band_count = 3, size = 180 };
+                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S758 /*"cpu"*/), 64, 0, 100, &__cl265);
+                    cui_radial_gauge_opts __cl266 = new cui_radial_gauge_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S889 /*"C"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S401 /*"GPU temperature"*/), show_target = 1, target = 85, size = 180 };
+                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1487 /*"temp"*/), 71, 20, 100, &__cl266);
+                    cui_radial_gauge_opts __cl267 = new cui_radial_gauge_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S735 /*"%.1f"*/), unit = (DotCcLiterals.Pointer + DotCcLiterals.S250 /*"GB"*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S306 /*"Memory"*/), style = __DotCcEnum_6375695F67617567655F7374796C65.CUI_GAUGE_RING, detail = (DotCcLiterals.Pointer + DotCcLiterals.S265 /*"of 32 GB"*/), size = 150 };
+                    cui_radial_gauge_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S300 /*"mem"*/), 0.62f * 32, 0, 32, &__cl267);
                 }
             }
             {
             }
-            if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.cinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+            if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.cinit__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
             {
                 float price = 64;
                 for (int k__3 = 0; Cond.B(((CBool)(k__3 < 2000))); k__3++)
                 {
                     float o = price, c = o * (1 + sinf(k__3 * 0.37f) * 0.012f + cosf(k__3 * 0.043f) * 0.008f);
-                    global::Managed.Forms.Gallery.Gallery.Globals.candles__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3] = new cui_candle { open = o, high = fmaxf(o, c) * 1.006f, low = fminf(o, c) * 0.994f, close = c, volume = 2000 + (float)(k__3 * 7919 % 900) * 10 };
+                    global::Managed.Forms.Gallery.Gallery.Globals.candles__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__3] = new cui_candle { open = o, high = fmaxf(o, c) * 1.006f, low = fminf(o, c) * 0.994f, close = c, volume = 2000 + (float)(k__3 * 7919 % 900) * 10 };
                     price = c;
                 }
-                global::Managed.Forms.Gallery.Gallery.Globals.cinit__s133__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                global::Managed.Forms.Gallery.Gallery.Globals.cinit__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
             }
             {
-                cui_card_opts __cl252 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, gap = 10 };
-                _ = cui_card_begin(ui, &__cl252);
-                int cui__scope_913 = 0;
-                for (; Cond.B((Cond.B(cui__scope_913) ? 0 : 1)); cui__scope_913 = 1, cui_card_end(ui))
+                cui_card_opts __cl268 = new cui_card_opts { _ = 0, pad = 18, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, gap = 10 };
+                _ = cui_card_begin(ui, &__cl268);
+                int cui__scope_937 = 0;
+                for (; Cond.B((Cond.B(cui__scope_937) ? 0 : 1)); cui__scope_937 = 1, cui_card_end(ui))
                 {
-                    cui_label(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1328 /*"Price, 2,000 periods"*/));
-                    cui_candlestick_opts __cl253 = new cui_candlestick_opts { _ = 0, height = 280 };
-                    cui_candlestick_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S799 /*"price"*/), global::Managed.Forms.Gallery.Gallery.Globals.candles__s132__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 2000, &__cl253);
+                    cui_label(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1472 /*"Price, 2,000 periods"*/));
+                    cui_candlestick_opts __cl269 = new cui_candlestick_opts { _ = 0, height = 280 };
+                    cui_candlestick_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S888 /*"price"*/), global::Managed.Forms.Gallery.Gallery.Globals.candles__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 2000, &__cl269);
                 }
             }
         }
@@ -1039,218 +1334,218 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_motion__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.peaks__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0]) ? 0 : 1)))
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.peaks__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0]) ? 0 : 1)))
             for (int k = 0; Cond.B(((CBool)(k < 96))); k++)
-                global::Managed.Forms.Gallery.Gallery.Globals.peaks__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] = 0.18f + 0.8f * fabsf(sinf(k * 0.37f) * sinf(k * 0.11f + 1.3f));
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S715 /*"Text effects"*/), (DotCcLiterals.Pointer + DotCcLiterals.S247 /*"A shimmer for pending work, a typewriter for streamed text, words that settle into place."*/));
+                global::Managed.Forms.Gallery.Gallery.Globals.peaks__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k] = 0.18f + 0.8f * fabsf(sinf(k * 0.37f) * sinf(k * 0.11f + 1.3f));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S798 /*"Text effects"*/), (DotCcLiterals.Pointer + DotCcLiterals.S278 /*"A shimmer for pending work, a typewriter for streamed text, words that settle into place."*/));
         {
-            cui_card_opts __cl262 = new cui_card_opts { _ = 0, gap = 18, pad = 20, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            _ = cui_card_begin(ui, &__cl262);
-            int cui__scope_931 = 0;
-            for (; Cond.B((Cond.B(cui__scope_931) ? 0 : 1)); cui__scope_931 = 1, cui_card_end(ui))
+            cui_card_opts __cl278 = new cui_card_opts { _ = 0, gap = 18, pad = 20, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            _ = cui_card_begin(ui, &__cl278);
+            int cui__scope_955 = 0;
+            for (; Cond.B((Cond.B(cui__scope_955) ? 0 : 1)); cui__scope_955 = 1, cui_card_end(ui))
             {
                 {
-                    cui_box __cl263 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                    cui_row_begin(ui, &__cl263);
-                    int cui__scope_932 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_932) ? 0 : 1)); cui__scope_932 = 1, cui_box_end(ui))
+                    cui_box __cl279 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_row_begin(ui, &__cl279);
+                    int cui__scope_956 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_956) ? 0 : 1)); cui__scope_956 = 1, cui_box_end(ui))
                     {
-                        cui_loader_opts __cl264 = new cui_loader_opts { _ = 0, style = __DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS, size = 22 };
-                        cui_loader_ex(ui, &__cl264);
-                        cui_text_fx_opts __cl265 = new cui_text_fx_opts { _ = 0, size = 15 };
-                        cui_shimmer_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S295 /*"Thinking about your question…"*/), &__cl265);
+                        cui_loader_opts __cl280 = new cui_loader_opts { _ = 0, style = __DotCcEnum_6375695F6C6F616465725F7374796C65.CUI_LOADER_DOTS, size = 22 };
+                        cui_loader_ex(ui, &__cl280);
+                        cui_text_fx_opts __cl281 = new cui_text_fx_opts { _ = 0, size = 15 };
+                        cui_shimmer_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S337 /*"Thinking about your question…"*/), &__cl281);
                     }
                 }
-                cui_push_id_int(ui, global::Managed.Forms.Gallery.Gallery.Globals.replay__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
-                cui_text_fx_opts __cl266 = new cui_text_fx_opts { _ = 0, caret = 1, size = 15 };
-                _ = cui_typewriter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1407 /*"tw"*/), (DotCcLiterals.Pointer + DotCcLiterals.S315 /*"CUI draws a full frame in a fraction of a millisecond, so text can stream in as fast as it arrives."*/), &__cl266);
-                cui_text_fx_opts __cl267 = new cui_text_fx_opts { _ = 0, size = 20, font = 2 };
-                cui_text_reveal_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S117 /*"rv"*/), (DotCcLiterals.Pointer + DotCcLiterals.S843 /*"The release build finished in 3 minutes 42 seconds."*/), &__cl267);
+                cui_push_id_int(ui, global::Managed.Forms.Gallery.Gallery.Globals.replay__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+                cui_text_fx_opts __cl282 = new cui_text_fx_opts { _ = 0, caret = 1, size = 15 };
+                _ = cui_typewriter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1559 /*"tw"*/), (DotCcLiterals.Pointer + DotCcLiterals.S358 /*"CUI draws a full frame in a fraction of a millisecond, so text can stream in as fast as it arrives."*/), &__cl282);
+                cui_text_fx_opts __cl283 = new cui_text_fx_opts { _ = 0, size = 20, font = 2 };
+                cui_text_reveal_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S136 /*"rv"*/), (DotCcLiterals.Pointer + DotCcLiterals.S937 /*"The release build finished in 3 minutes 42 seconds."*/), &__cl283);
                 cui_pop_id(ui);
                 {
-                    cui_box __cl268 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                    cui_row_begin(ui, &__cl268);
-                    int cui__scope_940 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_940) ? 0 : 1)); cui__scope_940 = 1, cui_box_end(ui))
+                    cui_box __cl284 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                    cui_row_begin(ui, &__cl284);
+                    int cui__scope_964 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_964) ? 0 : 1)); cui__scope_964 = 1, cui_box_end(ui))
                     {
-                        cui_text_opts __cl269 = new cui_text_opts { _ = 0, font = 2, size = 26 };
-                        cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S891 /*"Deploying to"*/), &__cl269);
-                        cui_text_fx_opts __cl270 = new cui_text_fx_opts { _ = 0, font = 2, size = 26 };
-                        cui_word_rotate_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1547 /*"rot"*/), global::Managed.Forms.Gallery.Gallery.Globals.words__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, 2.2f, &__cl270);
+                        cui_text_opts __cl285 = new cui_text_opts { _ = 0, font = 2, size = 26 };
+                        cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S992 /*"Deploying to"*/), &__cl285);
+                        cui_text_fx_opts __cl286 = new cui_text_fx_opts { _ = 0, font = 2, size = 26 };
+                        cui_word_rotate_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1710 /*"rot"*/), global::Managed.Forms.Gallery.Gallery.Globals.words__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, 2.2f, &__cl286);
                     }
                 }
-                cui_button_opts __cl271 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S726 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
-                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1196 /*"Replay"*/), &__cl271)))
-                    global::Managed.Forms.Gallery.Gallery.Globals.replay__s134__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+                cui_button_opts __cl287 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, icon = (DotCcLiterals.Pointer + DotCcLiterals.S809 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
+                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1328 /*"Replay"*/), &__cl287)))
+                    global::Managed.Forms.Gallery.Gallery.Globals.replay__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S183 /*"Gradient text and spotlight cards"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1156 /*"A light follows the pointer across a card and along its edge. A beam marks the one card that is live."*/));
-        cui_gradient_text_opts __cl272 = new cui_gradient_text_opts { _ = 0, font = 2, size = 34, animate = 1 };
-        cui_gradient_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1041 /*"Kiln 2.4"*/), &__cl272);
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S210 /*"Gradient text and spotlight cards"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1288 /*"A light follows the pointer across a card and along its edge. A beam marks the one card that is live."*/));
+        cui_gradient_text_opts __cl288 = new cui_gradient_text_opts { _ = 0, font = 2, size = 34, animate = 1 };
+        cui_gradient_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1158 /*"Kiln 2.4"*/), &__cl288);
         {
-            cui_box __cl273 = new cui_box { _ = 0, gap = 14, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl273);
-            int cui__scope_949 = 0;
-            for (; Cond.B((Cond.B(cui__scope_949) ? 0 : 1)); cui__scope_949 = 1, cui_box_end(ui))
+            cui_box __cl289 = new cui_box { _ = 0, gap = 14, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl289);
+            int cui__scope_973 = 0;
+            for (; Cond.B((Cond.B(cui__scope_973) ? 0 : 1)); cui__scope_973 = 1, cui_box_end(ui))
             {
                 for (int k__1 = 0; Cond.B(((CBool)(k__1 < 3))); k__1++)
                 {
                     cui_push_id_int(ui, k__1);
                     {
-                        cui_spotlight_opts __cl274 = new cui_spotlight_opts { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, beam = ((CBool)(k__1 == 1)) };
-                        cui_spotlight_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1217 /*"spot"*/), &__cl274);
-                        int cui__scope_954 = 0;
-                        for (; Cond.B((Cond.B(cui__scope_954) ? 0 : 1)); cui__scope_954 = 1, cui_spotlight_end(ui))
+                        cui_spotlight_opts __cl290 = new cui_spotlight_opts { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, beam = ((CBool)(k__1 == 1)) };
+                        cui_spotlight_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1351 /*"spot"*/), &__cl290);
+                        int cui__scope_978 = 0;
+                        for (; Cond.B((Cond.B(cui__scope_978) ? 0 : 1)); cui__scope_978 = 1, cui_spotlight_end(ui))
                         {
-                            cui_text_opts __cl275 = new cui_text_opts { _ = 0, font = 1, size = 15 };
-                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.titles__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl275);
-                            cui_text_opts __cl276 = new cui_text_opts { _ = 0, size = 13, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
-                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl276);
+                            cui_text_opts __cl291 = new cui_text_opts { _ = 0, font = 1, size = 15 };
+                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.titles__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl291);
+                            cui_text_opts __cl292 = new cui_text_opts { _ = 0, size = 13, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                            cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.blurbs__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl292);
                         }
                     }
                     cui_pop_id(ui);
                 }
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S35 /*"Loaders"*/), (DotCcLiterals.Pointer + DotCcLiterals.S28 /*"Dots, bars, pulse, orbit and grid."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S41 /*"Loaders"*/), (DotCcLiterals.Pointer + DotCcLiterals.S31 /*"Dots, bars, pulse, orbit and grid."*/));
         {
-            cui_box __cl277 = new cui_box { _ = 0, gap = 36, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-            cui_row_begin(ui, &__cl277);
-            int cui__scope_962 = 0;
-            for (; Cond.B((Cond.B(cui__scope_962) ? 0 : 1)); cui__scope_962 = 1, cui_box_end(ui))
+            cui_box __cl293 = new cui_box { _ = 0, gap = 36, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+            cui_row_begin(ui, &__cl293);
+            int cui__scope_986 = 0;
+            for (; Cond.B((Cond.B(cui__scope_986) ? 0 : 1)); cui__scope_986 = 1, cui_box_end(ui))
             {
                 for (int k__2 = 0; Cond.B(((CBool)(k__2 < 5))); k__2++)
                 {
-                    cui_loader_opts __cl278 = new cui_loader_opts { _ = 0, style = (cui_loader_style)k__2, size = 28 };
-                    cui_loader_ex(ui, &__cl278);
+                    cui_loader_opts __cl294 = new cui_loader_opts { _ = 0, style = (cui_loader_style)k__2, size = 28 };
+                    cui_loader_ex(ui, &__cl294);
                 }
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1263 /*"Dock"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1345 /*"Icons grow as the pointer passes."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1402 /*"Dock"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1489 /*"Icons grow as the pointer passes."*/));
         {
-            cui_box __cl279 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)110 }, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_END };
-            cui_row_begin(ui, &__cl279);
-            int cui__scope_966 = 0;
-            for (; Cond.B((Cond.B(cui__scope_966) ? 0 : 1)); cui__scope_966 = 1, cui_box_end(ui))
+            cui_box __cl295 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, justify = __DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)110 }, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_END };
+            cui_row_begin(ui, &__cl295);
+            int cui__scope_990 = 0;
+            for (; Cond.B((Cond.B(cui__scope_990) ? 0 : 1)); cui__scope_990 = 1, cui_box_end(ui))
             {
                 {
-                    cui_dock_opts __cl280 = new cui_dock_opts { _ = 0 };
-                    cui_dock_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S863 /*"dock"*/), &__cl280);
-                    int cui__scope_967 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_967) ? 0 : 1)); cui__scope_967 = 1, cui_dock_end(ui))
+                    cui_dock_opts __cl296 = new cui_dock_opts { _ = 0 };
+                    cui_dock_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S959 /*"dock"*/), &__cl296);
+                    int cui__scope_991 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_991) ? 0 : 1)); cui__scope_991 = 1, cui_dock_end(ui))
                     {
-                        cui_dock_item_opts __cl281 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x3b82f6 >> 16 & 0xff)), g = unchecked((byte)(0x3b82f6 >> 8 & 0xff)), b = unchecked((byte)(0x3b82f6 & 0xff)), a = 255 }, running = 1 };
-                        if (Cond.B(cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S313 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S467 /*"Files"*/), &__cl281)))
+                        cui_dock_item_opts __cl297 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x3b82f6 >> 16 & 0xff)), g = unchecked((byte)(0x3b82f6 >> 8 & 0xff)), b = unchecked((byte)(0x3b82f6 & 0xff)), a = 255 }, running = 1 };
+                        if (Cond.B(cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S356 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Files"*/), &__cl297)))
                         {
-                            cui_toast_opts __cl282 = new cui_toast_opts { _ = 0 };
-                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S467 /*"Files"*/), &__cl282);
+                            cui_toast_opts __cl298 = new cui_toast_opts { _ = 0 };
+                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Files"*/), &__cl298);
                         }
-                        cui_dock_item_opts __cl283 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x0ea5e9 >> 16 & 0xff)), g = unchecked((byte)(0x0ea5e9 >> 8 & 0xff)), b = unchecked((byte)(0x0ea5e9 & 0xff)), a = 255 }, badge = 3, running = 1 };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S530 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S115 /*"Mail"*/), &__cl283);
-                        cui_dock_item_opts __cl284 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xef4444 >> 16 & 0xff)), g = unchecked((byte)(0xef4444 >> 8 & 0xff)), b = unchecked((byte)(0xef4444 & 0xff)), a = 255 } };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1313 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S131 /*"Calendar"*/), &__cl284);
-                        cui_dock_item_opts __cl285 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xec4899 >> 16 & 0xff)), g = unchecked((byte)(0xec4899 >> 8 & 0xff)), b = unchecked((byte)(0xec4899 & 0xff)), a = 255 }, running = 1 };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S760 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1262 /*"Music"*/), &__cl285);
-                        cui_dock_item_opts __cl286 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x27272a >> 16 & 0xff)), g = unchecked((byte)(0x27272a >> 8 & 0xff)), b = unchecked((byte)(0x27272a & 0xff)), a = 255 } };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1527 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S923 /*"Terminal"*/), &__cl286);
-                        cui_dock_item_opts __cl287 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x8b5cf6 >> 16 & 0xff)), g = unchecked((byte)(0x8b5cf6 >> 8 & 0xff)), b = unchecked((byte)(0x8b5cf6 & 0xff)), a = 255 } };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S144 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1598 /*"Design"*/), &__cl287);
+                        cui_dock_item_opts __cl299 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x0ea5e9 >> 16 & 0xff)), g = unchecked((byte)(0x0ea5e9 >> 8 & 0xff)), b = unchecked((byte)(0x0ea5e9 & 0xff)), a = 255 }, badge = 3, running = 1 };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S597 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S134 /*"Mail"*/), &__cl299);
+                        cui_dock_item_opts __cl300 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xef4444 >> 16 & 0xff)), g = unchecked((byte)(0xef4444 >> 8 & 0xff)), b = unchecked((byte)(0xef4444 & 0xff)), a = 255 } };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1456 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S153 /*"Calendar"*/), &__cl300);
+                        cui_dock_item_opts __cl301 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0xec4899 >> 16 & 0xff)), g = unchecked((byte)(0xec4899 >> 8 & 0xff)), b = unchecked((byte)(0xec4899 & 0xff)), a = 255 }, running = 1 };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S847 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1400 /*"Music"*/), &__cl301);
+                        cui_dock_item_opts __cl302 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x27272a >> 16 & 0xff)), g = unchecked((byte)(0x27272a >> 8 & 0xff)), b = unchecked((byte)(0x27272a & 0xff)), a = 255 } };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1688 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1028 /*"Terminal"*/), &__cl302);
+                        cui_dock_item_opts __cl303 = new cui_dock_item_opts { _ = 0, color = new cui_color { r = unchecked((byte)(0x8b5cf6 >> 16 & 0xff)), g = unchecked((byte)(0x8b5cf6 >> 8 & 0xff)), b = unchecked((byte)(0x8b5cf6 & 0xff)), a = 255 } };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S169 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1766 /*"Design"*/), &__cl303);
                         cui_dock_separator(ui);
-                        cui_dock_item_opts __cl288 = new cui_dock_item_opts { _ = 0 };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S463 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S239 /*"Settings"*/), &__cl288);
-                        cui_dock_item_opts __cl289 = new cui_dock_item_opts { _ = 0 };
-                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1375 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1443 /*"Trash"*/), &__cl289);
+                        cui_dock_item_opts __cl304 = new cui_dock_item_opts { _ = 0 };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S522 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S271 /*"Settings"*/), &__cl304);
+                        cui_dock_item_opts __cl305 = new cui_dock_item_opts { _ = 0 };
+                        _ = cui_dock_item_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1523 /*""*/), (DotCcLiterals.Pointer + DotCcLiterals.S1600 /*"Trash"*/), &__cl305);
                     }
                 }
             }
         }
         {
-            cui_box __cl290 = new cui_box { _ = 0, gap = 28, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl290);
-            int cui__scope_979 = 0;
-            for (; Cond.B((Cond.B(cui__scope_979) ? 0 : 1)); cui__scope_979 = 1, cui_box_end(ui))
+            cui_box __cl306 = new cui_box { _ = 0, gap = 28, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl306);
+            int cui__scope_1003 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1003) ? 0 : 1)); cui__scope_1003 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl291 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl291);
-                    int cui__scope_980 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_980) ? 0 : 1)); cui__scope_980 = 1, cui_box_end(ui))
+                    cui_box __cl307 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl307);
+                    int cui__scope_1004 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1004) ? 0 : 1)); cui__scope_1004 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1100 /*"Control tiles"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1453 /*"Big toggles for quick settings."*/));
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1228 /*"Control tiles"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1610 /*"Big toggles for quick settings."*/));
                         {
-                            cui_box __cl292 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_GRID, columns = 2, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)300 } };
-                            cui_box_begin(ui, &__cl292);
-                            int cui__scope_982 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_982) ? 0 : 1)); cui__scope_982 = 1, cui_box_end(ui))
+                            cui_box __cl308 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_GRID, columns = 2, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)300 } };
+                            cui_box_begin(ui, &__cl308);
+                            int cui__scope_1006 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1006) ? 0 : 1)); cui__scope_1006 = 1, cui_box_end(ui))
                             {
-                                cui_tile_opts __cl293 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1001 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1003 /*"Home"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S509 /*"Off"*/))) };
-                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S531 /*"Wi-Fi"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_wifi__s137__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl293);
-                                cui_tile_opts __cl294 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S872 /*""*/) };
-                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S455 /*"Hotspot"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_bt__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl294);
-                                cui_tile_opts __cl295 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S143 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1214 /*"Until 6 pm"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S509 /*"Off"*/))) };
-                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1002 /*"Focus"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_focus__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl295);
-                                cui_tile_opts __cl296 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S912 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S365 /*"Everyone"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S935 /*"Contacts only"*/))) };
-                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S498 /*"AirShare"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_airdrop__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl296);
+                                cui_tile_opts __cl309 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1115 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1117 /*"Home"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S575 /*"Off"*/))) };
+                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S598 /*"Wi-Fi"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_wifi__s140__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl309);
+                                cui_tile_opts __cl310 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S969 /*""*/) };
+                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S514 /*"Hotspot"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_bt__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl310);
+                                cui_tile_opts __cl311 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S168 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1348 /*"Until 6 pm"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S575 /*"Off"*/))) };
+                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1116 /*"Focus"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_focus__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl311);
+                                cui_tile_opts __cl312 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1017 /*""*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S414 /*"Everyone"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1040 /*"Contacts only"*/))) };
+                                _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S563 /*"AirShare"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_airdrop__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl312);
                             }
                         }
-                        cui_tile_opts __cl297 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1638 /*""*/), wide = 1, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)300 } };
-                        _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"Dark appearance"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_dark_tile__s141__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl297);
+                        cui_tile_opts __cl313 = new cui_tile_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1810 /*""*/), wide = 1, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)300 } };
+                        _ = cui_control_tile_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1382 /*"Dark appearance"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_dark_tile__s144__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl313);
                     }
                 }
                 {
-                    cui_box __cl298 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
-                    cui_column_begin(ui, &__cl298);
-                    int cui__scope_990 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_990) ? 0 : 1)); cui__scope_990 = 1, cui_box_end(ui))
+                    cui_box __cl314 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 10 };
+                    cui_column_begin(ui, &__cl314);
+                    int cui__scope_1014 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1014) ? 0 : 1)); cui__scope_1014 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S451 /*"Now playing"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1360 /*"Artwork, a scrubber and transport."*/));
-                        cui_now_playing_opts __cl299 = new cui_now_playing_opts { _ = 0 };
-                        int ev = cui_now_playing_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1152 /*"np"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl299);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S510 /*"Now playing"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1507 /*"Artwork, a scrubber and transport."*/));
+                        cui_now_playing_opts __cl315 = new cui_now_playing_opts { _ = 0 };
+                        int ev = cui_now_playing_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1284 /*"np"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl315);
                         if (Cond.B(ev & 4))
                         {
-                            cui_toast_opts __cl300 = new cui_toast_opts { _ = 0 };
-                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S632 /*"Next track"*/), &__cl300);
+                            cui_toast_opts __cl316 = new cui_toast_opts { _ = 0 };
+                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S703 /*"Next track"*/), &__cl316);
                         }
-                        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.playing))
+                        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.playing))
                         {
-                            global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position += cui_delta_time(ui);
-                            if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position > global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.duration))))
-                                global::Managed.Forms.Gallery.Gallery.Globals.np__s143__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position = 0;
+                            global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position += cui_delta_time(ui);
+                            if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position > global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.duration))))
+                                global::Managed.Forms.Gallery.Gallery.Globals.np__s146__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.position = 0;
                         }
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S536 /*"Waveform"*/), (DotCcLiterals.Pointer + DotCcLiterals.S63 /*"Click or drag to seek."*/));
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S603 /*"Waveform"*/), (DotCcLiterals.Pointer + DotCcLiterals.S75 /*"Click or drag to seek."*/));
                         {
-                            cui_card_opts __cl301 = new cui_card_opts { _ = 0, pad = 14, gap = 8, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 } };
-                            _ = cui_card_begin(ui, &__cl301);
-                            int cui__scope_996 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_996) ? 0 : 1)); cui__scope_996 = 1, cui_card_end(ui))
+                            cui_card_opts __cl317 = new cui_card_opts { _ = 0, pad = 14, gap = 8, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 } };
+                            _ = cui_card_begin(ui, &__cl317);
+                            int cui__scope_1020 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1020) ? 0 : 1)); cui__scope_1020 = 1, cui_card_end(ui))
                             {
                                 {
-                                    cui_box __cl302 = new cui_box { _ = 0, gap = 12, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                                    cui_row_begin(ui, &__cl302);
-                                    int cui__scope_997 = 0;
-                                    for (; Cond.B((Cond.B(cui__scope_997) ? 0 : 1)); cui__scope_997 = 1, cui_box_end(ui))
+                                    cui_box __cl318 = new cui_box { _ = 0, gap = 12, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                                    cui_row_begin(ui, &__cl318);
+                                    int cui__scope_1021 = 0;
+                                    for (; Cond.B((Cond.B(cui__scope_1021) ? 0 : 1)); cui__scope_1021 = 1, cui_box_end(ui))
                                     {
-                                        cui_button_opts __cl303 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_SECONDARY };
-                                        _ = cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S419 /*""*/), &__cl303);
+                                        cui_button_opts __cl319 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_SECONDARY };
+                                        _ = cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S475 /*""*/), &__cl319);
                                         {
-                                            cui_box __cl304 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                                            cui_box_begin(ui, &__cl304);
-                                            int cui__scope_999 = 0;
-                                            for (; Cond.B((Cond.B(cui__scope_999) ? 0 : 1)); cui__scope_999 = 1, cui_box_end(ui))
+                                            cui_box __cl320 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                                            cui_box_begin(ui, &__cl320);
+                                            int cui__scope_1023 = 0;
+                                            for (; Cond.B((Cond.B(cui__scope_1023) ? 0 : 1)); cui__scope_1023 = 1, cui_box_end(ui))
                                             {
-                                                cui_waveform_opts __cl305 = new cui_waveform_opts { _ = 0, height = 34 };
-                                                _ = cui_waveform_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S345 /*"wave"*/), global::Managed.Forms.Gallery.Gallery.Globals.peaks__s135__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 96, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_progress__s136__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl305);
+                                                cui_waveform_opts __cl321 = new cui_waveform_opts { _ = 0, height = 34 };
+                                                _ = cui_waveform_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S389 /*"wave"*/), global::Managed.Forms.Gallery.Gallery.Globals.peaks__s138__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 96, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_progress__s139__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl321);
                                             }
                                         }
-                                        cui_text_opts __cl306 = new cui_text_opts { _ = 0, size = 12, tabular = 1, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
-                                        cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S620 /*"0:42"*/), &__cl306);
+                                        cui_text_opts __cl322 = new cui_text_opts { _ = 0, size = 12, tabular = 1, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                                        cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S691 /*"0:42"*/), &__cl322);
                                     }
                                 }
                             }
                         }
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S202 /*"Tab bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S372 /*"For compact layouts."*/));
-                        cui_tab_bar_opts __cl307 = new cui_tab_bar_opts { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 } };
-                        _ = cui_tab_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S802 /*"tabs"*/), global::Managed.Forms.Gallery.Gallery.Globals.tabs__s147__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tab__s142__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl307);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S230 /*"Tab bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S422 /*"For compact layouts."*/));
+                        cui_tab_bar_opts __cl323 = new cui_tab_bar_opts { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 } };
+                        _ = cui_tab_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S892 /*"tabs"*/), global::Managed.Forms.Gallery.Gallery.Globals.tabs__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tab__s145__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl323);
                     }
                 }
             }
@@ -1261,143 +1556,128 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_ai__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-    byte* __dotcc_array_storage308 = null;
+    byte* __dotcc_array_storage324 = null;
         double now = cui_time(ui);
-        if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0)))))))
-            global::Managed.Forms.Gallery.Gallery.Globals.started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
-            global::Managed.Forms.Gallery.Gallery.Globals.started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
-        float elapsed = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (float)(now - global::Managed.Forms.Gallery.Gallery.Globals.started__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) : (float)(0)));
-        if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(elapsed > 9)))))))
-            global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0)))))))
+            global::Managed.Forms.Gallery.Gallery.Globals.started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = now;
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+            global::Managed.Forms.Gallery.Gallery.Globals.started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = -1;
+        float elapsed = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (float)(now - global::Managed.Forms.Gallery.Gallery.Globals.started__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) : (float)(0)));
+        if (Cond.B(((CBool)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) && Cond.B(((CBool)(elapsed > 9)))))))
+            global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
         {
-            cui_box __cl313 = new cui_box { _ = 0, gap = 28, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-            cui_row_begin(ui, &__cl313);
-            int cui__scope_1034 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1034) ? 0 : 1)); cui__scope_1034 = 1, cui_box_end(ui))
+            cui_box __cl328 = new cui_box { _ = 0, gap = 28, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_row_begin(ui, &__cl328);
+            int cui__scope_1058 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1058) ? 0 : 1)); cui__scope_1058 = 1, cui_box_end(ui))
             {
                 {
-                    cui_box __cl314 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.6f }, gap = 14 };
-                    cui_column_begin(ui, &__cl314);
-                    int cui__scope_1035 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_1035) ? 0 : 1)); cui__scope_1035 = 1, cui_box_end(ui))
+                    cui_box __cl329 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1.6f }, gap = 14 };
+                    cui_column_begin(ui, &__cl329);
+                    int cui__scope_1059 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1059) ? 0 : 1)); cui__scope_1059 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1249 /*"Conversation"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1382 /*"Reasoning, tool calls, an answer with sources, and the composer."*/));
-                        cui_chat_opts __cl315 = new cui_chat_opts { _ = 0, mine = 1 };
-                        cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1518 /*"Why do immediate mode toolkits feel so fast? Cite a few sources."*/), &__cl315);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1386 /*"Conversation"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1532 /*"Reasoning, tool calls, an answer with sources, and the composer."*/));
+                        cui_chat_opts __cl330 = new cui_chat_opts { _ = 0, mine = 1 };
+                        cui_chat_message_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1679 /*"Why do immediate mode toolkits feel so fast? Cite a few sources."*/), &__cl330);
                         {
-                            cui_reasoning_opts __cl316 = new cui_reasoning_opts { _ = 0, thinking = global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, seconds = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? elapsed : (float)(8))) };
-                            int cui__scope_1038 = (Cond.B(cui_reasoning_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S17 /*"think"*/), &__cl316)) ? 0 : 1);
-                            for (; Cond.B((Cond.B(cui__scope_1038) ? 0 : 1)); cui__scope_1038 = 1, cui_reasoning_end(ui))
+                            cui_reasoning_opts __cl331 = new cui_reasoning_opts { _ = 0, thinking = global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, seconds = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? elapsed : (float)(8))) };
+                            int cui__scope_1062 = (Cond.B(cui_reasoning_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S18 /*"think"*/), &__cl331)) ? 0 : 1);
+                            for (; Cond.B((Cond.B(cui__scope_1062) ? 0 : 1)); cui__scope_1062 = 1, cui_reasoning_end(ui))
                             {
-                                cui_text_opts __cl317 = new cui_text_opts { _ = 0, size = 13.5f, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
-                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S351 /*"The question is about perceived speed. Two parts: how little work a frame does, and how quickly input shows up on screen."*/), &__cl317);
-                                cui_text_opts __cl318 = new cui_text_opts { _ = 0, size = 13.5f, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
-                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1242 /*"Look for sources on retained versus immediate mode, text rendering cost and motion."*/), &__cl318);
+                                cui_text_opts __cl332 = new cui_text_opts { _ = 0, size = 13.5f, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S396 /*"The question is about perceived speed. Two parts: how little work a frame does, and how quickly input shows up on screen."*/), &__cl332);
+                                cui_text_opts __cl333 = new cui_text_opts { _ = 0, size = 13.5f, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1377 /*"Look for sources on retained versus immediate mode, text rendering cost and motion."*/), &__cl333);
                             }
                         }
-                        cui_tool_call_opts __cl319 = new cui_tool_call_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S328 /*""*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S1370 /*"immediate mode gui performance"*/), status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE, seconds = 1.4f, input = (DotCcLiterals.Pointer + DotCcLiterals.S47 /*"{\"query\": \"immediate mode gui performance\", \"limit\": 5}"*/), output = (DotCcLiterals.Pointer + DotCcLiterals.S5 /*"{\"results\": [{\"title\": \"Immediate mode GUIs\", \"url\": \"https://fieldnotes.dev/immediate-mode\"}], \"took_ms\": 1380}"*/) };
-                        cui_tool_call_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S155 /*"search"*/), (DotCcLiterals.Pointer + DotCcLiterals.S344 /*"web_search"*/), &__cl319);
-                        cui_tool_call_opts __cl320 = new cui_tool_call_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S615 /*""*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S373 /*"quarterly-report.pdf"*/), status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))), seconds = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? elapsed : 2.1f)) };
-                        cui_tool_call_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S928 /*"read"*/), (DotCcLiterals.Pointer + DotCcLiterals.S990 /*"read_file"*/), &__cl320);
-                        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+                        cui_tool_call_opts __cl334 = new cui_tool_call_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S372 /*""*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S1517 /*"immediate mode gui performance"*/), status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE, seconds = 1.4f, input = (DotCcLiterals.Pointer + DotCcLiterals.S58 /*"{\"query\": \"immediate mode gui performance\", \"limit\": 5}"*/), output = (DotCcLiterals.Pointer + DotCcLiterals.S5 /*"{\"results\": [{\"title\": \"Immediate mode GUIs\", \"url\": \"https://fieldnotes.dev/immediate-mode\"}], \"took_ms\": 1380}"*/) };
+                        cui_tool_call_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S180 /*"search"*/), (DotCcLiterals.Pointer + DotCcLiterals.S388 /*"web_search"*/), &__cl334);
+                        cui_tool_call_opts __cl335 = new cui_tool_call_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S686 /*""*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S423 /*"quarterly-report.pdf"*/), status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))), seconds = ((float)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? elapsed : 2.1f)) };
+                        cui_tool_call_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1033 /*"read"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1101 /*"read_file"*/), &__cl335);
+                        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
                         {
-                            cui_agent_status_opts __cl321 = new cui_agent_status_opts { _ = 0, status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING, seconds = elapsed };
-                            cui_agent_status_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S549 /*"Reading quarterly-report.pdf"*/), &__cl321);
+                            cui_agent_status_opts __cl336 = new cui_agent_status_opts { _ = 0, status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING, seconds = elapsed };
+                            cui_agent_status_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S616 /*"Reading quarterly-report.pdf"*/), &__cl336);
                         }
-                        cui_text_fx_opts __cl322 = new cui_text_fx_opts { _ = 0, size = 15 };
-                        _ = cui_typewriter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1414 /*"answer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S722 /*"They do very little work per frame: the interface is rebuilt from your data, laid out once and drawn in a handful of batches, so there is no tree of objects to "…*/), &__cl322);
+                        cui_text_fx_opts __cl337 = new cui_text_fx_opts { _ = 0, size = 15 };
+                        _ = cui_typewriter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1566 /*"answer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S805 /*"They do very little work per frame: the interface is rebuilt from your data, laid out once and drawn in a handful of batches, so there is no tree of objects to "…*/), &__cl337);
                         {
-                            cui_box __cl323 = new cui_box { _ = 0, gap = 6, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
-                            cui_row_begin(ui, &__cl323);
-                            int cui__scope_1048 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_1048) ? 0 : 1)); cui__scope_1048 = 1, cui_box_end(ui))
+                            cui_box __cl338 = new cui_box { _ = 0, gap = 6, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+                            cui_row_begin(ui, &__cl338);
+                            int cui__scope_1072 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1072) ? 0 : 1)); cui__scope_1072 = 1, cui_box_end(ui))
                             {
-                                cui_text_opts __cl324 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
-                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S971 /*"Sources"*/), &__cl324);
+                                cui_text_opts __cl339 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1080 /*"Sources"*/), &__cl339);
                                 for (int k = 0; Cond.B(((CBool)(k < 3))); k++)
-                                    _ = cui_citation(ui, k + 1, &global::Managed.Forms.Gallery.Gallery.Globals.sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k]);
+                                    _ = cui_citation(ui, k + 1, &global::Managed.Forms.Gallery.Gallery.Globals.sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k]);
                             }
                         }
-                        cui_source_list(ui, (DotCcLiterals.Pointer + DotCcLiterals.S427 /*"sources"*/), global::Managed.Forms.Gallery.Gallery.Globals.sources__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3);
+                        cui_source_list(ui, (DotCcLiterals.Pointer + DotCcLiterals.S483 /*"sources"*/), global::Managed.Forms.Gallery.Gallery.Globals.sources__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3);
                         {
-                            cui_box __cl325 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                            cui_row_begin(ui, &__cl325);
-                            int cui__scope_1053 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_1053) ? 0 : 1)); cui__scope_1053 = 1, cui_box_end(ui))
+                            cui_box __cl340 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                            cui_row_begin(ui, &__cl340);
+                            int cui__scope_1077 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1077) ? 0 : 1)); cui__scope_1077 = 1, cui_box_end(ui))
                             {
-                                cui_response_actions_opts __cl326 = new cui_response_actions_opts { _ = 0, copy_text = (DotCcLiterals.Pointer + DotCcLiterals.S1017 /*"They do very little work per frame."*/), vote = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_vote__s150__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                                int ra = cui_response_actions_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S829 /*"actions"*/), &__cl326);
+                                cui_response_actions_opts __cl341 = new cui_response_actions_opts { _ = 0, copy_text = (DotCcLiterals.Pointer + DotCcLiterals.S1132 /*"They do very little work per frame."*/), vote = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_vote__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                                int ra = cui_response_actions_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S921 /*"actions"*/), &__cl341);
                                 if (Cond.B(ra & 2))
-                                    global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                                    global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
                                 cui_spacer(ui);
-                                cui_context_opts __cl327 = new cui_context_opts { _ = 0, parts = global::Managed.Forms.Gallery.Gallery.Globals.parts__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, part_count = 3 };
-                                cui_context_meter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S804 /*"ctx"*/), 113400, 200000, &__cl327);
+                                cui_context_opts __cl342 = new cui_context_opts { _ = 0, parts = global::Managed.Forms.Gallery.Gallery.Globals.parts__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, part_count = 3 };
+                                cui_context_meter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S894 /*"ctx"*/), 113400, 200000, &__cl342);
                             }
                         }
-                        cui_composer_opts __cl328 = new cui_composer_opts { _ = 0, placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S25 /*"Ask a follow up"*/), busy = global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, attachments = global::Managed.Forms.Gallery.Gallery.Globals.files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, attachment_count = global::Managed.Forms.Gallery.Gallery.Globals.file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, removed = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, models = global::Managed.Forms.Gallery.Gallery.Globals.models__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, model_count = 3, model = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_model__s149__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                        int ev = cui_chat_composer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1145 /*"composer"*/), global::Managed.Forms.Gallery.Gallery.Globals.draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((512 * sizeof(byte)))), &__cl328);
+                        cui_composer_opts __cl343 = new cui_composer_opts { _ = 0, placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S28 /*"Ask a follow up"*/), busy = global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, attachments = global::Managed.Forms.Gallery.Gallery.Globals.files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, attachment_count = global::Managed.Forms.Gallery.Gallery.Globals.file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, removed = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, models = global::Managed.Forms.Gallery.Gallery.Globals.models__s159__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, model_count = 3, model = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_model__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        int ev = cui_chat_composer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1277 /*"composer"*/), global::Managed.Forms.Gallery.Gallery.Globals.draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((512 * sizeof(byte)))), &__cl343);
                         if (Cond.B(ev & 1))
                         {
-                            global::Managed.Forms.Gallery.Gallery.Globals.draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0] = 0;
-                            global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                            global::Managed.Forms.Gallery.Gallery.Globals.draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0] = 0;
+                            global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
                         }
                         if (Cond.B(ev & 2))
-                            global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
-                        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(ev & 8) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 >= 0)))))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < global::Managed.Forms.Gallery.Gallery.Globals.file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)))))))
+                            global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+                        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(ev & 8) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 >= 0)))))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < global::Managed.Forms.Gallery.Gallery.Globals.file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)))))))
                         {
-                            for (int k__1 = global::Managed.Forms.Gallery.Gallery.Globals.removed__s152__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2; Cond.B(((CBool)(k__1 < global::Managed.Forms.Gallery.Gallery.Globals.file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 - 1))); k__1++)
-                                global::Managed.Forms.Gallery.Gallery.Globals.files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1] = global::Managed.Forms.Gallery.Gallery.Globals.files__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1 + 1];
-                            global::Managed.Forms.Gallery.Gallery.Globals.file_count__s156__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
+                            for (int k__1 = global::Managed.Forms.Gallery.Gallery.Globals.removed__s154__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2; Cond.B(((CBool)(k__1 < global::Managed.Forms.Gallery.Gallery.Globals.file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 - 1))); k__1++)
+                                global::Managed.Forms.Gallery.Gallery.Globals.files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1] = global::Managed.Forms.Gallery.Gallery.Globals.files__s157__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1 + 1];
+                            global::Managed.Forms.Gallery.Gallery.Globals.file_count__s158__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2--;
                         }
                         if (Cond.B(ev & 4))
                         {
-                            cui_toast_opts __cl329 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S512 /*"Drop files on the window, too."*/) };
-                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1622 /*"Attach files"*/), &__cl329);
+                            cui_toast_opts __cl344 = new cui_toast_opts { _ = 0, description = (DotCcLiterals.Pointer + DotCcLiterals.S578 /*"Drop files on the window, too."*/) };
+                            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1791 /*"Attach files"*/), &__cl344);
                         }
                     }
                 }
                 {
-                    cui_box __cl330 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 14 };
-                    cui_column_begin(ui, &__cl330);
-                    int cui__scope_1071 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_1071) ? 0 : 1)); cui__scope_1071 = 1, cui_box_end(ui))
+                    cui_box __cl345 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = (float)1 }, gap = 14 };
+                    cui_column_begin(ui, &__cl345);
+                    int cui__scope_1095 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1095) ? 0 : 1)); cui__scope_1095 = 1, cui_box_end(ui))
                     {
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1016 /*"Agent plan"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1584 /*"Steps and their status."*/));
-                        if (__dotcc_array_storage308 == null)
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1131 /*"Agent plan"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1751 /*"Steps and their status."*/));
+                        if (__dotcc_array_storage324 == null)
                         {
-                            byte* __dotcc_array_storage308_new = stackalloc byte[checked(sizeof(cui_plan_step) * 5)];
-                            __dotcc_array_storage308 = __dotcc_array_storage308_new;
+                            byte* __dotcc_array_storage324_new = stackalloc byte[checked(sizeof(cui_plan_step) * 5)];
+                            __dotcc_array_storage324 = __dotcc_array_storage324_new;
                         }
-                        cui_plan_step* steps = (cui_plan_step*)__dotcc_array_storage308;
+                        cui_plan_step* steps = (cui_plan_step*)__dotcc_array_storage324;
                         new global::System.Span<byte>((void*)steps, checked(sizeof(cui_plan_step) * 5)).Clear();
-                        steps[0] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S213 /*"Search for sources"*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S788 /*"3 results"*/), status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE };
-                        steps[1] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S826 /*"Read the attached report"*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1097 /*"Page 12 of 40"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1107 /*"40 pages"*/))), status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))) };
-                        steps[2] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S1029 /*"Compare the numbers with last quarter"*/), detail = null, status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))) };
-                        steps[3] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S1608 /*"Draft the summary"*/), detail = null, status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s153__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING)))) };
-                        steps[4] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S589 /*"Check the citations"*/), detail = null, status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING };
-                        cui_agent_plan_opts __cl331 = new cui_agent_plan_opts { _ = 0, title = (DotCcLiterals.Pointer + DotCcLiterals.S1368 /*"Research plan"*/) };
-                        cui_agent_plan_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1417 /*"plan"*/), steps, 5, &__cl331);
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1083 /*"Voice"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1522 /*"Idle, listening, thinking and speaking."*/));
-                        {
-                            cui_box __cl332 = new cui_box { _ = 0, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
-                            cui_column_begin(ui, &__cl332);
-                            int cui__scope_1082 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_1082) ? 0 : 1)); cui__scope_1082 = 1, cui_box_end(ui))
-                            {
-                                float lvl = 0.35f + 0.35f * sinf((float)now * 5.1f) * sinf((float)now * 1.7f);
-                                cui_voice_orb_opts __cl333 = new cui_voice_orb_opts { _ = 0, size = 170 };
-                                if (Cond.B(cui_voice_orb_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1212 /*"orb"*/), (cui_voice_state)global::Managed.Forms.Gallery.Gallery.Globals.orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, lvl, &__cl333)))
-                                    global::Managed.Forms.Gallery.Gallery.Globals.orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = ((int)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 1))) ? 0 : 1));
-                                cui_segmented_opts __cl334 = new cui_segmented_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM };
-                                _ = cui_segmented_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1301 /*"orb-state"*/), global::Managed.Forms.Gallery.Gallery.Globals.states__s160__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_orb_state__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl334);
-                            }
-                        }
-                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S695 /*"Suggestions"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1616 /*"Ways to start."*/));
-                        cui_prompt_suggestions_opts __cl335 = new cui_prompt_suggestions_opts { _ = 0, columns = 1 };
-                        int sg = cui_prompt_suggestions_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S920 /*"sugg"*/), global::Managed.Forms.Gallery.Gallery.Globals.sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, &__cl335);
+                        steps[0] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S243 /*"Search for sources"*/), detail = (DotCcLiterals.Pointer + DotCcLiterals.S877 /*"3 results"*/), status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE };
+                        steps[1] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S918 /*"Read the attached report"*/), detail = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1225 /*"Page 12 of 40"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1237 /*"40 pages"*/))), status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))) };
+                        steps[2] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S1145 /*"Compare the numbers with last quarter"*/), detail = null, status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_DONE)))) };
+                        steps[3] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S1776 /*"Draft the summary"*/), detail = null, status = (cui_task_status)(((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.busy__s155__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING) : (int)(__DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_RUNNING)))) };
+                        steps[4] = new cui_plan_step { title = (DotCcLiterals.Pointer + DotCcLiterals.S660 /*"Check the citations"*/), detail = null, status = __DotCcEnum_6375695F7461736B5F737461747573.CUI_TASK_PENDING };
+                        cui_agent_plan_opts __cl346 = new cui_agent_plan_opts { _ = 0, title = (DotCcLiterals.Pointer + DotCcLiterals.S1515 /*"Research plan"*/) };
+                        cui_agent_plan_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1569 /*"plan"*/), steps, 5, &__cl346);
+                        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S776 /*"Suggestions"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1785 /*"Ways to start."*/));
+                        cui_prompt_suggestions_opts __cl347 = new cui_prompt_suggestions_opts { _ = 0, columns = 1 };
+                        int sg = cui_prompt_suggestions_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1025 /*"sugg"*/), global::Managed.Forms.Gallery.Gallery.Globals.sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, &__cl347);
                         if (Cond.B(((CBool)(sg >= 0))))
-                            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.draft__s148__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((512 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S651 /*"%s: "*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.sugg__s161__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[sg].title).Done();
+                            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.draft__s151__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((512 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S724 /*"%s: "*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.sugg__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[sg].title).Done();
                     }
                 }
             }
@@ -1408,85 +1688,85 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_audio__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-    byte* __dotcc_array_storage336 = null;
-        global::Managed.Forms.Gallery.Gallery.Globals.tick__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+    byte* __dotcc_array_storage348 = null;
+        global::Managed.Forms.Gallery.Gallery.Globals.tick__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
         float* lv = stackalloc float[12];
         for (int k = 0; Cond.B(((CBool)(k < 6))); k++)
             for (int c = 0; Cond.B(((CBool)(c < 2))); c++)
             {
-                float t = (global::Managed.Forms.Gallery.Gallery.Globals.tick__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 5) / 60.0f, beat = fmodf(t * (1.8f + 0.2f * k) + k * 0.31f, 1.0f);
+                float t = (global::Managed.Forms.Gallery.Gallery.Globals.tick__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 5) / 60.0f, beat = fmodf(t * (1.8f + 0.2f * k) + k * 0.31f, 1.0f);
                 (lv + k * 2)[c] = (0.3f + 0.1f * k) * (0.2f + 0.8f * expf(-beat * (2.5f + k)));
             }
-        cui_button_opts __cl341 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S298 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
-        if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S367 /*"Take the tour"*/), &__cl341)))
-            global::Managed.Forms.Gallery.Gallery.Globals.tour__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
+        cui_button_opts __cl353 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S341 /*""*/), variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE };
+        if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S416 /*"Take the tour"*/), &__cl353)))
+            global::Managed.Forms.Gallery.Gallery.Globals.tour__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 0;
         {
-            cui_box __cl342 = new cui_box { _ = 0, gap = 16, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START };
-            cui_row_begin(ui, &__cl342);
-            int cui__scope_1122 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1122) ? 0 : 1)); cui__scope_1122 = 1, cui_box_end(ui))
+            cui_box __cl354 = new cui_box { _ = 0, gap = 16, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START };
+            cui_row_begin(ui, &__cl354);
+            int cui__scope_1139 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1139) ? 0 : 1)); cui__scope_1139 = 1, cui_box_end(ui))
             {
                 {
-                    cui_card_opts __cl343 = new cui_card_opts { _ = 0, gap = 16, min_width = 280 };
-                    _ = cui_card_begin(ui, &__cl343);
-                    int cui__scope_1123 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_1123) ? 0 : 1)); cui__scope_1123 = 1, cui_card_end(ui))
+                    cui_card_opts __cl355 = new cui_card_opts { _ = 0, gap = 16, min_width = 280 };
+                    _ = cui_card_begin(ui, &__cl355);
+                    int cui__scope_1140 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1140) ? 0 : 1)); cui__scope_1140 = 1, cui_card_end(ui))
                     {
-                        cui_heading(ui, (DotCcLiterals.Pointer + DotCcLiterals.S679 /*"Synth"*/), 4);
+                        cui_heading(ui, (DotCcLiterals.Pointer + DotCcLiterals.S760 /*"Synth"*/), 4);
                         {
-                            cui_box __cl344 = new cui_box { _ = 0, gap = 14, wrap = 1 };
-                            cui_row_begin(ui, &__cl344);
-                            int cui__scope_1125 = 0;
-                            for (; Cond.B((Cond.B(cui__scope_1125) ? 0 : 1)); cui__scope_1125 = 1, cui_box_end(ui))
+                            cui_box __cl356 = new cui_box { _ = 0, gap = 14, wrap = 1 };
+                            cui_row_begin(ui, &__cl356);
+                            int cui__scope_1142 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1142) ? 0 : 1)); cui__scope_1142 = 1, cui_box_end(ui))
                             {
-                                cui_knob_opts __cl345 = new cui_knob_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1044 /*"Hz"*/), log_scale = 1, reset = 1000 };
-                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S350 /*"Cutoff"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_cutoff__s162__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 20, 20000, &__cl345);
-                                global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].target = cui_last_id(ui);
-                                cui_knob_opts __cl346 = new cui_knob_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"%.2f"*/) };
-                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1136 /*"Resonance"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_res__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 0, 1, &__cl346);
-                                cui_knob_opts __cl347 = new cui_knob_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1019 /*"ms"*/), log_scale = 1, reset = 10 };
-                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1591 /*"Attack"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_attack__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 1, 2000, &__cl347);
-                                cui_knob_opts __cl348 = new cui_knob_opts { _ = 0, bipolar = 1, format = (DotCcLiterals.Pointer + DotCcLiterals.S828 /*"%+.2f"*/) };
-                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1008 /*"Pan"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_pan__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, -1, 1, &__cl348);
+                                cui_knob_opts __cl357 = new cui_knob_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1161 /*"Hz"*/), log_scale = 1, reset = 1000 };
+                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S395 /*"Cutoff"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_cutoff__s163__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 20, 20000, &__cl357);
+                                global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].target = cui_last_id(ui);
+                                cui_knob_opts __cl358 = new cui_knob_opts { _ = 0, format = (DotCcLiterals.Pointer + DotCcLiterals.S1357 /*"%.2f"*/) };
+                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1268 /*"Resonance"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_res__s164__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 0, 1, &__cl358);
+                                cui_knob_opts __cl359 = new cui_knob_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1135 /*"ms"*/), log_scale = 1, reset = 10 };
+                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1759 /*"Attack"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_attack__s165__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 1, 2000, &__cl359);
+                                cui_knob_opts __cl360 = new cui_knob_opts { _ = 0, bipolar = 1, format = (DotCcLiterals.Pointer + DotCcLiterals.S920 /*"%+.2f"*/) };
+                                _ = cui_knob_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1123 /*"Pan"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_pan__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, -1, 1, &__cl360);
                             }
                         }
-                        if (__dotcc_array_storage336 == null)
+                        if (__dotcc_array_storage348 == null)
                         {
-                            byte* __dotcc_array_storage336_new = stackalloc byte[checked(sizeof(float) * 2)];
-                            __dotcc_array_storage336 = __dotcc_array_storage336_new;
+                            byte* __dotcc_array_storage348_new = stackalloc byte[checked(sizeof(float) * 2)];
+                            __dotcc_array_storage348 = __dotcc_array_storage348_new;
                         }
-                        float* master = (float*)__dotcc_array_storage336;
+                        float* master = (float*)__dotcc_array_storage348;
                         new global::System.Span<byte>((void*)master, checked(sizeof(float) * 2)).Clear();
                         master[0] = (lv + 0 * 2)[0] * 1.4f;
                         master[1] = (lv + 4 * 2)[1] * 1.3f;
-                        cui_level_meter_opts __cl349 = new cui_level_meter_opts { _ = 0, horizontal = 1, length = 240, scale = 1, segmented = 1 };
-                        _ = cui_level_meter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1030 /*"master"*/), master, 2, &__cl349);
-                        global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].target = cui_last_id(ui);
+                        cui_level_meter_opts __cl361 = new cui_level_meter_opts { _ = 0, horizontal = 1, length = 240, scale = 1, segmented = 1 };
+                        _ = cui_level_meter_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1146 /*"master"*/), master, 2, &__cl361);
+                        global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].target = cui_last_id(ui);
                     }
                 }
                 {
-                    cui_card_opts __cl350 = new cui_card_opts { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_ROW, gap = 8, wrap = 1 };
-                    _ = cui_card_begin(ui, &__cl350);
-                    int cui__scope_1136 = 0;
-                    for (; Cond.B((Cond.B(cui__scope_1136) ? 0 : 1)); cui__scope_1136 = 1, cui_card_end(ui))
+                    cui_card_opts __cl362 = new cui_card_opts { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_ROW, gap = 8, wrap = 1 };
+                    _ = cui_card_begin(ui, &__cl362);
+                    int cui__scope_1153 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1153) ? 0 : 1)); cui__scope_1153 = 1, cui_card_end(ui))
                     {
                         for (int k__1 = 0; Cond.B(((CBool)(k__1 < 6))); k__1++)
                         {
                             cui_push_id_int(ui, k__1);
-                            cui_fader_opts __cl351 = new cui_fader_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S343 /*"dB"*/), length = 180, ticks = ((float*)(Cond.B(((CBool)(k__1 == 0))) ? global::Managed.Forms.Gallery.Gallery.Globals.marks__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 : null)), tick_count = ((int)(Cond.B(((CBool)(k__1 == 0))) ? 6 : 0)), meter = lv + k__1 * 2, meter_channels = 2 };
-                            _ = cui_fader_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s168__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &global::Managed.Forms.Gallery.Gallery.Globals.faders__s166__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], -48, 6, &__cl351);
+                            cui_fader_opts __cl363 = new cui_fader_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S387 /*"dB"*/), length = 180, ticks = ((float*)(Cond.B(((CBool)(k__1 == 0))) ? global::Managed.Forms.Gallery.Gallery.Globals.marks__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 : null)), tick_count = ((int)(Cond.B(((CBool)(k__1 == 0))) ? 6 : 0)), meter = lv + k__1 * 2, meter_channels = 2 };
+                            _ = cui_fader_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s169__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &global::Managed.Forms.Gallery.Gallery.Globals.faders__s167__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], -48, 6, &__cl363);
                             if (Cond.B(((CBool)(k__1 == 2))))
-                                global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].target = cui_last_id(ui);
+                                global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].target = cui_last_id(ui);
                             cui_pop_id(ui);
                         }
                     }
                 }
             }
         }
-        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tour__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 >= 0))))
+        if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tour__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 >= 0))))
         {
-            cui_tour_opts __cl352 = new cui_tour_opts { _ = 0 };
-            cui_tour_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S847 /*"audio-tour"*/), global::Managed.Forms.Gallery.Gallery.Globals.steps__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, ((int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tour__s170__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl352);
+            cui_tour_opts __cl364 = new cui_tour_opts { _ = 0 };
+            cui_tour_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S941 /*"audio-tour"*/), global::Managed.Forms.Gallery.Gallery.Globals.steps__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, ((int*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.tour__s171__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl364);
         }
     }
 
@@ -1495,10 +1775,10 @@ public static unsafe partial class Gallery
     public static unsafe int files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(void* user, byte* path, cui_file_entry* @out, int cap, byte* names, ulong names_cap, CBool hidden)
     {
         int n = cui_fs_list(user, path, @out, cap, names, names_cap, hidden);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(n >= 0))) || Cond.B(strcmp(path, (DotCcLiterals.Pointer + DotCcLiterals.S44 /*"."*/)))))))
+        if (Cond.B(((CBool)(Cond.B(((CBool)(n >= 0))) || Cond.B(strcmp(path, (DotCcLiterals.Pointer + DotCcLiterals.S52 /*"."*/)))))))
             return n;
         for (int k = 0; Cond.B(((CBool)(Cond.B(((CBool)(k < 6))) && Cond.B(((CBool)(k < cap)))))); k++)
-            @out[k] = new cui_file_entry { name = global::Managed.Forms.Gallery.Gallery.Globals.demo__s172__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], dir = ((CBool)(k < 2)), size = (ulong)(k * 13100), modified = 1730000000 + k * 86400 };
+            @out[k] = new cui_file_entry { name = global::Managed.Forms.Gallery.Gallery.Globals.demo__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], dir = ((CBool)(k < 2)), size = (ulong)(k * 13100), modified = 1730000000 + k * 86400 };
         return 6;
     }
 
@@ -1506,93 +1786,93 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-    byte* __dotcc_array_storage353 = null;
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1193 /*"File browser"*/), (DotCcLiterals.Pointer + DotCcLiterals.S46 /*"Double-click to open; type to jump; Backspace goes up."*/));
-        cui_file_browser_opts __cl355 = new cui_file_browser_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)380 } };
-        cui_file_browser_result r = cui_file_browser_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1040 /*"files"*/), global::Managed.Forms.Gallery.Gallery.Globals.folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl355);
+    byte* __dotcc_array_storage365 = null;
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1325 /*"File browser"*/), (DotCcLiterals.Pointer + DotCcLiterals.S55 /*"Double-click to open; type to jump; Backspace goes up."*/));
+        cui_file_browser_opts __cl367 = new cui_file_browser_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)380 } };
+        cui_file_browser_result r = cui_file_browser_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1157 /*"files"*/), global::Managed.Forms.Gallery.Gallery.Globals.folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl367);
         if (Cond.B(r.picked))
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S288 /*"%s"*/)).Arg(r.picked).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S328 /*"%s"*/)).Arg(r.picked).Done();
         {
-            cui_box __cl356 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, wrap = 1 };
-            cui_row_begin(ui, &__cl356);
-            int cui__scope_1167 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1167) ? 0 : 1)); cui__scope_1167 = 1, cui_box_end(ui))
+            cui_box __cl368 = new cui_box { _ = 0, gap = 8, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, wrap = 1 };
+            cui_row_begin(ui, &__cl368);
+            int cui__scope_1184 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1184) ? 0 : 1)); cui__scope_1184 = 1, cui_box_end(ui))
             {
-                cui_button_opts __cl357 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1114 /*""*/) };
-                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1617 /*"Open…"*/), &__cl357)))
-                    global::Managed.Forms.Gallery.Gallery.Globals.open_dlg__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-                cui_button_opts __cl358 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S714 /*""*/) };
-                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1437 /*"Save as…"*/), &__cl358)))
-                    global::Managed.Forms.Gallery.Gallery.Globals.save_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
-                if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0]))
-                    cui_muted(ui, global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+                cui_button_opts __cl369 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S1245 /*""*/) };
+                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1786 /*"Open…"*/), &__cl369)))
+                    global::Managed.Forms.Gallery.Gallery.Globals.open_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                cui_button_opts __cl370 = new cui_button_opts { _ = 0, icon = (DotCcLiterals.Pointer + DotCcLiterals.S797 /*""*/) };
+                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1594 /*"Save as…"*/), &__cl370)))
+                    global::Managed.Forms.Gallery.Gallery.Globals.save_dlg__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+                if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0]))
+                    cui_muted(ui, global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
             }
         }
-        cui_file_picker_opts __cl359 = new cui_file_picker_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-        _ = cui_file_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S380 /*"open"*/), ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_dlg__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl359);
-        cui_file_picker_opts __cl360 = new cui_file_picker_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, save = 1, name = (DotCcLiterals.Pointer + DotCcLiterals.S832 /*"untitled.txt"*/) };
-        _ = cui_file_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1116 /*"save"*/), ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.save_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.chosen__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl360);
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.line_cap) ? 0 : 1)))
+        cui_file_picker_opts __cl371 = new cui_file_picker_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+        _ = cui_file_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S431 /*"open"*/), ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.open_dlg__s175__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl371);
+        cui_file_picker_opts __cl372 = new cui_file_picker_opts { _ = 0, list = DotCcPointers.files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, save = 1, name = (DotCcLiterals.Pointer + DotCcLiterals.S924 /*"untitled.txt"*/) };
+        _ = cui_file_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1247 /*"save"*/), ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.save_dlg__s176__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), global::Managed.Forms.Gallery.Gallery.Globals.chosen__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl372);
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.line_cap) ? 0 : 1)))
         {
-            cui_terminal_init(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.term_text__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((65536 * sizeof(byte)))), global::Managed.Forms.Gallery.Gallery.Globals.term_lines__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 1024);
-            cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S644 /*"Type \u001B[1mhelp\u001B[0m for the commands.\n"*/), -1);
+            cui_terminal_init(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.term_text__s179__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((65536 * sizeof(byte)))), global::Managed.Forms.Gallery.Gallery.Globals.term_lines__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 1024);
+            cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S717 /*"Type \u001B[1mhelp\u001B[0m for the commands.\n"*/), -1);
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S923 /*"Terminal"*/), (DotCcLiterals.Pointer + DotCcLiterals.S331 /*"Colors, \\r progress, history on Up and Down, Ctrl+C, Ctrl+L, drag to select."*/));
-        cui_terminal_opts __cl361 = new cui_terminal_opts { _ = 0, height = 300, prompt = (DotCcLiterals.Pointer + DotCcLiterals.S393 /*"> "*/) };
-        cui_terminal_result tr = cui_terminal_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1336 /*"shell"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl361);
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1028 /*"Terminal"*/), (DotCcLiterals.Pointer + DotCcLiterals.S375 /*"Colors, \\r progress, history on Up and Down, Ctrl+C, Ctrl+L, drag to select."*/));
+        cui_terminal_opts __cl373 = new cui_terminal_opts { _ = 0, height = 300, prompt = (DotCcLiterals.Pointer + DotCcLiterals.S445 /*"> "*/) };
+        cui_terminal_result tr = cui_terminal_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1480 /*"shell"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl373);
         if (Cond.B(tr.command))
         {
             byte* c = tr.command;
-            if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S291 /*"help"*/))) ? 0 : 1)))
-                cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1068 /*"  \u001B[36mls\u001B[0m      the folder above\n  \u001B[36mcolors\u001B[0m  the 16 colors\n  \u001B[36mbuild\u001B[0m   a progress bar\n  \u001B[36mecho\u001B[0"…*/), -1);
+            if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S333 /*"help"*/))) ? 0 : 1)))
+                cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1188 /*"  \u001B[36mls\u001B[0m      the folder above\n  \u001B[36mcolors\u001B[0m  the 16 colors\n  \u001B[36mbuild\u001B[0m   a progress bar\n  \u001B[36mecho\u001B[0"…*/), -1);
             else
                 if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S9 /*"ls"*/))) ? 0 : 1)))
                 {
-                    int n = files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(null, global::Managed.Forms.Gallery.Gallery.Globals.folder__s173__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.ents__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 256, global::Managed.Forms.Gallery.Gallery.Globals.names__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((16384 * sizeof(byte)))), 0);
+                    int n = files_list__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(null, global::Managed.Forms.Gallery.Gallery.Globals.folder__s174__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.ents__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 256, global::Managed.Forms.Gallery.Gallery.Globals.names__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((16384 * sizeof(byte)))), 0);
                     for (int k = 0; Cond.B(((CBool)(k < n))); k++)
-                        cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.ents__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].dir) ? (DotCcLiterals.Pointer + DotCcLiterals.S256 /*"\u001B[1;34m%s/\u001B[0m\n"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1594 /*"%s\n"*/))), global::Managed.Forms.Gallery.Gallery.Globals.ents__s180__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].name);
+                        cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.ents__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].dir) ? (DotCcLiterals.Pointer + DotCcLiterals.S290 /*"\u001B[1;34m%s/\u001B[0m\n"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1762 /*"%s\n"*/))), global::Managed.Forms.Gallery.Gallery.Globals.ents__s181__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k].name);
                     if (Cond.B(((CBool)(n < 0))))
-                        cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S303 /*"\u001B[31mls: cannot read this folder\u001B[0m\n"*/), -1);
+                        cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S346 /*"\u001B[31mls: cannot read this folder\u001B[0m\n"*/), -1);
                 }
                 else
-                    if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1047 /*"colors"*/))) ? 0 : 1)))
+                    if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1164 /*"colors"*/))) ? 0 : 1)))
                     {
                         for (int k__1 = 0; Cond.B(((CBool)(k__1 < 16))); k__1++)
-                            cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1206 /*"\u001B[%dm██\u001B[0m%s"*/), ((int)(Cond.B(((CBool)(k__1 < 8))) ? 30 + k__1 : 82 + k__1)), ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(k__1 == 7))) || Cond.B(((CBool)(k__1 == 15)))))) ? (DotCcLiterals.Pointer + DotCcLiterals.S103 /*"\n"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S852 /*" "*/))));
+                            cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1340 /*"\u001B[%dm██\u001B[0m%s"*/), ((int)(Cond.B(((CBool)(k__1 < 8))) ? 30 + k__1 : 82 + k__1)), ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(k__1 == 7))) || Cond.B(((CBool)(k__1 == 15)))))) ? (DotCcLiterals.Pointer + DotCcLiterals.S120 /*"\n"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S946 /*" "*/))));
                     }
                     else
-                        if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1551 /*"build"*/))) ? 0 : 1)))
+                        if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1714 /*"build"*/))) ? 0 : 1)))
                         {
                             for (int k__2 = 0; Cond.B(((CBool)(k__2 <= 20))); k__2++)
                             {
-                                if (__dotcc_array_storage353 == null)
+                                if (__dotcc_array_storage365 == null)
                                 {
-                                    byte* __dotcc_array_storage353_new = stackalloc byte[checked(sizeof(byte) * 96)];
-                                    __dotcc_array_storage353 = __dotcc_array_storage353_new;
+                                    byte* __dotcc_array_storage365_new = stackalloc byte[checked(sizeof(byte) * 96)];
+                                    __dotcc_array_storage365 = __dotcc_array_storage365_new;
                                 }
-                                byte* bar = (byte*)__dotcc_array_storage353;
+                                byte* bar = (byte*)__dotcc_array_storage365;
                                 new global::System.Span<byte>((void*)bar, checked(sizeof(byte) * 96)).Clear();
                                 int m = 0;
                                 for (int j = 0; Cond.B(((CBool)(j < 20))); j++)
-                                    m += snprintf(bar + m, (int)(((ulong)((96 * sizeof(byte)))) - (ulong)(m)), (DotCcLiterals.Pointer + DotCcLiterals.S288 /*"%s"*/)).Arg(((byte*)(Cond.B(((CBool)(j < k__2))) ? (DotCcLiterals.Pointer + DotCcLiterals.S770 /*"█"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S499 /*"░"*/)))).Done();
-                                cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S99 /*"\r\u001B[32m%s\u001B[0m %3d%%"*/), bar, k__2 * 5);
+                                    m += snprintf(bar + m, (int)(((ulong)((96 * sizeof(byte)))) - (ulong)(m)), (DotCcLiterals.Pointer + DotCcLiterals.S328 /*"%s"*/)).Arg(((byte*)(Cond.B(((CBool)(j < k__2))) ? (DotCcLiterals.Pointer + DotCcLiterals.S857 /*"█"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S564 /*"░"*/)))).Done();
+                                cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S116 /*"\r\u001B[32m%s\u001B[0m %3d%%"*/), bar, k__2 * 5);
                             }
-                            cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1633 /*"\n\u001B[32mdone\u001B[0m\n"*/), -1);
+                            cui_terminal_write(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1803 /*"\n\u001B[32mdone\u001B[0m\n"*/), -1);
                         }
                         else
-                            if (Cond.B(((CBool)(Cond.B((Cond.B(strncmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S55 /*"echo"*/), (ulong)(4))) ? 0 : 1)) && Cond.B(((CBool)(Cond.B(((CBool)(c[4] == 32))) || Cond.B((Cond.B(c[4]) ? 0 : 1)))))))))
-                                cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1594 /*"%s\n"*/), ((byte*)(Cond.B(c[4]) ? c + 5 : (DotCcLiterals.Pointer + DotCcLiterals.S704 /*""*/))));
+                            if (Cond.B(((CBool)(Cond.B((Cond.B(strncmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S67 /*"echo"*/), (ulong)(4))) ? 0 : 1)) && Cond.B(((CBool)(Cond.B(((CBool)(c[4] == 32))) || Cond.B((Cond.B(c[4]) ? 0 : 1)))))))))
+                                cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S1762 /*"%s\n"*/), ((byte*)(Cond.B(c[4]) ? c + 5 : (DotCcLiterals.Pointer + DotCcLiterals.S786 /*""*/))));
                             else
-                                if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1185 /*"clear"*/))) ? 0 : 1)))
-                                    cui_terminal_clear(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+                                if (Cond.B((Cond.B(strcmp(c, (DotCcLiterals.Pointer + DotCcLiterals.S1317 /*"clear"*/))) ? 0 : 1)))
+                                    cui_terminal_clear(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
                                 else
                                     if (Cond.B(c[0]))
-                                        cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s177__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S821 /*"\u001B[31m%s: command not found\u001B[0m\n"*/), c);
+                                        cui_terminal_printf(global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_term__s178__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S911 /*"\u001B[31m%s: command not found\u001B[0m\n"*/), c);
         }
         if (Cond.B(tr.interrupt))
         {
-            cui_toast_opts __cl362 = new cui_toast_opts { _ = 0 };
-            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S444 /*"Interrupted"*/), &__cl362);
+            cui_toast_opts __cl374 = new cui_toast_opts { _ = 0 };
+            cui_toast_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S503 /*"Interrupted"*/), &__cl374);
         }
     }
 
@@ -1603,30 +1883,30 @@ public static unsafe partial class Gallery
         if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0))))
         {
             global::Managed.Forms.Gallery.Gallery.Globals.kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 4;
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S356 /*"Authorization"*/)).Done();
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S1155 /*"Bearer 4f9c2e81d0b7a6"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S404 /*"Authorization"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S1287 /*"Bearer 4f9c2e81d0b7a6"*/)).Done();
             global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].enabled = 1;
             global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0].secret = 1;
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S533 /*"Accept"*/)).Done();
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S456 /*"application/json"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S600 /*"Accept"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S515 /*"application/json"*/)).Done();
             global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1].enabled = 1;
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S308 /*"X-Request-Id"*/)).Done();
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S618 /*"7d1c0a"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S351 /*"X-Request-Id"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S689 /*"7d1c0a"*/)).Done();
             global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2].enabled = 0;
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S533 /*"Accept"*/)).Done();
-            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S1256 /*"text/html"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3].key, 64, (DotCcLiterals.Pointer + DotCcLiterals.S600 /*"Accept"*/)).Done();
+            snprintf(global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3].value, 256, (DotCcLiterals.Pointer + DotCcLiterals.S1394 /*"text/html"*/)).Done();
             global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3].enabled = 1;
         }
         {
-            cui_box __cl364 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 680 };
-            cui_column_begin(ui, &__cl364);
-            int cui__scope_1223 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1223) ? 0 : 1)); cui__scope_1223 = 1, cui_box_end(ui))
+            cui_box __cl376 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 680 };
+            cui_column_begin(ui, &__cl376);
+            int cui__scope_1240 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1240) ? 0 : 1)); cui__scope_1240 = 1, cui_box_end(ui))
             {
-                cui_text_opts __cl365 = new cui_text_opts { _ = 0, font = 1 };
-                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S551 /*"Headers"*/), &__cl365);
-                cui_kv_editor_opts __cl366 = new cui_kv_editor_opts { _ = 0 };
-                _ = cui_kv_editor_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S481 /*"headers"*/), global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 12, &__cl366);
+                cui_text_opts __cl377 = new cui_text_opts { _ = 0, font = 1 };
+                cui_text_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S618 /*"Headers"*/), &__cl377);
+                cui_kv_editor_opts __cl378 = new cui_kv_editor_opts { _ = 0 };
+                _ = cui_kv_editor_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S544 /*"headers"*/), global::Managed.Forms.Gallery.Gallery.Globals.kv_pairs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_kv_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 12, &__cl378);
             }
         }
     }
@@ -1636,13 +1916,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_problems__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl367 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
-            cui_column_begin(ui, &__cl367);
-            int cui__scope_1239 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1239) ? 0 : 1)); cui__scope_1239 = 1, cui_box_end(ui))
+            cui_box __cl379 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
+            cui_column_begin(ui, &__cl379);
+            int cui__scope_1256 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1256) ? 0 : 1)); cui__scope_1256 = 1, cui_box_end(ui))
             {
-                cui_problems_opts __cl368 = new cui_problems_opts { _ = 0, height = 300 };
-                cui_problems_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S787 /*"problems"*/), global::Managed.Forms.Gallery.Gallery.Globals.pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((7 * sizeof(cui_diagnostic)))) / ((ulong)(sizeof(cui_diagnostic))))), &__cl368);
+                cui_problems_opts __cl380 = new cui_problems_opts { _ = 0, height = 300 };
+                cui_problems_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S876 /*"problems"*/), global::Managed.Forms.Gallery.Gallery.Globals.pbm_diags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((7 * sizeof(cui_diagnostic)))) / ((ulong)(sizeof(cui_diagnostic))))), &__cl380);
             }
         }
     }
@@ -1652,13 +1932,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_pipeline__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl370 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 920 };
-            cui_column_begin(ui, &__cl370);
-            int cui__scope_1253 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1253) ? 0 : 1)); cui__scope_1253 = 1, cui_box_end(ui))
+            cui_box __cl382 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 920 };
+            cui_column_begin(ui, &__cl382);
+            int cui__scope_1270 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1270) ? 0 : 1)); cui__scope_1270 = 1, cui_box_end(ui))
             {
-                cui_pipeline_opts __cl371 = new cui_pipeline_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                cui_pipeline_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S433 /*"run"*/), global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s182__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.jobs__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_pipeline_job)))) / ((ulong)(sizeof(cui_pipeline_job))))), &__cl371);
+                cui_pipeline_opts __cl383 = new cui_pipeline_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_pl_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_pipeline_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S491 /*"run"*/), global::Managed.Forms.Gallery.Gallery.Globals.stages_en__s183__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.jobs__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_pipeline_job)))) / ((ulong)(sizeof(cui_pipeline_job))))), &__cl383);
             }
         }
     }
@@ -1667,25 +1947,25 @@ public static unsafe partial class Gallery
 
     public static unsafe void devtools_query__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-    byte* __dotcc_array_storage372 = null;
+    byte* __dotcc_array_storage384 = null;
         {
-            cui_box __cl374 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 720 };
-            cui_column_begin(ui, &__cl374);
-            int cui__scope_1267 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1267) ? 0 : 1)); cui__scope_1267 = 1, cui_box_end(ui))
+            cui_box __cl386 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 720 };
+            cui_column_begin(ui, &__cl386);
+            int cui__scope_1284 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1284) ? 0 : 1)); cui__scope_1284 = 1, cui_box_end(ui))
             {
-                cui_query_opts __cl375 = new cui_query_opts { _ = 0 };
-                _ = cui_query_builder_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S655 /*"filter"*/), global::Managed.Forms.Gallery.Gallery.Globals.qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.qb_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 16, &__cl375);
-                if (__dotcc_array_storage372 == null)
+                cui_query_opts __cl387 = new cui_query_opts { _ = 0 };
+                _ = cui_query_builder_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S729 /*"filter"*/), global::Managed.Forms.Gallery.Gallery.Globals.qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.qb_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 16, &__cl387);
+                if (__dotcc_array_storage384 == null)
                 {
-                    byte* __dotcc_array_storage372_new = stackalloc byte[checked(sizeof(byte) * 256)];
-                    __dotcc_array_storage372 = __dotcc_array_storage372_new;
+                    byte* __dotcc_array_storage384_new = stackalloc byte[checked(sizeof(byte) * 256)];
+                    __dotcc_array_storage384 = __dotcc_array_storage384_new;
                 }
-                byte* text = (byte*)__dotcc_array_storage372;
+                byte* text = (byte*)__dotcc_array_storage384;
                 new global::System.Span<byte>((void*)text, checked(sizeof(byte) * 256)).Clear();
                 cui_query_text(global::Managed.Forms.Gallery.Gallery.Globals.qb_fields__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.qb_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.qb_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, text, ((ulong)((256 * sizeof(byte)))));
-                cui_text_opts __cl376 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
-                cui_text_ex(ui, text, &__cl376);
+                cui_text_opts __cl388 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 } };
+                cui_text_ex(ui, text, &__cl388);
             }
         }
     }
@@ -1695,13 +1975,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_schedule__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl377 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 560 };
-            cui_column_begin(ui, &__cl377);
-            int cui__scope_1277 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1277) ? 0 : 1)); cui__scope_1277 = 1, cui_box_end(ui))
+            cui_box __cl389 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 560 };
+            cui_column_begin(ui, &__cl389);
+            int cui__scope_1294 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1294) ? 0 : 1)); cui__scope_1294 = 1, cui_box_end(ui))
             {
-                cui_schedule_opts __cl378 = new cui_schedule_opts { _ = 0, now = 1794211200, utc = 1, next_count = 3 };
-                cui_schedule_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S543 /*"backup"*/), global::Managed.Forms.Gallery.Gallery.Globals.sc_cron__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((64 * sizeof(byte)))), &__cl378);
+                cui_schedule_opts __cl390 = new cui_schedule_opts { _ = 0, now = 1794211200, utc = 1, next_count = 3 };
+                cui_schedule_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S610 /*"backup"*/), global::Managed.Forms.Gallery.Gallery.Globals.sc_cron__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((64 * sizeof(byte)))), &__cl390);
             }
         }
     }
@@ -1711,13 +1991,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_keymap__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl380 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
-            cui_column_begin(ui, &__cl380);
-            int cui__scope_1296 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1296) ? 0 : 1)); cui__scope_1296 = 1, cui_box_end(ui))
+            cui_box __cl392 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
+            cui_column_begin(ui, &__cl392);
+            int cui__scope_1313 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1313) ? 0 : 1)); cui__scope_1313 = 1, cui_box_end(ui))
             {
-                cui_keymap_opts __cl381 = new cui_keymap_opts { _ = 0, categories = global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, category_count = 4, mods = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                cui_keymap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1010 /*"keys"*/), global::Managed.Forms.Gallery.Gallery.Globals.binds__s184__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((24 * sizeof(cui_keymap_binding)))) / ((ulong)(sizeof(cui_keymap_binding))))), &__cl381);
+                cui_keymap_opts __cl393 = new cui_keymap_opts { _ = 0, categories = global::Managed.Forms.Gallery.Gallery.Globals.cats_en__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, category_count = 4, mods = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_km_mods__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_keymap_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1125 /*"keys"*/), global::Managed.Forms.Gallery.Gallery.Globals.binds__s185__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((24 * sizeof(cui_keymap_binding)))) / ((ulong)(sizeof(cui_keymap_binding))))), &__cl393);
             }
         }
     }
@@ -1727,13 +2007,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl383 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 920 };
-            cui_column_begin(ui, &__cl383);
-            int cui__scope_1315 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1315) ? 0 : 1)); cui__scope_1315 = 1, cui_box_end(ui))
+            cui_box __cl395 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 920 };
+            cui_column_begin(ui, &__cl395);
+            int cui__scope_1332 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1332) ? 0 : 1)); cui__scope_1332 = 1, cui_box_end(ui))
             {
-                cui_commit_graph_opts __cl384 = new cui_commit_graph_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 320 };
-                cui_commit_graph_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S983 /*"history"*/), global::Managed.Forms.Gallery.Gallery.Globals.cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_commit)))) / ((ulong)(sizeof(cui_commit))))), &__cl384);
+                cui_commit_graph_opts __cl396 = new cui_commit_graph_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_cg_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 320 };
+                cui_commit_graph_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1093 /*"history"*/), global::Managed.Forms.Gallery.Gallery.Globals.cg_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_commit)))) / ((ulong)(sizeof(cui_commit))))), &__cl396);
             }
         }
     }
@@ -1743,13 +2023,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_graph__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl386 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
-            cui_column_begin(ui, &__cl386);
-            int cui__scope_1328 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1328) ? 0 : 1)); cui__scope_1328 = 1, cui_box_end(ui))
+            cui_box __cl398 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
+            cui_column_begin(ui, &__cl398);
+            int cui__scope_1345 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1345) ? 0 : 1)); cui__scope_1345 = 1, cui_box_end(ui))
             {
-                cui_graph_opts __cl387 = new cui_graph_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 340 };
-                cui_graph_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S492 /*"deps"*/), global::Managed.Forms.Gallery.Gallery.Globals.gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 9, global::Managed.Forms.Gallery.Gallery.Globals.gv_edges__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 11, &__cl387);
+                cui_graph_opts __cl399 = new cui_graph_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_gv_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 340 };
+                cui_graph_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S556 /*"deps"*/), global::Managed.Forms.Gallery.Gallery.Globals.gv_nodes__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 9, global::Managed.Forms.Gallery.Gallery.Globals.gv_edges__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 11, &__cl399);
             }
         }
     }
@@ -1759,13 +2039,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools_waterfall__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl389 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
-            cui_column_begin(ui, &__cl389);
-            int cui__scope_1347 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1347) ? 0 : 1)); cui__scope_1347 = 1, cui_box_end(ui))
+            cui_box __cl401 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
+            cui_column_begin(ui, &__cl401);
+            int cui__scope_1364 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1364) ? 0 : 1)); cui__scope_1364 = 1, cui_box_end(ui))
             {
-                cui_waterfall_opts __cl390 = new cui_waterfall_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_wf_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 340, dom_loaded = 0.395, loaded = 0.68 };
-                cui_waterfall_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S514 /*"net"*/), global::Managed.Forms.Gallery.Gallery.Globals.wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_net_request)))) / ((ulong)(sizeof(cui_net_request))))), &__cl390);
+                cui_waterfall_opts __cl402 = new cui_waterfall_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_wf_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, height = 340, dom_loaded = 0.395, loaded = 0.68 };
+                cui_waterfall_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S580 /*"net"*/), global::Managed.Forms.Gallery.Gallery.Globals.wf_reqs__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((10 * sizeof(cui_net_request)))) / ((ulong)(sizeof(cui_net_request))))), &__cl402);
             }
         }
     }
@@ -1785,23 +2065,23 @@ public static unsafe partial class Gallery
         for (int f = 0; Cond.B(((CBool)(f < 3))); f++)
         {
             double t = f * 0.0166;
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S921 /*"Frame"*/), t + 0.0004, t + 0.0151, 0, 0);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S948 /*"Input"*/), t + 0.0006, t + 0.0019, 0, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S629 /*"Update"*/), t + 0.0021, t + 0.0092, 0, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S699 /*"Physics"*/), t + 0.0023, t + 0.0051, 0, 2);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1282 /*"Animation"*/), t + 0.0053, t + 0.0068, 0, 2);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S965 /*"Scripts"*/), t + 0.0070, t + 0.0090, 0, 2);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S859 /*"Layout"*/), t + 0.0094, t + 0.0121, 0, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S591 /*"Measure"*/), t + 0.0095, t + 0.0108, 0, 2);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S329 /*"Paint"*/), t + 0.0123, t + 0.0149, 0, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S26 /*"Record"*/), t + 0.0124, t + 0.0139, 0, 2);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S792 /*"Submit"*/), t + 0.0152, t + 0.0163, 1, 0);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S605 /*"Upload"*/), t + 0.0153, t + 0.0157, 1, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1149 /*"Encode"*/), t + 0.0157, t + 0.0162, 1, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S493 /*"Decode image"*/), t + 0.0012, t + 0.0074, 2, 0);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S879 /*"Inflate"*/), t + 0.0013, t + 0.0049, 2, 1);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S209 /*"Parse JSON"*/), t + 0.0081, t + 0.0118, 3, 0);
-            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1603 /*"Draw"*/), t + 0.0164, t + 0.0166 + 0.0105, 4, 0);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1026 /*"Frame"*/), t + 0.0004, t + 0.0151, 0, 0);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1054 /*"Input"*/), t + 0.0006, t + 0.0019, 0, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S700 /*"Update"*/), t + 0.0021, t + 0.0092, 0, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S781 /*"Physics"*/), t + 0.0023, t + 0.0051, 0, 2);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1421 /*"Animation"*/), t + 0.0053, t + 0.0068, 0, 2);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1074 /*"Scripts"*/), t + 0.0070, t + 0.0090, 0, 2);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S954 /*"Layout"*/), t + 0.0094, t + 0.0121, 0, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S662 /*"Measure"*/), t + 0.0095, t + 0.0108, 0, 2);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S373 /*"Paint"*/), t + 0.0123, t + 0.0149, 0, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S29 /*"Record"*/), t + 0.0124, t + 0.0139, 0, 2);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S881 /*"Submit"*/), t + 0.0152, t + 0.0163, 1, 0);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S677 /*"Upload"*/), t + 0.0153, t + 0.0157, 1, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1281 /*"Encode"*/), t + 0.0157, t + 0.0162, 1, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S557 /*"Decode image"*/), t + 0.0012, t + 0.0074, 2, 0);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S977 /*"Inflate"*/), t + 0.0013, t + 0.0049, 2, 1);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S239 /*"Parse JSON"*/), t + 0.0081, t + 0.0118, 3, 0);
+            tr_add__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2((DotCcLiterals.Pointer + DotCcLiterals.S1771 /*"Draw"*/), t + 0.0164, t + 0.0166 + 0.0105, 4, 0);
         }
         cui_trace_sort(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.tr_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
     }
@@ -1814,16 +2094,16 @@ public static unsafe partial class Gallery
             tr_build__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2();
         if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0))))
             for (int i = 0; Cond.B(((CBool)(i < global::Managed.Forms.Gallery.Gallery.Globals.tr_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); i++)
-                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(strcmp(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].name, (DotCcLiterals.Pointer + DotCcLiterals.S629 /*"Update"*/))) ? 0 : 1)) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].start > 0.016)))))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].start < 0.03)))))))
+                if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(strcmp(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].name, (DotCcLiterals.Pointer + DotCcLiterals.S700 /*"Update"*/))) ? 0 : 1)) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].start > 0.016)))))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i].start < 0.03)))))))
                     global::Managed.Forms.Gallery.Gallery.Globals.tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = i;
         {
-            cui_box __cl393 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
-            cui_column_begin(ui, &__cl393);
-            int cui__scope_1385 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1385) ? 0 : 1)); cui__scope_1385 = 1, cui_box_end(ui))
+            cui_box __cl405 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 1000 };
+            cui_column_begin(ui, &__cl405);
+            int cui__scope_1402 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1402) ? 0 : 1)); cui__scope_1402 = 1, cui_box_end(ui))
             {
-                cui_trace_opts __cl394 = new cui_trace_opts { _ = 0, markers = global::Managed.Forms.Gallery.Gallery.Globals.tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, marker_count = 4, height = 320 };
-                cui_trace_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1067 /*"trace"*/), global::Managed.Forms.Gallery.Gallery.Globals.tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.tr_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tr_view__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl394);
+                cui_trace_opts __cl406 = new cui_trace_opts { _ = 0, markers = global::Managed.Forms.Gallery.Gallery.Globals.tr_marks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, marker_count = 4, height = 320 };
+                cui_trace_view_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1187 /*"trace"*/), global::Managed.Forms.Gallery.Gallery.Globals.tr_tracks__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, global::Managed.Forms.Gallery.Gallery.Globals.tr_spans__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.tr_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tr_view__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_tr_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl406);
             }
         }
     }
@@ -1832,25 +2112,25 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_devtools__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S414 /*"Trace viewer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S571 /*"Wheel zooms, drag pans, Shift+drag measures, a lane's name folds it."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S470 /*"Trace viewer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S641 /*"Wheel zooms, drag pans, Shift+drag measures, a lane's name folds it."*/));
         devtools_trace__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S452 /*"Network waterfall"*/), (DotCcLiterals.Pointer + DotCcLiterals.S208 /*"Hover a bar for its timing; Up and Down move the selection."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S511 /*"Network waterfall"*/), (DotCcLiterals.Pointer + DotCcLiterals.S237 /*"Hover a bar for its timing; Up and Down move the selection."*/));
         devtools_waterfall__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1517 /*"Dependency graph"*/), (DotCcLiterals.Pointer + DotCcLiterals.S537 /*"Hover a node to light up its neighbours; wheel zooms, F fits."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1678 /*"Dependency graph"*/), (DotCcLiterals.Pointer + DotCcLiterals.S604 /*"Hover a node to light up its neighbours; wheel zooms, F fits."*/));
         devtools_graph__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1510 /*"Commit graph"*/), (DotCcLiterals.Pointer + DotCcLiterals.S716 /*"Branch lanes, merges and refs; only the rows in view are built."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1671 /*"Commit graph"*/), (DotCcLiterals.Pointer + DotCcLiterals.S799 /*"Branch lanes, merges and refs; only the rows in view are built."*/));
         devtools_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S132 /*"Pipeline"*/), (DotCcLiterals.Pointer + DotCcLiterals.S568 /*"Stages of jobs; a stage sums up its jobs."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S154 /*"Pipeline"*/), (DotCcLiterals.Pointer + DotCcLiterals.S638 /*"Stages of jobs; a stage sums up its jobs."*/));
         devtools_pipeline__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1180 /*"Problems"*/), (DotCcLiterals.Pointer + DotCcLiterals.S947 /*"Grouped by file; filter by severity or text, Enter opens."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1312 /*"Problems"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1053 /*"Grouped by file; filter by severity or text, Enter opens."*/));
         devtools_problems__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S123 /*"Key-value editor"*/), (DotCcLiterals.Pointer + DotCcLiterals.S469 /*"Type in the empty row to add a pair; the lock hides a value."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S144 /*"Key-value editor"*/), (DotCcLiterals.Pointer + DotCcLiterals.S529 /*"Type in the empty row to add a pair; the lock hides a value."*/));
         devtools_kv__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1467 /*"Query builder"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1596 /*"Nested all and any groups."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1625 /*"Query builder"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1764 /*"Nested all and any groups."*/));
         devtools_query__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1495 /*"Schedule picker"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1438 /*"Writes a cron expression and shows the next runs."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1655 /*"Schedule picker"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1595 /*"Writes a cron expression and shows the next runs."*/));
         devtools_schedule__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1218 /*"Keymap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S129 /*"Shortcuts on a keyboard; keys bound twice are marked."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1352 /*"Keymap"*/), (DotCcLiterals.Pointer + DotCcLiterals.S151 /*"Shortcuts on a keyboard; keys bound twice are marked."*/));
         devtools_keymap__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
     }
 
@@ -1859,13 +2139,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_regex__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl395 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
-            cui_column_begin(ui, &__cl395);
-            int cui__scope_1418 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1418) ? 0 : 1)); cui__scope_1418 = 1, cui_box_end(ui))
+            cui_box __cl407 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
+            cui_column_begin(ui, &__cl407);
+            int cui__scope_1435 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1435) ? 0 : 1)); cui__scope_1435 = 1, cui_box_end(ui))
             {
-                cui_regex_tester_opts __cl396 = new cui_regex_tester_opts { _ = 0, height = 110 };
-                cui_regex_tester_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1286 /*"rx"*/), global::Managed.Forms.Gallery.Gallery.Globals.rx_pat__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((128 * sizeof(byte)))), global::Managed.Forms.Gallery.Gallery.Globals.rx_text__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl396);
+                cui_regex_tester_opts __cl408 = new cui_regex_tester_opts { _ = 0, height = 110 };
+                cui_regex_tester_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1425 /*"rx"*/), global::Managed.Forms.Gallery.Gallery.Globals.rx_pat__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((128 * sizeof(byte)))), global::Managed.Forms.Gallery.Gallery.Globals.rx_text__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((1024 * sizeof(byte)))), &__cl408);
             }
         }
     }
@@ -1875,13 +2155,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_tests__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl397 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
-            cui_column_begin(ui, &__cl397);
-            int cui__scope_1432 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1432) ? 0 : 1)); cui__scope_1432 = 1, cui_box_end(ui))
+            cui_box __cl409 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
+            cui_column_begin(ui, &__cl409);
+            int cui__scope_1449 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1449) ? 0 : 1)); cui__scope_1449 = 1, cui_box_end(ui))
             {
-                cui_test_explorer_opts __cl398 = new cui_test_explorer_opts { _ = 0, height = 500 };
-                cui_test_explorer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1266 /*"tests"*/), global::Managed.Forms.Gallery.Gallery.Globals.tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((15 * sizeof(cui_test_item)))) / ((ulong)(sizeof(cui_test_item))))), &__cl398);
+                cui_test_explorer_opts __cl410 = new cui_test_explorer_opts { _ = 0, height = 500 };
+                cui_test_explorer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1405 /*"tests"*/), global::Managed.Forms.Gallery.Gallery.Globals.tx_items__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, unchecked((int)(((ulong)((15 * sizeof(cui_test_item)))) / ((ulong)(sizeof(cui_test_item))))), &__cl410);
             }
         }
     }
@@ -1891,13 +2171,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_stack__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl399 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
-            cui_column_begin(ui, &__cl399);
-            int cui__scope_1448 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1448) ? 0 : 1)); cui__scope_1448 = 1, cui_box_end(ui))
+            cui_box __cl411 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
+            cui_column_begin(ui, &__cl411);
+            int cui__scope_1465 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1465) ? 0 : 1)); cui__scope_1465 = 1, cui_box_end(ui))
             {
-                cui_stack_trace_opts __cl400 = new cui_stack_trace_opts { _ = 0, title = (DotCcLiterals.Pointer + DotCcLiterals.S8 /*"TypeError"*/), message = (DotCcLiterals.Pointer + DotCcLiterals.S505 /*"Cannot read properties of undefined (reading 'items')"*/), lang = (DotCcLiterals.Pointer + DotCcLiterals.S33 /*"js"*/) };
-                cui_stack_trace_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1067 /*"trace"*/), global::Managed.Forms.Gallery.Gallery.Globals.st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl400);
+                cui_stack_trace_opts __cl412 = new cui_stack_trace_opts { _ = 0, title = (DotCcLiterals.Pointer + DotCcLiterals.S8 /*"TypeError"*/), message = (DotCcLiterals.Pointer + DotCcLiterals.S570 /*"Cannot read properties of undefined (reading 'items')"*/), lang = (DotCcLiterals.Pointer + DotCcLiterals.S39 /*"js"*/) };
+                cui_stack_trace_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1187 /*"trace"*/), global::Managed.Forms.Gallery.Gallery.Globals.st_frames__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 6, &__cl412);
             }
         }
     }
@@ -1909,17 +2189,17 @@ public static unsafe partial class Gallery
         if (Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 0))))
             global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = cui_url_params(global::Managed.Forms.Gallery.Gallery.Globals.rq_url__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.rq_params__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8);
         {
-            cui_box __cl403 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
-            cui_column_begin(ui, &__cl403);
-            int cui__scope_1459 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1459) ? 0 : 1)); cui__scope_1459 = 1, cui_box_end(ui))
+            cui_box __cl415 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 760 };
+            cui_column_begin(ui, &__cl415);
+            int cui__scope_1476 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1476) ? 0 : 1)); cui__scope_1476 = 1, cui_box_end(ui))
             {
-                cui_request_bar_opts __cl404 = new cui_request_bar_opts { _ = 0 };
-                cui_request_bar_result r = cui_request_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S161 /*"req"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_rq_method__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.rq_url__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((256 * sizeof(byte)))), &__cl404);
+                cui_request_bar_opts __cl416 = new cui_request_bar_opts { _ = 0 };
+                cui_request_bar_result r = cui_request_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S187 /*"req"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_rq_method__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.rq_url__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((256 * sizeof(byte)))), &__cl416);
                 if (Cond.B(r.changed))
                     global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = cui_url_params(global::Managed.Forms.Gallery.Gallery.Globals.rq_url__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.rq_params__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8);
-                cui_kv_editor_opts __cl405 = new cui_kv_editor_opts { _ = 0 };
-                if (Cond.B(cui_kv_editor_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S736 /*"params"*/), global::Managed.Forms.Gallery.Gallery.Globals.rq_params__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl405)))
+                cui_kv_editor_opts __cl417 = new cui_kv_editor_opts { _ = 0 };
+                if (Cond.B(cui_kv_editor_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S819 /*"params"*/), global::Managed.Forms.Gallery.Gallery.Globals.rq_params__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl417)))
                     _ = cui_url_set_params(global::Managed.Forms.Gallery.Gallery.Globals.rq_url__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, ((ulong)((256 * sizeof(byte)))), global::Managed.Forms.Gallery.Gallery.Globals.rq_params__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.rq_n__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
                 cui_response_status(ui, 201, 0.142, 18400);
             }
@@ -1930,9 +2210,9 @@ public static unsafe partial class Gallery
 
     public static unsafe void devtools2_uptime__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
         {
-            global::Managed.Forms.Gallery.Gallery.Globals.init__s186__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+            global::Managed.Forms.Gallery.Gallery.Globals.init__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
             for (int i = 0; Cond.B(((CBool)(i < 90))); i++)
             {
                 global::Managed.Forms.Gallery.Gallery.Globals.up_api__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i] = 1;
@@ -1951,15 +2231,15 @@ public static unsafe partial class Gallery
                     global::Managed.Forms.Gallery.Gallery.Globals.up_db__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i] = 0.97f;
             }
         }
-        cui_uptime_service* sv = stackalloc cui_uptime_service[]{ new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], days = global::Managed.Forms.Gallery.Gallery.Globals.up_api__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1], days = global::Managed.Forms.Gallery.Gallery.Globals.up_web__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], days = global::Managed.Forms.Gallery.Gallery.Globals.up_db__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s187__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3], days = global::Managed.Forms.Gallery.Gallery.Globals.up_cdn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 } };
+        cui_uptime_service* sv = stackalloc cui_uptime_service[]{ new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[0], days = global::Managed.Forms.Gallery.Gallery.Globals.up_api__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[1], days = global::Managed.Forms.Gallery.Gallery.Globals.up_web__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[2], days = global::Managed.Forms.Gallery.Gallery.Globals.up_db__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 }, new cui_uptime_service { name = global::Managed.Forms.Gallery.Gallery.Globals.names_en__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[3], days = global::Managed.Forms.Gallery.Gallery.Globals.up_cdn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, day_count = 90 } };
         {
-            cui_box __cl406 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 860 };
-            cui_column_begin(ui, &__cl406);
-            int cui__scope_1483 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1483) ? 0 : 1)); cui__scope_1483 = 1, cui_box_end(ui))
+            cui_box __cl418 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 860 };
+            cui_column_begin(ui, &__cl418);
+            int cui__scope_1500 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1500) ? 0 : 1)); cui__scope_1500 = 1, cui_box_end(ui))
             {
-                cui_uptime_opts __cl407 = new cui_uptime_opts { _ = 0, last_day = new cui_date { year = 2026, month = 11, day = 9 } };
-                cui_uptime_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1120 /*"status"*/), sv, 4, &__cl407);
+                cui_uptime_opts __cl419 = new cui_uptime_opts { _ = 0, last_day = new cui_date { year = 2026, month = 11, day = 9 } };
+                cui_uptime_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1251 /*"status"*/), sv, 4, &__cl419);
             }
         }
     }
@@ -1968,9 +2248,9 @@ public static unsafe partial class Gallery
 
     public static unsafe void devtools2_histogram__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
+        if (Cond.B((Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.init__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1)))
         {
-            global::Managed.Forms.Gallery.Gallery.Globals.init__s188__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
+            global::Managed.Forms.Gallery.Gallery.Globals.init__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = 1;
             for (int i = 0; Cond.B(((CBool)(i < 96))); i++)
             {
                 double x = i / 96.0;
@@ -1979,15 +2259,15 @@ public static unsafe partial class Gallery
                 global::Managed.Forms.Gallery.Gallery.Globals.th_err__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i] = (float)(i * 7 % 5 + ((int)(Cond.B(((CBool)(Cond.B(((CBool)(i > 62))) && Cond.B(((CBool)(i < 67)))))) ? 30 : 0)));
             }
         }
-        cui_histogram_series* se = stackalloc cui_histogram_series[]{ new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S556 /*"Info"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_info__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO }, new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S652 /*"Warning"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_warn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING }, new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1488 /*"Error"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_err__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER } };
+        cui_histogram_series* se = stackalloc cui_histogram_series[]{ new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S623 /*"Info"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_info__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO }, new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S725 /*"Warning"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_warn__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING }, new cui_histogram_series { name = (DotCcLiterals.Pointer + DotCcLiterals.S1647 /*"Error"*/), counts = global::Managed.Forms.Gallery.Gallery.Globals.th_err__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER } };
         {
-            cui_box __cl410 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
-            cui_column_begin(ui, &__cl410);
-            int cui__scope_1502 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1502) ? 0 : 1)); cui__scope_1502 = 1, cui_box_end(ui))
+            cui_box __cl422 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
+            cui_column_begin(ui, &__cl422);
+            int cui__scope_1519 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1519) ? 0 : 1)); cui__scope_1519 = 1, cui_box_end(ui))
             {
-                cui_time_histogram_opts __cl411 = new cui_time_histogram_opts { _ = 0, utc = 1, height = 150 };
-                cui_time_histogram_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S772 /*"logs"*/), 1794240000, 900, 96, se, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl411);
+                cui_time_histogram_opts __cl423 = new cui_time_histogram_opts { _ = 0, utc = 1, height = 150 };
+                cui_time_histogram_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S859 /*"logs"*/), 1794240000, 900, 96, se, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_th_s0__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_th_s1__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl423);
             }
         }
     }
@@ -1997,13 +2277,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_coverage__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl412 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 820 };
-            cui_column_begin(ui, &__cl412);
-            int cui__scope_1514 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1514) ? 0 : 1)); cui__scope_1514 = 1, cui_box_end(ui))
+            cui_box __cl424 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 820 };
+            cui_column_begin(ui, &__cl424);
+            int cui__scope_1531 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1531) ? 0 : 1)); cui__scope_1531 = 1, cui_box_end(ui))
             {
-                cui_coverage_opts __cl413 = new cui_coverage_opts { _ = 0, height = 372 };
-                cui_coverage_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S940 /*"cov"*/), global::Managed.Forms.Gallery.Gallery.Globals.cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl413);
+                cui_coverage_opts __cl425 = new cui_coverage_opts { _ = 0, height = 372 };
+                cui_coverage_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1045 /*"cov"*/), global::Managed.Forms.Gallery.Gallery.Globals.cv_files__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl425);
             }
         }
     }
@@ -2013,13 +2293,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_blame__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl414 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
-            cui_column_begin(ui, &__cl414);
-            int cui__scope_1531 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1531) ? 0 : 1)); cui__scope_1531 = 1, cui_box_end(ui))
+            cui_box __cl426 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 900 };
+            cui_column_begin(ui, &__cl426);
+            int cui__scope_1548 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1548) ? 0 : 1)); cui__scope_1548 = 1, cui_box_end(ui))
             {
-                cui_blame_opts __cl415 = new cui_blame_opts { _ = 0, lang = (DotCcLiterals.Pointer + DotCcLiterals.S1525 /*"c"*/), now = 1794211200, height = 320, first_line = 120 };
-                cui_blame_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S64 /*"blame"*/), global::Managed.Forms.Gallery.Gallery.Globals.bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 15, global::Managed.Forms.Gallery.Gallery.Globals.bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, &__cl415);
+                cui_blame_opts __cl427 = new cui_blame_opts { _ = 0, lang = (DotCcLiterals.Pointer + DotCcLiterals.S1686 /*"c"*/), now = 1794211200, height = 320, first_line = 120 };
+                cui_blame_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S76 /*"blame"*/), global::Managed.Forms.Gallery.Gallery.Globals.bl_lines__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.bl_commit__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 15, global::Managed.Forms.Gallery.Gallery.Globals.bl_commits__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, &__cl427);
             }
         }
     }
@@ -2029,13 +2309,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl416 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 860 };
-            cui_column_begin(ui, &__cl416);
-            int cui__scope_1544 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1544) ? 0 : 1)); cui__scope_1544 = 1, cui_box_end(ui))
+            cui_box __cl428 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 860 };
+            cui_column_begin(ui, &__cl428);
+            int cui__scope_1561 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1561) ? 0 : 1)); cui__scope_1561 = 1, cui_box_end(ui))
             {
-                cui_feature_flags_opts __cl417 = new cui_feature_flags_opts { _ = 0 };
-                cui_feature_flags_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1459 /*"flags"*/), global::Managed.Forms.Gallery.Gallery.Globals.ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.envs__s189__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl417);
+                cui_feature_flags_opts __cl429 = new cui_feature_flags_opts { _ = 0 };
+                cui_feature_flags_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1616 /*"flags"*/), global::Managed.Forms.Gallery.Gallery.Globals.ff_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 4, global::Managed.Forms.Gallery.Gallery.Globals.envs__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl429);
             }
         }
     }
@@ -2045,13 +2325,13 @@ public static unsafe partial class Gallery
     public static unsafe void devtools2_api__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
         {
-            cui_box __cl419 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 820 };
-            cui_column_begin(ui, &__cl419);
-            int cui__scope_1559 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1559) ? 0 : 1)); cui__scope_1559 = 1, cui_box_end(ui))
+            cui_box __cl431 = new cui_box { _ = 0, gap = 10, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, max_width = 820 };
+            cui_column_begin(ui, &__cl431);
+            int cui__scope_1576 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1576) ? 0 : 1)); cui__scope_1576 = 1, cui_box_end(ui))
             {
-                cui_api_explorer_opts __cl420 = new cui_api_explorer_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                cui_api_explorer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S784 /*"api"*/), global::Managed.Forms.Gallery.Gallery.Globals.ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl420);
+                cui_api_explorer_opts __cl432 = new cui_api_explorer_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_ax_sel__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_api_explorer_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S873 /*"api"*/), global::Managed.Forms.Gallery.Gallery.Globals.ax_eps__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, &__cl432);
             }
         }
     }
@@ -2060,25 +2340,25 @@ public static unsafe partial class Gallery
 
     public static unsafe void page_devtools2__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1589 /*"Test explorer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1373 /*"Suites fold; hover a row to run it; filter by status or name."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1756 /*"Test explorer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1520 /*"Suites fold; hover a row to run it; filter by status or name."*/));
         devtools2_tests__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S842 /*"Stack trace"*/), (DotCcLiterals.Pointer + DotCcLiterals.S949 /*"Library frames fold; a frame with source opens; copy the trace."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S936 /*"Stack trace"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1055 /*"Library frames fold; a frame with source opens; copy the trace."*/));
         devtools2_stack__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1381 /*"Blame"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1028 /*"Hover the gutter to mark a commit's lines; click it to open the commit."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1531 /*"Blame"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1144 /*"Hover the gutter to mark a commit's lines; click it to open the commit."*/));
         devtools2_blame__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S283 /*"Coverage"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1055 /*"Folders sum up their files; click a column to sort."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S323 /*"Coverage"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1174 /*"Folders sum up their files; click a column to sort."*/));
         devtools2_coverage__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S299 /*"Regex tester"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1545 /*"Matches and groups are marked as you type."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S342 /*"Regex tester"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1708 /*"Matches and groups are marked as you type."*/));
         devtools2_regex__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1298 /*"HTTP request bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1573 /*"The parameters table and the URL stay in step."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1437 /*"HTTP request bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1740 /*"The parameters table and the URL stay in step."*/));
         devtools2_request__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S916 /*"API explorer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S85 /*"Click an endpoint for its parameters."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1021 /*"API explorer"*/), (DotCcLiterals.Pointer + DotCcLiterals.S100 /*"Click an endpoint for its parameters."*/));
         devtools2_api__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S188 /*"Feature flags"*/), (DotCcLiterals.Pointer + DotCcLiterals.S460 /*"A switch per environment; click a share to change it."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S215 /*"Feature flags"*/), (DotCcLiterals.Pointer + DotCcLiterals.S519 /*"A switch per environment; click a share to change it."*/));
         devtools2_flags__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1204 /*"Uptime"*/), (DotCcLiterals.Pointer + DotCcLiterals.S399 /*"One bar per day; hover for the day."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1338 /*"Uptime"*/), (DotCcLiterals.Pointer + DotCcLiterals.S451 /*"One bar per day; hover for the day."*/));
         devtools2_uptime__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S597 /*"Time histogram"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1269 /*"Drag to select a range; click to clear it."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S668 /*"Time histogram"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1408 /*"Drag to select a range; click to clear it."*/));
         devtools2_histogram__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui);
     }
 
@@ -2100,10 +2380,10 @@ public static unsafe partial class Gallery
         for (int k = 0; Cond.B(((CBool)(k < 97))); k++)
         {
             double at = 6 + 24.0 * k / 96, total = 0;
-            for (int c = 0; Cond.B(((CBool)(c < global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c++)
+            for (int c = 0; Cond.B(((CBool)(c < global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c++)
             {
-                (global::Managed.Forms.Gallery.Gallery.Globals.curve__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 97)[k] = instrument_dose(at - global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c]);
-                total += (global::Managed.Forms.Gallery.Gallery.Globals.curve__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 97)[k];
+                (global::Managed.Forms.Gallery.Gallery.Globals.curve__s194__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 97)[k] = instrument_dose(at - global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c]);
+                total += (global::Managed.Forms.Gallery.Gallery.Globals.curve__s194__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c * 97)[k];
             }
             if (Cond.B(((CBool)(total > peak))))
             {
@@ -2111,99 +2391,489 @@ public static unsafe partial class Gallery
                 peak_at = at;
             }
         }
-        for (int c__1 = 0; Cond.B(((CBool)(c__1 < global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c__1++)
-            bed += instrument_dose(23 - global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c__1]);
+        for (int c__1 = 0; Cond.B(((CBool)(c__1 < global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c__1++)
+            bed += instrument_dose(23 - global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[c__1]);
         byte* peak_text = stackalloc byte[32];
         byte* peak_mg = stackalloc byte[16];
         byte* peak_time = stackalloc byte[16];
         byte* bed_text = stackalloc byte[32];
         byte* big = stackalloc byte[16];
-        snprintf(peak_text, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S111 /*"PEAK %.0f MG"*/)).Arg(peak).Done();
-        snprintf(peak_mg, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1257 /*"%.0f"*/)).Arg(peak).Done();
-        snprintf(peak_time, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1458 /*"%02d:%02d"*/)).Arg((int)peak_at).Arg((int)lround((peak_at - (int)peak_at) * 60) % 60).Done();
-        snprintf(bed_text, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1253 /*"%.0f MG STILL IN YOU"*/)).Arg(bed).Done();
-        snprintf(big, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1257 /*"%.0f"*/)).Arg(bed).Done();
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S815 /*"Readouts"*/), (DotCcLiterals.Pointer + DotCcLiterals.S22 /*"A label, a value with its unit, and a line of context, in the monospaced font."*/));
+        snprintf(peak_text, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S130 /*"PEAK %.0f MG"*/)).Arg(peak).Done();
+        snprintf(peak_mg, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1395 /*"%.0f"*/)).Arg(peak).Done();
+        snprintf(peak_time, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1615 /*"%02d:%02d"*/)).Arg((int)peak_at).Arg((int)lround((peak_at - (int)peak_at) * 60) % 60).Done();
+        snprintf(bed_text, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1390 /*"%.0f MG STILL IN YOU"*/)).Arg(bed).Done();
+        snprintf(big, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1395 /*"%.0f"*/)).Arg(bed).Done();
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S905 /*"Readouts"*/), (DotCcLiterals.Pointer + DotCcLiterals.S25 /*"A label, a value with its unit, and a line of context, in the monospaced font."*/));
         {
-            cui_box __cl423 = new cui_box { _ = 0, gap = 40, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_END };
-            cui_row_begin(ui, &__cl423);
-            int cui__scope_1615 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1615) ? 0 : 1)); cui__scope_1615 = 1, cui_box_end(ui))
+            cui_box __cl435 = new cui_box { _ = 0, gap = 40, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_END };
+            cui_row_begin(ui, &__cl435);
+            int cui__scope_1632 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1632) ? 0 : 1)); cui__scope_1632 = 1, cui_box_end(ui))
             {
-                cui_readout_opts __cl424 = new cui_readout_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"MG"*/), size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG, accent = ((CBool)(bed > 50)), detail = ((byte*)(Cond.B(((CBool)(bed > 50))) ? (DotCcLiterals.Pointer + DotCcLiterals.S163 /*"OVER THE 50 MG LINE"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1254 /*"UNDER THE 50 MG LINE"*/))) };
-                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S462 /*"AT BED"*/), big, &__cl424);
-                cui_readout_opts __cl425 = new cui_readout_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"MG"*/), detail = peak_time };
-                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1587 /*"PEAK"*/), peak_mg, &__cl425);
-                cui_readout_opts __cl426 = new cui_readout_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, detail = (DotCcLiterals.Pointer + DotCcLiterals.S1035 /*"95 MG EACH"*/) };
-                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1354 /*"CUPS"*/), ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 1))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1500 /*"1"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 2))) ? (DotCcLiterals.Pointer + DotCcLiterals.S929 /*"2"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 3))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1096 /*"3"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 4))) ? (DotCcLiterals.Pointer + DotCcLiterals.S296 /*"4"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1623 /*"5+"*/))))))))), &__cl426);
+                cui_readout_opts __cl436 = new cui_readout_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1438 /*"MG"*/), size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG, accent = ((CBool)(bed > 50)), detail = ((byte*)(Cond.B(((CBool)(bed > 50))) ? (DotCcLiterals.Pointer + DotCcLiterals.S190 /*"OVER THE 50 MG LINE"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"UNDER THE 50 MG LINE"*/))) };
+                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S521 /*"AT BED"*/), big, &__cl436);
+                cui_readout_opts __cl437 = new cui_readout_opts { _ = 0, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1438 /*"MG"*/), detail = peak_time };
+                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1754 /*"PEAK"*/), peak_mg, &__cl437);
+                cui_readout_opts __cl438 = new cui_readout_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, detail = (DotCcLiterals.Pointer + DotCcLiterals.S1151 /*"95 MG EACH"*/) };
+                cui_readout_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1499 /*"CUPS"*/), ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 1))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1660 /*"1"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 2))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1034 /*"2"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 3))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"3"*/) : ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 4))) ? (DotCcLiterals.Pointer + DotCcLiterals.S338 /*"4"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1792 /*"5+"*/))))))))), &__cl438);
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S640 /*"Dot-matrix chart and event track"*/), (DotCcLiterals.Pointer + DotCcLiterals.S612 /*"Drag a cup along the axis, click the chart to add one, double-click a cup to remove it."*/));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S712 /*"Dot-matrix chart and event track"*/), (DotCcLiterals.Pointer + DotCcLiterals.S684 /*"Drag a cup along the axis, click the chart to add one, double-click a cup to remove it."*/));
         cui_dot_series* series = stackalloc cui_dot_series[8];
-        for (int c__2 = 0; Cond.B(((CBool)(c__2 < global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c__2++)
-            series[c__2] = new cui_dot_series { values = global::Managed.Forms.Gallery.Gallery.Globals.curve__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c__2 * 97, name = null, accent = ((CBool)(c__2 == global::Managed.Forms.Gallery.Gallery.Globals.selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
-        cui_chart_annotation* notes = stackalloc cui_chart_annotation[]{ new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_Y, x = 0, y = 50, label = (DotCcLiterals.Pointer + DotCcLiterals.S1392 /*"50"*/), detail = null, accent = 0 }, new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_X, x = 23, y = 0, label = (DotCcLiterals.Pointer + DotCcLiterals.S998 /*"BED 23:00"*/), detail = bed_text, accent = 0 }, new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_X, x = peak_at, y = 0, label = peak_text, detail = peak_time, accent = 0 } };
+        for (int c__2 = 0; Cond.B(((CBool)(c__2 < global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))); c__2++)
+            series[c__2] = new cui_dot_series { values = global::Managed.Forms.Gallery.Gallery.Globals.curve__s194__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + c__2 * 97, name = null, accent = ((CBool)(c__2 == global::Managed.Forms.Gallery.Gallery.Globals.selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) };
+        cui_chart_annotation* notes = stackalloc cui_chart_annotation[]{ new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_Y, x = 0, y = 50, label = (DotCcLiterals.Pointer + DotCcLiterals.S1543 /*"50"*/), detail = null, accent = 0 }, new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_X, x = 23, y = 0, label = (DotCcLiterals.Pointer + DotCcLiterals.S1111 /*"BED 23:00"*/), detail = bed_text, accent = 0 }, new cui_chart_annotation { kind = __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64.CUI_ANNOTATION_X, x = peak_at, y = 0, label = peak_text, detail = peak_time, accent = 0 } };
         {
-            cui_box __cl427 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, gap = 0 };
-            cui_column_begin(ui, &__cl427);
-            int cui__scope_1626 = 0;
-            for (; Cond.B((Cond.B(cui__scope_1626) ? 0 : 1)); cui__scope_1626 = 1, cui_box_end(ui))
+            cui_box __cl439 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, gap = 0 };
+            cui_column_begin(ui, &__cl439);
+            int cui__scope_1643 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1643) ? 0 : 1)); cui__scope_1643 = 1, cui_box_end(ui))
             {
-                cui_dot_chart_opts __cl428 = new cui_dot_chart_opts { _ = 0, height = 240, x_min = 6, x_max = 30, x_units = __DotCcEnum_6375695F617869735F756E697473.CUI_AXIS_HOURS, min = 0, max = 260, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1299 /*"MG"*/), no_axis = 1, annotations = notes, annotation_count = ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 3 : 1)) };
-                cui_dot_chart_result r = cui_dot_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1237 /*"caffeine"*/), series, global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 97, &__cl428);
-                if (Cond.B(((CBool)(Cond.B(r.clicked) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 8)))))))
+                cui_dot_chart_opts __cl440 = new cui_dot_chart_opts { _ = 0, height = 240, x_min = 6, x_max = 30, x_units = __DotCcEnum_6375695F617869735F756E697473.CUI_AXIS_HOURS, min = 0, max = 260, unit = (DotCcLiterals.Pointer + DotCcLiterals.S1438 /*"MG"*/), no_axis = 1, annotations = notes, annotation_count = ((int)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 3 : 1)) };
+                cui_dot_chart_result r = cui_dot_chart_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1372 /*"caffeine"*/), series, global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 97, &__cl440);
+                if (Cond.B(((CBool)(Cond.B(r.clicked) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 < 8)))))))
                 {
                     double t = floor(r.x * 4 + 0.5) / 4;
-                    int at__1 = global::Managed.Forms.Gallery.Gallery.Globals.count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
-                    while (Cond.B(((CBool)(Cond.B(((CBool)(at__1 > 0))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1 - 1] > t)))))))
+                    int at__1 = global::Managed.Forms.Gallery.Gallery.Globals.count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+                    while (Cond.B(((CBool)(Cond.B(((CBool)(at__1 > 0))) && Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1 - 1] > t)))))))
                     {
-                        global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1] = global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1 - 1];
+                        global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1] = global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1 - 1];
                         at__1--;
                     }
-                    global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1] = t;
-                    global::Managed.Forms.Gallery.Gallery.Globals.selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = at__1;
+                    global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[at__1] = t;
+                    global::Managed.Forms.Gallery.Gallery.Globals.selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = at__1;
                 }
-                cui_event_track_opts __cl429 = new cui_event_track_opts { _ = 0, step = 0.25, units = __DotCcEnum_6375695F617869735F756E697473.CUI_AXIS_HOURS, label_step = 6, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_selected__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
-                cui_event_track_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S955 /*"cups"*/), global::Managed.Forms.Gallery.Gallery.Globals.cups__s190__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_count__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, 6, 30, &__cl429);
+                cui_event_track_opts __cl441 = new cui_event_track_opts { _ = 0, step = 0.25, units = __DotCcEnum_6375695F617869735F756E697473.CUI_AXIS_HOURS, label_step = 6, selected = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_selected__s193__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_event_track_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1062 /*"cups"*/), global::Managed.Forms.Gallery.Gallery.Globals.cups__s191__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_count__s192__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 8, 6, 30, &__cl441);
             }
         }
-        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1634 /*"Dot-matrix display"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1316 /*"Text in a 5 by 7 dot font; a long line can scroll."*/));
-        cui_dot_display_opts __cl430 = new cui_dot_display_opts { _ = 0, pitch = 3, accent = ((CBool)(bed > 50)) };
-        cui_dot_display_ex(ui, ((byte*)(Cond.B(((CBool)(bed > 50))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1419 /*"OVER THE LINE AT BEDTIME"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S234 /*"UNDER THE LINE AT BEDTIME"*/))), &__cl430);
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1804 /*"Dot-matrix display"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1459 /*"Text in a 5 by 7 dot font; a long line can scroll."*/));
+        cui_dot_display_opts __cl442 = new cui_dot_display_opts { _ = 0, pitch = 3, accent = ((CBool)(bed > 50)) };
+        cui_dot_display_ex(ui, ((byte*)(Cond.B(((CBool)(bed > 50))) ? (DotCcLiterals.Pointer + DotCcLiterals.S1572 /*"OVER THE LINE AT BEDTIME"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S266 /*"UNDER THE LINE AT BEDTIME"*/))), &__cl442);
     }
 
 
 
-    public static unsafe int gallery_more_count()
+    public static unsafe void page_creative__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
     {
-        return unchecked((int)(((ulong)((18 * sizeof(more_page)))) / ((ulong)(sizeof(more_page)))));
-    }
-
-
-
-    public static unsafe byte* gallery_more_name(int page)
+    byte* __dotcc_array_storage443 = null;
+    byte* __dotcc_array_storage444 = null;
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S330 /*"Status tag"*/), (DotCcLiterals.Pointer + DotCcLiterals.S740 /*"An icon, a label and a tinted fill for each state. Click a small tag to remove it."*/));
+        {
+            cui_box __cl456 = new cui_box { _ = 0, gap = 8, wrap = 1 };
+            cui_row_begin(ui, &__cl456);
+            int cui__scope_1678 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1678) ? 0 : 1)); cui__scope_1678 = 1, cui_box_end(ui))
+            {
+                for (int k = 0; Cond.B(((CBool)(k < 7))); k++)
+                {
+                    cui_status_tag_opts __cl457 = new cui_status_tag_opts { _ = 0 };
+                    _ = cui_status_tag_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k], (cui_tag_status)k, &__cl457);
+                }
+            }
+        }
+        {
+            cui_box __cl458 = new cui_box { _ = 0, gap = 6, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER };
+            cui_row_begin(ui, &__cl458);
+            int cui__scope_1681 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1681) ? 0 : 1)); cui__scope_1681 = 1, cui_box_end(ui))
+            {
+                CBool any = 0;
+                for (int k__1 = 0; Cond.B(((CBool)(k__1 < 7))); k__1++)
+                {
+                    if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.tag_gone__s196__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]))
+                        continue;
+                    any = 1;
+                    cui_status_tag_opts __cl459 = new cui_status_tag_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, removable = 1 };
+                    if (Cond.B(cui_status_tag_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.tag_names__s195__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], (cui_tag_status)k__1, &__cl459)))
+                        global::Managed.Forms.Gallery.Gallery.Globals.tag_gone__s196__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1] = 1;
+                }
+                int __conditional460 = default;
+                if (Cond.B((Cond.B(any) ? 0 : 1)))
     {
-        return ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(page >= 0))) && Cond.B(((CBool)(page < gallery_more_count())))))) ? global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].name : (DotCcLiterals.Pointer + DotCcLiterals.S704 /*""*/)));
+        cui_button_opts __cl461 = new cui_button_opts { _ = 0, size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM, variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_GHOST };
+        __conditional460 = (Cond.B((Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1098 /*"Bring them back"*/), &__cl461)) ? 0 : 1)) ? 0 : 1);
     }
-
-
-
-    public static unsafe byte* gallery_more_icon(int page)
+    else
     {
-        return ((byte*)(Cond.B(((CBool)(Cond.B(((CBool)(page >= 0))) && Cond.B(((CBool)(page < gallery_more_count())))))) ? global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].icon : null));
+        __conditional460 = 0;
+    };
+                if (Cond.B(__conditional460))
+                    memset(global::Managed.Forms.Gallery.Gallery.Globals.tag_gone__s196__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 0, ((ulong)((7 * sizeof(CBool)))));
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S978 /*"Ratio slider"*/), (DotCcLiterals.Pointer + DotCcLiterals.S756 /*"Two named parts with a bar between them. Drag it or use the arrow keys (Shift for steps of ten)."*/));
+        {
+            cui_box __cl462 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_column_begin(ui, &__cl462);
+            int cui__scope_1692 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1692) ? 0 : 1)); cui__scope_1692 = 1, cui_box_end(ui))
+            {
+                cui_ratio_slider_opts __cl463 = new cui_ratio_slider_opts { _ = 0, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING };
+                _ = cui_ratio_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1106 /*"COFFEE"*/), (DotCcLiterals.Pointer + DotCcLiterals.S292 /*"MILK"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_coffee__s197__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl463);
+                cui_ratio_slider_opts __cl464 = new cui_ratio_slider_opts { _ = 0, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO };
+                _ = cui_ratio_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1553 /*"TRAIN"*/), (DotCcLiterals.Pointer + DotCcLiterals.S432 /*"TEST"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_train__s198__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl464);
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S43 /*"Gradient and step sliders"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1234 /*"The track is the value: a hue, a white balance, an opacity. Step sliders snap to a few stops."*/));
+        {
+            cui_box __cl465 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_GRID, columns = 2, min_column_width = 260, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_box_begin(ui, &__cl465);
+            int cui__scope_1698 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1698) ? 0 : 1)); cui__scope_1698 = 1, cui_box_end(ui))
+            {
+                cui_gradient_slider_opts __cl466 = new cui_gradient_slider_opts { _ = 0, swatch = 1 };
+                cui_gradient_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S57 /*"Hue"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_hue__s199__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 0, 360, &__cl466);
+                cui_gradient_slider_opts __cl467 = new cui_gradient_slider_opts { _ = 0, track = __DotCcEnum_6375695F6772616469656E745F747261636B.CUI_GRADIENT_TEMPERATURE, step = 100, tool = (DotCcLiterals.Pointer + DotCcLiterals.S1006 /*""*/), tool_tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1102 /*"Pick from image"*/), tool_on = global::Managed.Forms.Gallery.Gallery.Globals.picking__s202__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                if (Cond.B(cui_gradient_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1331 /*"White balance"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_kelvin__s200__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 2500, 10000, &__cl467) & 2))
+                    global::Managed.Forms.Gallery.Gallery.Globals.picking__s202__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.picking__s202__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1);
+                cui_gradient_slider_opts __cl468 = new cui_gradient_slider_opts { _ = 0, track = __DotCcEnum_6375695F6772616469656E745F747261636B.CUI_GRADIENT_OPACITY, color = new cui_color { r = unchecked((byte)(0x2bb8a6 >> 16 & 0xff)), g = unchecked((byte)(0x2bb8a6 >> 8 & 0xff)), b = unchecked((byte)(0x2bb8a6 & 0xff)), a = 255 } };
+                cui_gradient_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S682 /*"Opacity"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_opacity__s201__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 0, 1, &__cl468);
+                if (__dotcc_array_storage443 == null)
+                {
+                    byte* __dotcc_array_storage443_new = stackalloc byte[checked(sizeof(byte) * 48)];
+                    __dotcc_array_storage443 = __dotcc_array_storage443_new;
+                }
+                byte* made = (byte*)__dotcc_array_storage443;
+                new global::System.Span<byte>((void*)made, checked(sizeof(byte) * 48)).Clear();
+                snprintf(made, unchecked((int)(((ulong)((48 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1209 /*"%d · generated %d times"*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2).Arg(global::Managed.Forms.Gallery.Gallery.Globals.generated__s204__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2).Done();
+                cui_step_slider_opts __cl469 = new cui_step_slider_opts { _ = 0, tool = (DotCcLiterals.Pointer + DotCcLiterals.S286 /*""*/), tool_tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1378 /*"Generate"*/), value = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.generated__s204__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? made : null)) };
+                if (Cond.B(cui_step_slider_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S486 /*"Variations"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_variations__s203__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 1, 4, &__cl469) & 2))
+                    global::Managed.Forms.Gallery.Gallery.Globals.generated__s204__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S162 /*"Palette strip"*/), (DotCcLiterals.Pointer + DotCcLiterals.S1707 /*"Click a swatch to lock it, then shuffle the rest."*/));
+        cui_palette_strip_opts __cl470 = new cui_palette_strip_opts { _ = 0, seed = ((uint*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.palette_seed__s207__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), value = (DotCcLiterals.Pointer + DotCcLiterals.S931 /*"Click a swatch to lock it"*/) };
+        cui_palette_strip_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S737 /*"Color palette"*/), global::Managed.Forms.Gallery.Gallery.Globals.palette__s205__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.Globals.locked__s206__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 5, &__cl470);
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1822 /*"Aspect ratio, options and seed"*/), (DotCcLiterals.Pointer + DotCcLiterals.S16 /*"Each ratio drawn as its own shape, a choice with the action it feeds, and a seed that rolls."*/));
+        {
+            cui_box __cl471 = new cui_box { _ = 0, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+            cui_column_begin(ui, &__cl471);
+            int cui__scope_1715 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1715) ? 0 : 1)); cui__scope_1715 = 1, cui_box_end(ui))
+            {
+                cui_aspect_picker_opts __cl472 = new cui_aspect_picker_opts { _ = 0, custom = 1 };
+                _ = cui_aspect_picker_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1206 /*"Aspect ratio"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_aspect__s208__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl472);
+                {
+                    cui_box __cl473 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_GRID, columns = 2, min_column_width = 260, gap = 12, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                    cui_box_begin(ui, &__cl473);
+                    int cui__scope_1717 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1717) ? 0 : 1)); cui__scope_1717 = 1, cui_box_end(ui))
+                    {
+                        cui_option_action_opts __cl474 = new cui_option_action_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1347 /*"Cut out"*/), value = (DotCcLiterals.Pointer + DotCcLiterals.S730 /*"erase"*/) };
+                        cui_option_action_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S547 /*"Background"*/), global::Managed.Forms.Gallery.Gallery.Globals.bg__s214__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_background__s209__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S359 /*""*/), &__cl474);
+                        if (__dotcc_array_storage444 == null)
+                        {
+                            byte* __dotcc_array_storage444_new = stackalloc byte[checked(sizeof(byte) * 32)];
+                            __dotcc_array_storage444 = __dotcc_array_storage444_new;
+                        }
+                        byte* saved = (byte*)__dotcc_array_storage444;
+                        new global::System.Span<byte>((void*)saved, checked(sizeof(byte) * 32)).Clear();
+                        snprintf(saved, unchecked((int)(((ulong)((32 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1385 /*"saved, %s"*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2]).Done();
+                        cui_option_action_opts __cl475 = new cui_option_action_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S675 /*"Download"*/), value = ((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.saved_as__s211__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))) ? saved : global::Managed.Forms.Gallery.Gallery.Globals.sizes__s216__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2])) };
+                        if (Cond.B(cui_option_action_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S755 /*"Save as"*/), global::Managed.Forms.Gallery.Gallery.Globals.fmt__s215__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, (DotCcLiterals.Pointer + DotCcLiterals.S797 /*""*/), &__cl475) & 2))
+                            global::Managed.Forms.Gallery.Gallery.Globals.saved_as__s211__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 = global::Managed.Forms.Gallery.Gallery.Globals.format__s210__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2;
+                    }
+                }
+                cui_seed_field_opts __cl476 = new cui_seed_field_opts { _ = 0, value = ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? (DotCcLiterals.Pointer + DotCcLiterals.S1454 /*"Same image every run"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S238 /*"Random each run"*/))) };
+                cui_seed_field_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S917 /*"Seed"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_seed__s212__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_seed_fixed__s213__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl476);
+            }
+        }
     }
 
 
 
-    public static unsafe void gallery_more_page(cui_ctx* ui, int page)
+    public static unsafe void gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui, void* data)
     {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(page < 0))) || Cond.B(((CBool)(page >= gallery_more_count())))))))
-            return;
-        cui_push_id(ui, global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].name);
-        global::Managed.Forms.Gallery.Gallery.Globals.pages__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[page].fn(ui);
-        cui_pop_id(ui);
+        gallery_canvas_pic* t = (gallery_canvas_pic*)(data);
+        if (Cond.B(t->tex))
+            cui_image_destroy(ui, t->tex);
     }
 
+
+
+    public static unsafe ulong canvas_picture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+    byte* __dotcc_array_storage477 = null;
+    byte* __dotcc_array_storage478 = null;
+        uint pic_id = 0xCA9A5B1Cu;
+        gallery_canvas_pic* held = (gallery_canvas_pic*)(cui_state(ui, pic_id, ((ulong)(sizeof(gallery_canvas_pic)))));
+        if (Cond.B(held->tex))
+            return held->tex;
+        {
+        }
+        for (int y = 0; Cond.B(((CBool)(y < 360))); y++)
+            for (int x = 0; Cond.B(((CBool)(x < 288))); x++)
+            {
+                if (__dotcc_array_storage477 == null)
+                {
+                    byte* __dotcc_array_storage477_new = stackalloc byte[checked(sizeof(float) * 3)];
+                    __dotcc_array_storage477 = __dotcc_array_storage477_new;
+                }
+                float* acc = (float*)__dotcc_array_storage477;
+                new global::System.Span<byte>((void*)acc, checked(sizeof(float) * 3)).Clear();
+                for (int s = 0; Cond.B(((CBool)(s < 4))); s++)
+                {
+                    float fx = x + 0.25f + 0.5f * (s & 1), fy = y + 0.25f + 0.5f * (s >> 1), v = fy / 360;
+                    if (__dotcc_array_storage478 == null)
+                    {
+                        byte* __dotcc_array_storage478_new = stackalloc byte[checked(sizeof(float) * 3)];
+                        __dotcc_array_storage478 = __dotcc_array_storage478_new;
+                    }
+                    float* c = (float*)__dotcc_array_storage478;
+                    new global::System.Span<byte>((void*)c, checked(sizeof(float) * 3)).Clear();
+                    float k = ((float)(Cond.B(((CBool)(v < 0.48f))) ? v / 0.48f : (v - 0.48f) / 0.52f));
+                    if (Cond.B(((CBool)(v < 0.48f))))
+                    {
+                        c[0] = 118 + 67 * k;
+                        c[1] = 169 + 43 * k;
+                        c[2] = 236 + 10 * k;
+                    }
+                    else
+                    {
+                        c[0] = 185 + 57 * k;
+                        c[1] = 212 + 5 * k;
+                        c[2] = 246 - 43 * k;
+                    }
+                    float dx = fx - 288 * 0.66f, dy = fy - 360 * 0.32f, d = sqrtf(dx * dx + dy * dy) / 288;
+                    float sun = ((float)(Cond.B(((CBool)(d < 0.08f))) ? (float)(1) : ((float)(Cond.B(((CBool)(d < 0.24f))) ? 0.55f * (1 - (d - 0.09f) / 0.15f) : (float)(0)))));
+                    if (Cond.B(((CBool)(sun > 1))))
+                        sun = 1;
+                    c[0] += (255 - c[0]) * sun;
+                    c[1] += (247 - c[1]) * sun;
+                    c[2] += (236 - c[2]) * sun;
+                    for (int h = 0; Cond.B(((CBool)(h < 3))); h++)
+                    {
+                        float ex = (fx / 288 - (global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[0]) / (global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[2], ey = (v - (global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[1]) / (global::Managed.Forms.Gallery.Gallery.Globals.hills__s218__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 4)[3];
+                        if (Cond.B(((CBool)(ex * ex + ey * ey < 1))))
+                        {
+                            c[0] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[0];
+                            c[1] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[1];
+                            c[2] = (global::Managed.Forms.Gallery.Gallery.Globals.tint__s219__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + h * 3)[2];
+                        }
+                    }
+                    for (int i = 0; Cond.B(((CBool)(i < 3))); i++)
+                        acc[i] += c[i] * 0.25f;
+                }
+                byte* p = &global::Managed.Forms.Gallery.Gallery.Globals.px__s217__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[(y * 288 + x) * 4];
+                p[0] = (byte)acc[0];
+                p[1] = (byte)acc[1];
+                p[2] = (byte)acc[2];
+                p[3] = 255;
+            }
+        held->tex = cui_image_create(ui, 288, 360, global::Managed.Forms.Gallery.Gallery.Globals.px__s217__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        cui_state_on_free(ui, pic_id, DotCcPointers.gallery_canvas_pic_free__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2);
+        return held->tex;
+    }
+
+
+
+    public static unsafe void page_canvas__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(cui_ctx* ui)
+    {
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S828 /*"Grouped toolbar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S150 /*"Raised groups in one pill, an inset set of modes and a primary action. Narrow the window and the end folds into the “more” menu."*/));
+        {
+            cui_toolbar_opts __cl487 = new cui_toolbar_opts { _ = 0, style = __DotCcEnum_6375695F746F6F6C6261725F7374796C65.CUI_TOOLBAR_GROUPED };
+            cui_toolbar_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S112 /*"canvas-tools"*/), &__cl487);
+            int cui__scope_1780 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1780) ? 0 : 1)); cui__scope_1780 = 1, cui_toolbar_end(ui))
+            {
+                {
+                    cui_toolbar_group_begin(ui);
+                    int cui__scope_1781 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1781) ? 0 : 1)); cui__scope_1781 = 1, cui_toolbar_group_end(ui))
+                    {
+                        cui_tool_opts __cl488 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1611 /*"Undo"*/), shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S466 /*"Ctrl Z"*/) };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1591 /*""*/), &__cl488);
+                        cui_tool_opts __cl489 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1039 /*"Redo"*/), shortcut = (DotCcLiterals.Pointer + DotCcLiterals.S34 /*"Ctrl Shift Z"*/) };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1466 /*""*/), &__cl489);
+                    }
+                }
+                {
+                    cui_toolbar_group_begin(ui);
+                    int cui__scope_1785 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1785) ? 0 : 1)); cui__scope_1785 = 1, cui_toolbar_group_end(ui))
+                    {
+                        cui_tool_opts __cl490 = new cui_tool_opts { _ = 0, label = (DotCcLiterals.Pointer + DotCcLiterals.S1189 /*"123"*/), tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S400 /*"Numbers"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_numbers__s220__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, null, &__cl490);
+                        cui_tool_opts __cl491 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1361 /*"Bold"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_bold__s221__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S165 /*""*/), &__cl491);
+                        cui_tool_opts __cl492 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1199 /*"Italic"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_italic__s222__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1467 /*""*/), &__cl492);
+                        cui_toolbar_radio_opts __cl493 = new cui_toolbar_radio_opts { _ = 0, labels = global::Managed.Forms.Gallery.Gallery.Globals.mode_names__s225__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                        _ = cui_toolbar_radio_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S46 /*"mode"*/), global::Managed.Forms.Gallery.Gallery.Globals.modes__s224__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_mode__s223__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl493);
+                    }
+                }
+                cui_tool_opts __cl494 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1378 /*"Generate"*/) };
+                _ = cui_toolbar_primary_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S341 /*""*/), &__cl494);
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1445 /*"Format bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S868 /*"Color, bold, underline, link, the text style (each previewed at its size), alignment and lists. Delete asks first."*/));
+        cui_format_bar_opts __cl495 = new cui_format_bar_opts { _ = 0 };
+        int fr = cui_format_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1685 /*"format"*/), ((cui_text_format*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.fmt__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)), &__cl495);
+        if (Cond.B(fr & 4))
+            global::Managed.Forms.Gallery.Gallery.Globals.deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2++;
+        if (Cond.B(fr & 2))
+            global::Managed.Forms.Gallery.Gallery.Globals.fmt__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.link = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.fmt__s226__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2.link) ? 0 : 1);
+        byte* note = stackalloc byte[64];
+        if (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2))
+            snprintf(note, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S1525 /*"Deleted %d time%s."*/)).Arg(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2).Arg(((byte*)(Cond.B(((CBool)(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 == 1))) ? (DotCcLiterals.Pointer + DotCcLiterals.S786 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S284 /*"s"*/)))).Done();
+        cui_muted(ui, ((byte*)(Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.deleted__s227__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? note : (DotCcLiterals.Pointer + DotCcLiterals.S1529 /*"The bar edits one struct; the app applies it to the selection."*/))));
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S430 /*"Live cursors and canvas controls"*/), (DotCcLiterals.Pointer + DotCcLiterals.S820 /*"Three people on one canvas: their pointers glide to where they move, one talks, one has a node selected. The rail zooms in steps; click the percentage to reset."*/));
+        cui_live_user* people = stackalloc cui_live_user[]{ new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1212 /*"Paul"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING, speaking = 1 }, new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1653 /*"Kate"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_INFO, says = (DotCcLiterals.Pointer + DotCcLiterals.S329 /*"Bumping steps to 40?"*/) }, new cui_live_user { name = (DotCcLiterals.Pointer + DotCcLiterals.S1016 /*"Mario"*/), tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_ROSE } };
+        double now = cui_time(ui);
+        for (int k = 0; Cond.B(((CBool)(k < 3))); k++)
+        {
+            uint step = (uint)(now / (1.6 + 0.4 * k)), h = step * 2654435761u + (uint)k * 40503u;
+            people[k].x = 60 + (float)(h % (uint)(420));
+            people[k].y = 60 + (float)((h >> 12) % (uint)(220));
+            if (Cond.B(((CBool)(k == 1))))
+                people[k].says = ((byte*)(Cond.B(step % (uint)(3)) ? (DotCcLiterals.Pointer + DotCcLiterals.S329 /*"Bumping steps to 40?"*/) : null));
+        }
+        cui_request_wakeup(ui, 0.4f);
+        cui_canvas_toggle* toggles = stackalloc cui_canvas_toggle[]{ new cui_canvas_toggle { icon = (DotCcLiterals.Pointer + DotCcLiterals.S779 /*""*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S1112 /*"Show grid"*/), on = ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.grid__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) }, new cui_canvas_toggle { icon = (DotCcLiterals.Pointer + DotCcLiterals.S1734 /*""*/), label = (DotCcLiterals.Pointer + DotCcLiterals.S1622 /*"Layers"*/), on = ((CBool*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Gallery.Gallery.Globals.layers__s231__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2)) } };
+        {
+            cui_box __cl496 = new cui_box { _ = 0, dir = __DotCcEnum_6375695F646972.CUI_STACK, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 }, radius = 14, clip = 1 };
+            cui_box_begin(ui, &__cl496);
+            int cui__scope_1823 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1823) ? 0 : 1)); cui__scope_1823 = 1, cui_box_end(ui))
+            {
+                cui_node_editor_opts __cl497 = new cui_node_editor_opts { _ = 0, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)360 }, no_grid = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.grid__s230__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2) ? 0 : 1) };
+                if (Cond.B(cui_node_editor_begin_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1239 /*"canvas-graph"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl497)))
+                {
+                    for (int i = 0; Cond.B(((CBool)(i < 3))); i++)
+                    {
+                        cui_node_opts __cl498 = new cui_node_opts { _ = 0, width = 184 };
+                        _ = cui_node_begin_ex(ui, i, &(global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + i * 2)[0], &(global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + i * 2)[1], global::Managed.Forms.Gallery.Gallery.Globals.titles__s232__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i], &__cl498);
+                        if (Cond.B(((CBool)(i < 2))))
+                        {
+                            cui_pin_opts __cl499 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_output_ex(ui, i + 1, ((byte*)(Cond.B(((CBool)(i == 0))) ? (DotCcLiterals.Pointer + DotCcLiterals.S935 /*"Prompt"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S711 /*"Avoid"*/))), &__cl499);
+                        }
+                        else
+                        {
+                            cui_pin_opts __cl500 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_input_ex(ui, 3, (DotCcLiterals.Pointer + DotCcLiterals.S935 /*"Prompt"*/), &__cl500);
+                            cui_pin_opts __cl501 = new cui_pin_opts { _ = 0, type = 1 };
+                            _ = cui_node_input_ex(ui, 4, (DotCcLiterals.Pointer + DotCcLiterals.S711 /*"Avoid"*/), &__cl501);
+                        }
+                        {
+                            cui_node_content_begin(ui);
+                            int cui__scope_1831 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1831) ? 0 : 1)); cui__scope_1831 = 1, cui_node_content_end(ui))
+                            {
+                                cui_text_opts __cl502 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY, g = 0xC5, b = 0x1D, a = 0 } };
+                                cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.bodies__s233__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[i], &__cl502);
+                            }
+                        }
+                        cui_node_end(ui);
+                        if (Cond.B(((CBool)(i == 2))))
+                        {
+                            cui_selection_ring_opts __cl503 = new cui_selection_ring_opts { _ = 0, name = (DotCcLiterals.Pointer + DotCcLiterals.S1212 /*"Paul"*/) };
+                            cui_selection_ring_ex(ui, cui_color_of(ui, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_WARNING, g = 0xC5, b = 0x1D, a = 0 }), &__cl503);
+                        }
+                    }
+                    _ = cui_node_link(ui, 1, 1, 3);
+                    _ = cui_node_link(ui, 2, 2, 4);
+                    cui_node_editor_end(ui);
+                }
+                cui_rect bounds = new cui_rect { x = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[0], y = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[1], w = (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 2 * 2)[0] + 184 - (global::Managed.Forms.Gallery.Gallery.Globals.nodes__s229__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 + 0 * 2)[0], h = 290 };
+                cui_canvas_controls_opts __cl504 = new cui_canvas_controls_opts { _ = 0, content = bounds, toggles = toggles, toggle_count = 2 };
+                cui_canvas_controls_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S658 /*"canvas-zoom"*/), global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl504);
+                cui_live_cursors_opts __cl505 = new cui_live_cursors_opts { _ = 0, view = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_view__s228__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2 };
+                cui_live_cursors_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S282 /*"canvas-people"*/), people, 3, &__cl505);
+                {
+                    cui_box __cl506 = new cui_box { _ = 0, pad = 12 };
+                    cui_box_begin(ui, &__cl506);
+                    int cui__scope_1842 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1842) ? 0 : 1)); cui__scope_1842 = 1, cui_box_end(ui))
+                    {
+                        cui_presence_pill_opts __cl507 = new cui_presence_pill_opts { _ = 0 };
+                        cui_presence_pill_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S574 /*"canvas-here"*/), people, 3, &__cl507);
+                    }
+                }
+            }
+        }
+        section(ui, (DotCcLiterals.Pointer + DotCcLiterals.S188 /*"Result card and selection bar"*/), (DotCcLiterals.Pointer + DotCcLiterals.S967 /*"A picture with its status and caption, and its actions in a floating toolbar. Tick files and a bar slides up; Esc clears."*/));
+        {
+            cui_box __cl508 = new cui_box { _ = 0, gap = 28, wrap = 1, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_START, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, pad_bottom = 60 };
+            cui_row_begin(ui, &__cl508);
+            int cui__scope_1853 = 0;
+            for (; Cond.B((Cond.B(cui__scope_1853) ? 0 : 1)); cui__scope_1853 = 1, cui_box_end(ui))
+            {
+                {
+                    cui_box __cl509 = new cui_box { _ = 0, gap = 10, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, min_width = 360 };
+                    cui_column_begin(ui, &__cl509);
+                    int cui__scope_1854 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1854) ? 0 : 1)); cui__scope_1854 = 1, cui_box_end(ui))
+                    {
+                        cui_result_card_opts __cl510 = new cui_result_card_opts { _ = 0, caption = (DotCcLiterals.Pointer + DotCcLiterals.S983 /*"Minimal illustration, soft gradients and smooth shapes against a clear sky"*/), badge = (DotCcLiterals.Pointer + DotCcLiterals.S1522 /*"Done in 4.2 s"*/), image_w = 288, image_h = 360, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)344 } };
+                        _ = cui_result_card_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1667 /*"canvas-result"*/), canvas_picture__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2(ui), (DotCcLiterals.Pointer + DotCcLiterals.S1501 /*"Final result"*/), &__cl510);
+                        {
+                            cui_toolbar_opts __cl511 = new cui_toolbar_opts { _ = 0, style = __DotCcEnum_6375695F746F6F6C6261725F7374796C65.CUI_TOOLBAR_FLOATING };
+                            cui_toolbar_begin(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1630 /*"canvas-result-actions"*/), &__cl511);
+                            int cui__scope_1857 = 0;
+                            for (; Cond.B((Cond.B(cui__scope_1857) ? 0 : 1)); cui__scope_1857 = 1, cui_toolbar_end(ui))
+                            {
+                                cui_tool_opts __cl512 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S137 /*"Expand"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S22 /*""*/), &__cl512);
+                                cui_tool_opts __cl513 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1518 /*"Save"*/), toggle = global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_saved__s234__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, tone = __DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S890 /*""*/), &__cl513);
+                                cui_tool_opts __cl514 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1787 /*"Copy"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1341 /*""*/), &__cl514);
+                                cui_tool_opts __cl515 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1805 /*"Compare"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S471 /*""*/), &__cl515);
+                                cui_toolbar_separator(ui);
+                                cui_tool_opts __cl516 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1684 /*"Scale"*/) };
+                                _ = cui_toolbar_cycle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1718 /*"scale"*/), global::Managed.Forms.Gallery.Gallery.Globals.scales__s237__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_scale__s235__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl516);
+                                cui_tool_opts __cl517 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1726 /*"Format"*/) };
+                                _ = cui_toolbar_cycle_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S37 /*"type"*/), global::Managed.Forms.Gallery.Gallery.Globals.types__s238__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, global::Managed.Forms.Gallery.Gallery.__dotcc_globalAddress_type__s236__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, &__cl517);
+                                cui_toolbar_separator(ui);
+                                cui_tool_opts __cl518 = new cui_tool_opts { _ = 0, tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S675 /*"Download"*/) };
+                                _ = cui_toolbar_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S797 /*""*/), &__cl518);
+                            }
+                        }
+                    }
+                }
+                {
+                    cui_box __cl519 = new cui_box { _ = 0, id = (DotCcLiterals.Pointer + DotCcLiterals.S743 /*"canvas-files"*/), width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, min_width = 280, max_width = 520, pad = 4, gap = 2, bg = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE, g = 0xC5, b = 0x1D, a = 0 }, border = 1, radius = 14 };
+                    cui_column_begin(ui, &__cl519);
+                    int cui__scope_1869 = 0;
+                    for (; Cond.B((Cond.B(cui__scope_1869) ? 0 : 1)); cui__scope_1869 = 1, cui_box_end(ui))
+                    {
+                        for (int k__1 = 0; Cond.B(((CBool)(k__1 < 5))); k__1++)
+                        {
+                            cui_push_id_int(ui, k__1);
+                            {
+                                cui_box __cl520 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)44 }, pad_x = 10, gap = 12, align = __DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER, radius = 10, bg = (Cond.B(global::Managed.Forms.Gallery.Gallery.Globals.picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]) ? new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_SUBTLE, g = 0xC5, b = 0x1D, a = 0 } : new cui_color {  }) };
+                                cui_row_begin(ui, &__cl520);
+                                int cui__scope_1872 = 0;
+                                for (; Cond.B((Cond.B(cui__scope_1872) ? 0 : 1)); cui__scope_1872 = 1, cui_box_end(ui))
+                                {
+                                    cui_check_opts __cl521 = new cui_check_opts { _ = 0 };
+                                    _ = cui_checkbox_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1063 /*"##pick"*/), &global::Managed.Forms.Gallery.Gallery.Globals.picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl521);
+                                    cui_icon(ui, (DotCcLiterals.Pointer + DotCcLiterals.S370 /*""*/), 15, cui_color_of(ui, new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 }));
+                                    {
+                                        cui_box __cl522 = new cui_box { _ = 0, width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } };
+                                        cui_box_begin(ui, &__cl522);
+                                        int cui__scope_1876 = 0;
+                                        for (; Cond.B((Cond.B(cui__scope_1876) ? 0 : 1)); cui__scope_1876 = 1, cui_box_end(ui))
+                                        {
+                                            cui_label(ui, global::Managed.Forms.Gallery.Gallery.Globals.names__s240__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1]);
+                                        }
+                                    }
+                                    cui_text_opts __cl523 = new cui_text_opts { _ = 0, size = 12, color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 }, tabular = 1 };
+                                    cui_text_ex(ui, global::Managed.Forms.Gallery.Gallery.Globals.sizes__s241__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2[k__1], &__cl523);
+                                }
+                            }
+                            cui_pop_id(ui);
+                        }
+                    }
+                }
+                cui_selection_bar_opts __cl524 = new cui_selection_bar_opts { _ = 0, selected = global::Managed.Forms.Gallery.Gallery.Globals.picked__s239__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, item_count = 5, anchor = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S743 /*"canvas-files"*/)) };
+                cui_selection_bar_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1265 /*"canvas-bulk"*/), 0, global::Managed.Forms.Gallery.Gallery.Globals.acts__s242__unit_5126CC18F9FD396FC1844DADF06211CBC693B528859E5C9A5E0DBF829401BDF2, 3, &__cl524);
+            }
+        }
+    }
 
 
 

@@ -137,6 +137,8 @@ class Run:
             directory = self.work / "native" / name
             directory.mkdir(parents=True, exist_ok=True)
             (directory / "qualification-directory-fixture.txt").write_text("CUI upstream file-list test requires a nonempty working directory.\n")
+            if name == "cui_tests":
+                (directory / "qualification-directory-fixture.extra").write_text("Second entry for the exact-capacity file-list test.\n")
             command = [directory if Path(x) == self.args.native_build / "tests" else x for x in entry["command"]]
             row, text = self.run(command, "native/" + name, check=False, cwd=directory)
             rows.append(dict(name=name, exit_code=row["exit_code"], log=row["log"],
@@ -455,6 +457,7 @@ internal static unsafe class QualificationEntry {
             out = directory / label
             out.mkdir(parents=True, exist_ok=True)
             (out / "qualification-directory-fixture.txt").write_text("CUI nonempty directory fixture\n")
+            (out / "qualification-directory-fixture.extra").write_text("Second entry for the exact-capacity file-list test.\n")
             trace = out / "random-inputs.bin"
             previous = self.env
             if label != "native-baseline":
@@ -471,7 +474,14 @@ internal static unsafe class QualificationEntry {
                 observations[label]["random_input_sha256"] = sha(trace)
                 observations[label]["random_input_records"] = trace.stat().st_size // 16
         native_groups = RANDOM_INPUTS.groups(transcripts["native"])
-        expected_groups = RANDOM_INPUTS.expected_groups((self.args.source / "tests/test_main.c").read_text())
+        source = self.args.source
+        # Inventory the active test calls for this profile. Platform-only calls
+        # in the source, such as the Windows image-path test, are conditional.
+        _, preprocessed = self.run(
+            ["cc", "-E", "-P", "-std=c99", "-U_WIN32", "-U__APPLE__",
+             "-DCUI_TEXT_SHAPING", "-DCUI_IMAGE_ALL_FORMATS", "-I", source / "include",
+             "-I", source / "src", source / "tests/test_main.c"], name + "/inventory")
+        expected_groups = RANDOM_INPUTS.expected_groups(preprocessed)
         success = [name for name, _ in native_groups] == expected_groups and all(v["exit_code"] == 0 for v in observations.values())
         for label in managed:
             success &= observations[label]["checks"] == observations["native"]["checks"]

@@ -13,6 +13,7 @@ src/cui_extras.c
 src/cui_actions.c
 src/cui_pickers.c
 src/cui_disclosure.c
+src/cui_loading.c
 src/cui_grid.c
 src/cui_treetable.c
 src/cui_code.c
@@ -29,6 +30,7 @@ src/cui_dock.c
 src/cui_viz.c
 src/cui_motion.c
 src/cui_ai.c
+src/cui_voice.c
 src/cui_image.c
 src/cui_nodes.c
 src/cui_flame.c
@@ -43,8 +45,10 @@ src/cui_devpanels.c
 src/cui_regex.c
 src/cui_devviews.c
 src/cui_instrument.c
+src/cui_canvas.c
 src/cui_tour.c
 src/cui_photo.c
+src/cui_creative.c
 src/cui_files.c
 src/cui_terminal.c
 src/cui_emoji.c

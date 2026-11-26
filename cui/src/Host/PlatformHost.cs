@@ -19,6 +19,62 @@ internal static unsafe class PlatformHost
     private static string Text(byte* text) => text == null ? "" :
         Utf8.GetString(MemoryMarshal.CreateReadOnlySpanFromNullTerminated(text));
 
+    public static void VisitVolumes(void* ui, void* state,
+        delegate*<void*, void*, byte*, byte*, byte*, CBool, void> visit)
+    {
+        if (IsWindows() != 0)
+        {
+            DriveInfo[] drives;
+            try { drives = DriveInfo.GetDrives(); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return; }
+            foreach (var drive in drives)
+            {
+                DriveType type = drive.DriveType;
+                string? label = null;
+                // Label queries on empty drives can raise a system dialog.
+                if (type != DriveType.Network && SetThreadErrorMode(1, out uint previous))
+                {
+                    try { label = drive.VolumeLabel; }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+                    finally { SetThreadErrorMode(previous, out _); }
+                }
+                if (string.IsNullOrEmpty(label))
+                    label = type switch
+                    {
+                        DriveType.Network => "Network",
+                        DriveType.Removable => "Removable drive",
+                        DriveType.CDRom => "Optical drive",
+                        _ => "Local disk"
+                    };
+                Visit(drive.Name, $"{label} ({drive.Name[..2]})", null, type == DriveType.Network);
+            }
+            return;
+        }
+
+        string[] mounts;
+        try { mounts = File.ReadAllLines("/proc/self/mounts"); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return; }
+        foreach (string line in mounts)
+        {
+            string[] fields = line.Split(' ', 4, StringSplitOptions.RemoveEmptyEntries);
+            if (fields.Length >= 3) Visit(DecodeMount(fields[1]), DecodeMount(fields[0]), fields[2], false);
+        }
+
+        void Visit(string path, string name, string? type, bool network)
+        {
+            fixed (byte* p = Utf8.GetBytes(path + '\0'),
+                         n = Utf8.GetBytes(name + '\0'),
+                         t = type == null ? null : Utf8.GetBytes(type + '\0'))
+                visit(ui, state, p, n, t, network);
+        }
+    }
+
+    private static string DecodeMount(string value) => value.Replace(@"\040", " ")
+        .Replace(@"\011", "\t").Replace(@"\012", "\n").Replace(@"\134", "\\");
+
+    [DllImport("kernel32.dll")]
+    private static extern bool SetThreadErrorMode(uint mode, out uint previous);
+
     public static int ListDirectory(void* user, byte* path, cui_file_entry* output, int capacity,
         byte* names, ulong namesCapacity, CBool hidden)
     {

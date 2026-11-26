@@ -1,4 +1,4 @@
-"""Qualify the original translated 27-page gallery against native GLFW on Linux."""
+"""Qualify the original translated gallery against native GLFW on Linux."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[2]
 REPOSITORY = ROOT.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "scripts"))
-from stage import adapt_text_renderer, adapt_widgets
+from stage import adapt_grid, adapt_text_renderer, adapt_widgets
+
+PAGE_COUNT = json.loads((ROOT / "config/gallery.json").read_text())["pages"]
 
 GALLERY_FILES = ("gallery_ui.c", "gallery_ui.h", "gallery_more.c", "gallery_more.h")
 EMOJI_CORE_FILES = ("src/cui_text.c", "src/cui_textedit.c", "src/cui_emoji.c")
@@ -97,8 +99,8 @@ def parse_pages(log):
         _, page, name, nodes, text, text_hash, different = line.split('\t')
         result.append(dict(page=int(page), name=name, nodes=int(nodes), mainText=int(text),
                            textHash=int(text_hash), different=int(different)))
-    if len(result) != 27 or [row['page'] for row in result] != list(range(27)):
-        raise RuntimeError(f'{log}: expected all 27 ordered upstream pages')
+    if [row['page'] for row in result] != list(range(PAGE_COUNT)):
+        raise RuntimeError(f'{log}: expected all {PAGE_COUNT} ordered upstream pages')
     return result
 
 
@@ -317,7 +319,7 @@ def main():
         if native_source.exists():
             shutil.rmtree(native_source)
         shutil.copytree(source, native_source, ignore=shutil.ignore_patterns('.git', 'build', '__pycache__'))
-        adaptations = (adapt_widgets(native_source) + adapt_text_renderer(native_source)) if args.native_oracle == 'adapted' else []
+        adaptations = (adapt_widgets(native_source) + adapt_text_renderer(native_source) + adapt_grid(native_source)) if args.native_oracle == 'adapted' else []
         report['nativeOracle'] = dict(kind=args.native_oracle, source=str(native_source), adaptations=adaptations,
                                      sourceHashes={name: sha256(native_source / 'examples' / name) for name in GALLERY_FILES},
                                      emojiCoreSourceHashes={name: sha256(native_source / name) for name in EMOJI_CORE_FILES})
@@ -389,7 +391,7 @@ def main():
                             result.update(status='failed', comparisonStatus='failed', error=str(error))
                             raise
                         result.update(status='diagnostic' if args.diagnostic_allow_invisible_emoji else 'passed', comparisonStatus='passed')
-                        print(f'{result["status"].upper()} {form}-{mode}: all 27 native gallery comparisons and OS workflows', flush=True)
+                        print(f'{result["status"].upper()} {form}-{mode}: all {PAGE_COUNT} native gallery comparisons and OS workflows', flush=True)
         report['status'] = 'diagnostic' if args.diagnostic_allow_invisible_emoji else 'passed'
     except BaseException as error:
         report['status'] = 'failed'

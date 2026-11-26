@@ -6,6 +6,28 @@ using static Managed.Forms.Cui;
 namespace Managed.Forms;
 internal static unsafe partial class GlfwHost
 {
+    public static delegate*<GLFWwindow*, int, int, void> glfwSetWindowPosCallback(GLFWwindow* w, delegate*<GLFWwindow*, int, int, void> callback)
+    {
+        var window = Window(w);
+        var key = ((nint)w, "WindowPos");
+        callbacks.TryGetValue(key, out var previous);
+        nint address = (nint)callback, token = (nint)w;
+        callbacks[key] = address;
+        G.glfwSetWindowPosCallback(window, address == 0 ? null : (sender, x, y) =>
+            Capture(token, sender, () => ((delegate*<GLFWwindow*, int, int, void>)address)((GLFWwindow*)token, x, y)));
+        return (delegate*<GLFWwindow*, int, int, void>)previous;
+    }
+    public static delegate*<GLFWwindow*, int, int, void> glfwSetWindowSizeCallback(GLFWwindow* w, delegate*<GLFWwindow*, int, int, void> callback)
+    {
+        var window = Window(w);
+        var key = ((nint)w, "WindowSize");
+        callbacks.TryGetValue(key, out var previous);
+        nint address = (nint)callback, token = (nint)w;
+        callbacks[key] = address;
+        G.glfwSetWindowSizeCallback(window, address == 0 ? null : (sender, width, height) =>
+            Capture(token, sender, () => ((delegate*<GLFWwindow*, int, int, void>)address)((GLFWwindow*)token, width, height)));
+        return (delegate*<GLFWwindow*, int, int, void>)previous;
+    }
     public static delegate*<GLFWwindow*, double, double, void> glfwSetCursorPosCallback(GLFWwindow* w, delegate*<GLFWwindow*, double, double, void> callback)
     {
         var window = Window(w);

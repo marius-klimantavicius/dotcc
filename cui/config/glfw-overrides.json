@@ -92,6 +92,20 @@
       "requireMatch": true
     },
     {
+      "name": "glfwGetError",
+      "signature": {
+        "returnType": "int",
+        "parameterTypes": [
+          "const char **"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetError"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwGetFramebufferSize",
       "signature": {
         "returnType": "void",
@@ -104,6 +118,50 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwGetFramebufferSize"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwGetMonitorWorkarea",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWmonitor *",
+          "int *",
+          "int *",
+          "int *",
+          "int *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetMonitorWorkarea"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwGetMonitors",
+      "signature": {
+        "returnType": "GLFWmonitor **",
+        "parameterTypes": [
+          "int *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetMonitors"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwGetPlatform",
+      "signature": {
+        "returnType": "int",
+        "parameterTypes": []
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetPlatform"
       },
       "requireMatch": true
     },
@@ -160,6 +218,21 @@
       "requireMatch": true
     },
     {
+      "name": "glfwGetWindowAttrib",
+      "signature": {
+        "returnType": "int",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetWindowAttrib"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwGetWindowContentScale",
       "signature": {
         "returnType": "void",
@@ -190,6 +263,38 @@
       "requireMatch": true
     },
     {
+      "name": "glfwGetWindowPos",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "int *",
+          "int *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetWindowPos"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwGetWindowSize",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "int *",
+          "int *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetWindowSize"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwGetWindowUserPointer",
       "signature": {
         "returnType": "void*",
@@ -200,6 +305,20 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwGetWindowUserPointer"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwIconifyWindow",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwIconifyWindow"
       },
       "requireMatch": true
     },
@@ -230,6 +349,20 @@
       "requireMatch": true
     },
     {
+      "name": "glfwMaximizeWindow",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwMaximizeWindow"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwPollEvents",
       "signature": {
         "returnType": "void",
@@ -238,6 +371,20 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwPollEvents"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwRestoreWindow",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwRestoreWindow"
       },
       "requireMatch": true
     },
@@ -407,6 +554,37 @@
       "requireMatch": true
     },
     {
+      "name": "glfwSetWindowPos",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "int",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowPos"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwSetWindowPosCallback",
+      "signature": {
+        "returnType": "void (*)(GLFWwindow *, int, int)",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "void (*)(GLFWwindow *, int, int)"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowPosCallback"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwSetWindowRefreshCallback",
       "signature": {
         "returnType": "GLFWwindowrefreshfun",
@@ -434,6 +612,21 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwSetWindowSize"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwSetWindowSizeCallback",
+      "signature": {
+        "returnType": "void (*)(GLFWwindow *, int, int)",
+        "parameterTypes": [
+          "GLFWwindow *",
+          "void (*)(GLFWwindow *, int, int)"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowSizeCallback"
       },
       "requireMatch": true
     },

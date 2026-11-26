@@ -442,7 +442,7 @@ int native_input(void) {
     snprintf(window_id, sizeof window_id, "%lu", glfwGetX11Window(glfwGetCurrentContext()));
     command((const char *const[]){"xdotool", "windowraise", window_id, "windowfocus", "--sync", window_id, NULL});
     select_page(1);
-    for (int i = 0; i < 27; i++) select_page(i);
+    for (int i = 0; i < gallery_page_total(); i++) select_page(i);
     select_page(3);
     click(text("Email notifications", 0), .5f, .5f); require(!g.newsletter, "checkbox state");
     click(g.bluetooth_rect, .5f, .5f); require(g.bluetooth, "switch state");
@@ -469,8 +469,8 @@ int native_input(void) {
     select_page(5);
     click(text("Edit profile", 0), .5f, .5f); require(g.dialog_open, "modal opened");
     key("Escape"); require(!g.dialog_open, "modal closed");
-    for (int settle = 0; settle < 120 && (ui->modal_layer || ui->prev_modal_layer || blocker()); settle++) frames(1);
-    require(!ui->modal_layer && !ui->prev_modal_layer && !blocker(), "modal input layer and exit scrim released");
+    for (int settle = 0; settle < 120 && (ui->modal.id || ui->prev_modal.id || blocker()); settle++) frames(1);
+    require(!ui->modal.id && !ui->prev_modal.id && !blocker(), "modal input layer and exit scrim released");
     emoji_workflow();
     select_page(9);
     click(text("Save", 0), .5f, .5f); require(text("Saved", 0).w > 0, "extended saved result");
@@ -486,7 +486,7 @@ int native_input(void) {
     cui_app_destroy(app);
     app = NULL;
     printf("EMOJI_VISIBILITY_SUMMARY\t%d\t%s\n", visibility_failures, diagnostic_invisible ? "diagnostic" : "strict");
-    printf("%s native gallery OS input: all27 sidebar selections, checkbox/switch/disabled/radio/slider/input/buttons/tabs/stepper/modal/emoji/extended/theme/accent; %d assertions\n",
-        diagnostic_invisible ? "DIAGNOSTIC" : "PASS", assertions);
+    printf("%s native gallery OS input: %d sidebar selections, checkbox/switch/disabled/radio/slider/input/buttons/tabs/stepper/modal/emoji/extended/theme/accent; %d assertions\n",
+        diagnostic_invisible ? "DIAGNOSTIC" : "PASS", gallery_page_total(), assertions);
     return 0;
 }

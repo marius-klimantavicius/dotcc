@@ -2,10 +2,11 @@
   "source": {
     "upstream": "https://github.com/yappologistic/CUI",
     "version": "1.4.0",
-    "revision": "5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5",
-    "url": "https://github.com/yappologistic/CUI/archive/5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5.tar.gz",
-    "archive": "cui-source.tar.gz",
-    "directory": "CUI-5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5",
+    "revision": "56c9bc2c985b21bacb79d34c842980071c52800a",
+    "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/56c9bc2c985b21bacb79d34c842980071c52800a",
+    "archive": "cui-56c9bc2c985b21bacb79d34c842980071c52800a.tar.gz",
+    "sha256": "54e2a7f2d6813495412f0e65fb42f320dcbf113756a607796b830eaa1eef3bfa",
+    "directory": "CUI-56c9bc2c985b21bacb79d34c842980071c52800a",
     "required": [
       "CMakeLists.txt",
       "include/cui/cui.h",
@@ -31,7 +32,7 @@
       "examples/gallery_ui.h",
       "examples/gallery_more.h"
     ],
-    "pages": 27,
+    "pages": 30,
     "scope": "Original upstream gallery workload; separate companion referencing canonical core types/functions/runtime"
   },
   "source_identity": {
@@ -46,13 +47,13 @@
     }
   ],
   "sha256": {
-    "examples/gallery_ui.c": "012dabfff1234ac8cb497901779f4d329589d9bda4e09e729db35697c382b250",
-    "examples/gallery_more.c": "1c083dbdef6fa97cde088c29ee0547bee2de32cb1f0697f35f2cee0259a63f02",
+    "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
+    "examples/gallery_more.c": "e919c2b0828eb1d7c074e5c6b0ef8723220685ccaf55b7551d6a359b3f3aa42d",
     "examples/gallery_ui.h": "82b030ab36290bad74e68e5d9e34147298a580de2911cf691554c1be1d309bf7",
     "examples/gallery_more.h": "04225c16a2712518b6bf517a0880b0caffc337b7b16f23b8a647c9c32792de0c"
   },
   "translation_sha256": {
-    "examples/gallery_ui.c": "012dabfff1234ac8cb497901779f4d329589d9bda4e09e729db35697c382b250",
-    "examples/gallery_more.c": "631c8b51ad1030c1b1935cb4fd020c679fb4dbae30690e287675cb1ec9542b64"
+    "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
+    "examples/gallery_more.c": "2698b61db8c6fef0d2e9796e683f63ab57a674b4b5c687def14c1f87191b55d2"
   }
 }

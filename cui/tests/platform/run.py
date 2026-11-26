@@ -119,9 +119,9 @@ def main():
     # fake successful functions just to make the isolated host fixture link.
     files = (staged / 'src/cui_files.c').read_text(encoding='utf-8')
     selected = files[:files.index('static const char *cui__file_icon')]
-    selected += section(files, 'typedef struct {\n    char loaded[', '\nstatic void cui__fb_dtor')
+    selected += section(files, 'typedef struct {\n    char path[CUI__FB_PATH], label[320];', '\nstatic void cui__fb_dtor')
     selected += section(files, 'static cui__fb_state *cui__fb_sorting;', '/* the filtered, sorted index;')
-    selected += section(files, 'static void cui__fb_default_places', '/* one frame of the browser:')
+    selected += section(files, 'static void cui__fb_add_place', '/* one frame of the browser:')
     (fixtures / 'platform-files-selected.c').write_text(selected, encoding='utf-8')
     app = (staged / 'src/platform/cui_app.c').read_text(encoding='utf-8')
     selected = app[:app.index('/* NULL means the app')]
@@ -131,9 +131,11 @@ def main():
 
     overrides = json.loads((ROOT / 'config/host-overrides.json').read_text(encoding='utf-8'))
     # The actual staged path helpers are exercised under both OS selections.
-    # IsWindows itself is asserted separately; all remaining overrides are used
-    # verbatim, so host ABI type selection is checked by the generated build.
-    overrides['functionOverrides'] = [item for item in overrides['functionOverrides'] if item['name'] != 'cui_host_is_windows']
+    # Exercise both filesystem modes with a controlled volume fixture. This
+    # isolated project also omits the unrelated tokenizer and its host.
+    overrides['functionOverrides'] = [item for item in overrides['functionOverrides']
+                                      if item['name'] not in ('cui_host_is_windows', 'cui_host_visit_volumes',
+                                                              'cui__lang_for', 'cui__tokenize')]
     (work / 'overrides.json').write_text(json.dumps(overrides), encoding='utf-8')
     generated = work / 'generated'
     run(['dotnet', args.dotcc.resolve(), fixtures / 'fixture.c', '--emit=managedlib', '--source-root', staged,

@@ -51,9 +51,10 @@ TMPDIR="$SCRATCH/tmp" python3 -B cui/scripts/managed-api/generate.py \
 ```
 
 The second run is idempotent (identical files are not rewritten). `--repo-root`
-selects another checkout. `--native-root "$CUI_SOURCE"` additionally checks the
-reviewed native header and function bodies, with `src/` and `include/cui/cui.h`
-relative to that upstream root. A mismatch requires a new retention review.
+selects another checkout. `--native-root "$CUI_STAGED_SOURCE"` additionally
+checks the reviewed native header and function bodies. Use the translation's
+retained `source` directory, which includes the grid and text adaptations.
+A mismatch requires a new retention review.
 
 For a maintenance change, edit the relevant literal template and review its full
 diff. Reproduce it into scratch and compare against the wrapper. To update the

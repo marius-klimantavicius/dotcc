@@ -28,7 +28,9 @@ class RecipeContracts(unittest.TestCase):
             ctx = SimpleNamespace(root=ROOT, work=work, sources={"product": work}, receipt={}, recipe=recipe.recipe)
             original = recipe.helper
             with patch.object(recipe, "helper", side_effect=lambda path:
-                              SimpleNamespace(stage=lambda *_: []) if path.name == "stage.py" else original(path)):
+                              SimpleNamespace(stage=lambda *_: []) if path.name == "stage.py" else
+                              SimpleNamespace(stage=lambda _root, source: (source / "src/cui_logs_upstream.c", {}))
+                              if path.name == "log_language.py" else original(path)):
                 core = recipe.prepare(ctx)
             for flag in ("--deduplicate-inline", "--deduplicate-static"):
                 self.assertEqual(core.link_flags.count(flag), 1)

@@ -12,6 +12,10 @@ def run_suite(ctx, suite):
     runners = helper(ctx.root / "scripts/suites.py")
     if suite.name in ("managed", "managed-gallery"):
         return runners.managed(ctx, suite)
+    if suite.name == "grid":
+        return runners.grid(ctx, suite)
+    if suite.name == "logs":
+        return runners.logs(ctx, suite)
     return (runners.consumer if suite.name == "consumer" else runners.abi if suite.name == "abi" else runners.gallery if suite.name == "gallery" else runners.audit if suite.name == "audit"
             else runners.qualification)(ctx, suite)
 
@@ -30,7 +34,7 @@ def sources(root):
     inputs = Path(os.environ["CUI_WORK_ROOT"]) / "inputs" if "CUI_WORK_ROOT" in os.environ else root / "ref"
     directory = Path(os.environ["CUI_SOURCE_ROOT"]) if "CUI_SOURCE_ROOT" in os.environ else inputs / pin["directory"]
     yield Source("product", pin["url"], directory.parent / pin["archive"], directory,
-                 pin["directory"], required=tuple(pin["required"]))
+                 pin["directory"], sha256=pin["sha256"], required=tuple(pin["required"]))
 
 
 def prepare(ctx):
@@ -45,6 +49,9 @@ def prepare(ctx):
     merged.write_text(json.dumps({"version": 1, "functionOverrides": [*common["functionOverrides"], *glfw["functionOverrides"]]}))
     units = [Unit(source / name, ("--overrides-file", str(merged if name.endswith("cui_app_glfw.c") else ctx.root / "config/host-overrides.json")))
              for name in lines(ctx.root / "config/core-sources.txt")]
+    fallback, evidence = helper(ctx.root / "scripts/log_language.py").stage(ctx.root, source)
+    ctx.receipt["adaptations"].append(evidence)
+    units.append(Unit(fallback, ("--overrides-file", str(ctx.root / "config/host-overrides.json"))))
     return Translation(units,
                        ["-std=c99", "-U_WIN32", "-U__APPLE__", "-DGLFW_INCLUDE_NONE", "--source-root", str(source),
                         *flags(json_file(ctx.root / "config/profile.json")["defines"], [includes, source / "include"])],
@@ -116,7 +123,9 @@ recipe = Recipe(
     sources, prepare,
     consumer=Consumer(property="CuiProject", arguments=("--smoke", "--capture", "{work}/{label}.rgba"), build_arguments=("-m:1",)),
     suites=(Suite("consumer", ("consumer",), run=run_suite, matrix=True, scope="translated OpenGL widgets, readback and desktop lifecycle; native pixel comparison when selected"),
-            Suite("gallery", (), run=run_suite, matrix=True, scope="all 27 original upstream gallery pages and desktop interactions", timeout=14400),
+            Suite("grid", (), run=run_suite, matrix=True, platforms=("linux",), scope="native/product grid resize handles, actual scrolling, reserved track, clipping and exact software pixels", timeout=7200),
+            Suite("logs", (), run=run_suite, matrix=True, platforms=("linux",), scope="public logs tokens, exact offscreen editor/codeblock visibility, readonly UTF-8 copy and scrolling", timeout=7200),
+            Suite("gallery", (), run=run_suite, matrix=True, scope="all 30 original upstream gallery pages and desktop interactions", timeout=14400),
             Suite("managed", (), run=run_suite, matrix=True, platforms=("linux",), scope="safe public surface, retained lifetimes, failures, allocations and repeated direct/wrapper benchmarks", timeout=14400),
             Suite("managed-gallery", (), run=run_suite, matrix=True, platforms=("linux",), scope="all 27 authored safe wrapper pages, exact translated/native comparisons and real OS interactions", timeout=28800),
             Suite("native", (), run=run_suite, scope="matching native GLFW selected deterministic upstream suites", timeout=3600),
@@ -125,7 +134,7 @@ recipe = Recipe(
             Suite("render", (), run=run_suite, matrix=True, scope="five image formats and exact native/software pixels", timeout=7200),
             Suite("lifecycle", (), run=run_suite, matrix=True, scope="offscreen allocation failures and cleanup cycles", timeout=7200),
             Suite("audit", (), run=run_suite, matrix=True, scope="canonical source/reference and native dependency closure")),
-    default_suites=("consumer",), verify_suites=("native", "consumer", "gallery", "managed", "managed-gallery", "abi", "upstream", "render", "lifecycle", "audit"),
+    default_suites=("consumer",), verify_suites=("native", "consumer", "gallery", "managed", "managed-gallery", "grid", "logs", "abi", "upstream", "render", "lifecycle", "audit"),
     validate_options=validate_options,
     work_root=Path(os.environ["CUI_WORK_ROOT"]) if "CUI_WORK_ROOT" in os.environ else None,
 )

@@ -13,6 +13,21 @@
       }
     },
     {
+      "name": "cui_host_visit_volumes",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "void *",
+          "void *",
+          "void (*)(void *, void *, const char *, const char *, const char *, _Bool)"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.PlatformHost.VisitVolumes"
+      }
+    },
+    {
       "name": "cui_fs_list",
       "signature": {
         "returnType": "int",
@@ -58,6 +73,38 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.PlatformHost.OpenUrl"
+      }
+    },
+    {
+      "name": "cui__lang_for",
+      "signature": {
+        "returnType": "cui__lang",
+        "parameterTypes": [
+          "const char *"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.LogLanguage.LangFor"
+      }
+    },
+    {
+      "name": "cui__tokenize",
+      "signature": {
+        "returnType": "int",
+        "parameterTypes": [
+          "const cui__lang *",
+          "_Bool",
+          "const char *",
+          "int",
+          "_Bool *",
+          "cui__tok *",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.LogLanguage.Tokenize"
       }
     }
   ]

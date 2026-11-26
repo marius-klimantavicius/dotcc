@@ -12,7 +12,7 @@ close the emoji popover in its caller ID scope, bridge missing editable glyphs
 to the existing color engine, and permit small bitmap downsampling.
 Original acquired sources remain unchanged. The native executable
 uses the core's private shaping/image feature defines when reading `cui_ctx`.
-It also runs an independent native OS-input control for all 27 sidebar choices
+It also runs an independent native OS-input control for all 30 sidebar choices
 and the same representative stateful controls before building managed variants.
 
 Run from the repository root after translating both core and gallery products:
@@ -57,7 +57,7 @@ Files page browses the current directory.
 
 The fixed workload is:
 
-- Render all 27 original upstream pages at 1240×820, four frames per page.
+- Render all 30 original upstream pages at 1240×820, four frames per page.
   Assert nonblank **main content**, at least three main-content text nodes,
   distinct content text per page, and full RGBA capture length. Compare native
   and managed page names, node counts, main-content text counts and ordered UTF-8

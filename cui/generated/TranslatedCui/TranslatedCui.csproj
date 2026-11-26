@@ -11,6 +11,7 @@
     <Compile Link="Host/DesktopApplication.cs" Include="../../src/Host/DesktopApplication.cs" />
     <Compile Link="Host/GlfwHost.Callbacks.cs" Include="../../src/Host/GlfwHost.Callbacks.cs" />
     <Compile Link="Host/GlfwHost.cs" Include="../../src/Host/GlfwHost.cs" />
+    <Compile Link="Host/LogLanguage.cs" Include="../../src/Host/LogLanguage.cs" />
     <Compile Link="Host/OpenGlHost.cs" Include="../../src/Host/OpenGlHost.cs" />
     <Compile Link="Host/PlatformHost.cs" Include="../../src/Host/PlatformHost.cs" />
     <ProjectReference Include="../../src/Glfw/Glfw.csproj" />

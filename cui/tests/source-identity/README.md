@@ -5,8 +5,9 @@ contains upstream `src/`, `include/`, `examples/` and `tests/`, plus campaign
 headers staged at `dotcc/include`. Core and gallery keep that same convention;
 object-only links consume the emitted identities without a root rewrite.
 
-After an ordinary full translation, re-emit all 58 core units and both gallery
-units in a second external directory:
+After an ordinary full translation, re-emit all 62 upstream core units, the
+guarded language-fallback unit and both gallery units in a second external
+directory:
 
 ```sh
 TMPDIR="$CUI_TEST_TEMP" python3 -B cui/tests/source-identity/run.py \

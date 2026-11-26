@@ -20,6 +20,8 @@ internal static unsafe partial class GlfwHost
     private static readonly Dictionary<(nint, string), nint> callbacks = new();
     private static readonly Dictionary<nint, nint> videoModes = new();
     private static nint clipboard;
+    private static nint errorDescription;
+    private static GLFWmonitor** monitorList;
     private static int ownerThread;
     private static nint nextToken;
     private static int callbackDepth;
@@ -133,6 +135,8 @@ internal static unsafe partial class GlfwHost
             videoModes.Clear();
             objects.Clear(); tokens.Clear(); callbacks.Clear();
             NativeMemory.Free((void*)clipboard); clipboard = 0;
+            Marshal.FreeCoTaskMem(errorDescription); errorDescription = 0;
+            NativeMemory.Free(monitorList); monitorList = null;
             OpenGlHost.Reset();
             terminating = false;
             Volatile.Write(ref ownerThread, 0);
@@ -172,6 +176,34 @@ internal static unsafe partial class GlfwHost
     public static void glfwSetWindowSizeLimits(GLFWwindow* w, int a, int b, int c, int d) => G.glfwSetWindowSizeLimits(Window(w), a, b, c, d);
     public static void glfwSetWindowTitle(GLFWwindow* w, byte* title) => G.glfwSetWindowTitle(Window(w), Text(title));
     public static void glfwSetWindowSize(GLFWwindow* w, int width, int height) => G.glfwSetWindowSize(Window(w), width, height);
+    public static void glfwGetWindowSize(GLFWwindow* w, int* width, int* height)
+    {
+        G.glfwGetWindowSize(Window(w), out var x, out var y);
+        if (width != null) *width = x;
+        if (height != null) *height = y;
+    }
+    public static void glfwSetWindowPos(GLFWwindow* w, int x, int y) => G.glfwSetWindowPos(Window(w), x, y);
+    public static void glfwGetWindowPos(GLFWwindow* w, int* x, int* y)
+    {
+        G.glfwGetWindowPos(Window(w), out var px, out var py);
+        if (x != null) *x = px;
+        if (y != null) *y = py;
+    }
+    public static int glfwGetWindowAttrib(GLFWwindow* w, int attribute) => G.glfwGetWindowAttrib(Window(w), attribute);
+    public static void glfwMaximizeWindow(GLFWwindow* w) => G.glfwMaximizeWindow(Window(w));
+    public static void glfwIconifyWindow(GLFWwindow* w) => G.glfwIconifyWindow(Window(w));
+    public static void glfwRestoreWindow(GLFWwindow* w) => G.glfwRestoreWindow(Window(w));
+    public static int glfwGetPlatform() { CheckThread(); return G.glfwGetPlatform(); }
+    public static int glfwGetError(byte** description)
+    {
+        CheckThread();
+        int error = G.glfwGetError(out string? message);
+        Marshal.FreeCoTaskMem(errorDescription);
+        errorDescription = 0;
+        errorDescription = description != null && message != null ? Marshal.StringToCoTaskMemUTF8(message) : 0;
+        if (description != null) *description = (byte*)errorDescription;
+        return error;
+    }
     public static void glfwShowWindow(GLFWwindow* w) => G.glfwShowWindow(Window(w));
     public static void glfwGetFramebufferSize(GLFWwindow* w, int* width, int* height)
     {
@@ -228,6 +260,24 @@ internal static unsafe partial class GlfwHost
     public static void glfwWaitEventsTimeout(double timeout) { CheckOutsideCallback(); G.glfwWaitEventsTimeout(timeout); ThrowCallbackError(); }
     public static GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* w) => (GLFWmonitor*)Token(G.glfwGetWindowMonitor(Window(w)));
     public static GLFWmonitor* glfwGetPrimaryMonitor() { CheckThread(); return (GLFWmonitor*)Token(G.glfwGetPrimaryMonitor()); }
+    public static GLFWmonitor** glfwGetMonitors(int* count)
+    {
+        CheckThread();
+        var monitors = G.glfwGetMonitors(out int length);
+        if (count != null) *count = length;
+        if (length == 0) return null;
+        monitorList = (GLFWmonitor**)NativeMemory.Realloc(monitorList, (nuint)length * (nuint)sizeof(nint));
+        for (int i = 0; i < length; i++) monitorList[i] = (GLFWmonitor*)Token(monitors![i]);
+        return monitorList;
+    }
+    public static void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* x, int* y, int* width, int* height)
+    {
+        G.glfwGetMonitorWorkarea(Get<global::Glfw.GlfwMonitor>(monitor), out var mx, out var my, out var mw, out var mh);
+        if (x != null) *x = mx;
+        if (y != null) *y = my;
+        if (width != null) *width = mw;
+        if (height != null) *height = mh;
+    }
     public static GLFWvidmode* glfwGetVideoMode(GLFWmonitor* monitor)
     {
         var mode = G.glfwGetVideoMode(Get<global::Glfw.GlfwMonitor>(monitor));

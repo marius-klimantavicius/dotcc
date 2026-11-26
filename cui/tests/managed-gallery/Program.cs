@@ -88,7 +88,7 @@ internal static unsafe partial class Program
         internal bool Frame(bool deterministic = false)
         {
             if (!App.NextFrame()) return false;
-            if (deterministic) { App.Ui->time = 10; App.Ui->dt = 1f / 60; }
+            if (deterministic) { App.Ui->time = 10; App.Ui->dt = App.Ui->step = 1f / 60; }
             State.Demo.Frame(App.ManagedUi);
             // Complete layout before querying node rectangles or injecting input.
             App.Render();
@@ -601,7 +601,7 @@ internal static unsafe partial class Program
         Click(s, input, s.Text("Edit profile"));
         s.Until(() => s.State.dialog_open != 0, "Dialog button opens upstream modal");
         Key(s, "Escape");
-        s.Until(() => s.State.dialog_open == 0 && s.App.Ui->modal_layer == 0 && s.App.Ui->prev_modal_layer == 0 && !s.HasBlocker(),
+        s.Until(() => s.State.dialog_open == 0 && s.App.Ui->modal.id == 0 && s.App.Ui->prev_modal.id == 0 && !s.HasBlocker(),
             "Escape closes upstream modal and releases input layer");
 
         EmojiWorkflow(s, input, directory);

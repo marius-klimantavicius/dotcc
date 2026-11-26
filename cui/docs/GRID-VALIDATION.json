@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "date": "2026-11-12",
+  "status": "passed",
+  "scope": "Shared CUI data-grid repair; Linux x64 offscreen native/product differential",
+  "source": {
+    "upstream": "https://github.com/yappologistic/CUI",
+    "version": "1.4.0",
+    "revision": "5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5",
+    "url": "https://github.com/yappologistic/CUI/archive/5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5.tar.gz",
+    "archive": "cui-source.tar.gz",
+    "directory": "CUI-5a9c12b433d4501bc2f5632ead3a1cc05e5b1ee5",
+    "required": [
+      "CMakeLists.txt",
+      "include/cui/cui.h",
+      "src/cui_core.c",
+      "src/platform/cui_platform.h",
+      "examples/gallery_ui.c",
+      "examples/gallery_ui.h",
+      "examples/gallery_more.c",
+      "examples/gallery_more.h",
+      "LICENSE",
+      "THIRD_PARTY.md"
+    ]
+  },
+  "adaptations": [
+    {
+      "file": "src/platform/cui_app.c",
+      "reason": "GLFW cannot display software pixels; reject an unsupported window request"
+    },
+    {
+      "file": "src/platform/cui_app.c",
+      "reason": "Clean up and fail if OpenGL is unavailable, instead of returning an invisible window"
+    },
+    {
+      "file": "src/platform/cui_app_glfw.c",
+      "reason": "Pair GLFW initialization on allocation failure"
+    },
+    {
+      "file": "src/cui_files.c",
+      "reason": "Declare runtime platform query"
+    },
+    {
+      "file": "src/cui_files.c",
+      "reason": "Choose default path separator at runtime"
+    },
+    {
+      "file": "src/cui_files.c",
+      "reason": "Use the Windows home fallback at runtime"
+    },
+    {
+      "file": "src/cui_files.c",
+      "reason": "Select default filesystem root at runtime"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Declare runtime platform query for emoji font discovery"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Preserve Windows emoji font discovery in the unified translation"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Keep Linux emoji search after the runtime Windows branch"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Close runtime emoji dispatch"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Reject a truncated Windows emoji font path instead of opening a different file"
+    },
+    {
+      "file": "examples/gallery_more.c",
+      "reason": "Upstream gallery: close the emoji popover in its caller ID scope after selection"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Declare the existing emoji renderer bridge for editable text, including text opacity"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Track color emoji in the shared text measurement/hit/paint iterator"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Use one em for supported missing emoji in editable text; retain ordinary glyph advances"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Keep emoji cells square without changing ordinary optical text tracking"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Paint supported color emoji even though the text outline font has no glyph"
+    },
+    {
+      "file": "src/cui_text.c",
+      "reason": "Render emoji inside the original edit paint using CUI's existing color atlas, clipping and effects"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Render small inline bitmap emoji instead of silently returning a transparent successful raster"
+    },
+    {
+      "file": "src/cui_emoji.c",
+      "reason": "Reuse upstream emoji font discovery, color formats, cache and renderer; preserve text opacity"
+    },
+    {
+      "file": "src/cui_internal.h",
+      "reason": "Internal opt-in for a grid-owned horizontal scrollbar; no public ABI change"
+    },
+    {
+      "file": "src/cui_widgets.c",
+      "reason": "Suppress only the grid's duplicate decorative horizontal thumb, retaining shared wheel and vertical bars"
+    },
+    {
+      "file": "src/cui_widgets.c",
+      "reason": "Keep the vertical scrollbar hit zone below the grid's sticky header so its edge handle remains clickable"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Keep horizontal thumb capture private to the grid"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Remember the previous viewport for immediate-mode layout convergence"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Grid-local persistent track and thumb with shared paint/input geometry and layout invalidation"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Resize content before laying out this frame's header, cells and scrollbar"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Capture horizontal thumb/track input, move real content, and clamp when overflow changes"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Keep the shared scroll viewport but replace its decorative horizontal bar only for grids"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Persist the marker inside its right-edge hit handle, including last-column fill, clipping and scroll transforms"
+    },
+    {
+      "file": "src/cui_grid.c",
+      "reason": "Reserve a persistent scrollbar row outside the clipped data viewport so the final row remains reachable"
+    }
+  ],
+  "source_grid_sha256": "a782da98fba2c694efeee8cf4b637199d3ff62461c3ec56c6170a0f910e6a853",
+  "staged_grid_sha256": "cd6988098ee5bf22aabc7e74eddb6803cf7c5bbf07ab433de3c0783aa37d479e",
+  "authored_sha256": {
+    "scripts/stage.py": "c33eec814a1d25088d2c6ae756946b775d280aae8ddc751ece1f026ed7cb6881",
+    "scripts/campaign.py": "a161a08ad410f603f18861bc39b236d5f8173b57783cd1d6a3e3d6e4693a9340",
+    "scripts/suites.py": "f0ba74586851b3344b5f353688f71edcef275dccda6cb56f4e2706d8d9ccbfa2",
+    "tests/grid/fixture.c": "2878b02f5142fd2006cf1bb3fe73b64eace1707347c4693f8dd3f896b28ada61",
+    "tests/grid/run.py": "c3dd113015be2668223e283952ba4d53e474ab6a8fcfe57c5eb94b7f872d8b02",
+    "tests/recipe/test_grid_stage.py": "982a5fc7c0a990d9c3aef3a12d1e8a6dd3da57855a79c4ac34e3b5826b1ec08e",
+    "tests/recipe/test_source_identity.py": "85ad0233f61e76f2ab7673f7aaadeb078829e763634240388ab23c795a181df7"
+  },
+  "tools": {
+    "DotCC": {
+      "DotCC.Lib.dll": "3739d2cf9acdea0afbdc16538d32cd57c7a9b486be5ce25427d390ff38b8d78a",
+      "DotCC.Lib.pdb": "38c29197faf3e67596c5192f2c15b9f5577d9f167c5a30884270292404f0cd9c",
+      "LALR.CC.dll": "417a28fda54e2b794267075f7766c6f649cf174ceedb916c6ebd485fe4d09b6c",
+      "System.CommandLine.dll": "0b7790b44a438c6c2f4714ec9d408e02c5ed98145d7c89ecd9a9d11acf0932cb",
+      "cs/System.CommandLine.resources.dll": "15981e39eb96e3f1ccea6745b53ce358c85b6b30659af54cdfdfa2adf0536c20",
+      "de/System.CommandLine.resources.dll": "5cdcd1ce61a638cebe1fbd2ef4c3fc83d046670a4f6b43aeadd82d032b1af03a",
+      "dotcc": "aa88891b040209eac118029bb96c73a46a431eee12886cbdb4615cda1dc2c867",
+      "dotcc.deps.json": "78871af73af0452474943d5f9a9ca6acac30d1920a5c680457a9dec73ff5834c",
+      "dotcc.dll": "9e1b10179cb5b58e4b5a1e09650e7a174aa07cbae125547c4497977bd821f494",
+      "dotcc.pdb": "56cfb16b2ec7f0e2c24ed23b36f7925109e537301714c6bf98f600573f4d9794",
+      "dotcc.runtimeconfig.json": "5acdb16a460772054343c970894d62b803d3afa33dc719a66317f94d58119b1b",
+      "es/System.CommandLine.resources.dll": "1931512c78045dc88f68bc71f9fe7dcf1e3a679ace15b42ddbfc6235978ebc72",
+      "fr/System.CommandLine.resources.dll": "d161253276bd0079e6edd24c689b7e8c36c115c787af0bd528cd86422f94b32d",
+      "it/System.CommandLine.resources.dll": "a9a0ab1041642a0c1a3b7bef39151e2ef393a79a3e5cccd538bd7639bb11f2f9",
+      "ja/System.CommandLine.resources.dll": "ea81cd7153ca5e2ebb6419a76510c241a9d87c8ddba7b850d56bed4d7240e668",
+      "ko/System.CommandLine.resources.dll": "cea119f65a5114c40c32ed06f77f3454d7971ae14397b5e0500005ec136375ad",
+      "pl/System.CommandLine.resources.dll": "d1b332ac112bd517fcd4ac8f97353fb075b1fd40dacf516101c505a303988f6c",
+      "pt-BR/System.CommandLine.resources.dll": "15dfe1a5101b90c0cc3c8d8ed9a483786788a2dbeb0e0df75c70d9df938e5f8e",
+      "ru/System.CommandLine.resources.dll": "3a7bf2fb8c47b2ee365981260324715fc5abb810f92dde4e2e7be094f5734340",
+      "tr/System.CommandLine.resources.dll": "8ad9d45e731598c6fc67ec85a33e90920595b7ab25a88170a7a3a74a7cd9e9a6",
+      "zh-Hans/System.CommandLine.resources.dll": "70ccd79ef38beb16dfd5736a68e60d5812dcc5ab531f63e6c5e33e8a88cae253",
+      "zh-Hant/System.CommandLine.resources.dll": "5141ce74409ee7fb9aa343813f24ebfb7a20871b03df81891447d929d70ac008"
+    },
+    "DotCC.PostProcess": {
+      "Microsoft.CodeAnalysis.CSharp.dll": "c2012a0674c8306930ba21476d16c51a795cbf4970d7e34cf56f0f84f63f2a94",
+      "Microsoft.CodeAnalysis.dll": "575dd14082d5e92138b6e51b8c1642919ba634dc8011d883ee971382d55162f7",
+      "cs/Microsoft.CodeAnalysis.CSharp.resources.dll": "9413cafc573f2c3c70ed2656ccb4c11a7b72556655a2aa0a137b068efe1f5f50",
+      "cs/Microsoft.CodeAnalysis.resources.dll": "e47097c575a60c720a38a611327f341bf8f427787157103134654ff9d917b93e",
+      "de/Microsoft.CodeAnalysis.CSharp.resources.dll": "b39bbb8fd6a50d85a7fac75feb48595e13eca8fb38d3bdb5d3a64c3b410f52a1",
+      "de/Microsoft.CodeAnalysis.resources.dll": "4b7a72d69794b1714081628058de0b9138aec514c647f63f6c5706acc925e1ca",
+      "dotcc-postprocess": "b3333715f9ae224322386613094d0f917d0c19e888cf383e6060916e34e5521c",
+      "dotcc-postprocess.deps.json": "7b72b07bf5b04bdbb2a7c45d168e385df7d7ccd924b839ce53777d4b59ee8bcd",
+      "dotcc-postprocess.dll": "59eb3ac99e7f7fd391fbd574c1bba4897fb0ba50fd856e49740725cfcf640a90",
+      "dotcc-postprocess.pdb": "4b92fcbe4f4ab78b7829af854160de1fb602231c82d3b163f50609cbe6af9089",
+      "dotcc-postprocess.runtimeconfig.json": "9950d4583cfc9a106857c0d5b8a75b53e8774852b57b80bc3823a74d44a4d87f",
+      "es/Microsoft.CodeAnalysis.CSharp.resources.dll": "30a93c7e49b6a77fb1fff2a021d22a117e9b0987b855d9a4929da2857be878f8",
+      "es/Microsoft.CodeAnalysis.resources.dll": "73bab8b8eb76600a29d50c10abc3dc173919b6968e2c454c68ea971d1603873f",
+      "fr/Microsoft.CodeAnalysis.CSharp.resources.dll": "a6c2d2aabb6de3676ce2b31d47362adbc919c42900ffdc82ca20ac0cdd5373d5",
+      "fr/Microsoft.CodeAnalysis.resources.dll": "6c2fc7f42de1a86cbb4b4e4acb21460f26f47545611769233eaa7aae2e7addb7",
+      "it/Microsoft.CodeAnalysis.CSharp.resources.dll": "9f4c8e00101154d99f1eae589e626016da367e7f3421f0c1fe5342f68bc83481",
+      "it/Microsoft.CodeAnalysis.resources.dll": "b7ec4de669c873506c8ef8709131efdf44562426d7abf6a5414918da6feb1949",
+      "ja/Microsoft.CodeAnalysis.CSharp.resources.dll": "243fd72ed6a3b7dccaff885e95c512e4ee1f70403ea8961a51fd77444b532ddb",
+      "ja/Microsoft.CodeAnalysis.resources.dll": "0a02b8f9ad53901f2ef3b1f5764802ae822db1cd5b49ad669a2b8dd8a655a6d5",
+      "ko/Microsoft.CodeAnalysis.CSharp.resources.dll": "61be04a3cb54977754c78b22ebede7e945325301a56d1a10b23a1d04146fb846",
+      "ko/Microsoft.CodeAnalysis.resources.dll": "c767ecdc184a461a99038a6b090db0a68bb0f9972112234bf52d3d97a3542091",
+      "pl/Microsoft.CodeAnalysis.CSharp.resources.dll": "76a88d7893570a5f9446dac6a7a6ee33d6a7666ccb47f27d363bbe13d24881ce",
+      "pl/Microsoft.CodeAnalysis.resources.dll": "8d9301ac2878fa8fbf9265b320f6c46cbec503aa9e3c7ad9c9ffa0b7410ba067",
+      "pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll": "34c09aeb034678f6c65b7a985fc6949267e8abde180082455dd7a8d20587f77f",
+      "pt-BR/Microsoft.CodeAnalysis.resources.dll": "7e5d9dba2b2931c39c4a59dce422e2c9bae2be1dddc5adea659abe98598e6b05",
+      "ru/Microsoft.CodeAnalysis.CSharp.resources.dll": "81fb2131b25ed77575263b335b0cd123dc34444f6f56e5343eb341b0bfcb99f8",
+      "ru/Microsoft.CodeAnalysis.resources.dll": "6924f2ae0ec897bb7310ff01173d3610978de7654a9cc3e564a9b60fef87b5f2",
+      "tr/Microsoft.CodeAnalysis.CSharp.resources.dll": "0a5e480f7c4d8d325ae0626759c40c90303828cef5c4901ddcad3cf1798f09cc",
+      "tr/Microsoft.CodeAnalysis.resources.dll": "694a81904d53318e4ee57a8a103fe0a3d0ecf4f1f33ce7c64fb74bdf35e6a050",
+      "zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll": "97fc6af291189b657049a358683e726496d8263f4043ff0dd61769aea14ef1bd",
+      "zh-Hans/Microsoft.CodeAnalysis.resources.dll": "9624311ea3587b371dcad16fb2c20b0f2d682f26cebeab43cec2f9f7efc19245",
+      "zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll": "553cddfd1172c2438422202a936bc14293fd0abc3cbf6b1c433f5cbe7ddad73d",
+      "zh-Hant/Microsoft.CodeAnalysis.resources.dll": "6b9ce2c3d1e6bedb97f78fc9fffc4acddbdd5c6cb23a6befd156cc43906ecc31"
+    }
+  },
+  "dotnet_sdk": "10.0.114",
+  "generation": {
+    "receipt": "artifacts/campaign/20261112-183945-989745cb/receipt.json",
+    "command": "python3 Scripts/campaign.py translate cui --jobs 4 --tools reuse",
+    "tools_provenance": "Freshly built by the immediately preceding translation in this work root; unchanged compiler/postprocessor tool closures reused for final complete emission.",
+    "core_units": 58,
+    "gallery_units": 2,
+    "forms": [
+      "raw",
+      "processed"
+    ],
+    "canonical_builds": "core and gallery companion passed for both forms"
+  },
+  "grid": {
+    "receipt": "artifacts/campaign/20261112-184312-e7b0a85a/receipt.json",
+    "command": "python3 Scripts/campaign.py test cui --suite grid --form all --mode all --tools reuse",
+    "native": {
+      "status": "passed",
+      "checks": 110,
+      "app_backend": "none; offscreen core; same staged adaptations, shaping, image formats and embedded fonts"
+    },
+    "variants": [
+      {
+        "form": "raw",
+        "mode": "jit",
+        "status": "passed",
+        "checks": 110,
+        "exact_pixel_snapshots": 14
+      },
+      {
+        "form": "raw",
+        "mode": "aot",
+        "status": "passed",
+        "checks": 110,
+        "exact_pixel_snapshots": 14
+      },
+      {
+        "form": "processed",
+        "mode": "jit",
+        "status": "passed",
+        "checks": 110,
+        "exact_pixel_snapshots": 14
+      },
+      {
+        "form": "processed",
+        "mode": "aot",
+        "status": "passed",
+        "checks": 110,
+        "exact_pixel_snapshots": 14
+      }
+    ],
+    "exact_pixel_sha256": {
+      "fill-last.rgba": "e4c4e7afbc5f674654b80a4414f49b9a6b938276bf864ad0c904c4a8bbf2c2c0",
+      "hover.rgba": "c6db199d1ca07cf7dea759dfa96c4e68cc4b704cbbd3928be3e71bc96cc20deb",
+      "last-row.rgba": "667928df4e87a50c7a9f8f02cf49c94343c76eb559bf727d7b3b89fc7843d508",
+      "rest.rgba": "9414981b2b049a80b62ec61cb439f9cd07bcea7299c0809ba1693f392b4619c1",
+      "thumb-left.rgba": "fafc162f365618c1daff3733c1160da230be4c1737c94402e910724adefb0d86",
+      "narrow-clipped.rgba": "d778117cf9392fc49649bfee26ba08e217fa6ef632ae4804b1d0f25d41cb6ae3",
+      "fill-resized-overflow.rgba": "60b08af16a816e25b546ce5e97168f0ee5d8361e88eeaec014a27cebc8934bf2",
+      "track-right.rgba": "98feb8cb97ffb6e4e89961d35ebd1bc607a2eafcf98e27532e17a2dd6b6a6b4c",
+      "vertical-drag.rgba": "d166a23ccbb7ee7d305ced90e8326d64274643d32bafc04a1c76e513b69d373b",
+      "resized.rgba": "84241b4579015e45b26547693f4ebb07b2162b25c4ed1da57c0df8c5e29f9830",
+      "drag-right-clamp.rgba": "98feb8cb97ffb6e4e89961d35ebd1bc607a2eafcf98e27532e17a2dd6b6a6b4c",
+      "pressed.rgba": "c6db199d1ca07cf7dea759dfa96c4e68cc4b704cbbd3928be3e71bc96cc20deb",
+      "wheel-x.rgba": "317a4676ea61c7eea64bc33564899d9f6d87acebcae3f25326965304c96c093f",
+      "empty.rgba": "93466e89f953845536bafd4c6bd59c0818b0dafd0f682be18a5c760f98c1dc8e"
+    },
+    "observation_transcript": [
+      "rest view=360.0,226.0 content=540.0,520.0 offset=0.0,0.0 first=0.0",
+      "hover view=360.0,226.0 content=540.0,520.0 offset=0.0,0.0 first=0.0",
+      "pressed view=360.0,226.0 content=540.0,520.0 offset=0.0,0.0 first=0.0",
+      "resized view=360.0,226.0 content=605.0,520.0 offset=0.0,0.0 first=0.0",
+      "track-right view=360.0,226.0 content=605.0,520.0 offset=245.0,0.0 first=-245.0",
+      "drag-right-clamp view=360.0,226.0 content=605.0,520.0 offset=245.0,0.0 first=-245.0",
+      "thumb-left view=360.0,226.0 content=630.0,520.0 offset=164.9,0.0 first=-165.0",
+      "wheel-x view=360.0,226.0 content=630.0,520.0 offset=88.0,0.0 first=-88.0",
+      "last-row view=360.0,226.0 content=630.0,520.0 offset=132.0,294.0 first=-132.0",
+      "vertical-drag view=360.0,226.0 content=630.0,520.0 offset=132.0,0.0 first=-132.0",
+      "fill-last view=1000.0,240.0 content=1000.0,520.0 offset=0.0,0.0 first=0.0",
+      "fill-resized-overflow view=1000.0,226.0 content=1050.0,520.0 offset=0.0,0.0 first=0.0",
+      "narrow-clipped view=300.0,146.0 content=1050.0,520.0 offset=0.0,0.0 first=0.0",
+      "empty view=300.0,146.0 content=1050.0,130.9 offset=0.0,0.0 first=0.0",
+      "110 checks, 0 failed"
+    ],
+    "comparison": "Complete stdout and every named RGBA file match native exactly for every managed variant"
+  },
+  "guards_and_platform": {
+    "command": "python3 -B cui/tests/platform/run.py --source \"$CUI_SOURCE_ROOT\" --work \"$CUI_WORK_ROOT/platform\" --dotcc \"$CUI_WORK_ROOT/tool-build/bin/DotCC/release/dotcc.dll\"",
+    "status": "passed",
+    "adaptations": 32,
+    "missing_duplicate_rejections": 64,
+    "managed_platform_assertions": 130,
+    "windows_abi_shim": "test double only"
+  },
+  "recipe_tests": {
+    "command": "python3 -B -m unittest discover -s cui/tests/recipe -v",
+    "tests": 16,
+    "status": "passed"
+  },
+  "dependency_audit": {
+    "receipt": "artifacts/campaign/20261112-184443-d79689e6/receipt.json",
+    "command": "python3 Scripts/campaign.py test cui --suite audit --form all --mode jit --tools reuse",
+    "status": "passed"
+  },
+  "products": {
+    "processed": {
+      "core": {
+        "project": "generated/TranslatedCui/TranslatedCui.csproj",
+        "hashes": {
+          ".campaign-files.json": "5a53c3654d17d2a2e500f1b60ddab7724112fe3d7a71ae904bc9dd48de29ac95",
+          "Cui.00000.cs": "e676f4c27fed11551f7a06a80186a045ca1e9414f65e41abd3263eadc316e1cc",
+          "Cui.00001.cs": "df8e7756f48eaa0db123d36b717301d14e9671485de3927cb98615012760f2f2",
+          "Cui.00002.cs": "cc7338677da14f0e8a94bda02b69728f54449d60295c74688bf21dadd9c0fa93",
+          "Cui.00003.cs": "5a587271223777f1cdc3106be5f283614039083c3c15f96afd5fe675791e3f15",
+          "Cui.00004.cs": "cd733f4a1473cb061cf02334d812e49f0929896b431bef90306b084283c18ffd",
+          "Cui.00005.cs": "9a6cf0374038bbe792ad935ef740f4c8d3d83d7dd9942fd7a8f68ce7c38bd780",
+          "Cui.00006.cs": "62bdfe685a6c61a168c51f9ea7388f463843b8a15d83b425b94201df1db7cefd",
+          "Cui.00007.cs": "84a6ed383a5c0183ac5af111557e9f9c903818c2335449c947c51a23c7917fdf",
+          "Cui.00008.cs": "fa1632a3ff8c13dabbb61fbb6bf9949fef57bda4e12003b0f5a836c4be388033",
+          "Cui.00009.cs": "22e760e564193048b72e8461b1201cef5c511a461239b4d7e7fd7217311e81f1",
+          "Cui.00010.cs": "86a87151e1780537fe1b4e815f7ac011987d35cf05ffe90442fd8d37f7092aa9",
+          "Cui.00011.cs": "4f0f26d43f7574056d690f9eb5264beb769384f49cee4fee8b1e9976c71803cf",
+          "Cui.00012.cs": "1689f65a56f21ccb2e279f1ba3c102827ecfa9336facd1e7f68f2c1a3830c49b",
+          "Cui.00013.cs": "af34032d71df9babfaf654dd84a29376f28e2ec73b7789306e0b51c64f6ac71a",
+          "Cui.00014.cs": "5367e17f4361324c1c7284829b04cf29f45a624dd668ff36dd7f384c4367de84",
+          "Cui.00015.cs": "96613946ab5f1a0774d555f8c0b2ec45b6799bad86724b503f094504efc2d14e",
+          "Cui.00016.cs": "8c46a7d3b77fa2233284465c40fdd5551979bbe8b44e1a57ea563edb6a99438a",
+          "Cui.cs": "1dc5a2f9cff0743720e69450ac9704e693192e66d6705656f970ab4c67831326",
+          "Dotcc.ManagedSymbols.json": "56e3d2630bdd5305e3789dc4df9ca7986a9df595226a7040417ace980b0e5dfb",
+          "Dotcc.SourceFiles.txt": "666c95f6248d2251ef3a2836cad3da507c83c7b1c5704775aa386d316c897548",
+          "TranslatedCui.csproj": "a503aa26492b9d84d030df3793228f7df131c8c78ad8673d8372a62b7489064a",
+          "notices/GLFW-LICENSE.md": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462",
+          "notices/LICENSE": "993ce06560d0aa89d7825c205b676caf14ebf7483989cd5edd597a5a285a5633",
+          "notices/LICENSE-Geist.txt": "934b987e215a2bc463d7b1a99456c1d83e9505f5ef6d8b0dd439181fb2414b1b",
+          "notices/LICENSE-Inter.txt": "cc36dd53b88f8c7f138b9708e0c4b598816e4e52c7e252859e67e1e7edbcf117",
+          "notices/LICENSE-Lucide.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+          "notices/THIRD_PARTY.md": "49a8cabf46f03cec8bfbffdfa3b60a684dd699967098f187768ec84181d23e35"
+        }
+      },
+      "companions": {
+        "TranslatedCuiGallery": {
+          "project": "generated/TranslatedCuiGallery/TranslatedCuiGallery.csproj",
+          "hashes": {
+            ".campaign-files.json": "9860c9eff544a6c21d89e7a7006e688b635e3f26cc40997fdb20b51b1a350fb3",
+            "Dotcc.SourceFiles.txt": "efe527a441ddc9ea704f9d6b26ccbe609028d2932a9b62cc961959e5e59b92ec",
+            "Gallery.00000.cs": "8bb4f09003c1fdb3842b013905cdd00984e6c1623bd4ab838e93243480f93446",
+            "Gallery.00001.cs": "409846c387cfc7767761e3266071a6cd4926453304482406a3c9dfaf09164c5c",
+            "Gallery.cs": "1cc296d46fd9069daf4ea6b69531929c8349a88b36db369ef5a573bade6217d6",
+            "TranslatedCuiGallery.csproj": "44785e122207d0b4650bc037cff03efb217fc77b500cf2d5633c52840a5c227a",
+            "notices/LICENSE": "993ce06560d0aa89d7825c205b676caf14ebf7483989cd5edd597a5a285a5633",
+            "notices/THIRD_PARTY.md": "49a8cabf46f03cec8bfbffdfa3b60a684dd699967098f187768ec84181d23e35",
+            "upstream/gallery_more.c": "1c083dbdef6fa97cde088c29ee0547bee2de32cb1f0697f35f2cee0259a63f02",
+            "upstream/gallery_more.h": "04225c16a2712518b6bf517a0880b0caffc337b7b16f23b8a647c9c32792de0c",
+            "upstream/gallery_ui.c": "012dabfff1234ac8cb497901779f4d329589d9bda4e09e729db35697c382b250",
+            "upstream/gallery_ui.h": "82b030ab36290bad74e68e5d9e34147298a580de2911cf691554c1be1d309bf7",
+            "upstream/provenance.json": "81daecca234f366f720c3eccd501307b0b31f45e756cd1822c3582fd3ee50429"
+          }
+        }
+      }
+    },
+    "raw": {
+      "core": {
+        "project": "generated/TranslatedCui.Raw/TranslatedCui.csproj",
+        "hashes": {
+          ".campaign-files.json": "5a53c3654d17d2a2e500f1b60ddab7724112fe3d7a71ae904bc9dd48de29ac95",
+          "Cui.00000.cs": "8f4de07fb8cdc3287ea017781d21a32af711ae9ddec8ea597efb37c066455a69",
+          "Cui.00001.cs": "d035e91e887aeba6e744bdaa19c080015ecbffb5a42f248dc71f14b61375b14b",
+          "Cui.00002.cs": "e6bab0072bcfc1c468a306d23b4df527e35cbed0bca119ed900a3b14ae903be2",
+          "Cui.00003.cs": "b3f964c787ee0729022a6e838a5b9cb65cd905490eada8eb949bc0c3bd20bbe8",
+          "Cui.00004.cs": "5be049268f24e4524b93e4dd4ffdde9a5d37393f74f27aa984dc5e80acc6b5c4",
+          "Cui.00005.cs": "e77613b6f068392c83a14fdab7399b71cc4de8817c3e087457499ea9bd869825",
+          "Cui.00006.cs": "41b2d2fd3d57100738ed106f6368a4ec41aa53eb4aad4a518110a12d78e2bdc0",
+          "Cui.00007.cs": "f4c0fda4ca3731901493cd5f8d75a762b40955c1d1fd28ae6e6986aee6337128",
+          "Cui.00008.cs": "16c713af0a78dab050ab03ea9040dc542fc33d356fb049d66d22edf2659fd5ad",
+          "Cui.00009.cs": "37e83069edda938bd07c3afb037aa4bb45908be93df1bf8dbf5491de526042a7",
+          "Cui.00010.cs": "190a77e1eeadb15a2b45bb5935b508600029888a16b2ed6babb31935123dd129",
+          "Cui.00011.cs": "42f17008b3bb59e88367d3068e2e170063018e349fc1bfa2a8e3a03533b8bf87",
+          "Cui.00012.cs": "216828e1ad3608cc311057e59141996c52dcbd6e90dde53d443802bd0c5f339e",
+          "Cui.00013.cs": "231953f624bbd16536fa0d44e0b4b2ff7fef4c954a5345e02bd9eb1c35e98bc9",
+          "Cui.00014.cs": "fee6e303e574a23c872369967c6dd3df707943f94f81ce2c4fa2c7f0b09cae09",
+          "Cui.00015.cs": "897ff4af9b4d5805136897f4d456afcae78391fd0f1829d33c439a21a6b3fcfa",
+          "Cui.00016.cs": "d8c08d90f708766c0332d59fa9696c1985691544aad5e5914c79de81a22a78d5",
+          "Cui.cs": "1dc5a2f9cff0743720e69450ac9704e693192e66d6705656f970ab4c67831326",
+          "Dotcc.ManagedSymbols.json": "56e3d2630bdd5305e3789dc4df9ca7986a9df595226a7040417ace980b0e5dfb",
+          "Dotcc.SourceFiles.txt": "666c95f6248d2251ef3a2836cad3da507c83c7b1c5704775aa386d316c897548",
+          "TranslatedCui.csproj": "1900d6ebca7fa6115c6cc7b7d84079fbfa8ed0f1179ff62f761ed7922f7fd72d",
+          "notices/GLFW-LICENSE.md": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462",
+          "notices/LICENSE": "993ce06560d0aa89d7825c205b676caf14ebf7483989cd5edd597a5a285a5633",
+          "notices/LICENSE-Geist.txt": "934b987e215a2bc463d7b1a99456c1d83e9505f5ef6d8b0dd439181fb2414b1b",
+          "notices/LICENSE-Inter.txt": "cc36dd53b88f8c7f138b9708e0c4b598816e4e52c7e252859e67e1e7edbcf117",
+          "notices/LICENSE-Lucide.txt": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
+          "notices/THIRD_PARTY.md": "49a8cabf46f03cec8bfbffdfa3b60a684dd699967098f187768ec84181d23e35"
+        }
+      },
+      "companions": {
+        "TranslatedCuiGallery": {
+          "project": "generated/TranslatedCuiGallery.Raw/TranslatedCuiGallery.csproj",
+          "hashes": {
+            ".campaign-files.json": "9860c9eff544a6c21d89e7a7006e688b635e3f26cc40997fdb20b51b1a350fb3",
+            "Dotcc.SourceFiles.txt": "efe527a441ddc9ea704f9d6b26ccbe609028d2932a9b62cc961959e5e59b92ec",
+            "Gallery.00000.cs": "5928900391ed45e93a8e48ddec0bed1f83f3bfc81f4845dfac47d2f8d45f514f",
+            "Gallery.00001.cs": "177ebce5a06f96c026c0bdd9b476f5e8477fd03adf72d6f8c67b52ad590f0147",
+            "Gallery.cs": "1cc296d46fd9069daf4ea6b69531929c8349a88b36db369ef5a573bade6217d6",
+            "TranslatedCuiGallery.csproj": "44785e122207d0b4650bc037cff03efb217fc77b500cf2d5633c52840a5c227a",
+            "notices/LICENSE": "993ce06560d0aa89d7825c205b676caf14ebf7483989cd5edd597a5a285a5633",
+            "notices/THIRD_PARTY.md": "49a8cabf46f03cec8bfbffdfa3b60a684dd699967098f187768ec84181d23e35",
+            "upstream/gallery_more.c": "1c083dbdef6fa97cde088c29ee0547bee2de32cb1f0697f35f2cee0259a63f02",
+            "upstream/gallery_more.h": "04225c16a2712518b6bf517a0880b0caffc337b7b16f23b8a647c9c32792de0c",
+            "upstream/gallery_ui.c": "012dabfff1234ac8cb497901779f4d329589d9bda4e09e729db35697c382b250",
+            "upstream/gallery_ui.h": "82b030ab36290bad74e68e5d9e34147298a580de2911cf691554c1be1d309bf7",
+            "upstream/provenance.json": "81daecca234f366f720c3eccd501307b0b31f45e756cd1822c3582fd3ee50429"
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Actual Windows execution unrun",
+    "No new full historical gallery sweep",
+    "Offscreen input/API and software rasterization; no new OS-delivered pointer or GL presentation qualification",
+    "Viewport-width and overflow layout changes settle across requested follow-up frames",
+    "Not every grid option is covered by this focused replay"
+  ]
+}

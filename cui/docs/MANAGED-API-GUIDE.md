@@ -232,6 +232,14 @@ the editable buffer uses a checked lease. Option pointees remain stable, notably
 the placeholder retained for deferred painting. Visible code and marks are copied
 by CUI. The ManagedGallery Code page demonstrates this API.
 
+For diagnostic messages, choose `Lang = "logs"` and `ReadOnly = true`. The
+authored [logs extension](LOGS-VALIDATION.md) colors only a recognized severity
+word after a leading `HH:mm:ss` timestamp (optionally followed by one to seven fractional digits).
+Trace/debug are muted, information blue, warning amber, error red/pink and
+critical/fatal purple, using the existing theme palette. Timestamp and message
+text stay plain; indented SQL and stack-trace lines remain visible. Selection/copy
+retains the original spaces, tabs and UTF-8. It also supports code blocks.
+
 [The contract](MANAGED-API-CONTRACT.md) maps every distinct call/type used by the
 upstream gallery to its typed wrapper. `Ui.Api.cs` and `Types.cs` are the exact
 method/option catalog; `Ui.Overloads.cs` adds count-inferred and scope conveniences.
