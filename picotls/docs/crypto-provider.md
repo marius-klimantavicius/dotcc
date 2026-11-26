@@ -1,7 +1,7 @@
 # BCL provider contract
 
 The product is the unchanged pinned picotls core at revision
-`3598470df01264da85157025ed10db0f7e103790`, translated to C# and referenced by
+`e999a3d9980843905b6c3b0f519c8a59fa45efdb`, translated to C# and referenced by
 `src/BclProvider/BclProvider.csproj`. The provider and owning TLS facade live in
 `Managed.Security`. Protocol state machines, HMAC and HKDF remain translated core
 code; application cryptographic operations use .NET 10 BCL APIs.

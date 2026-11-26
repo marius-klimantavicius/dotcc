@@ -1,6 +1,7 @@
 # Source and configuration
 
-The product uses the official Bellard QuickJS **2026-06-04** release. The exact
+The product uses Bellard QuickJS **2026-06-04**, the latest archive listed on
+2026-11-26 by the [upstream project](https://bellard.org/quickjs/). The exact
 archive URL, layout and SHA-256 are recorded in
 [`config/source.json`](../config/source.json). The digest was computed from the
 official archive; it is not an independently signed upstream checksum. Shared

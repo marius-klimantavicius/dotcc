@@ -43,8 +43,8 @@ allowlists for new upstream versions. Regenerate and rerun the relevant tests
 after switching: historical passing receipts do not validate a new source.
 The MsQuic input is MIT licensed (`LICENSE` in the unchanged reference tree).
 
-The required picotls input remains
-`3598470df01264da85157025ed10db0f7e103790`; its archive, MIT notices and native
+The selected picotls revision is
+`e999a3d9980843905b6c3b0f519c8a59fa45efdb`; its archive, MIT notices and native
 test-only dependency are recorded in [picotls inputs](../../picotls/config/inputs.json)
 and [source documentation](../../picotls/docs/source.md).
 

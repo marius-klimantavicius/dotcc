@@ -2,7 +2,7 @@
 #pragma once
 #include "platform_internal.h"
 
-#define MSQUIC_HOST_VERSION 1
+#define MSQUIC_HOST_VERSION 2
 typedef struct MSQUIC_HOST_TABLE {
     uint32_t Size;
     uint32_t Version;
@@ -58,8 +58,8 @@ typedef struct MSQUIC_HOST_TABLE {
     uint32_t (*CxPlatProcCurrentNumber)(void* HostContext);
     unsigned int (*CxPlatRandom)(void* HostContext, uint32_t BufferLen, void* Buffer);
     void (*CxPlatRecvDataReturn)(void* HostContext, CXPLAT_RECV_DATA* RecvDataChain);
-    unsigned int (*CxPlatResolveRoute)(void* HostContext, CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint8_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback);
-    void (*CxPlatResolveRouteComplete)(void* HostContext, void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint8_t PathId);
+    unsigned int (*CxPlatResolveRoute)(void* HostContext, CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint32_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback);
+    void (*CxPlatResolveRouteComplete)(void* HostContext, void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint32_t PathId);
     void (*CxPlatRwLockAcquireExclusive)(void* HostContext, CXPLAT_RW_LOCK* Lock);
     void (*CxPlatRwLockAcquireShared)(void* HostContext, CXPLAT_RW_LOCK* Lock);
     void (*CxPlatRwLockInitialize)(void* HostContext, CXPLAT_RW_LOCK* Lock);

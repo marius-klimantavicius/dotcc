@@ -1,28 +1,28 @@
 {
   "format": "dotcc-msquic-upstream-test-inventory-v1",
-  "commit": "80a065112426bce68c1da42d026478d3e40fd45e",
-  "source_archive_sha256": "2daf1afdf1a3a4b5c8fdba882c2c702ba2a48ad2eaa0d9e50486340a89757e06",
-  "source_pin_sha256": "ffc292c11d5d09f18348f318ce812c394aa7ddf6fbcd6c47b208d487b2607a4e",
+  "commit": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "source_archive_sha256": "848b806195e52a8fc4afd102db869e0666e8e4ce93eebe426c85213dac59cddd",
+  "source_pin_sha256": "323125ece20e559f0a48336b379a8f79b99e0a9b665be7d0eabcebc10eff89f8",
   "scope": "Literal GoogleTest declarations in src C/C++ sources; all preprocessor branches included",
   "execution_claim": false,
   "parameter_expansions_counted": false,
   "files": [
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "sha256": "c32d19804d80f6af948115d00e4297b5c6793543c3063ea4b2bbe369c20f4ffb",
+      "sha256": "1614951d0985e4be950573f0e45a3fd2aa26c341a14da3cd6efec9c3561796ed",
       "declarations": 76,
       "category": "core-unit"
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "sha256": "41cef5f9e4b5a30c3aa951bb1f402becfd7f74ba675af708695571ec6eefe604",
+      "sha256": "17b383e7da30455dace61e6ade0446c3f9c4c743233657ee7a993aad019a35eb",
       "declarations": 53,
       "category": "core-unit"
     },
     {
       "path": "src/core/unittest/FrameTest.cpp",
-      "sha256": "b4a3d44b455a4a247511c94fa9f9dd6b4f882add0870be3826035d989cb2a714",
-      "declarations": 34,
+      "sha256": "3491118da3c8c47148a72699bf08f342b6bc3a964044eb536b023ec9b2e46c25",
+      "declarations": 38,
       "category": "core-unit"
     },
     {
@@ -38,21 +38,27 @@
       "category": "core-unit"
     },
     {
+      "path": "src/core/unittest/PathTest.cpp",
+      "sha256": "87a4a8cf8fa26711548986deb730497c66bda28bb881116cab90f37a47d9e07e",
+      "declarations": 12,
+      "category": "core-unit"
+    },
+    {
       "path": "src/core/unittest/RangeTest.cpp",
-      "sha256": "89c333aa781066c69da77ba19d8fd0b55349a377c8137e7f7e4143f318d33cc9",
-      "declarations": 36,
+      "sha256": "185a02ae0ff56a9048faa1fb82f0d610972ba7bb6a0183d2dd6c67d93b157b1b",
+      "declarations": 37,
       "category": "core-unit"
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "sha256": "488442e864d8711d7a05070faf6c4bf8d03bf47b85589428570aae5849dcc14d",
-      "declarations": 60,
+      "sha256": "6a6b27307619857d5f9f090184a2762cbc94c8083c4f81d5049561af229667b6",
+      "declarations": 62,
       "category": "core-unit"
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "sha256": "2440ce91002e1ad2f1c7bb45251f0d9bc84fb64bfee5e55d1a60c68bc42ab0cd",
-      "declarations": 17,
+      "sha256": "739c695e30ad2aee33b288cec92319a61777cc27f3d68cecfd4afafa18b0ab8a",
+      "declarations": 19,
       "category": "core-unit"
     },
     {
@@ -105,13 +111,19 @@
     },
     {
       "path": "src/platform/unittest/DataPathTest.cpp",
-      "sha256": "fe18f6afd1c119ed9f803ad845224ee44b5ba6a2447be65a2a1c57890119475e",
+      "sha256": "e29047fb7cd3ddb25ec162b5104bbae1ef2de16ed23e83fe867ed004733e3cb7",
       "declarations": 26,
       "category": "platform-unit"
     },
     {
       "path": "src/platform/unittest/PlatformTest.cpp",
       "sha256": "15101fcf2468c2b83256148a0c9b78fe396c71433bca09c9c4b299eea193786e",
+      "declarations": 6,
+      "category": "platform-unit"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "sha256": "20be8054e939eeb29768906bfe01154d8bbeabbdc16675072d7cfd20fa90aad1",
       "declarations": 6,
       "category": "platform-unit"
     },
@@ -129,15 +141,15 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "sha256": "13dff6e634fea3e6175cd0a094aca4aa3342047aafc0989e70c435b792abbe3b",
-      "declarations": 172,
+      "sha256": "7102fd3fea7ab75717898a2b982d86482e2d1e23730cf695cc66f2f008009bd2",
+      "declarations": 173,
       "category": "transport-api"
     }
   ],
   "cases": [
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 350,
+      "line": 352,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataLost_EnterRecovery",
@@ -146,7 +158,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 371,
+      "line": 373,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataLost_PersistentCongestion",
@@ -155,7 +167,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 395,
+      "line": 397,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataLost_NonPersistent",
@@ -164,7 +176,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 423,
+      "line": 425,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataLost_AlreadyInRecovery",
@@ -173,7 +185,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 462,
+      "line": 464,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_MinRttUpdate",
@@ -182,7 +194,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 481,
+      "line": 483,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_MinRttExpired",
@@ -191,7 +203,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 506,
+      "line": 508,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_MinRttNotValid",
@@ -200,7 +212,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 525,
+      "line": 527,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_MinRttNoUpdate",
@@ -209,7 +221,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 549,
+      "line": 551,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_NewRoundTrip",
@@ -218,7 +230,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 569,
+      "line": 571,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_RecoveryExit",
@@ -227,7 +239,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 599,
+      "line": 601,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_RecoveryStayUpdateWindow",
@@ -236,7 +248,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 630,
+      "line": 632,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_TransitToProbeRtt",
@@ -245,7 +257,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 644,
+      "line": 646,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_ExitingQuiescenceSuppressesProbeRtt",
@@ -254,7 +266,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 681,
+      "line": 683,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_BtlbwFoundDetection",
@@ -263,7 +275,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 695,
+      "line": 697,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_StartupToDrain",
@@ -272,7 +284,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 762,
+      "line": 764,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_DrainToProbeBw",
@@ -281,7 +293,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 779,
+      "line": 781,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "HandleAckInProbeRtt_StartTimer",
@@ -290,7 +302,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 798,
+      "line": 800,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "HandleAckInProbeRtt_ExitToStartup",
@@ -299,7 +311,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 825,
+      "line": 827,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "HandleAckInProbeRtt_ExitToProbeBw",
@@ -308,7 +320,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 867,
+      "line": 869,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BtlbwFound_BandwidthGrowingResetsCounter",
@@ -317,7 +329,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 895,
+      "line": 897,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "RecoveryWindow_GrowthAddsBytes",
@@ -326,7 +338,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 941,
+      "line": 943,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "CanSend_BelowCW",
@@ -335,7 +347,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 953,
+      "line": 955,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "CanSend_WithExemptions",
@@ -344,7 +356,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 972,
+      "line": 974,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_CcBlocked",
@@ -353,7 +365,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 989,
+      "line": 991,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_NoPacing_TimeSinceLastSendInvalid",
@@ -362,7 +374,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1005,
+      "line": 1007,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_PacingDisabled",
@@ -371,7 +383,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1020,
+      "line": 1022,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetCongestionWindow_Normal",
@@ -380,7 +392,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1033,
+      "line": 1035,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetCongestionWindow_InRecovery",
@@ -389,7 +401,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1052,
+      "line": 1054,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetCongestionWindow_ProbeRtt",
@@ -398,7 +410,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1071,
+      "line": 1073,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetNetworkStatistics",
@@ -407,7 +419,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1089,
+      "line": 1091,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SpuriousCongestionEvent_ReturnsFalse",
@@ -416,7 +428,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1101,
+      "line": 1103,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "LogOutFlowStatus_NoCrash",
@@ -425,7 +437,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1113,
+      "line": 1115,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateBlockedState_BecameBlocked",
@@ -434,7 +446,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1129,
+      "line": 1131,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateBlockedState_BecameUnblocked",
@@ -443,7 +455,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1149,
+      "line": 1151,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetAppLimited_BelowCW",
@@ -452,7 +464,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1162,
+      "line": 1164,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetAppLimited_AboveCW",
@@ -461,7 +473,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1180,
+      "line": 1182,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetExemption_GetExemptions",
@@ -470,7 +482,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1195,
+      "line": 1197,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetBytesInFlightMax",
@@ -479,7 +491,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1207,
+      "line": 1209,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataSent_DecrementExemptions",
@@ -488,7 +500,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1225,
+      "line": 1227,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataSent_NoExemptionDecrement",
@@ -497,7 +509,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1245,
+      "line": 1247,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataInvalidated_BecomesUnblocked",
@@ -506,7 +518,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1275,
+      "line": 1277,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_MinRttMax",
@@ -515,7 +527,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1293,
+      "line": 1295,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetTargetCwnd_NoMinRttSample",
@@ -524,7 +536,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1332,
+      "line": 1334,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_MinRttBelowPacingInterval",
@@ -533,7 +545,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1355,
+      "line": 1357,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_StartupPacing",
@@ -542,7 +554,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1381,
+      "line": 1383,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_CappedByQuarter",
@@ -551,7 +563,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1403,
+      "line": 1405,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "GetSendAllowance_NonStartupPacing",
@@ -560,7 +572,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1425,
+      "line": 1427,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "Initialize_DefaultState",
@@ -569,7 +581,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1458,
+      "line": 1460,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "Reset_FullReset",
@@ -578,7 +590,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1482,
+      "line": 1484,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "Reset_PartialReset",
@@ -587,7 +599,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1501,
+      "line": 1503,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataSent_Basic",
@@ -596,7 +608,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1516,
+      "line": 1518,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataSent_QuiescenceExit",
@@ -605,7 +617,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1530,
+      "line": 1532,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataInvalidated_Basic",
@@ -614,7 +626,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1547,
+      "line": 1549,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_Implicit",
@@ -623,7 +635,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1571,
+      "line": 1573,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_ImplicitWithNetStats",
@@ -632,7 +644,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1593,
+      "line": 1595,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_WithNetStats",
@@ -641,7 +653,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1616,
+      "line": 1618,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "OnDataAcknowledged_AppLimitedPacket",
@@ -650,7 +662,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1644,
+      "line": 1646,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateCongestionWindow_StartupGrowth",
@@ -659,7 +671,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1663,
+      "line": 1665,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateCongestionWindow_ProbeRttNoUpdate",
@@ -668,7 +680,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1685,
+      "line": 1687,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateCongestionWindow_AckHeightFilterEntry",
@@ -677,7 +689,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1725,
+      "line": 1727,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "UpdateAckAggregation_FirstCall",
@@ -686,7 +698,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1748,
+      "line": 1750,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetSendQuantum_MediumPacingRate",
@@ -695,7 +707,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1790,
+      "line": 1792,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetSendQuantum_HighPacingRate",
@@ -704,7 +716,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1831,
+      "line": 1833,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_WithLastAckedInfo",
@@ -713,7 +725,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1858,
+      "line": 1860,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_NoLastAckedInfo",
@@ -722,7 +734,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1881,
+      "line": 1883,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_ZeroSendElapsed",
@@ -731,7 +743,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1910,
+      "line": 1912,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_AckElapsedSecondBranch",
@@ -740,7 +752,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1940,
+      "line": 1942,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_ZeroAckElapsed",
@@ -749,7 +761,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1969,
+      "line": 1971,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_ZeroLengthSkipped",
@@ -758,7 +770,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 1991,
+      "line": 1993,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_BothRatesMaxSkip",
@@ -767,7 +779,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2015,
+      "line": 2017,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_AppLimitedExit",
@@ -776,7 +788,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2042,
+      "line": 2044,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_AppLimitedNoUpdate",
@@ -785,7 +797,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2073,
+      "line": 2075,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "BandwidthFilter_MultiplePackets",
@@ -794,7 +806,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2119,
+      "line": 2121,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "ProbeBw_DrainGainAdvancesCycle",
@@ -803,7 +815,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2169,
+      "line": 2171,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "ProbeBw_HighGainSuppressesCycleAdvance",
@@ -812,7 +824,7 @@
     },
     {
       "path": "src/core/unittest/BbrTest.cpp",
-      "line": 2214,
+      "line": 2216,
       "macro": "TEST_F",
       "suite": "BbrTest_DeepTest",
       "name": "SetExemption_Zero",
@@ -830,7 +842,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 272,
+      "line": 274,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnDataAcknowledged_BasicAck",
@@ -839,7 +851,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 301,
+      "line": 303,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnDataLost_WindowReduction",
@@ -848,7 +860,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 333,
+      "line": 335,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnEcn_CongestionSignal",
@@ -857,7 +869,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 364,
+      "line": 366,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "FastConvergence_AdditionalReduction",
@@ -866,7 +878,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 408,
+      "line": 410,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Recovery_ExitOnNewAck",
@@ -875,7 +887,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 442,
+      "line": 444,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Recovery_StayOnOldAck",
@@ -884,7 +896,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 486,
+      "line": 488,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Recovery_DoubleLossNoDoubleReduction",
@@ -893,7 +905,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 519,
+      "line": 521,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "MinimumWindowFloor_AfterLoss",
@@ -902,7 +914,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 549,
+      "line": 551,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "SlowStart_BytesInFlightMaxClamp",
@@ -911,7 +923,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 575,
+      "line": 577,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionAvoidance_AIMDvsCubicSelection",
@@ -920,7 +932,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 635,
+      "line": 637,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "AIMD_SequentialLinearConvergence",
@@ -929,7 +941,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 695,
+      "line": 697,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionAvoidance_RenoFriendlyRegion",
@@ -938,7 +950,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 732,
+      "line": 734,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionAvoidance_BoundedGrowthClamp",
@@ -947,7 +959,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 778,
+      "line": 780,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "SpuriousCongestion_StateRollback",
@@ -956,7 +968,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 833,
+      "line": 835,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_NotStartedToDone_ViaLoss",
@@ -965,7 +977,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 856,
+      "line": 858,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_NotStartedToDone_ViaECN",
@@ -974,7 +986,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 883,
+      "line": 885,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_ActiveToDone_ViaLoss",
@@ -983,7 +995,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 910,
+      "line": 912,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_ActiveToDone_ViaECN",
@@ -992,7 +1004,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 939,
+      "line": 941,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_AnyToDone_ViaPersistentCongestion",
@@ -1001,7 +1013,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 970,
+      "line": 972,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_TerminalState_DoneIsAbsorbing",
@@ -1010,7 +1022,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1007,
+      "line": 1009,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_DelayIncreaseDetection_TriggerActiveTransition",
@@ -1019,7 +1031,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1027,
+      "line": 1029,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_RttDecreaseDetection_ReturnToNotStarted",
@@ -1028,7 +1040,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1097,
+      "line": 1099,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_ConservativeSlowStartRounds_TransitionToDone",
@@ -1037,7 +1049,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1159,
+      "line": 1161,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CanSendScenarios",
@@ -1046,7 +1058,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1190,
+      "line": 1192,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "GetSendAllowanceScenarios",
@@ -1055,7 +1067,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1227,
+      "line": 1229,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionWindowCalculation",
@@ -1064,7 +1076,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1241,
+      "line": 1243,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "GetNetworkStatistics_RetrieveStats",
@@ -1073,7 +1085,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1283,
+      "line": 1285,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "GetNetworkStatistics_ZeroSmoothedRtt_BandwidthIsZero",
@@ -1082,7 +1094,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1325,
+      "line": 1327,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnDataAcknowledged_NetStats_ZeroSmoothedRtt_BandwidthIsZero",
@@ -1091,7 +1103,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1365,
+      "line": 1367,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionControlOnSpuriousCongestionEvent",
@@ -1100,7 +1112,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1379,
+      "line": 1381,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "ZeroBytesAcked_EarlyExit",
@@ -1109,7 +1121,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1401,
+      "line": 1403,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "AppLimited_APICoverage",
@@ -1118,7 +1130,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1435,
+      "line": 1437,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "ResetScenarios",
@@ -1127,7 +1139,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1506,
+      "line": 1508,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnDataSent_IncrementsBytesInFlight",
@@ -1136,7 +1148,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1550,
+      "line": 1552,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "OnDataInvalidated_DecrementsBytesInFlight",
@@ -1145,7 +1157,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1569,
+      "line": 1571,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Pacing_SlowStartWindowEstimation",
@@ -1154,7 +1166,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1612,
+      "line": 1614,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Pacing_CongestionAvoidanceEstimation",
@@ -1163,7 +1175,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1663,
+      "line": 1665,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "Pacing_LastSendAllowanceCarryover",
@@ -1172,7 +1184,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1692,
+      "line": 1694,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "AIMD_AccumulatorBelowWindowPrior",
@@ -1181,7 +1193,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1720,
+      "line": 1722,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "AIMD_AccumulatorAboveWindowPrior",
@@ -1190,7 +1202,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1752,
+      "line": 1754,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "AIMD_AccumulatorTriggersWindowGrowth",
@@ -1199,7 +1211,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1789,
+      "line": 1791,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CubicWindow_OverflowToBytesInFlightMax",
@@ -1208,7 +1220,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1833,
+      "line": 1835,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "TimeGap_IdlePeriodHandling",
@@ -1217,7 +1229,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1900,
+      "line": 1902,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "CongestionAvoidance_TimeGapOverflowProtection",
@@ -1226,7 +1238,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 1948,
+      "line": 1950,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "ECN_SpuriousRollbackRestoresStaleState",
@@ -1235,7 +1247,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2002,
+      "line": 2004,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "SlowStart_WindowOverflowAfterPersistentCongestion",
@@ -1244,7 +1256,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2080,
+      "line": 2082,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_InitialStateVerification",
@@ -1253,7 +1265,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2105,
+      "line": 2107,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_Disabled_NoTransitions",
@@ -1262,7 +1274,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2153,
+      "line": 2155,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_StateInvariant_GrowthDivisor",
@@ -1271,7 +1283,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2183,
+      "line": 2185,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_RecoveryExit_StatePersistence",
@@ -1280,7 +1292,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2216,
+      "line": 2218,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_SpuriousCongestion_StateNotRolledBack",
@@ -1289,7 +1301,7 @@
     },
     {
       "path": "src/core/unittest/CubicTest.cpp",
-      "line": 2263,
+      "line": 2265,
       "macro": "TEST_F",
       "suite": "CubicTest",
       "name": "HyStart_DelayIncreaseDetection_EtaCalculationAndCondition",
@@ -1603,6 +1615,42 @@
       "direct_port_status": "unqualified"
     },
     {
+      "path": "src/core/unittest/FrameTest.cpp",
+      "line": 1309,
+      "macro": "TEST",
+      "suite": "FrameTest",
+      "name": "AckFrameEncodeMinimumFit",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/FrameTest.cpp",
+      "line": 1364,
+      "macro": "TEST",
+      "suite": "FrameTest",
+      "name": "AckFrameEncodeCountAndEcnBudget",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/FrameTest.cpp",
+      "line": 1450,
+      "macro": "TEST",
+      "suite": "FrameTest",
+      "name": "AckFrameEncodeDefaultMtuLargeGaps",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/FrameTest.cpp",
+      "line": 1506,
+      "macro": "TEST",
+      "suite": "FrameTest",
+      "name": "AckTrackerEncodeTimestampRollback",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
       "path": "src/core/unittest/PacketNumberTest.cpp",
       "line": 24,
       "macro": "TEST",
@@ -1621,8 +1669,116 @@
       "direct_port_status": "unqualified"
     },
     {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 66,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "Initialize",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 89,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathById",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 103,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "MatchPacket",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 133,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "RemoveFromMiddle",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 146,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "RemoveFromFront",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 170,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "RemoveWhileIteratingBackward",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 190,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathForPacketReturnsExistingPath",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 211,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathForPacketCreatesNewPath",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 257,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathForPacketReplacesReboundPathAtCapacity",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 305,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathForPacketReturnsNullAtCapacityWithoutRebind",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 337,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "GetPathForPacketPreservesPendingReboundPathAtCapacity",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/PathTest.cpp",
+      "line": 385,
+      "macro": "TEST_F",
+      "suite": "PathTest",
+      "name": "UpdateDestCidsPrioritizesActivePathForReplacement",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 79,
+      "line": 82,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddSingle",
@@ -1631,7 +1787,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 88,
+      "line": 91,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddTwoAdjacentBefore",
@@ -1640,7 +1796,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 98,
+      "line": 101,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddTwoAdjacentAfter",
@@ -1649,7 +1805,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 108,
+      "line": 111,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddTwoSeparateBefore",
@@ -1658,7 +1814,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 118,
+      "line": 121,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddTwoSeparateAfter",
@@ -1667,7 +1823,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 128,
+      "line": 131,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddThreeMerge",
@@ -1676,7 +1832,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 139,
+      "line": 142,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddBetween",
@@ -1685,7 +1841,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 150,
+      "line": 153,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeSingle",
@@ -1694,7 +1850,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 159,
+      "line": 162,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeBetween",
@@ -1703,7 +1859,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 170,
+      "line": 173,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoAdjacentBefore",
@@ -1712,7 +1868,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 180,
+      "line": 183,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoAdjacentAfter",
@@ -1721,7 +1877,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 190,
+      "line": 193,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoSeparateBefore",
@@ -1730,7 +1886,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 200,
+      "line": 203,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoSeparateAfter",
@@ -1739,7 +1895,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 210,
+      "line": 213,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoOverlapBefore1",
@@ -1748,7 +1904,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 220,
+      "line": 223,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoOverlapBefore2",
@@ -1757,7 +1913,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 230,
+      "line": 233,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoOverlapBefore3",
@@ -1766,7 +1922,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 240,
+      "line": 243,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoOverlapAfter1",
@@ -1775,7 +1931,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 250,
+      "line": 253,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeTwoOverlapAfter2",
@@ -1784,7 +1940,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 260,
+      "line": 263,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeThreeMerge",
@@ -1793,7 +1949,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 271,
+      "line": 274,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeThreeOverlapAndAdjacentAfter1",
@@ -1802,7 +1958,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 282,
+      "line": 285,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeThreeOverlapAndAdjacentAfter2",
@@ -1811,7 +1967,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 293,
+      "line": 296,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeThreeOverlapAndAdjacentAfter3",
@@ -1820,7 +1976,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 304,
+      "line": 307,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddRangeThreeOverlapAndAdjacentAfter4",
@@ -1829,7 +1985,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 315,
+      "line": 318,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "ExampleAckTest",
@@ -1838,7 +1994,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 354,
+      "line": 357,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "ExampleAckWithLossTest",
@@ -1847,7 +2003,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 403,
+      "line": 406,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "AddLots",
@@ -1856,7 +2012,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 420,
+      "line": 423,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "HitMax",
@@ -1865,7 +2021,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 447,
+      "line": 450,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchZero",
@@ -1874,7 +2030,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 455,
+      "line": 458,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchOne",
@@ -1883,7 +2039,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 478,
+      "line": 481,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchTwo",
@@ -1892,7 +2048,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 502,
+      "line": 505,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchThree",
@@ -1901,7 +2057,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 533,
+      "line": 536,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchFour",
@@ -1910,7 +2066,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 568,
+      "line": 571,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchRangeZero",
@@ -1919,7 +2075,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 576,
+      "line": 579,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchRangeOne",
@@ -1928,7 +2084,7 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 605,
+      "line": 608,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchRangeTwo",
@@ -1937,10 +2093,19 @@
     },
     {
       "path": "src/core/unittest/RangeTest.cpp",
-      "line": 668,
+      "line": 671,
       "macro": "TEST",
       "suite": "RangeTest",
       "name": "SearchRangeThree",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/RangeTest.cpp",
+      "line": 763,
+      "macro": "TEST",
+      "suite": "RangeTest",
+      "name": "FindContainingOrNext",
       "category": "core-unit",
       "direct_port_status": "unqualified"
     },
@@ -2046,6 +2211,15 @@
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
       "line": 550,
+      "macro": "TEST",
+      "suite": "RecvBufferGrowthTest",
+      "name": "WriteGrowthCappedAtVirtualLength",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/RecvBufferTest.cpp",
+      "line": 565,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "WriteWhilePendingRead",
@@ -2054,7 +2228,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 589,
+      "line": 604,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "WriteLargeWhilePendingRead",
@@ -2063,7 +2237,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 637,
+      "line": 652,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "WriteLargeWhilePendingReadWithPartialDrain",
@@ -2072,7 +2246,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 698,
+      "line": 713,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "WriteLarge",
@@ -2081,7 +2255,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 718,
+      "line": 733,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "MultiWriteLarge",
@@ -2090,7 +2264,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 756,
+      "line": 771,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "MultiWriteLargeWhileReadPending",
@@ -2099,7 +2273,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 816,
+      "line": 831,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "ReadPartial",
@@ -2108,7 +2282,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 879,
+      "line": 894,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "ReadPendingMultiWrite",
@@ -2117,7 +2291,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 935,
+      "line": 950,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "RecvCrypto",
@@ -2126,7 +2300,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 994,
+      "line": 1009,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "DrainFrontChunkWithPendingGap",
@@ -2135,7 +2309,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1062,
+      "line": 1077,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "DrainFrontChunkWithPendingGap2",
@@ -2144,7 +2318,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1106,
+      "line": 1121,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "DrainFrontChunkExactly",
@@ -2153,7 +2327,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1147,
+      "line": 1162,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "DrainFrontChunkExactly_NoGap",
@@ -2162,7 +2336,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1185,
+      "line": 1200,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "IncreaseVirtualLength",
@@ -2171,7 +2345,16 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1220,
+      "line": 1229,
+      "macro": "TEST",
+      "suite": "RecvBufferTest",
+      "name": "NonPowerOfTwoAllocLengthCanGrow",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/RecvBufferTest.cpp",
+      "line": 1247,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "GapEdge",
@@ -2180,7 +2363,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1254,
+      "line": 1281,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "GapCycleEdge",
@@ -2189,7 +2372,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1291,
+      "line": 1318,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainGrow",
@@ -2198,7 +2381,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1325,
+      "line": 1352,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainGapGrow",
@@ -2207,7 +2390,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1364,
+      "line": 1391,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainGapEdgeGrow",
@@ -2216,7 +2399,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1401,
+      "line": 1428,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainGapCycleEdgeGrow",
@@ -2225,7 +2408,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1439,
+      "line": 1466,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainSmallWriteAppend",
@@ -2234,7 +2417,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1481,
+      "line": 1508,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "PartialDrainBigWriteAppend",
@@ -2243,7 +2426,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1525,
+      "line": 1552,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "TwoGapWithTwoChunk",
@@ -2252,7 +2435,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1573,
+      "line": 1600,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "TwoGapCycleEdgeWithTwoChunk",
@@ -2261,7 +2444,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1612,
+      "line": 1639,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "ReadCycleSpan",
@@ -2270,7 +2453,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1650,
+      "line": 1677,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "MultiGap",
@@ -2279,7 +2462,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1679,
+      "line": 1706,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "MultiGapOverwrap",
@@ -2288,7 +2471,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1719,
+      "line": 1746,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "MultiGapDead",
@@ -2297,7 +2480,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1754,
+      "line": 1781,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "ReadDrainCycleSpan",
@@ -2306,7 +2489,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1790,
+      "line": 1817,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "Dead1stChunk",
@@ -2315,7 +2498,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1823,
+      "line": 1850,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "Grow1stChunk",
@@ -2324,7 +2507,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1839,
+      "line": 1866,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "Grow2ndChunk",
@@ -2333,7 +2516,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1857,
+      "line": 1884,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "Grow3rdChunk",
@@ -2342,7 +2525,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1886,
+      "line": 1913,
       "macro": "TEST",
       "suite": "MultiRecvTest",
       "name": "ReadPendingOver2Chunk",
@@ -2351,7 +2534,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1907,
+      "line": 1934,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "ProvideChunks",
@@ -2360,7 +2543,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1936,
+      "line": 1963,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "ProvideChunksOverflow",
@@ -2369,7 +2552,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 1993,
+      "line": 2020,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "PartialDrain",
@@ -2378,7 +2561,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2017,
+      "line": 2044,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "ReadWriteManyChunks",
@@ -2387,7 +2570,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2046,
+      "line": 2073,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "NumberOfBufferNeededForRead",
@@ -2396,7 +2579,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2091,
+      "line": 2118,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "WriteTooLong",
@@ -2405,7 +2588,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2108,
+      "line": 2135,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "OutOfBuffers",
@@ -2414,7 +2597,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2153,
+      "line": 2180,
       "macro": "TEST",
       "suite": "AppOwnedBuffersTest",
       "name": "FreeBufferBeforeDrain",
@@ -2423,7 +2606,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2193,
+      "line": 2220,
       "macro": "TEST",
       "suite": "RecvBufferResetReadTest",
       "name": "ResetClearsPendingAndExternalReference_SingleMode",
@@ -2432,7 +2615,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2247,
+      "line": 2274,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWritePreservesExistingData",
@@ -2441,7 +2624,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2305,
+      "line": 2332,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWriteAtFront",
@@ -2450,7 +2633,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2359,
+      "line": 2386,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWriteExactDuplicate",
@@ -2459,7 +2642,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2394,
+      "line": 2421,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWriteMultipleGaps",
@@ -2468,7 +2651,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2456,
+      "line": 2483,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWriteThreeRangesTwoOverlaps",
@@ -2477,7 +2660,7 @@
     },
     {
       "path": "src/core/unittest/RecvBufferTest.cpp",
-      "line": 2511,
+      "line": 2538,
       "macro": "TEST_P",
       "suite": "WithMode",
       "name": "OverlapWriteThreeContiguousNonOverlapping",
@@ -2489,13 +2672,22 @@
       "line": 81,
       "macro": "TEST",
       "suite": "SettingsTest",
+      "name": "OfferedVersionsLengthLimit",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/SettingsTest.cpp",
+      "line": 115,
+      "macro": "TEST",
+      "suite": "SettingsTest",
       "name": "TestAllSettingsFieldsSet",
       "category": "core-unit",
       "direct_port_status": "unqualified"
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 141,
+      "line": 175,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "TestAllGlobalSettingsFieldsSet",
@@ -2504,7 +2696,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 171,
+      "line": 205,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "TestAllSettingsFieldsGet",
@@ -2513,7 +2705,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 232,
+      "line": 266,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "TestAllGlobalSettingsFieldsGet",
@@ -2522,7 +2714,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 248,
+      "line": 282,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "StreamRecvWindowDefaultSetsIndividualLimits",
@@ -2531,7 +2723,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 268,
+      "line": 302,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "StreamRecvWindowDefaultDoesNotOverrideIndividualLimitsWhenSetAtDestination",
@@ -2540,7 +2732,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 298,
+      "line": 332,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "StreamRecvWindowDefaultGetsOverridenByIndividualLimits",
@@ -2549,7 +2741,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 344,
+      "line": 378,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "QuicSettingsSetDefault_DoesNotOverwriteSetFields",
@@ -2558,7 +2750,16 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 432,
+      "line": 465,
+      "macro": "TEST",
+      "suite": "SettingsTest",
+      "name": "QuicSettingsLoad_OfferedVersionsLengthLimit",
+      "category": "core-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/core/unittest/SettingsTest.cpp",
+      "line": 539,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "QuicSettingsLoad_SetsFieldsFromStorage",
@@ -2567,7 +2768,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 506,
+      "line": 613,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "QuicSettingsLoad_DoesNotOverwriteSetFields",
@@ -2576,7 +2777,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 552,
+      "line": 659,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "QuicSettingsLoad_UsesDefaultIfStorageMissing",
@@ -2585,7 +2786,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 585,
+      "line": 692,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "SettingsSizesGet",
@@ -2594,7 +2795,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 637,
+      "line": 744,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "SettingsSizesSet",
@@ -2603,7 +2804,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 685,
+      "line": 792,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "GlobalSettingsSizesGet",
@@ -2612,7 +2813,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 737,
+      "line": 844,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "GlobalSettingsSizesSet",
@@ -2621,7 +2822,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 785,
+      "line": 892,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "GlobalLoadBalancingServerIDSet",
@@ -2630,7 +2831,7 @@
     },
     {
       "path": "src/core/unittest/SettingsTest.cpp",
-      "line": 811,
+      "line": 918,
       "macro": "TEST",
       "suite": "SettingsTest",
       "name": "GlobalExecutionConfigSetAndGet",
@@ -3399,6 +3600,60 @@
       "macro": "TEST",
       "suite": "PlatformTest",
       "name": "EventQueueWorker",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 15,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "RejectsIncompleteHeaders",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 42,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "RejectsIncompletePayload",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 67,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "RejectsIncompleteMaximumLengthPayload",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 92,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "ParsesUint24MessageLength",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 119,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "ProcessesMultipleMessages",
+      "category": "platform-unit",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/platform/unittest/TlsOpenSslTest.cpp",
+      "line": 164,
+      "macro": "TEST",
+      "suite": "TlsOpenSslCallbackTest",
+      "name": "RejectsOverRelease",
       "category": "platform-unit",
       "direct_port_status": "unqualified"
     },
@@ -5323,8 +5578,8 @@
       "path": "src/test/bin/quic_gtest.cpp",
       "line": 2977,
       "macro": "TEST",
-      "suite": "Basic",
-      "name": "OperationPriority",
+      "suite": "Misc",
+      "name": "StreamTinyRecvWindow",
       "category": "transport-api",
       "direct_port_status": "unqualified"
     },
@@ -5333,13 +5588,22 @@
       "line": 2986,
       "macro": "TEST",
       "suite": "Basic",
+      "name": "OperationPriority",
+      "category": "transport-api",
+      "direct_port_status": "unqualified"
+    },
+    {
+      "path": "src/test/bin/quic_gtest.cpp",
+      "line": 2995,
+      "macro": "TEST",
+      "suite": "Basic",
       "name": "ConnectionPriority",
       "category": "transport-api",
       "direct_port_status": "unqualified"
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 2997,
+      "line": 3006,
       "macro": "TEST",
       "suite": "Drill",
       "name": "VarIntEncoder",
@@ -5348,7 +5612,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3030,
+      "line": 3039,
       "macro": "TEST_P",
       "suite": "WithDrillInitialPacketCidArgs",
       "name": "DrillInitialPacketCids",
@@ -5357,7 +5621,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3060,
+      "line": 3069,
       "macro": "TEST_P",
       "suite": "WithDrillInitialPacketTokenArgs",
       "name": "DrillInitialPacketToken",
@@ -5366,7 +5630,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3069,
+      "line": 3078,
       "macro": "TEST_P",
       "suite": "WithDrillInitialPacketTokenArgs",
       "name": "QuicDrillTestServerVNPacket",
@@ -5375,7 +5639,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3078,
+      "line": 3087,
       "macro": "TEST_P",
       "suite": "WithDrillInitialPacketTokenArgs",
       "name": "QuicDrillTestKeyUpdateDuringHandshake",
@@ -5384,7 +5648,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3110,
+      "line": 3119,
       "macro": "TEST_P",
       "suite": "WithDatagramNegotiationArgs",
       "name": "DatagramNegotiation",
@@ -5393,7 +5657,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3124,
+      "line": 3133,
       "macro": "TEST_P",
       "suite": "WithFamilyArgs",
       "name": "DatagramSend",
@@ -5402,7 +5666,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3133,
+      "line": 3142,
       "macro": "TEST_P",
       "suite": "WithFamilyArgs",
       "name": "DatagramDrop",
@@ -5411,7 +5675,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3146,
+      "line": 3155,
       "macro": "TEST",
       "suite": "Basic",
       "name": "TestStorage",
@@ -5420,7 +5684,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3160,
+      "line": 3169,
       "macro": "TEST",
       "suite": "Basic",
       "name": "TestVersionStorage",
@@ -5429,7 +5693,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3175,
+      "line": 3184,
       "macro": "TEST",
       "suite": "ParameterValidation",
       "name": "RetryConfigSetting",
@@ -5438,7 +5702,7 @@
     },
     {
       "path": "src/test/bin/quic_gtest.cpp",
-      "line": 3232,
+      "line": 3241,
       "macro": "TEST_P",
       "suite": "WithXdpMapModeArgs",
       "name": "Handshake",
@@ -5446,15 +5710,15 @@
       "direct_port_status": "unqualified"
     }
   ],
-  "declaration_count": 590,
+  "declaration_count": 618,
   "category_counts": {
-    "core-unit": 316,
-    "platform-unit": 102,
-    "transport-api": 172
+    "core-unit": 337,
+    "platform-unit": 108,
+    "transport-api": 173
   },
   "macro_counts": {
-    "TEST": 217,
-    "TEST_F": 201,
+    "TEST": 233,
+    "TEST_F": 213,
     "TEST_P": 172
   }
 }

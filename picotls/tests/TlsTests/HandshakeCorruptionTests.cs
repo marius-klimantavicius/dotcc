@@ -124,9 +124,7 @@ internal static partial class Program
                         int result;
                         fixed (byte* bytes = flight) result = PicoTls.ptls_handshake(client, &output, bytes, &consumed, null);
                         scope.ThrowIfFailed();
-                        // The pinned core maps a bad Finished to handshake_failure;
-                        // the certificate verifier maps a bad signature to decrypt_error.
-                        Check(result == (type == 15 ? 51 : 40), $"invalid {(type == 15 ? "CertificateVerify" : "Finished")} rejected (0x{result:x})");
+                        Check(result == PTLS_ALERT_DECRYPT_ERROR, $"invalid {(type == 15 ? "CertificateVerify" : "Finished")} rejected (0x{result:x})");
                         Check(PicoTls.ptls_handshake_is_complete(client) == 0, "corrupted authenticated handshake never completes");
                     }
                     finally

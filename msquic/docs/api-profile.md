@@ -1,13 +1,14 @@
 # First managed API profile
 
 This is the selected scope for `managed-linux-x64-quic-v1`, pinned to
-`80a065112426bce68c1da42d026478d3e40fd45e`. The owning API is implemented, and its
-mapped facade controls pass the complete raw/optimized × JIT/NativeAOT matrix:
+`aa31c3f8641934653a8acfe5f4d22b2465b7d509`. The public API inventory matches the
+previous pin, `80a065112426bce68c1da42d026478d3e40fd45e`. On that revision the
+mapped facade controls passed the complete raw/optimized × JIT/NativeAOT matrix:
 17 modes and 68 executions with actual source-revision checks. See the
 [coverage inventory](api-coverage.md) and [full qualification receipt](../artifacts/managed-api-all/results.json)
-for exact behavior and evidence limits. The separate [public-consumer matrix](../artifacts/public-consumer/results.json)
-also passes all 32 cases, covering streaming/FIN, resumption and authentication
-errors through public project references. P7 recovery/interop and P9 delivery,
+for that qualification. The [public-consumer matrix](../artifacts/public-consumer/results.json)
+passed all 32 cases on the current pin, covering stream data and FIN, session
+resumption, and authentication and ALPN errors through public project references. P7 recovery/interop and P9 delivery,
 performance and platform gates remain separately qualified.
 The [machine-readable profile](../config/api-profile.json) contains every entry from the
 [source inventory](../config/public-api-inventory.json), source locations, direction-specific behavior, settings masks and capability policy.

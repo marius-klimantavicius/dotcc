@@ -84,22 +84,40 @@ internal static partial class Program
         foreach (string clientIdentity in new[] { "client-rsa", "client-ecdsa" })
         {
             using var clientSigner = Identity(clientIdentity);
-            using var mutualProtector = new BclCryptoProvider.TicketProtector(TimeSpan.FromMinutes(5));
+            using var mutualProtector = new BclCryptoProvider.TicketProtector(TimeSpan.FromSeconds(protector.LifetimeSeconds));
+            var material = RandomNumberGenerator.GetBytes(64);
+            try
+            {
+                var key = new BclCryptoProvider.TicketKeyImport(RandomNumberGenerator.GetBytes(16), material);
+                protector.ImportKeys([key]);
+                mutualProtector.ImportKeys([key]);
+            }
+            finally { CryptographicOperations.ZeroMemory(material); }
+
             using var mutualServer = new PicotlsContext(true, verifier, signer,
                 requireClientAuthentication: true, ticketProtector: mutualProtector);
             using var mutualClient = new PicotlsContext(false, verifier, clientSigner, saveSessionTickets: true);
-            byte[] mutualTicket = CaptureTicket(mutualClient, mutualServer);
+            using (var client = mutualClient.CreateConnection("localhost"))
+            using (var server = mutualServer.CreateConnection())
+            {
+                PumpHandshake(client, server);
+                var tickets = client.TakeSessionTickets();
+                try { Check(tickets.Count == 0, "mutual TLS does not issue resumption tickets"); }
+                finally { foreach (var saved in tickets) saved.Dispose(); }
+            }
+
+            // Offer a valid ticket protected by the same key to a server that requires a certificate.
+            byte[] offeredTicket = CaptureTicket(clientContext, serverContext);
             try
             {
-                // Pinned upstream deliberately turns off PSK resumption when
-                // client authentication is required: every retry reauthenticates.
-                Resume(mutualClient, mutualServer, mutualTicket, false);
-                using var anonymous = clientContext.CreateConnection("localhost", mutualTicket);
+                Resume(clientContext, serverContext, offeredTicket, true);
+                Resume(mutualClient, mutualServer, offeredTicket, false);
+                using var anonymous = clientContext.CreateConnection("localhost", offeredTicket);
                 using var requiringClient = mutualServer.CreateConnection();
                 Reject("a saved ticket cannot bypass required client authentication",
                     () => PumpHandshake(anonymous, requiringClient));
             }
-            finally { CryptographicOperations.ZeroMemory(mutualTicket); }
+            finally { CryptographicOperations.ZeroMemory(offeredTicket); }
         }
     }
 }

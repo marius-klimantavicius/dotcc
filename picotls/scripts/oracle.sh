@@ -18,7 +18,11 @@ logs="$campaign/artifacts/oracle"
     "${PRODUCTION_COMMAND[@]}" dotnet --info
     dpkg-query -W gcc cmake libssl-dev libssl3t64 openssl 2>/dev/null || true
 } > "$logs/environment.txt"
-"${PRODUCTION_COMMAND[@]}" cmake -S "$source_root" -B "$build" \
+fresh=()
+if [[ -f "$build/CMakeCache.txt" ]] && ! grep -Fxq "CMAKE_HOME_DIRECTORY:INTERNAL=$source_root" "$build/CMakeCache.txt"; then
+    fresh=(--fresh)
+fi
+"${PRODUCTION_COMMAND[@]}" cmake "${fresh[@]}" -S "$source_root" -B "$build" \
     -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
     -DCMAKE_C_FLAGS='-DPTLS_HAVE_LOG=0 -DPICOTLS_USE_DTRACE=0' \
     -DPKG_CONFIG_EXECUTABLE="$campaign/scripts/oracle-pkg-config.sh" \

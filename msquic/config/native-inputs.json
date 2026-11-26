@@ -7,12 +7,12 @@
     },
     {
       "path": "submodules/googletest",
-      "revision": "e273a2d81ee3dc263cb58d7a78d403b6791b0b4b",
+      "revision": "a46a6012a133c7c0929fdae55b321c2fe65f3c5f",
       "product": false
     },
     {
       "path": "submodules/openssl",
-      "revision": "5b09bb7d1159a31a7ae0a8f654262dc8858b95c8",
+      "revision": "e110612e5fa0451e9d70746bc28ba873070bcf81",
       "product": false
     },
     {
@@ -31,7 +31,7 @@
     "url": "https://codeload.github.com/quictls/openssl/tar.gz/ff36838bb69801cad56823159a036977bcbe5c75",
     "archive": "quictls-ff36838bb69801cad56823159a036977bcbe5c75.tar.gz",
     "sha256": "0419330d8f30ca9437474cf7ae239661698d7796f9522ab2912c9e4ed01e0150",
-    "license": "Apache-2.0 (LICENSE.txt in archive)",
+    "license": "See LICENSE.txt in archive",
     "use": "Separate native MsQuic reference only"
   }
 }

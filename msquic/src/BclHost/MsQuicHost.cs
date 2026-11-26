@@ -32,7 +32,7 @@ public sealed unsafe partial class MsQuicHost : IDisposable
         ObjectDisposedException.ThrowIf(_disposed, this);
         MSQUIC_HOST_TABLE table = default;
         table.Size = (uint)sizeof(MSQUIC_HOST_TABLE);
-        table.Version = 1;
+        table.Version = MSQUIC_HOST_VERSION;
         table.Context = ContextPointer;
         table.ProcessorCount = ProcessorCount;
         table.TotalMemory = TotalMemory;

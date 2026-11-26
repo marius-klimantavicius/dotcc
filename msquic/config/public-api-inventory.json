@@ -1,5 +1,5 @@
 {
-  "revision": "80a065112426bce68c1da42d026478d3e40fd45e",
+  "revision": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
   "support_policy": "No managed API is available yet. Every entry needs an explicit implementation or rejection before P8.",
   "api_table": [
     {

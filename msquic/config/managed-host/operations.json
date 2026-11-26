@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "provisional until selected generated core closure and host ABI pass",
   "operations": [
     {
@@ -250,12 +250,12 @@
     {
       "name": "CxPlatResolveRoute",
       "returns": "unsigned int",
-      "parameters": "CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint8_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback"
+      "parameters": "CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint32_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback"
     },
     {
       "name": "CxPlatResolveRouteComplete",
       "returns": "void",
-      "parameters": "void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint8_t PathId"
+      "parameters": "void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint32_t PathId"
     },
     {
       "name": "CxPlatRwLockAcquireExclusive",

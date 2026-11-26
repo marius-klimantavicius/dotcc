@@ -230,6 +230,14 @@ class InputTests(Fixture):
         acquire(source, HashPolicy("off"), "never")
         self.assertEqual((source.directory / "source.c").read_text(), "int main() {}")
 
+    def test_cached_submodule_fills_empty_parent_archive_directory(self):
+        source = self.source()
+        source.directory.mkdir()
+        with zipfile.ZipFile(source.archive, "w") as bundle:
+            bundle.writestr("upstream/source.c", "submodule source")
+        acquire(replace(source, sha256=digest(source.archive)), HashPolicy("strict"), "never")
+        self.assertEqual((source.directory / "source.c").read_text(), "submodule source")
+
     def test_zip_traversal_and_foreign_root_rejected(self):
         for name in ("upstream/../escape", "/upstream/absolute", "foreign/source.c", "upstream/C:/escape"):
             with self.subTest(name=name):

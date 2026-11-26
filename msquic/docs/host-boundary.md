@@ -6,7 +6,8 @@ and the complete selected core ABI harness pass native/JIT/NativeAOT controls.
 Reusable raw/optimized libraries and their rooted JIT/NativeAOT consumers also
 pass. Host runtime services remain under implementation.
 
-The core will call a statically registered, versioned C callback table. A minimal
+The core calls a statically registered C callback table. Version 2 uses 32-bit
+path IDs in route resolution, its callback, and route completion. A minimal
 C adapter provides the original `CxPlat*` entry points and forwards host-owned
 operations to that table. dotcc's existing `-l` mode dynamically loads native
 symbols and is unsuitable here. Authored C# installs managed `delegate*` callbacks

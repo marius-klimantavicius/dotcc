@@ -51,8 +51,8 @@ static void Fail_CxPlatLogAssert(void* HostContext, const char* File, int Line, 
 static uint32_t Fail_CxPlatProcCurrentNumber(void* HostContext) { abort(); }
 static unsigned int Fail_CxPlatRandom(void* HostContext, uint32_t BufferLen, void* Buffer) { abort(); }
 static void Fail_CxPlatRecvDataReturn(void* HostContext, CXPLAT_RECV_DATA* RecvDataChain) { abort(); }
-static unsigned int Fail_CxPlatResolveRoute(void* HostContext, CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint8_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback) { abort(); }
-static void Fail_CxPlatResolveRouteComplete(void* HostContext, void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint8_t PathId) { abort(); }
+static unsigned int Fail_CxPlatResolveRoute(void* HostContext, CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint32_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback) { abort(); }
+static void Fail_CxPlatResolveRouteComplete(void* HostContext, void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint32_t PathId) { abort(); }
 static void Fail_CxPlatRwLockAcquireExclusive(void* HostContext, CXPLAT_RW_LOCK* Lock) { abort(); }
 static void Fail_CxPlatRwLockAcquireShared(void* HostContext, CXPLAT_RW_LOCK* Lock) { abort(); }
 static void Fail_CxPlatRwLockInitialize(void* HostContext, CXPLAT_RW_LOCK* Lock) { abort(); }

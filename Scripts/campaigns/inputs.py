@@ -97,7 +97,9 @@ def acquire(source, policy, fetch="missing"):
         raise RuntimeError(f"Source tree/archive must not be a symlink: {tree}")
     if archive.exists():
         policy.check(archive, source.sha256)
-    if not tree.exists():
+    # A parent source archive can contain an empty directory for a git submodule.
+    placeholder = tree.is_dir() and not any(tree.iterdir())
+    if not tree.exists() or placeholder:
         if not archive.exists():
             if fetch == "never":
                 raise RuntimeError(f"Missing source {source.name}; run fetch without --fetch never")
@@ -114,6 +116,8 @@ def acquire(source, policy, fetch="missing"):
             staged.mkdir()
             extract(archive, staged, source.prefix, source.archive_paths)
             validate(source, staged, policy)
+            if placeholder:
+                tree.rmdir()
             staged.rename(tree)
     validate(source, tree, policy)
     if policy.mode == "strict" and not source.files:

@@ -1,13 +1,13 @@
 {
-  "revision": "80a065112426bce68c1da42d026478d3e40fd45e",
+  "revision": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
   "role": "compiler survey candidates",
   "product_closure_frozen": false,
   "data_model": "LP64, little-endian, Linux x64 first; host ABI not yet validated",
   "units": [
     {
       "path": "src/core/ack_tracker.c",
-      "sha256": "8087d5a0e3b5d23a77caa276f3b02eab9516ebc3a5f6b7b05adc383352d9233e",
-      "lines": 367,
+      "sha256": "6e68aef1fc1767aedcab4fa8f6cee2be6cc7c492faf105d55e6f067f55e74977",
+      "lines": 374,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -18,8 +18,8 @@
     },
     {
       "path": "src/core/binding.c",
-      "sha256": "0f60af1aaae3d174d3f075c293ebc18b3d69af72dec1602a7f975e46595bd839",
-      "lines": 1882,
+      "sha256": "5154b1a8fa77c38b4747b023b2eb211b9c344a26c7d975f09fa1a46d928a112c",
+      "lines": 1891,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "src/core/connection.c",
-      "sha256": "7bf1eb16839824c35f3e5d03a3165bee5e03aa2e6b1e9ef036dc59ddfd24e036",
-      "lines": 8275,
+      "sha256": "87f9c53fcd9e5b5146b81edc0b40273043703bb3daf207109327734ca145a80b",
+      "lines": 8331,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -48,8 +48,8 @@
     },
     {
       "path": "src/core/crypto.c",
-      "sha256": "9338ce8f59ca7d5617eac33660dea3c9531ef6ed0ba9022e2c691cbefb250402",
-      "lines": 3193,
+      "sha256": "67f3b07cb94130958b7cfdd80f54aff74fa6fd1bb70a02bcb72d525981a7a167",
+      "lines": 3224,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -60,26 +60,26 @@
     },
     {
       "path": "src/core/cubic.c",
-      "sha256": "134be5cf476f7bc6d87b089785f1ed10b148eeae0f8bd0dfb8a9694ac8c02fd6",
-      "lines": 940,
+      "sha256": "3dce64084dfeff54ed5e3b61986e152f08602e8e1f8438c92fdb4decae20a326",
+      "lines": 945,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/bbr.c",
-      "sha256": "690a73e2ad45bc348a0de1f09a6dda9b00ec05a36f5a8450d6625978df11813e",
+      "sha256": "ab92f8b3eef3f451d4d5eacb969d278f8dc22a9bb2e97d3898b03139c76dc566",
       "lines": 1162,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/datagram.c",
-      "sha256": "be9044ffd37d5baa5224e76dc92b3ace2cde0803539d6cc03a31793ab395d322",
+      "sha256": "a0b427909c3ce2f300c184dc71f9d6457ab627f941f4cbb4f1ffa12f573f0725",
       "lines": 633,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/frame.c",
-      "sha256": "9349609e7c8cef24d6cae2d69eec7fd7b22f6212bc89958aec993806cc0f5c79",
-      "lines": 2047,
+      "sha256": "203856933414a24f15deb36ff8d4c9d533cc5965090fbe9b03ca61140ef13833",
+      "lines": 2113,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -90,8 +90,8 @@
     },
     {
       "path": "src/core/library.c",
-      "sha256": "927bee2e637a2c31e657104967510339a04cab23c0fee24e58ce7e26694178bd",
-      "lines": 3097,
+      "sha256": "2a23fc1b240250ad34fcf35e6654df549066d89f3ad45d10972383d2708f8bca",
+      "lines": 3098,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -102,19 +102,19 @@
     },
     {
       "path": "src/core/lookup.c",
-      "sha256": "d49d68ffb9d666ad60735eba238a8802f64ea497e5c02a1cd21cc0489bb2afab",
+      "sha256": "f988753ac6493a33ef81d037f37aba3cad8f0d1163bbceed3b0311f88cf9790b",
       "lines": 940,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/loss_detection.c",
-      "sha256": "00e17d74934f66c2e956943326ad1f31ade4dbdd95b9424af8e12bbbadb7bcf1",
-      "lines": 1874,
+      "sha256": "d74142dde51860623fa3ee87d501a5dd403602ddbfbea653377b44aa9977b10c",
+      "lines": 1867,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/mtu_discovery.c",
-      "sha256": "b41f1c3cc3b2689b5c2fdf1024ff277ac155bdb09a4735d7738ff95920d3fda1",
+      "sha256": "15d2ed18bc7335176631f0891bb446e3ee88a6590a16384a1daecb23b265f891",
       "lines": 266,
       "selection": "candidate; host/feature closure review pending"
     },
@@ -132,8 +132,8 @@
     },
     {
       "path": "src/core/packet_builder.c",
-      "sha256": "2005aaeb60a4f1ee5d4335f0e4b0078d4b007c15e1b74546d039435e76ad24fc",
-      "lines": 1115,
+      "sha256": "bd543ea9e53dbaad0fe519153c9b6d58d63737dbb6e19dcf08385d8363ba7042",
+      "lines": 1113,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -144,8 +144,8 @@
     },
     {
       "path": "src/core/path.c",
-      "sha256": "513f3abf655fb1efffcbc3cece374aed2f72d081e728eac01a346dd0c7b027a5",
-      "lines": 420,
+      "sha256": "1c8d6498396a67f96ff0afa77b05bf942756dce765c0bfc0e0457ac131518ad7",
+      "lines": 640,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -156,8 +156,8 @@
     },
     {
       "path": "src/core/recv_buffer.c",
-      "sha256": "c7446204f5ee14ebb90ad96adb194fbce4e40435cdd0d7389676800692d03225",
-      "lines": 1149,
+      "sha256": "e4e20d27493246e7d831af9528234df77a1b76ce919d5a7b9992fd46708f8ae3",
+      "lines": 1157,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -168,8 +168,8 @@
     },
     {
       "path": "src/core/send.c",
-      "sha256": "8ca6caa35c3684047a170f90831ec94db3fa99681a5a12bafc74119bd88145b9",
-      "lines": 1607,
+      "sha256": "df0058c6a3e206f0d8250981b84d4d6b6262dabf4988e86ce7ee0abcfd5835e4",
+      "lines": 1669,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -186,26 +186,26 @@
     },
     {
       "path": "src/core/settings.c",
-      "sha256": "e5161a97a6ba6ce616125a54d09570970e82bef8d47b73f805b7b1f643bdadc6",
-      "lines": 2247,
+      "sha256": "e09164a969f1688f0dfebe9d45dc92f1ed6b167c9687f9b75f98bf864b01f8d8",
+      "lines": 2261,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/stream.c",
-      "sha256": "66b2455227028286a6cfeb4f10528f82118caa2d0aea6acd210c34575925450c",
-      "lines": 1057,
+      "sha256": "8d6f7a09884e68d5ca5bac1e15d3f5ca949f5f2dfa3538858d1202397df09181",
+      "lines": 1060,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/stream_recv.c",
-      "sha256": "426854b5b81b254ee0a30debceb19e9f9505bd806038b8197216e0ce8b3abe7b",
-      "lines": 1259,
+      "sha256": "9cd8ad0a790e7ed4abb86841108e45d63a462bc3556ab5fd28eeb1b711c3631e",
+      "lines": 1263,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/stream_send.c",
-      "sha256": "cf759db551a01e94721b92cf0acce18a3881205cb7584457cd3c47957ee47799",
-      "lines": 1753,
+      "sha256": "c7785d715e86a28fad5aabefee2e6d08381b90d2f06e29075099df4897749207",
+      "lines": 1772,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -258,8 +258,8 @@
     },
     {
       "path": "src/platform/platform_worker.c",
-      "sha256": "6afac3581894c0cfdef9b0aa33c574bdfe563752441e79fcb943314aa3b8d13a",
-      "lines": 841,
+      "sha256": "219a8928f22d2ab079a6fa0e37d218f5f8ffbec8d5ee5f2679949da2a09d1bc8",
+      "lines": 896,
       "selection": "candidate; host/feature closure review pending"
     },
     {

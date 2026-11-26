@@ -404,7 +404,7 @@ public sealed unsafe partial class MsQuicHost
     private static byte DatapathSocketQtip(void* c, CXPLAT_SOCKET* p) => 0;
     private static uint DatapathSocketQeo(void* c, CXPLAT_SOCKET* p, CXPLAT_QEO_CONNECTION* q, uint count) => Status.NotSupported;
 
-    private static uint DatapathResolveRoute(void* c, CXPLAT_SOCKET* p, CXPLAT_ROUTE* route, byte path, void* context, delegate*<void*, byte*, byte, byte, void> callback)
+    private static uint DatapathResolveRoute(void* c, CXPLAT_SOCKET* p, CXPLAT_ROUTE* route, uint path, void* context, delegate*<void*, byte*, uint, byte, void> callback)
     {
         if (route == null)
             return Status.InvalidParameter;
@@ -442,7 +442,7 @@ public sealed unsafe partial class MsQuicHost
         }
     }
 
-    private static void DatapathResolveComplete(void* c, void* context, CXPLAT_ROUTE* route, byte* physical, byte path)
+    private static void DatapathResolveComplete(void* c, void* context, CXPLAT_ROUTE* route, byte* physical, uint path)
     {
         if (route == null || route->DatapathType == 2 || route->UseQTIP != 0)
             FatalInvariant("Raw route completion is unsupported.");

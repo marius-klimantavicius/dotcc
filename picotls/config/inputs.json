@@ -1,9 +1,9 @@
 {
   "picotls": {
-    "revision": "3598470df01264da85157025ed10db0f7e103790",
-    "url": "https://codeload.github.com/h2o/picotls/tar.gz/3598470df01264da85157025ed10db0f7e103790",
-    "sha256": "735ac6f0f3823dd5d0210ccf3a367ed39edc6fe889214db0749670437f705d00",
-    "directory": "picotls-3598470df01264da85157025ed10db0f7e103790",
+    "revision": "e999a3d9980843905b6c3b0f519c8a59fa45efdb",
+    "url": "https://codeload.github.com/h2o/picotls/tar.gz/e999a3d9980843905b6c3b0f519c8a59fa45efdb",
+    "sha256": "c32fee80bc4bd7b742d8e5bc016793e73f97064b63c6c2f187b2af0e6de9d193",
+    "directory": "picotls-e999a3d9980843905b6c3b0f519c8a59fa45efdb",
     "license": "MIT (lib/picotls.c and include/picotls.h notices)"
   },
   "picotest": {

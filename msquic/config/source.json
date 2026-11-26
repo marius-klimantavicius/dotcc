@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/microsoft/msquic",
   "ref": "main",
-  "commit": "80a065112426bce68c1da42d026478d3e40fd45e",
-  "commit_date": "2026-09-09T14:02:37Z",
-  "subject": "Fix OpenSSL TLS handshake record processing (#6309)",
-  "downloaded_at": "2026-09-12T06:40:02.994663+00:00",
-  "url": "https://codeload.github.com/microsoft/msquic/tar.gz/80a065112426bce68c1da42d026478d3e40fd45e",
-  "archive": "msquic-80a065112426bce68c1da42d026478d3e40fd45e.tar.gz",
-  "sha256": "2daf1afdf1a3a4b5c8fdba882c2c702ba2a48ad2eaa0d9e50486340a89757e06",
-  "directory": "msquic-80a065112426bce68c1da42d026478d3e40fd45e"
+  "commit": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "commit_date": "2026-11-25T17:37:10Z",
+  "subject": "Fix dead LibFuzzer link in fuzzing README (#6502)",
+  "downloaded_at": "2026-11-26T16:57:11.168687+00:00",
+  "url": "https://codeload.github.com/microsoft/msquic/tar.gz/aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "archive": "msquic-aa31c3f8641934653a8acfe5f4d22b2465b7d509.tar.gz",
+  "sha256": "848b806195e52a8fc4afd102db869e0666e8e4ce93eebe426c85213dac59cddd",
+  "directory": "msquic-aa31c3f8641934653a8acfe5f4d22b2465b7d509"
 }

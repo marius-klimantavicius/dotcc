@@ -13,7 +13,7 @@ public sealed unsafe partial class MsQuicHost : IDisposable
     {
         InitializeResources();
         Table.Size = (uint)sizeof(MSQUIC_HOST_TABLE);
-        Table.Version = 1;
+        Table.Version = MSQUIC_HOST_VERSION;
         Table.Context = ContextPointer;
         Table.ProcessorCount = 1;
         Table.TotalMemory = 1UL << 30;

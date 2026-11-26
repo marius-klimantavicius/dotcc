@@ -295,13 +295,13 @@ void CxPlatRecvDataReturn(CXPLAT_RECV_DATA* RecvDataChain)
     Host->CxPlatRecvDataReturn(Host->Context, RecvDataChain);
 }
 
-unsigned int CxPlatResolveRoute(CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint8_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback)
+unsigned int CxPlatResolveRoute(CXPLAT_SOCKET* Socket, CXPLAT_ROUTE* Route, uint32_t PathId, void* Context, CXPLAT_ROUTE_RESOLUTION_CALLBACK_HANDLER Callback)
 {
     const MSQUIC_HOST_TABLE* Host = MsQuicHostGet();
     return Host->CxPlatResolveRoute(Host->Context, Socket, Route, PathId, Context, Callback);
 }
 
-void CxPlatResolveRouteComplete(void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint8_t PathId)
+void CxPlatResolveRouteComplete(void* Context, CXPLAT_ROUTE* Route, const uint8_t* PhysicalAddress, uint32_t PathId)
 {
     const MSQUIC_HOST_TABLE* Host = MsQuicHostGet();
     Host->CxPlatResolveRouteComplete(Host->Context, Context, Route, PhysicalAddress, PathId);
