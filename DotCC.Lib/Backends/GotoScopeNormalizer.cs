@@ -107,6 +107,7 @@ internal static class GotoScopeNormalizer
                 case While w: WalkScoped(w.Body); return;
                 case DoWhile dw: WalkScoped(dw.Body); return;
                 case For fo: Walk(fo.Init); WalkScoped(fo.Body); return;
+                case DeferGuard guard: WalkScoped(guard.Body); WalkScoped(guard.Cleanup); return;
                 case SetjmpGuard sj: Walk(sj.TryBody); Walk(sj.CatchBody); return;
                 // The capture's own goto-restart label/goto are backend-synthetic (never IR
                 // nodes), so only its body carries user gotos/labels to normalize.
@@ -336,6 +337,7 @@ internal static class GotoScopeNormalizer
             While w => w with { Body = Rewrite(AsBlock(w.Body)) },
             DoWhile dw => dw with { Body = Rewrite(AsBlock(dw.Body)) },
             For fo => fo with { Body = Rewrite(AsBlock(fo.Body)) },
+            DeferGuard guard => guard with { Body = RewriteStmt(guard.Body), Cleanup = RewriteStmt(guard.Cleanup) },
             SetjmpGuard sj => sj with
             {
                 TryBody = sj.TryBody is { } tb ? RewriteStmt(tb) : null,

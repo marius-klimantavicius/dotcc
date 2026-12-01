@@ -130,6 +130,7 @@ internal sealed partial class TypeNameRewriter : RewritingTokenStream
         _commaSymbol = map[","];
         _equalsSymbol = map["="];
         _forSymbol = map["for"];
+        _genericSymbol = map["_Generic"];
         _pointerQualifiers = new HashSet<int> { _starSymbol, map["const"], map["volatile"], map["restrict"] };
         _parenthesizedTypeOperators = new HashSet<int> { map["_Atomic"], map["typeof"] };
         _typeSpecifiers = new HashSet<int>();

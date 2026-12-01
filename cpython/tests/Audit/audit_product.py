@@ -382,12 +382,17 @@ def d10_compiled(identity, inventory_path, il_path, document, *, dynamic_arrays=
     address_examples, runtime_arrays, owned_runtime_arrays = [], [], []
     example_counts = {'pin': 0, 'byref': 0, 'lazy-byref': 0}
     lazy_caches = 0
+    static = typed_data().load(Path(__file__).with_name('static_addresses.py'))
+    declarations, installs = [], []
     payloads = {}
     for row in files:
         path = Path(row['path']).resolve()
         name = path.relative_to(directory).as_posix()
         require(row['sha256'].lower() == identity['files'][name] == digest(path), 'D10 stale source inventory: '+name)
         text = path.read_text(encoding='utf-8')
+        if '__dotcc_globalAddress_' in text:
+            declarations.extend(static.DECL.findall(text))
+            installs.extend(static.INSTALL.findall(text))
         lazy_caches += len(re.findall(r'\b__DotccGlobalAddressCache\s+__dotcc_\w+\s*=\s*default\b', text))
         # Match spaced/qualified spellings too. Every such remaining byte-array
         # payload needs a reviewed dynamic explanation; constant sites cannot be
@@ -409,6 +414,10 @@ def d10_compiled(identity, inventory_path, il_path, document, *, dynamic_arrays=
             extent = allocation.group(1).strip()
             if origin == 'FileLib.cs' and extent == 'size' and 'buffer = new byte' in line:
                 reason = 'setvbuf-owned mutable output storage when the caller supplies no buffer; requested runtime capacity'
+            elif origin == 'CalendarTimezoneLib.cs' and line.strip() == 'var bytes = new byte[capacity];':
+                reason = 'strftime writes a runtime-sized buffer for the selected timezone name'
+            elif origin == 'LinuxStatxLib.cs' and line.strip() == 'byte[] resolved = new byte[checked(prefix.Length + length + 1)];':
+                reason = 'statx constructs the NUL-terminated path from the context directory and caller path'
             elif origin == 'PipeLib.cs' and extent == '65536' and 'readonly byte[] Bytes' in line:
                 reason = 'per-pipe mutable bounded ring storage; each pipe requires its own identity and writable bytes'
             elif any(site.start() <= allocation.start() < text.find(')', site.start()) for site in sites):
@@ -437,11 +446,12 @@ def d10_compiled(identity, inventory_path, il_path, document, *, dynamic_arrays=
     if inventory.get('schemaVersion') == 2:
         require(inventory['totals'].get('lazy_tracked_address_caches', 0) == lazy_caches,
                 'D10 lazy cache source inventory mismatch')
-        require((lazy_caches > 0 or (inventory['totals']['tracked_address_locals'] > 0
+        static_cache = static.inspect(require, document, declarations, installs)
+        require(static_cache or (lazy_caches > 0 or (inventory['totals']['tracked_address_locals'] > 0
                 and inventory['totals']['pinned_initializer_chunks'] > 0)) and address_examples,
                 'D10 scoped address reuse evidence missing')
         result = typed_data().compiled(require, identity, inventory_path, il_path, document)
-        result.update(address_totals=inventory['totals'], address_examples=address_examples,
+        result.update(static_address_cache=static_cache, address_totals=inventory['totals'], address_examples=address_examples,
                       dynamic_arrays=runtime_arrays, owned_runtime_byte_arrays=owned_runtime_arrays,
                       address_cache_metadata={
                           'fields': [row for row in document.get('fields', []) if row['type'].endswith('+__DotccGlobalAddressCache')],
@@ -654,7 +664,12 @@ def d10_address_qualification(compiled, evidence):
     groups = analysis.get('unmanaged_static_storage_regions', [])
     caches = analysis.get('cache_bindings_and_uses', [])
     mechanisms = analysis.get('cache_mechanisms', [])
-    require(groups and caches and len(mechanisms) == 1, 'D10 empty semantic analysis/cache mechanism')
+    static = compiled.get('static_address_cache')
+    if static:
+        require(groups and caches == [] and mechanisms == [] and analysis.get('actual_pe_cache_metadata') == [],
+                'D10 mixed or unrecognized static pointer cache mechanism')
+    else:
+        require(groups and caches and len(mechanisms) == 1, 'D10 empty semantic analysis/cache mechanism')
     direct, grouped_caches, group_keys, cache_storage = set(), set(), set(), {}
     for group in groups:
         key = (group['path'], group['region'], group['storage'])
@@ -694,19 +709,20 @@ def d10_address_qualification(compiled, evidence):
                     'D10 cache def/use binding mismatch')
             use_keys.add(use_key)
     require(cache_keys == grouped_caches, 'D10 cache getter/storage region closure mismatch')
-    mechanism = mechanisms[0]
-    span(mechanism)
-    require(mechanism.get('valid') is True and hashlib.sha256(mechanism['expression'].encode()).hexdigest()
-            == mechanism.get('source_sha256'), 'D10 tracked reference mechanism changed')
-    actual_metadata = compiled.get('address_cache_metadata', {})
-    pe_metadata = analysis.get('actual_pe_cache_metadata', [])
-    require(len(pe_metadata) == 1 and pe_metadata[0].get('fields') == [{'name': 'value', 'signature': '061005'}]
-            and len(pe_metadata[0].get('methods', [])) == 1, 'D10 actual PE tracked-reference cache field/method missing')
-    require([(row['name'], row['signature']) for row in actual_metadata.get('fields', [])] == [('value', '061005')]
-            and len(actual_metadata.get('methods', [])) == 1, 'D10 independently inspected PE cache metadata missing')
-    method, observed_method = pe_metadata[0]['methods'][0], actual_metadata['methods'][0]
-    require(method.get('name') == 'Get' and method.get('il_bytes', 0) > 0 and all(method.get(key) == observed_method.get(key)
-            for key in ('name', 'signature', 'il_sha256', 'il_bytes')), 'D10 PE cache getter IL mismatch')
+    if not static:
+        mechanism = mechanisms[0]
+        span(mechanism)
+        require(mechanism.get('valid') is True and hashlib.sha256(mechanism['expression'].encode()).hexdigest()
+                == mechanism.get('source_sha256'), 'D10 tracked reference mechanism changed')
+        actual_metadata = compiled.get('address_cache_metadata', {})
+        pe_metadata = analysis.get('actual_pe_cache_metadata', [])
+        require(len(pe_metadata) == 1 and pe_metadata[0].get('fields') == [{'name': 'value', 'signature': '061005'}]
+                and len(pe_metadata[0].get('methods', [])) == 1, 'D10 actual PE tracked-reference cache field/method missing')
+        require([(row['name'], row['signature']) for row in actual_metadata.get('fields', [])] == [('value', '061005')]
+                and len(actual_metadata.get('methods', [])) == 1, 'D10 independently inspected PE cache metadata missing')
+        method, observed_method = pe_metadata[0]['methods'][0], actual_metadata['methods'][0]
+        require(method.get('name') == 'Get' and method.get('il_bytes', 0) > 0 and all(method.get(key) == observed_method.get(key)
+                for key in ('name', 'signature', 'il_sha256', 'il_bytes')), 'D10 PE cache getter IL mismatch')
 
     remaining = analysis.get('remaining_address_conversions')
     exceptions = observation.get('exceptions')
@@ -827,7 +843,7 @@ def d10_address_qualification(compiled, evidence):
             and digest(compiled['assembly']) == compiled['assembly_sha256']
             and all(digest(path) == sha for path, sha in observation['source_files'].items()), 'D10 held source/PE snapshot changed')
     return {'status': 'qualified', 'report': item, 'analysis': analysis_item, 'cache_bindings': len(caches),
-            'cache_uses': len(use_keys), 'static_regions': len(groups), 'concrete_exceptions': len(exceptions),
+            'cache_uses': len(use_keys), 'static_address_cache': static, 'static_regions': len(groups), 'concrete_exceptions': len(exceptions),
             'initializer_pins': len(pins), 'fixed_scopes': len(fixed_scopes) if fixed_scopes is not None else None,
             'scope': 'receipt/source-span/actual-PE-bound semantic review; runtime matrix remains separate'}
 

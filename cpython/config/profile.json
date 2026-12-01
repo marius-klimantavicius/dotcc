@@ -12,11 +12,13 @@
   ],
   "defines": [
     "Py_BUILD_CORE",
+    "PY_CXX_CONST=const",
     "USE_COMPUTED_GOTOS=0",
     "__ORDER_LITTLE_ENDIAN__=1234",
     "__ORDER_BIG_ENDIAN__=4321",
     "__BYTE_ORDER__=__ORDER_LITTLE_ENDIAN__"
   ],
+  "keyword_api_qualifiers": "Select the public header's const spelling in every unit to match Python/getargs.c for both keyword parsing functions.",
   "target_predefines_reason": "This profile exclusively targets little-endian Linux x64. HACL's generic portable endian branch requires explicit target byte-order constants; these are profile facts, never inferred from the compiler host or global DotCC defaults.",
   "abi": {
     "platform": "linux-x64",

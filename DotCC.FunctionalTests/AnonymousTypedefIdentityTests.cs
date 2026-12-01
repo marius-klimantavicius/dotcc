@@ -86,6 +86,40 @@ public sealed class AnonymousTypedefIdentityTests
         });
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Separately_declared_anonymous_external_object_uses_one_storage_type(bool objects)
+    {
+        Run(objects, false, "", [
+            "extern const struct { int value; } shared; int main(void) { return shared.value != 42; }",
+            "const struct { int value; } shared = { 42 };"
+        ]);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Anonymous_external_object_rejects_different_field_types(bool objects)
+    {
+        WithDirectory(directory =>
+        {
+            var paths = Sources(directory, [
+                "extern const struct { int value; } shared; int main(void) { return shared.value; }",
+                "const struct { long value; } shared = { 42 };"
+            ]);
+            if (objects) paths = paths.Select(path =>
+            {
+                var obj = path + ".cs";
+                File.WriteAllText(obj, Compiler.EmitObject(path));
+                return obj;
+            }).ToArray();
+            var error = Should.Throw<CompileException>(() =>
+                objects ? Compiler.LinkObjects(paths) : Compiler.EmitCSharp(paths));
+            error.Message.ShouldContain("conflicting external type contracts for 'shared'");
+        });
+    }
+
     private static void Run(bool objects, bool reverse, string header, string[] sources) => WithDirectory(directory => {
         File.WriteAllText(Path.Combine(directory,"shared.h"),header);
         var paths=Sources(directory,sources);

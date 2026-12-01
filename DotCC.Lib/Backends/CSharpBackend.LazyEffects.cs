@@ -8,11 +8,14 @@ internal sealed partial class CSharpBackend
     private bool HasLazyEffects(CExpr expression)
     {
         var comma = false;
+        var statementExpression = false;
         var addressedLocal = false;
         var branchStorage = false;
         VaListLifetimeValidator.Walk(expression, node =>
         {
             if (node is CommaOp) comma = true;
+            if (node is StatementExpression) statementExpression = true;
+            if (node is StatementExpression { RequiresEnclosingControlFlow: true }) branchStorage = true;
             if (node is StackArray or Member { Arrow: false, Type.Unqualified: CType.Array, Base.IsLValue: false }
                 or Unary { Op: UnOp.AddrOf, Operand.IsLValue: false })
                 branchStorage = true;
@@ -20,12 +23,21 @@ internal sealed partial class CSharpBackend
                 || coalesce.Left.Type.Unqualified is CType.Optional { Inner.Unqualified: CType.ErrorSetType }))
                 branchStorage = true;
             if (node is VarRef { Sym.IsGlobal: false, Sym.AddressTaken: true }) addressedLocal = true;
+            // Indexing a fixed buffer takes its address in C#, even without an
+            // explicit C address-of operator on the enclosing automatic struct.
+            if (node is Member { Arrow: false, Type.Unqualified: CType.Array } member)
+            {
+                var owner = CFlowFacts.StatementValue(member.Base);
+                while (owner is Member { Arrow: false } nested)
+                    owner = CFlowFacts.StatementValue(nested.Base);
+                if (owner is VarRef { Sym.IsGlobal: false }) addressedLocal = true;
+            }
         });
         // Array literals and array members of returned/temporary aggregates need
         // addressable storage in their selected branch. A
         // conditional's common-type inference otherwise turns it into Span<T>,
         // and hoisting both arms would also execute unselected side effects.
-        return branchStorage || comma && addressedLocal;
+        return branchStorage || (comma || statementExpression) && addressedLocal;
     }
 
     // Keep lazy comma/statement-expression effects in their original branch,

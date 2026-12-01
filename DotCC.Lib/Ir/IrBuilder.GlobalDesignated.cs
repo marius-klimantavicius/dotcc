@@ -4,7 +4,8 @@ namespace DotCC.Ir;
 
 internal sealed partial class IrBuilder
 {
-    private void BuildGlobalStructDesignated(Item typeItem, Item nameItem, Item memberList)
+    private void BuildGlobalStructDesignated(Item typeItem, Item nameItem, Item memberList,
+        int alignment = 0, string? section = null)
     {
         _sawThreadLocalSpec = false;
         var type = ResolveType(typeItem);
@@ -13,8 +14,8 @@ internal sealed partial class IrBuilder
         {
             Name = Tok(nameItem), Kind = SymKind.Var, Type = type,
             Storage = Storage.Static, IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec,
-            Alignment = DeclarationAlignment(typeItem, type),
-        }, position);
+            Alignment = Math.Max(alignment, DeclarationAlignment(typeItem, type)),
+        }, position, section);
         if (declaration is null) return;
         var initializer = BuildStaticAggregateInitializer(type, () => BuildStructDesignated(type, memberList));
         ValidateThreadAggregateInitializer(declaration.Symbol, initializer);

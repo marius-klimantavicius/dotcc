@@ -43,9 +43,9 @@ internal static class ManagedBoundaryContracts
         _ => false,
     });
 
-    internal static IReadOnlyList<AggregateIdentity>? Attach(string source, IReadOnlyList<AggregateIdentity>? graph)
+    internal static IReadOnlyList<AggregateIdentity>? Attach(string[] lines, IReadOnlyList<AggregateIdentity>? graph,
+        AggregateIdentities.ReadPool? pool = null)
     {
-        var lines = source.Split('\n');
         var records = lines.Where(l => l.StartsWith(Prefix, StringComparison.Ordinal)).ToArray();
         var roots = lines.Where(l => l.StartsWith(RootPrefix, StringComparison.Ordinal)).ToArray();
         if (!lines.Contains(Version, StringComparer.Ordinal))
@@ -61,16 +61,20 @@ internal static class ManagedBoundaryContracts
             foreach (var line in records)
             {
                 var p = line[Prefix.Length..].Split(' ');
-                if (p.Length != 2 || !shapes.TryAdd(p[0], Decode(p[1])))
+                if (p.Length != 2) throw new FormatException();
+                string shape = Decode(p[1]);
+                if (!shapes.TryAdd(p[0], pool?.Intern(shape) ?? shape))
                     throw new FormatException();
             }
         }
         catch (Exception error) when (error is FormatException or DecoderFallbackException)
         { throw new CompileException("invalid managed boundary declared shape metadata", error); }
-        if (shapes.Any(p => graph.SingleOrDefault(n => n.Name == p.Key) is not { } node || AggregateIdentities.Hash(p.Value) != node.Shape.Signature))
+        var identityByName = graph.ToDictionary(node => node.Name, StringComparer.Ordinal);
+        if (shapes.Any(p => !identityByName.TryGetValue(p.Key, out var node) || AggregateIdentities.Hash(p.Value) != node.Shape.Signature))
             throw new CompileException("managed boundary declared shapes do not match aggregate identity proof; regenerate objects");
         var nodes = graph.Select(n => n with { Shape = n.Shape with { SourceShape = shapes.GetValueOrDefault(n.Name) } }).ToArray();
         if (graph is not AggregateIdentitySet set) return nodes;
+        var contractBySymbol = set.Linkage.ToDictionary(root => root.Symbol, StringComparer.Ordinal);
         var witnesses = new Dictionary<string, bool>(StringComparer.Ordinal);
         foreach (var line in roots)
         {
@@ -80,7 +84,7 @@ internal static class ManagedBoundaryContracts
             try { symbol = Decode(p[0]); }
             catch (Exception error) when (error is FormatException or DecoderFallbackException)
             { throw new CompileException("invalid managed boundary root name", error); }
-            if (set.Linkage.SingleOrDefault(r => r.Symbol == symbol) is not { } root || AggregateIdentities.Hash(root.Type) != p[1]
+            if (!contractBySymbol.TryGetValue(symbol, out var root) || AggregateIdentities.Hash(root.Type) != p[1]
                 || !witnesses.TryAdd(symbol, p[2] == "1"))
                 throw new CompileException("managed boundary root witness does not match declared contract");
         }
@@ -101,6 +105,7 @@ internal static class ManagedBoundaryContracts
         // than splitting potentially large embedded-data objects again for every
         // candidate function contract and target unit.
         var zigUnits = texts.Select(text => text.Split('\n').Contains("//!!dotcc-obj source-language:zig", StringComparer.Ordinal)).ToArray();
+        if (!zigUnits.Contains(true) || !zigUnits.Contains(false)) return new(bridges, renames);
         bool IsZig(int unit) => zigUnits[unit];
         var definitions = texts.Select(text => text.Split('\n').Where(l => l.StartsWith("//!!dotcc-obj def:", StringComparison.Ordinal))
             .Select(l => l["//!!dotcc-obj def:".Length..]).ToHashSet(StringComparer.Ordinal)).ToArray();

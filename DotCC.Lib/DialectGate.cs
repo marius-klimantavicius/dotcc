@@ -30,6 +30,7 @@ internal sealed class DialectGate
 
     public IReadOnlyList<string> Diagnostics => _diagnostics;
     public bool HasAny => _diagnostics.Count > 0;
+    internal bool GnuExtensions => _dialect.GnuExtensions;
 
     /// <summary>
     /// Flag <paramref name="feature"/> when the active dialect is older than

@@ -34,12 +34,14 @@ internal static class FlagControls
         await using var clientConfig = await registration.CreateConfigurationAsync(["flag-controls"u8.ToArray()], clientCredentials,
             new() { PeerBidiStreamCount = 8, PeerUnidiStreamCount = 8, SendBufferingEnabled = false, IdleTimeoutMs = 20000, DatagramReceiveEnabled = true });
         await using var listener = await registration.ListenAsync(serverConfig, new(IPAddress.Loopback, 0));
-        await DelayedAcceptedCredit(registration, clientConfig, listener);
         var pair = await Connect(registration, clientConfig, listener);
         QuicResumptionTicket finalTicket;
         await using (pair.Client)
         await using (pair.Server)
         {
+            // Check callback roots before any stream traffic can publish or
+            // retire roots asynchronously on either endpoint.
+            await InvalidOpenFlagClassification(pair.Client);
             await FailedStart(pair.Client, shutdownOnFail: false);
             await FailedStart(pair.Client, shutdownOnFail: true);
             await CreditUnblocksPeerAccept(pair.Client, pair.Server);
@@ -55,6 +57,7 @@ internal static class FlagControls
             Check(resumed.Client.GetStatistics().ResumptionSucceeded && resumed.Server.GetStatistics().ResumptionSucceeded &&
                 Volatile.Read(ref finalValidation) == 1, "FINAL ticket was not independently usable for fresh-1RTT resumption");
         }
+        await DelayedAcceptedCredit(registration, clientConfig, listener);
         await registration.DisposeAsync().AsTask().WaitAsync(Limit);
         await runtime.DisposeAsync().AsTask().WaitAsync(Limit);
         Check(runtime.Host.OutstandingResources == 0 && runtime.Host.OutstandingPlatformAllocations == 0,
@@ -137,12 +140,16 @@ internal static class FlagControls
         Check(trigger.CallbackFailure is null, "priority datagram callback failed");
     }
 
-    private static async Task InvalidFlagClassification(QuicConnection connection)
+    private static async Task InvalidOpenFlagClassification(QuicConnection connection)
     {
         int contexts = QuicObject.LiveContextCount;
         await Throws<NotSupportedException>(async () => { await using var unexpected = await connection.CreateStreamAsync((QuicStreamOpenOptions)2); });
         await Throws<ArgumentException>(async () => { await using var unexpected = await connection.CreateStreamAsync((QuicStreamOpenOptions)0x80000000u); });
         Check(QuicObject.LiveContextCount == contexts, "rejected open flags published a native callback root");
+    }
+
+    private static async Task InvalidFlagClassification(QuicConnection connection)
+    {
         await using var stream = await connection.CreateStreamAsync();
         int starts = 0;
         stream.SetCallbackHandler((_, value, _) => { if (value.Kind == QuicStreamNotificationKind.Started) Interlocked.Increment(ref starts); });

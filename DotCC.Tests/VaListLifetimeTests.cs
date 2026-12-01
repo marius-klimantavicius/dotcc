@@ -43,7 +43,7 @@ public sealed class VaListLifetimeTests
 
     [Fact]
     public void Comma_tuple_cannot_store_a_cursor_value()
-        => WithSource("int touch(void); va_list f(va_list a) { return 1 ? (touch(),a) : a; }", path =>
+        => WithSource("int touch(void); va_list f(int n, va_list a) { return n ? (touch(),a) : a; }", path =>
             Should.Throw<CompileException>(() => Compiler.EmitCSharp(new[] { path }))
                 .Message.ShouldContain("tuple"));
 

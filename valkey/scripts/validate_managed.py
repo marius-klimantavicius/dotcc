@@ -315,8 +315,10 @@ def upstream_protocol(executable, output):
             for line in process.stdout:
                 host_log.write(line)
                 host_log.flush()
-                if line.startswith("MANAGED_VALKEY_READY "):
-                    messages.put(int(line.split()[1]))
+                # Translated worker logs can prefix the host's readiness line.
+                ready = re.search(r"MANAGED_VALKEY_READY ([0-9]+)\s*$", line)
+                if ready:
+                    messages.put(int(ready[1]))
             messages.put(None)
         reader = threading.Thread(target=consume, name="managed-valkey-readiness")
         reader.start()

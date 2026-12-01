@@ -61,6 +61,15 @@ def prepare(ctx):
 def configure(ctx, project, form):
     """Retain license texts with each delivered form without authored copies."""
     tree = ET.parse(project)
+    # Zstandard does not use either gamma function. Omit their native
+    # declarations from both runtime assemblies so the import audit stays strict.
+    constants = tree.find("./PropertyGroup/DefineConstants")
+    if constants is None:
+        constants = ET.SubElement(tree.find("PropertyGroup"), "DefineConstants")
+        constants.text = "$(DefineConstants)"
+    symbol = "DOTCC_EXCLUDE_POSIX_GAMMA"
+    if symbol not in (constants.text or "").split(";"):
+        constants.text = ";".join(filter(None, (constants.text, symbol)))
     group = None
     upstream = ctx.sources["product"]
     notices = []

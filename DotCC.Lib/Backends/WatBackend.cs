@@ -625,6 +625,8 @@ internal sealed partial class WatBackend
     /// values); a dense <c>br_table</c> is a possible later optimisation.</para></summary>
     private void EmitSwitch(Switch sw)
     {
+        if (sw.Sections.Any(section => section.Labels.Any(label => label.HiExpr is not null)))
+            throw new IrUnsupportedException("switch case ranges in the wat target");
         var n = _labelSeq++;
         var brk = $"$swbrk{n}";
         var k = sw.Sections.Count;
@@ -1113,6 +1115,7 @@ internal sealed partial class WatBackend
 
     private void EmitCall(Call c)
     {
+        c.CalleeSym?.CallDiagnostic?.Report(c);
         if (c.SemanticTarget is { } replacement)
             throw new CompileException("wat does not support semantic function override target: " + replacement.Kind + ":" + replacement.Value);
         // The printf family with a string-literal format is expanded inline (no

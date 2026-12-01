@@ -88,7 +88,10 @@ internal sealed class LiteralPool
         foreach (var entry in _records) declarations.Add(entry.Key, entry.Value);
     }
 
-    internal static Output CreateOutput(IReadOnlyDictionary<string, string> declarations, string className, bool enabled)
+    internal sealed record RamPlacement(ulong Offset, ulong Size, string Owner);
+
+    internal static Output CreateOutput(IReadOnlyDictionary<string, string> declarations, string className, bool enabled,
+        RamPlacement? ram = null)
     {
         var replacements = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -159,6 +162,13 @@ internal sealed class LiteralPool
                 payloads.Append("\n        ];\n");
                 continue;
             }
+            if (ram is not null)
+            {
+                var address = checked(ram.Offset + (ulong)binary.Count);
+                replacements.Add(name, $"((byte*)(global::{ram.Owner}.__dotccSectionBase + {address}UL) {Preview(bytes)})");
+                binary.AddRange(bytes);
+                continue;
+            }
             if (!enabled)
             {
                 replacements.Add(name, LegacyLiteral(bytes));
@@ -179,6 +189,25 @@ internal sealed class LiteralPool
                 binaryOffsets.Add((shortName, binary.Count));
                 binary.AddRange(bytes);
             }
+        }
+        if (ram is not null)
+        {
+            if ((ulong)binary.Count != ram.Size)
+                throw new CompileException($"RAM literal pool reserves {ram.Size} bytes for {binary.Count} bytes of C strings");
+            var helper = new StringBuilder("internal static unsafe class ").Append(className).Append("\n{\n").Append(payloads);
+            helper.Append("    internal static void InitializeStrings(byte* address)\n    {\n");
+            var data = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(binary);
+            for (int offset = 0; offset < data.Length;)
+            {
+                int chunkSize = Math.Min(data.Length - offset, 12288);
+                helper.Append("        global::System.Convert.FromBase64String(\"")
+                    .Append(Convert.ToBase64String(data.Slice(offset, chunkSize)))
+                    .Append("\").AsSpan().CopyTo(new global::System.Span<byte>(address + ")
+                    .Append(offset).Append(", ").Append(chunkSize).Append("));\n");
+                offset += chunkSize;
+            }
+            helper.Append("    }\n}\n");
+            return new Output(helper.ToString(), replacements);
         }
         if (offsets.Length == 0 && binaryOffsets.Count == 0)
             return new Output(payloads.Length == 0 ? ""

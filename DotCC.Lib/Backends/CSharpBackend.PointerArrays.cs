@@ -5,6 +5,9 @@ using DotCC.Ir;
 
 internal sealed partial class CSharpBackend
 {
+    private static bool IsVoidPointer(CType type) =>
+        type.Unqualified is CType.Pointer { Pointee.Unqualified: CType.VoidType };
+
     // Pointer-to-array values use a flat scalar pointer in C#. Its native C#
     // arithmetic advances one scalar, so restore the C row's scalar count.
     private static int PointerArrayStride(CType type)
@@ -25,13 +28,18 @@ internal sealed partial class CSharpBackend
     {
         if (target.Type.IsAtomic || target.Type.IsVolatile)
             throw new IrUnsupportedException("atomic/volatile pointer-to-array updates are not supported");
+        if (IsVoidPointer(target.Type))
+        {
+            var address = new Unary(UnOp.AddrOf, target) { Type = new CType.Pointer(target.Type) };
+            return $"*((byte**)({Expr(address)}))";
+        }
         return StoredAsNint(target)
             ? $"*({Cs(target.Type)}*)({GlobalStorageAddress(target)})"
             : Sub(target, PUnary);
     }
 
     private static bool NeedsPointerUpdateLowering(CExpr target) =>
-        PointerArrayStride(target.Type) != 1 ||
+        PointerArrayStride(target.Type) != 1 || IsVoidPointer(target.Type) ||
         (target.Type.Unqualified is CType.Pointer && StoredAsNint(target)
             && !target.Type.IsAtomic && !target.Type.IsVolatile);
 
@@ -54,7 +62,8 @@ internal sealed partial class CSharpBackend
             || assignment.Target.Type.IsAtomic || assignment.Target.Type.IsVolatile) return null;
         // Row-pointer arithmetic already emits a plain assignment while
         // applying the C row stride. Keep that specialized lowering intact.
-        return assignment.CompoundOp is BinOp.Add or BinOp.Sub && PointerArrayStride(assignment.Target.Type) != 1
+        return assignment.CompoundOp is BinOp.Add or BinOp.Sub
+            && (PointerArrayStride(assignment.Target.Type) != 1 || IsVoidPointer(assignment.Target.Type))
             ? Expr(assignment) : PointerSlotAssignment(assignment, discard: true).Item1;
     }
 
@@ -79,15 +88,24 @@ internal sealed partial class CSharpBackend
         if (leftPointer && rightPointer)
         {
             var stride = PointerArrayStride(binary.Left.Type);
-            return ($"({Sub(binary.Left, PAdd)} - {Sub(binary.Right, PAdd + 1)}) / {stride}", PMul);
+            return ($"({PointerArithmeticOperand(binary.Left)} - {PointerArithmeticOperand(binary.Right)}) / {stride}", PMul);
         }
         var pointer = leftPointer ? binary.Left : binary.Right;
         var integer = leftPointer ? binary.Right : binary.Left;
         var amount = $"{Sub(integer, PMul)} * {PointerArrayStride(pointer.Type)}";
-        return leftPointer
-            ? ($"{Sub(pointer, PAdd)} {BinSym(binary.Op)} {amount}", PAdd)
-            : ($"{amount} + {Sub(pointer, PAdd + 1)}", PAdd);
+        var address = leftPointer
+            ? $"{PointerArithmeticOperand(pointer)} {BinSym(binary.Op)} {amount}"
+            : $"{amount} + {PointerArithmeticOperand(pointer)}";
+        // GNU C measures function pointer arithmetic in bytes.
+        return IsFnPtrType(binary.Type) ? ($"({Cs(binary.Type)})(void*)({address})", PUnary) : (address, PAdd);
     }
+
+    private string PointerArithmeticOperand(CExpr operand) => operand.Type.Unqualified switch
+    {
+        CType.Func => $"(byte*)(void*)({Expr(operand)})",
+        CType.Pointer { Pointee.Unqualified: CType.VoidType } => $"(byte*)({Expr(operand)})",
+        _ => Sub(operand, PAdd + 1),
+    };
 
     private string ForPost(CExpr value)
     {

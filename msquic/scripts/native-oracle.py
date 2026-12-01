@@ -61,6 +61,8 @@ def main():
     dependency = native['quictls']
     archive = ROOT / 'ref' / dependency['archive']
     if not archive.exists():
+        if os.environ.get('DOTCC_CAMPAIGN_FETCH') == 'never':
+            raise SystemExit('Missing pinned quictls archive with fetching disabled: ' + str(archive))
         pending = archive.with_suffix('.download')
         urllib.request.urlretrieve(dependency['url'], pending)
         pending.replace(archive)

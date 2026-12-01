@@ -1,0 +1,720 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "7d8a1a85a9f80c968f08b60ab51b4d1466e5d996",
+  "platform": "linux-x64",
+  "dotnet_sdk": "10.0.114",
+  "scope": "Major campaign default qualification and the additional runs listed below, with the pending Linux translation changes present.",
+  "excluded": [
+    "blink",
+    "zydis",
+    "sandbox-xed",
+    "s2n-tls",
+    "pinta",
+    "lwip",
+    "libuv"
+  ],
+  "removed": [
+    "duckdb"
+  ],
+  "compiler_source_digest": {
+    "sha256": "8252c66eb7e96070f689a9f17f8fa459f22b63aa2ebca34a469d8836265d77a5",
+    "files": 537,
+    "algorithm": "Sorted Git tracked and nonignored untracked paths in DotCC, DotCC.Lib, DotCC.Libc, DotCC.PostProcess, DotCC.PostProcess.Analyzers, DotCC.PostProcess.CodeFixes, Directory.Build.props and Directory.Packages.props. SHA-256 over each UTF-8 path, NUL and binary SHA-256 of its contents."
+  },
+  "final_tools": {
+    "dotcc.dll": "777d4f8768014069f5ae878742099183493bc4041863c3660c41998b3ac4f476",
+    "DotCC.Lib.dll": "63aa78bddbd34a2bced632786f807a40c97096d89d0f3b42ed0fdbf71699052e",
+    "dotcc-postprocess.dll": "6de48486325a688b0638c325160f9f94a1147d6bbf8745bc59ea1f155a220e95"
+  },
+  "campaigns": {
+    "cpython": {
+      "receipts": [
+        {
+          "id": "20261201-075004-bf577e0d",
+          "action": "translate",
+          "profile": "upstream-tests-static",
+          "status": "passed",
+          "sha256": "4089821f49068c606c28695446bf741a9fd97a61e2bd1072b86e1690ebea555a",
+          "passed_suites": []
+        },
+        {
+          "id": "20261201-075004-dc986a37",
+          "action": "verify",
+          "profile": "embedded-gil",
+          "status": "passed",
+          "sha256": "62b56dc26e3d87fc70dc88a4cf5baec2f7d770a94a866237e433cf51325a90ee",
+          "passed_suites": [
+            "native",
+            "abi",
+            "consumer",
+            "behavior",
+            "threads",
+            "lifecycle",
+            "helper-profile",
+            "upstream",
+            "delivery",
+            "audit",
+            "boundary"
+          ]
+        }
+      ],
+      "details": "Fresh normal verification generated both profiles and passed all 11 default suites. Each upstream cell executed 4,867 distinct frozen IDs. There were 4,862 distinct passes, two required skips and three expected failures, with eight additional passing occurrences. The same-pin native interpreter reproduced the five exceptions. Two complementary startup-configuration assertions passed. The acceptance policy and frozen list stayed byte identical to the repository baseline. Embedded ABI, both startup/finalization cycles, thread and lifecycle, relocated delivery and negative missing-asset tests, generated storage audits and rooted AOT boundary checks passed.",
+      "translation_units": {
+        "embedded-gil": 193,
+        "upstream-tests-static": 286
+      },
+      "upstream": [
+        {
+          "form": "raw",
+          "mode": "jit",
+          "verdict": "accepted-with-five-exceptions-and-two-configuration-witnesses",
+          "acceptance_sha256": "b2d3f03bd9ec7d91df7e39f9ab82b77639353d1c319d02f774222014ab2f4cdc",
+          "library_sha256": "f8e7002d8183aad9627d75ac1f8d00457e30e83eff25bbf6f44073605dbb55fc",
+          "mvid": "169773fe-f713-4e3b-bdfd-32266ac4b7aa",
+          "raw_runner_exit": 1,
+          "counts": {
+            "blocked_modules": 0,
+            "configured_required": 4867,
+            "discovered": 5134,
+            "discovered_occurrences": 5142,
+            "error": 0,
+            "excluded": 267,
+            "executed": 4875,
+            "executed_unique": 4867,
+            "failed": 0,
+            "failed-subtest": 0,
+            "interrupted": 0,
+            "passed": 4870,
+            "required-expected-failure": 3,
+            "required-skip": 2,
+            "selected": 4867,
+            "unexpected-success": 0,
+            "unselected_required": 0
+          }
+        },
+        {
+          "form": "raw",
+          "mode": "aot",
+          "verdict": "accepted-with-five-exceptions-and-two-configuration-witnesses",
+          "acceptance_sha256": "4632b2333d9cc3c63abba2547cab6e381552bdc0c1b6b08c7fa21362747ee813",
+          "library_sha256": "f961c15a15f3c7f36a406c880a3dd42e57e4ce3d97170d72ac59c0b3573d82b8",
+          "mvid": "d62c05db-ab0c-4465-b875-45e3cf42b98a",
+          "raw_runner_exit": 1,
+          "counts": {
+            "blocked_modules": 0,
+            "configured_required": 4867,
+            "discovered": 5134,
+            "discovered_occurrences": 5142,
+            "error": 0,
+            "excluded": 267,
+            "executed": 4875,
+            "executed_unique": 4867,
+            "failed": 0,
+            "failed-subtest": 0,
+            "interrupted": 0,
+            "passed": 4870,
+            "required-expected-failure": 3,
+            "required-skip": 2,
+            "selected": 4867,
+            "unexpected-success": 0,
+            "unselected_required": 0
+          }
+        },
+        {
+          "form": "processed",
+          "mode": "jit",
+          "verdict": "accepted-with-five-exceptions-and-two-configuration-witnesses",
+          "acceptance_sha256": "f9415e74df794f8ec273d33746141c0d468356a6cf6ca3667ca335f24632652e",
+          "library_sha256": "97fbb6038a6b83b177a0f2d21fb6433cd9b3f61dfbfa929c634ec937c497c900",
+          "mvid": "146f3694-7e09-49b2-8298-afdf703cc686",
+          "raw_runner_exit": 1,
+          "counts": {
+            "blocked_modules": 0,
+            "configured_required": 4867,
+            "discovered": 5134,
+            "discovered_occurrences": 5142,
+            "error": 0,
+            "excluded": 267,
+            "executed": 4875,
+            "executed_unique": 4867,
+            "failed": 0,
+            "failed-subtest": 0,
+            "interrupted": 0,
+            "passed": 4870,
+            "required-expected-failure": 3,
+            "required-skip": 2,
+            "selected": 4867,
+            "unexpected-success": 0,
+            "unselected_required": 0
+          }
+        },
+        {
+          "form": "processed",
+          "mode": "aot",
+          "verdict": "accepted-with-five-exceptions-and-two-configuration-witnesses",
+          "acceptance_sha256": "20c6731bd068fb202b1b18c0b0aabf563ba6416c3bf4118fc102dba0be3cca08",
+          "library_sha256": "6493df0bf5c2732c3b23c35cfa12965fcf52d6c3aef9c9b812ff28ecee2d5421",
+          "mvid": "13d020c4-0126-4b59-a6af-faae1164e8ce",
+          "raw_runner_exit": 1,
+          "counts": {
+            "blocked_modules": 0,
+            "configured_required": 4867,
+            "discovered": 5134,
+            "discovered_occurrences": 5142,
+            "error": 0,
+            "excluded": 267,
+            "executed": 4875,
+            "executed_unique": 4867,
+            "failed": 0,
+            "failed-subtest": 0,
+            "interrupted": 0,
+            "passed": 4870,
+            "required-expected-failure": 3,
+            "required-skip": 2,
+            "selected": 4867,
+            "unexpected-success": 0,
+            "unselected_required": 0
+          }
+        }
+      ],
+      "historical_policy_sha256": "a83d91d644838cae9f2493b1073a4675ebc55c7de2d76c04f30830ff79a6a822",
+      "upstream_inventory_sha256": "d0d00c5f7d4b2cdc208a45095081627f7524acf7dc376bb59b0b838f4398e2dc"
+    },
+    "cui": {
+      "receipts": [
+        {
+          "id": "20261201-064035-b402e47c",
+          "action": "verify",
+          "profile": "desktop",
+          "status": "passed",
+          "sha256": "f2f0b3c37f0ff92a48901fe12fe13badc90a684fcc378a1628ed0308d3027c23",
+          "passed_suites": [
+            "native",
+            "consumer",
+            "gallery",
+            "managed",
+            "managed-gallery",
+            "grid",
+            "logs",
+            "abi",
+            "upstream",
+            "render",
+            "lifecycle",
+            "audit"
+          ]
+        },
+        {
+          "id": "20261201-075527-47c723b0",
+          "action": "translate",
+          "profile": "desktop",
+          "status": "passed",
+          "sha256": "b16067ed4e326d4956a3806cea07af2697a168425cd332a56682233a44a84ddb",
+          "passed_suites": []
+        }
+      ],
+      "details": "All 12 default suites passed. Grid covered 111 assertions and 14 exact RGBA snapshots per variant. Logs covered 39,418 assertions and 80 snapshots per variant. The managed gallery compared 3,840 page renders across four cells. On the final compiler 46 of 48 source files were byte identical. The other two files differed only by a conditional around gamma functions that stay compiled in the evaluated configurations."
+    },
+    "libghostty": {
+      "receipts": [
+        {
+          "id": "20261201-064132-f2e696c6",
+          "action": "verify",
+          "profile": "direct",
+          "status": "passed",
+          "sha256": "4c36810e37fef94a0bf802f801cb073c8a3bf38c5a2ecb42c24c71bee752289d",
+          "passed_suites": [
+            "consumer"
+          ]
+        },
+        {
+          "id": "20261201-073025-77468334",
+          "action": "translate",
+          "profile": "direct",
+          "status": "passed",
+          "sha256": "1f13bccfa259e187ac112ca1650594116705af2681c08e67cbf5c282855a3d60",
+          "passed_suites": []
+        },
+        {
+          "id": "20261201-073538-c0ca3742",
+          "action": "test",
+          "profile": "direct",
+          "status": "passed",
+          "sha256": "021c2e1e38e84f97de3f722e302b2e8bf9fd474d10edb2d575d51c67b3291899",
+          "passed_suites": [
+            "consumer"
+          ]
+        }
+      ],
+      "details": "Direct Zig translation from pinned inputs, then raw and processed consumers in JIT and NativeAOT. Repeated the consumer matrix on final compiler output. The recipe currently defines only the direct consumer gate. Broader direct upstream qualification is outside that gate. Of 88 generated sources, 86 were byte identical and two differed only by a conditional around gamma functions that stay compiled."
+    },
+    "libsmb2": {
+      "receipts": [
+        {
+          "id": "20261201-065039-16ab4888",
+          "action": "translate",
+          "profile": "legacy",
+          "status": "passed",
+          "sha256": "513ec4e5f182548a68b60ecaf1b970b2a1751b0d6da455e2ec5e69825d3636a5",
+          "passed_suites": []
+        },
+        {
+          "id": "20261201-065039-b844829e",
+          "action": "verify",
+          "profile": "async",
+          "status": "passed",
+          "sha256": "d417fa315d128105696ce29afc65ed7da455bb77745f955de7508ac5907327a5",
+          "passed_suites": [
+            "qualification"
+          ]
+        }
+      ],
+      "details": "Full async verification passed with the legacy profile. Ten upstream programs built in native, raw/processed JIT and raw/processed NativeAOT configurations. Seven upstream checks per configuration passed. Each retained its 12 existing skips. The pinned native ntlmssp_generate_blob baseline failed as documented and its four translated comparisons remain blocked. Native Samba and four managed Samba, lifecycle and facade lifetime configurations passed.",
+      "compiler_replay": "Re-emitted all 53 translation units in each profile with the final compiler. All six raw C# files per profile were byte-identical to the producer used for qualification.",
+      "rooted_audit": {
+        "raw": {
+          "declarations": 121,
+          "rooted_compiled_methods": 3132,
+          "needed": [
+            "libm.so.6",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "static_passed": true,
+          "blocking_aot_warnings": []
+        },
+        "processed": {
+          "declarations": 121,
+          "rooted_compiled_methods": 3132,
+          "needed": [
+            "libm.so.6",
+            "libc.so.6",
+            "ld-linux-x86-64.so.2"
+          ],
+          "static_passed": true,
+          "blocking_aot_warnings": []
+        }
+      },
+      "import_refresh": {
+        "previous_rules": 33,
+        "current_rules": 97,
+        "added_declarations": 64,
+        "api_and_initializer_roots": 186,
+        "all_translated_c_methods": 819,
+        "resolved_paths": [
+          "close",
+          "fchmod",
+          "freelocale",
+          "iswctype_l",
+          "newlocale",
+          "towctrans_l",
+          "wctrans_l",
+          "wctype_l"
+        ],
+        "additional_inventory_only": 56,
+        "meaning": "Whole-assembly audit declarations from the shared DotCC.Libc runtime. Static IL paths were traced for both compiled forms. Counts do not measure host calls at runtime."
+      }
+    },
+    "msquic": {
+      "receipts": [
+        {
+          "id": "20261201-064127-e1ffaa58",
+          "action": "verify",
+          "profile": "default",
+          "status": "failed",
+          "sha256": "adfc9c08935d82dfaf674cb41a7645d434d3d25c2b793c0d1ce780fcf9d3b48c",
+          "passed_suites": [
+            "platform-host"
+          ]
+        },
+        {
+          "id": "20261201-072716-416c6dba",
+          "action": "test",
+          "profile": "default",
+          "status": "failed",
+          "sha256": "98596fce8aafe13c0f296d20d37ae706678683afe7a165e5e1988e697e4f3633",
+          "passed_suites": [
+            "packet-crypto",
+            "tls-adapter",
+            "datapath-host"
+          ]
+        },
+        {
+          "id": "20261201-075049-94272ba4",
+          "action": "test",
+          "profile": "default",
+          "status": "failed",
+          "sha256": "3cc7eee88d33cdd04d7b671e47332db3d5897edca3b5284c2c7d8be56672dd7d",
+          "passed_suites": [
+            "managed-peer",
+            "public-consumer",
+            "managed-net-quic"
+          ]
+        },
+        {
+          "id": "20261201-080824-e0e6e390",
+          "action": "test",
+          "profile": "default",
+          "status": "failed",
+          "sha256": "3ce0252a85aa320d9e90b8b21f7687be166e3102c1bcab2948e75badfb86a289",
+          "passed_suites": [
+            "malformed-corpus",
+            "endpoint-controls",
+            "injected-host",
+            "managed-independent",
+            "cid-rotation"
+          ]
+        },
+        {
+          "id": "20261201-084501-b1a4ae4b",
+          "action": "test",
+          "profile": "default",
+          "status": "passed",
+          "sha256": "c50088f9542e60a32853838c69c5ae9b9f0503525466303b0dc619458f56dfe0",
+          "passed_suites": [
+            "recovery"
+          ]
+        }
+      ],
+      "details": "All 14 default campaign suites were exercised across the producer, continuations and the all-cases managed API entry point. The final compiler re-emitted 47 source units. Ten of eleven generated source files were identical. The only other difference was a conditional around gamma functions that stay compiled. Repaired native-reference setup, aligned native and managed path-layout diagnostics with the pinned source, updated malformed-corpus source hashes and kept all 75 inputs and their expectations. Moved the callback lifetime check before unrelated stream activity.",
+      "passed_suites": [
+        "cid-rotation",
+        "datapath-host",
+        "endpoint-controls",
+        "injected-host",
+        "malformed-corpus",
+        "managed-api",
+        "managed-independent",
+        "managed-net-quic",
+        "managed-peer",
+        "packet-crypto",
+        "platform-host",
+        "public-consumer",
+        "recovery",
+        "tls-adapter"
+      ],
+      "managed_api_sha256": "1aa61581fca69bbf2f21e4b4cadabe369860893eddd6cd4fa0ea7830c59d85ca",
+      "managed_peer_cases": 80,
+      "recovery": {
+        "passed": false,
+        "matrix_complete": true,
+        "verification_passed": true,
+        "cases_passed": 488,
+        "cases_warned": 88,
+        "cases_unexpected": 0,
+        "strict_recovery": false,
+        "entire_p7_qualified": false,
+        "receipt_sha256": "563fe248fe267707ca95afcc05b867ba91b6cd47c6771b10e3ea0a03c6284e0f"
+      },
+      "recovery_first_attempt": "The first full recovery attempt hit a client FIN deadline with a local 0/0 terminal status and a 62/1 server idle status in the optimized AOT two-managed IPv6/AES128 payload-ceiling-down case. The isolated retry and native/native control each reported 62/1 on both endpoints. The verifier retained its existing deadlines and warning rules for the full rerun.",
+      "terminal_observations": {
+        "first_full": {
+          "receipt_sha256": "3a8c022ced797b71a6608a63096fde2bdbb27b3459f4ec9ceb60982ba89a98e6",
+          "endpoints": [
+            {
+              "case": "optimized-aot-both-ipv6-128-payload-ceiling-down",
+              "client_status": 0,
+              "client_error": 0,
+              "server_status": 62,
+              "server_error": 1
+            }
+          ]
+        },
+        "managed_and_native_controls": {
+          "receipt_sha256": "e3ebe628aede542d7a4e90a6e5ca14fe1c34d85200f960f9829f1359005ac587",
+          "endpoints": [
+            {
+              "case": "optimized-aot-both-ipv6-128-payload-ceiling-down",
+              "client_status": 62,
+              "client_error": 1,
+              "server_status": 62,
+              "server_error": 1
+            },
+            {
+              "case": "optimized-aot-native-ipv6-128-payload-ceiling-down",
+              "client_status": 62,
+              "client_error": 1,
+              "server_status": 62,
+              "server_error": 1
+            }
+          ]
+        }
+      }
+    },
+    "pglite": {
+      "receipts": [
+        {
+          "id": "20261201-064041-78e836bd",
+          "action": "verify",
+          "profile": "embedding-native",
+          "status": "failed",
+          "sha256": "d3563aa4a3bc4ecc7cc2827e3043afb13511d881ab15236c6bcb6b8e43c95f6f",
+          "passed_suites": [
+            "inventory",
+            "api-inventory",
+            "api-contracts",
+            "native-control",
+            "libc-build"
+          ]
+        },
+        {
+          "id": "20261201-073059-593608e5",
+          "action": "test",
+          "profile": "embedding-native",
+          "status": "passed",
+          "sha256": "0a5bd5583fcc9df62c9ffffb34d6dd68a03a710713e5e0001986c0bb0211571e",
+          "passed_suites": [
+            "initializer",
+            "modules",
+            "snowball",
+            "boundary",
+            "atomics",
+            "semaphore",
+            "portable-codegen",
+            "locale",
+            "calendar-timezone",
+            "posix-host",
+            "backend-host",
+            "consumer"
+          ]
+        },
+        {
+          "id": "20261201-083618-c46c0fb6",
+          "action": "verify",
+          "profile": "embedding-native",
+          "status": "passed",
+          "sha256": "6559e1c3c9fc3fc25756fce371c04c81e13a80df43870e45e10a0da302a1c8fe",
+          "passed_suites": [
+            "initializer"
+          ]
+        },
+        {
+          "id": "20261201-085921-d979c779",
+          "action": "test",
+          "profile": "embedding-native",
+          "status": "passed",
+          "sha256": "e62e43c26af26a540e9d20d144d0bebae2acafe4f14560f1b5cd369b99affcd7",
+          "passed_suites": [
+            "consumer"
+          ]
+        }
+      ],
+      "details": "Five initial suites and twelve continuation suites covered the complete 17-suite plan. Repaired same-invocation initializer reuse after the first verify stopped at that step. All four configuration runs passed their SQL, ownership and API assertions. Final compiler replay regenerated 928 backend objects and 75 frontend objects, including both supporting adapters. Of 558 processed and raw C# files, 554 were byte-identical. The remaining four files differ only by a preprocessor guard that leaves all selected build configurations identical.",
+      "consumers": [
+        {
+          "form": "raw",
+          "mode": "jit",
+          "run_seconds": 279.73222955176607,
+          "publish_seconds": null,
+          "publish_timeout": null,
+          "sql_and_owner_assertions": 36,
+          "api_assertions": 391
+        },
+        {
+          "form": "raw",
+          "mode": "aot",
+          "run_seconds": 280.3416667319834,
+          "publish_seconds": 1245.8968407451175,
+          "publish_timeout": 1800,
+          "sql_and_owner_assertions": 36,
+          "api_assertions": 391
+        },
+        {
+          "form": "processed",
+          "mode": "jit",
+          "run_seconds": 200.52319147158414,
+          "publish_seconds": null,
+          "publish_timeout": null,
+          "sql_and_owner_assertions": 36,
+          "api_assertions": 391
+        },
+        {
+          "form": "processed",
+          "mode": "aot",
+          "run_seconds": 213.810042637866,
+          "publish_seconds": 1133.1117375530303,
+          "publish_timeout": 1800,
+          "sql_and_owner_assertions": 36,
+          "api_assertions": 391
+        }
+      ],
+      "passed_suites": [
+        "api-contracts",
+        "api-inventory",
+        "atomics",
+        "backend-host",
+        "boundary",
+        "calendar-timezone",
+        "consumer",
+        "initializer",
+        "inventory",
+        "libc-build",
+        "locale",
+        "modules",
+        "native-control",
+        "portable-codegen",
+        "posix-host",
+        "semaphore",
+        "snowball"
+      ],
+      "initializer_recheck": "The normal public verify entry point on the final compiler translated both projects and passed its selected initializer suite in the same invocation.",
+      "fresh_path_consumer": "The normal final publication used a different staging path. All 1,330 non-C# files matched. Generated C# aliases, type names (including some public nested metadata names) and layout-helper order depend on the input path. Comparisons resolved aliases and layout constants and found identical logic in all 558 source files. Raw and processed JIT consumers independently exercised this publication. The four-cell qualification and the fixed-input-path compiler replay are recorded separately."
+    },
+    "picotls": {
+      "receipts": [
+        {
+          "id": "20261201-064022-6bee80fc",
+          "action": "translate",
+          "profile": "default",
+          "status": "passed",
+          "sha256": "59f3fdf11fc33c8199e4a413f62f624b507bf79c5c6dca28b88374a9100c907c",
+          "passed_suites": []
+        },
+        {
+          "id": "20261201-064227-761c8ec5",
+          "action": "test",
+          "profile": "default",
+          "status": "passed",
+          "sha256": "6472c6bd0f710ee8d124453a96d63ce79e5bb45371574f8e15e7a92e3ac28dba",
+          "passed_suites": [
+            "oracle",
+            "qualification",
+            "audit",
+            "consumer"
+          ]
+        }
+      ],
+      "details": "Fresh products followed by the default oracle, qualification and audit plus the consumer matrix, with 56 peer cases in each of four configurations. Final compiler replay bound the MsQuic dependency to the same effective C# in all four configurations. Eight of ten raw and processed files were byte identical. Only a conditional around gamma functions that stay compiled differed in the other two."
+    },
+    "quickjs": {
+      "receipts": [
+        {
+          "id": "20261201-072908-2cafcc28",
+          "action": "verify",
+          "profile": "embedded",
+          "status": "passed",
+          "sha256": "6ab555f7440dd85a6a71c83555b5b2d98e9898cb37d7ec321c36a4973bcb400d",
+          "passed_suites": [
+            "native",
+            "abi",
+            "consumer",
+            "behavior",
+            "lifecycle",
+            "upstream",
+            "audit"
+          ]
+        }
+      ],
+      "details": "All seven default suites passed with the final compiler."
+    },
+    "sqlite": {
+      "receipts": [
+        {
+          "id": "20261201-074126-cb909a90",
+          "action": "verify",
+          "profile": "default",
+          "status": "passed",
+          "sha256": "abf615b342b28847fdd9fb227d17e69883c418da3454fcadfa414a52030e9b64",
+          "passed_suites": [
+            "source-preparation",
+            "varargs-span",
+            "consumer",
+            "corpora",
+            "native-layout",
+            "copied-translations",
+            "endian",
+            "host-vfs",
+            "layout",
+            "threading",
+            "function-identity",
+            "image-exchange"
+          ]
+        }
+      ],
+      "details": "The final compiler passed all 41 commands with zero warnings. Seven translated corpora matched the native output. Native and product layout checks covered ABI offsets and actual writes. Rollback and WAL contention, function-pointer identity and three image-exchange directions passed. The contention watchdog requires continued committed progress across all writers and verifies all 160 updates in each journal mode."
+    },
+    "valkey": {
+      "receipts": [
+        {
+          "id": "20261201-075801-8536dc52",
+          "action": "verify",
+          "profile": "managed",
+          "status": "passed",
+          "sha256": "0bf57146ee2e0f79d842df740085e7aac22a89884d2feac887b63cfc3ecc93eb",
+          "passed_suites": [
+            "unit",
+            "oracle",
+            "consumer"
+          ]
+        }
+      ],
+      "details": "Full native and managed validation on the final compiler. The native oracle covers 20 cases, 35 upstream Tcl tests and two listener shutdown controls. Fixed long Unix socket paths, the native loading window during AOF startup and managed readiness parsing when a concurrent worker prefixes the ready marker.",
+      "matrix": [
+        {
+          "form": "raw",
+          "mode": "jit",
+          "managed": 21,
+          "exchanges": 4,
+          "tcl_passed": 29,
+          "tcl_failed": 0
+        },
+        {
+          "form": "raw",
+          "mode": "aot",
+          "managed": 21,
+          "exchanges": 4,
+          "tcl_passed": 29,
+          "tcl_failed": 0
+        },
+        {
+          "form": "processed",
+          "mode": "jit",
+          "managed": 21,
+          "exchanges": 4,
+          "tcl_passed": 29,
+          "tcl_failed": 0
+        },
+        {
+          "form": "processed",
+          "mode": "aot",
+          "managed": 21,
+          "exchanges": 4,
+          "tcl_passed": 29,
+          "tcl_failed": 0
+        }
+      ]
+    },
+    "zstd": {
+      "receipts": [
+        {
+          "id": "20261201-073728-5101d676",
+          "action": "verify",
+          "profile": "portable",
+          "status": "passed",
+          "sha256": "a83a83cecbbf5d6026c30a7b053b6f1c09d548a05a9a4ef9533279dfe2eb848a",
+          "passed_suites": [
+            "native",
+            "primitives",
+            "abi",
+            "consumer",
+            "behavior",
+            "lifecycle",
+            "interop",
+            "upstream",
+            "audit"
+          ]
+        }
+      ],
+      "details": "All nine default suites passed with the final compiler. Zstd opts out of POSIX gamma imports while other consumers retain the shared runtime defaults. Its existing native import audit passed."
+    }
+  },
+  "focused_tests": {
+    "compiler_functional": 29,
+    "compiler_unit": 19,
+    "cpython_audit": 166,
+    "cpython_upstream_harness": 38,
+    "campaign_command_locks": 23,
+    "libsmb2_audit_policy": 10
+  },
+  "qualification_scope": "Normal Linux x64 campaign gates, including their documented exclusions and expected upstream outcomes. The earlier repository-wide compiler test comparison is recorded separately in campaign-regression-20261201.json. This run also exercised the focused tests listed above.",
+  "cleanup": "Task-owned verification copies, compiler builds, caches and temporary controls under /mnt/storage were removed after collecting this summary."
+}

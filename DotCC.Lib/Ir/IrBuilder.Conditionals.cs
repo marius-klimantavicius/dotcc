@@ -1,7 +1,33 @@
+using LALR.CC.LexicalGrammar;
+
 namespace DotCC.Ir;
 
 internal sealed partial class IrBuilder
 {
+    private int _omittedMiddleTemporary;
+
+    private CExpr BuildTernaryOmittedMiddle(Item first, Item alternative)
+    {
+        var value = BuildExpr(first);
+        var fallback = BuildExpr(alternative);
+        if (IsNullPointerConstant(value) || ConstEval(value) is not null)
+            return BuildTernary(value, value, fallback);
+
+        EnterCScope();
+        var saved = _symbols.Declare(new Symbol
+        {
+            Name = "__dotcc_conditional" + _omittedMiddleTemporary++,
+            Kind = SymKind.Var,
+            Storage = Storage.Auto,
+            Type = LvalueConvert(value.Type),
+        });
+        ExitCScope();
+        var reference = new VarRef(saved) { Type = saved.Type };
+        var selected = BuildTernary(reference, reference, fallback);
+        var save = new DeclStmt([new LocalDecl(saved, value)]);
+        return new StatementExpression(new Block([save]), selected) { Type = selected.Type };
+    }
+
     private static CType ConditionalDecay(CType type) => type.Unqualified is CType.Array array
         ? new CType.Pointer(array.Element) : type.Unqualified;
 

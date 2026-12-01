@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Globalization;
 using DotCC.Ir;
 
@@ -36,15 +38,36 @@ internal sealed record AggregateIdentitySet(IReadOnlyList<AggregateIdentity> Nod
 
 internal static class AggregateIdentities
 {
+    internal sealed class ReadPool
+    {
+        private readonly ConcurrentDictionary<string, string> _strings = new(StringComparer.Ordinal);
+        private readonly ConcurrentDictionary<(string, StringSplitOptions), string[]> _nameLists = new();
+        private readonly ConcurrentDictionary<string, int?[]> _bounds = new(StringComparer.Ordinal);
+
+        internal string Intern(string value) => _strings.GetOrAdd(value, static text => text);
+
+        internal string[] ReadNames(string serialized, StringSplitOptions options = StringSplitOptions.None)
+            => _nameLists.GetOrAdd((serialized, options), key =>
+            {
+                string[] names = key.Item1.Split(',', key.Item2);
+                for (int index = 0; index < names.Length; index++) names[index] = Intern(names[index]);
+                return names;
+            });
+
+        internal int?[] ReadBounds(string serialized) => _bounds.GetOrAdd(serialized, ParseBounds);
+    }
     internal const string Version = "//!!dotcc-obj aggregate-identities:1";
     internal const string Prefix = "//!!dotcc-obj aggregate-identity:";
     internal const string LinkageVersion = "//!!dotcc-obj aggregate-linkage:4";
+    private const string CompactLinkageVersion = "//!!dotcc-obj aggregate-linkage:5";
     private const string EnumLinkageVersion = "//!!dotcc-obj aggregate-linkage:3";
     private const string ArrayLinkageVersion = "//!!dotcc-obj aggregate-linkage:2";
     private const string LegacyLinkageVersion = "//!!dotcc-obj aggregate-linkage:1";
     internal const string LinkagePrefix = "//!!dotcc-obj aggregate-linkage-root:";
     internal const string DeclarationPrefix = "//!!dotcc-obj aggregate-declaration-root:";
+    private const string DeclarationSetPrefix = "//!!dotcc-obj aggregate-declaration-set:";
     private const string TokenPrefix = "__DotCcAggregate_";
+    private static readonly Regex EnumBackingType = new(@"enum\(([A-Za-z0-9+/=]+),\d+:prim\([^()]*\)\)", RegexOptions.CultureInvariant);
     internal static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
     internal static string Token(string name) => TokenPrefix + Hash(name);
 
@@ -74,7 +97,7 @@ internal static class AggregateIdentities
             + string.Join("|", type.Members.OrderBy(m => m.Name, StringComparer.Ordinal)
                 .Select(m => Encode(m.Name) + ":" + m.Value.ToString(CultureInfo.InvariantCulture)))
             + (type.IsNonExhaustive ? "|nonexhaustive:1" : "");
-        return new(false, false, Hash(shape)) { SourceShape = shape };
+        return new(type.IsIncomplete, false, Hash(shape)) { SourceShape = shape };
     }
 
     internal static string Serialize(IReadOnlyList<AggregateIdentity> graph) => Version + "\n" + string.Concat(
@@ -82,17 +105,44 @@ internal static class AggregateIdentities
             + Convert.ToBase64String(Encoding.UTF8.GetBytes(n.OriginalName)) + " "
             + (n.Tagged ? "1" : "0") + " " + (n.Exposed ? "1" : "0") + " "
             + string.Join(",", n.Dependencies) + (n.IsEnum ? " 1" : "") + "\n")) + (graph is AggregateIdentitySet semantic
-            ? LinkageVersion + "\n" + string.Concat(semantic.Linkage.OrderBy(c => c.Symbol, StringComparer.Ordinal)
+            ? (semantic.Declarations.Any(c => c.References.Length > 1) ? CompactLinkageVersion : LinkageVersion)
+                + "\n" + string.Concat(semantic.Linkage.OrderBy(c => c.Symbol, StringComparer.Ordinal)
                 .Select(c => SerializeContract(LinkagePrefix, c)))
-                + string.Concat(semantic.Declarations.OrderBy(c => c.Symbol, StringComparer.Ordinal)
-                    .ThenBy(c => c.References.Single(), StringComparer.Ordinal).Select(c => SerializeContract(DeclarationPrefix, c)))
+                + SerializeDeclarations(semantic.Declarations)
             : "") + ManagedBoundaryContracts.Serialize(graph);
 
     private static string Encode(string value) => Convert.ToBase64String(Encoding.UTF8.GetBytes(value));
 
-    private static string SerializeContract(string prefix, AggregateLinkageContract contract) => prefix + Encode(contract.Symbol)
-        + " " + Encode(contract.Type) + " " + string.Join(",", contract.References) + " "
+    private static int?[] ParseBounds(string serialized) => serialized.Split(',', StringSplitOptions.RemoveEmptyEntries)
+        .Select(n => n == "-" ? (int?)null : int.Parse(n, CultureInfo.InvariantCulture)).ToArray();
+
+    private static string SerializeContract(string prefix, AggregateLinkageContract contract, string? references = null) => prefix + Encode(contract.Symbol)
+        + " " + Encode(contract.Type) + " " + (references ?? string.Join(",", contract.References)) + " "
         + string.Join(",", contract.ArrayBounds.Select(n => n?.ToString(CultureInfo.InvariantCulture) ?? "-")) + "\n";
+
+    private static string SerializeDeclarations(IReadOnlyList<AggregateLinkageContract> declarations)
+    {
+        var text = new StringBuilder();
+        var indices = new Dictionary<string, int>(StringComparer.Ordinal);
+        foreach (var contract in declarations.OrderBy(c => c.Symbol, StringComparer.Ordinal)
+            .ThenBy(c => c.References[0], StringComparer.Ordinal))
+        {
+            string? reference = null;
+            if (contract.References.Length > 1)
+            {
+                var names = string.Join(",", contract.References);
+                if (!indices.TryGetValue(names, out var index))
+                {
+                    index = indices.Count;
+                    indices.Add(names, index);
+                    text.Append(DeclarationSetPrefix).Append(index).Append(' ').Append(names).Append('\n');
+                }
+                reference = "#" + index.ToString(CultureInfo.InvariantCulture);
+            }
+            text.Append(SerializeContract(DeclarationPrefix, contract, reference));
+        }
+        return text.ToString();
+    }
 
     internal static AggregateLinkageContract DeclarationContract(string symbol, CType type, string name, CType? enumUnderlying)
     {
@@ -143,9 +193,10 @@ internal static class AggregateIdentities
             { ManagedBoundarySupported = ManagedBoundaryContracts.RepresentedType(type) };
     }
 
-    internal static IReadOnlyList<AggregateIdentity>? Read(string source)
+    internal static IReadOnlyList<AggregateIdentity>? Read(string source) => Read(source, source.Split('\n'), null);
+
+    internal static IReadOnlyList<AggregateIdentity>? Read(string source, string[] lines, ReadPool? pool)
     {
-        var lines = source.Split('\n');
         if (!lines.Contains(Version, StringComparer.Ordinal))
         {
             if (source.Contains("struct " + TokenPrefix, StringComparison.Ordinal)
@@ -160,7 +211,8 @@ internal static class AggregateIdentities
         {
             var p = line[aggregate.Length..].Split(' ');
             if (p.Length != 4 || p[1] is not ("0" or "1") || p[2] is not ("0" or "1")
-                || p[3].Length != 64 || !p[3].All(Uri.IsHexDigit) || !shapes.TryAdd(p[0], new(p[1] == "1", p[2] == "1", p[3])))
+                || p[3].Length != 64 || !p[3].All(Uri.IsHexDigit)
+                || !shapes.TryAdd(p[0], new(p[1] == "1", p[2] == "1", pool?.Intern(p[3]) ?? p[3])))
                 throw new CompileException("invalid aggregate metadata; regenerate objects");
         }
         var result = new Dictionary<string, AggregateIdentity>(StringComparer.Ordinal);
@@ -176,14 +228,18 @@ internal static class AggregateIdentities
             string original;
             try { original = Encoding.UTF8.GetString(Convert.FromBase64String(p[1])); }
             catch (FormatException) { throw new CompileException("invalid aggregate identity name; regenerate objects"); }
-            var deps = p[4].Split(',', StringSplitOptions.RemoveEmptyEntries);
+            var deps = pool?.ReadNames(p[4], StringSplitOptions.RemoveEmptyEntries) ?? p[4].Split(',', StringSplitOptions.RemoveEmptyEntries);
+            var name = pool?.Intern(p[0]) ?? p[0];
+            original = pool?.Intern(original) ?? original;
             if (!Identifier(original) || deps.Any(n => !Identifier(n))
-                || !result.TryAdd(p[0], new(p[0], original, p[2] == "1", p[3] == "1", deps, shape, p.Length == 6 && p[5] == "1")))
+                || !result.TryAdd(name, new(name, original, p[2] == "1", p[3] == "1",
+                    deps, shape, p.Length == 6 && p[5] == "1")))
                 throw new CompileException("invalid aggregate identity graph; regenerate objects");
         }
         if (result.Count != shapes.Count || result.Values.Any(n => n.Dependencies.Any(d => !result.ContainsKey(d))))
             throw new CompileException("incomplete aggregate identity graph; regenerate objects");
-        bool currentLinkage = lines.Contains(LinkageVersion, StringComparer.Ordinal);
+        bool compact = lines.Contains(CompactLinkageVersion, StringComparer.Ordinal);
+        bool currentLinkage = compact || lines.Contains(LinkageVersion, StringComparer.Ordinal);
         if (!currentLinkage && (result.Values.Any(n => n.IsEnum) || lines.Any(line => line.StartsWith("public enum ", StringComparison.Ordinal)
             || line.StartsWith("enum ", StringComparison.Ordinal))))
             throw new CompileException("object lacks enum identity metadata; regenerate older objects before linking");
@@ -206,35 +262,69 @@ internal static class AggregateIdentities
             return result.Values.ToArray();
         }
         var roots = new Dictionary<string, AggregateLinkageContract>(StringComparer.Ordinal);
-        var declarations = new Dictionary<(string Symbol, string Name), AggregateLinkageContract>();
-        foreach (var line in lines.Where(l => l.StartsWith(LinkagePrefix, StringComparison.Ordinal)
-            || currentLinkage && l.StartsWith(DeclarationPrefix, StringComparison.Ordinal)))
+        var declarations = new List<AggregateLinkageContract>();
+        var declarationSets = new Dictionary<int, string[]>();
+        foreach (var line in lines)
         {
+            if (line.StartsWith(DeclarationSetPrefix, StringComparison.Ordinal))
+            {
+                var fields = line[DeclarationSetPrefix.Length..].Split(' ');
+                if (!compact || fields.Length != 2 || !int.TryParse(fields[0], NumberStyles.None,
+                    CultureInfo.InvariantCulture, out var index))
+                    throw new CompileException("invalid aggregate declaration set; regenerate objects");
+                var names = pool?.ReadNames(fields[1]) ?? fields[1].Split(',');
+                if (names.Length < 2 || names.Distinct(StringComparer.Ordinal).Count() != names.Length
+                    || names.Any(name => !result.ContainsKey(name)) || !declarationSets.TryAdd(index, names))
+                    throw new CompileException("invalid aggregate declaration set; regenerate objects");
+                continue;
+            }
             bool declaration = line.StartsWith(DeclarationPrefix, StringComparison.Ordinal);
+            if (!(declaration && currentLinkage) && !line.StartsWith(LinkagePrefix, StringComparison.Ordinal))
+                continue;
             var p = line[(declaration ? DeclarationPrefix.Length : LinkagePrefix.Length)..].Split(' ');
             if (p.Length != 4) throw new CompileException("invalid aggregate linkage metadata; regenerate objects");
             try
             {
                 string symbol = Encoding.UTF8.GetString(Convert.FromBase64String(p[0]));
                 string type = Encoding.UTF8.GetString(Convert.FromBase64String(p[1]));
-                var refs = p[2].Split(',', StringSplitOptions.RemoveEmptyEntries);
-                var bounds = p[3].Split(',', StringSplitOptions.RemoveEmptyEntries)
-                    .Select(n => n == "-" ? (int?)null : int.Parse(n, CultureInfo.InvariantCulture)).ToArray();
-                if (symbol.Length == 0 || type.Length == 0 || refs.Length == 0 || refs.Any(n => !result.ContainsKey(n))
-                    || bounds.Any(n => n < 0) || (declaration
-                        ? refs.Length != 1 || !declarations.TryAdd((symbol, refs[0]), new(symbol, type, refs, bounds))
-                        : !roots.TryAdd(symbol, new(symbol, type, refs, bounds))))
+                string[] refs;
+                bool usesSet = declaration && compact && p[2].StartsWith('#');
+                if (usesSet)
+                {
+                    if (!int.TryParse(p[2].AsSpan(1), NumberStyles.None, CultureInfo.InvariantCulture, out var index)
+                        || !declarationSets.TryGetValue(index, out refs!))
+                        throw new CompileException("unknown aggregate declaration set; regenerate objects");
+                }
+                else
+                {
+                    refs = pool?.ReadNames(p[2], StringSplitOptions.RemoveEmptyEntries) ?? p[2].Split(',', StringSplitOptions.RemoveEmptyEntries);
+                }
+                var bounds = pool?.ReadBounds(p[3]) ?? ParseBounds(p[3]);
+                if (symbol.Length == 0 || type.Length == 0 || refs.Length == 0
+                    || !usesSet && refs.Any(n => !result.ContainsKey(n)) || bounds.Any(n => n < 0)
+                    || declaration && !usesSet && refs.Length != 1)
+                    throw new CompileException("invalid aggregate linkage metadata; regenerate objects");
+                var contract = new AggregateLinkageContract(pool?.Intern(symbol) ?? symbol,
+                    pool?.Intern(type) ?? type, refs, bounds);
+                if (declaration) declarations.Add(contract);
+                else if (!roots.TryAdd(symbol, contract))
                     throw new CompileException("invalid aggregate linkage metadata; regenerate objects");
             }
             catch (Exception error) when (error is FormatException or OverflowException)
             { throw new CompileException("invalid aggregate linkage metadata; regenerate objects", error); }
+        }
+        foreach (var group in declarations.GroupBy(c => c.Symbol, StringComparer.Ordinal))
+        {
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            if (group.Skip(1).Any() && group.SelectMany(c => c.References).Any(name => !seen.Add(name)))
+                throw new CompileException("duplicate aggregate declaration root; regenerate objects");
         }
         // Version 1 loses incomplete-array declaration provenance; version 2
         // omits enum identities and their external/field edges. Keep both under
         // the conservative exposure gate, never infer missing semantic facts
         // from another TU or from generated code.
         return currentLinkage ? new AggregateIdentitySet(result.Values.ToArray(), roots.Values.ToArray())
-            { Declarations = declarations.Values.ToArray() } : result.Values.ToArray();
+            { Declarations = declarations } : result.Values.ToArray();
     }
 
     internal static IReadOnlyDictionary<string, string>[] Plan(
@@ -246,6 +336,50 @@ internal static class AggregateIdentities
         // old/new inputs, rather than guessing from emitted C# uses.
         if (units.Any(u => u.Graph is not AggregateIdentitySet)) return PlanLegacy(units);
         return PlanLinked(units);
+    }
+
+    // C11 6.2.7 permits separately declared, untagged structures in different
+    // translation units to describe the same external object. Their source
+    // locations differ, but both complete member lists must still agree.
+    private static Dictionary<string, string> AnonymousObjectAliases(
+        AggregateIdentitySet[] graphs,
+        IEnumerable<IGrouping<string, (AggregateLinkageContract Contract, int Unit)>> contracts)
+    {
+        var parents = new Dictionary<string, string>(StringComparer.Ordinal);
+        string Root(string name)
+        {
+            while (parents.TryGetValue(name, out var next)) name = next;
+            return name;
+        }
+
+        foreach (var group in contracts)
+        {
+            var first = group.First();
+            if (first.Contract.References is not [var name] || !name.StartsWith("__Anon", StringComparison.Ordinal)) continue;
+            var suffix = ":named(" + Encode(name) + ")";
+            if (!first.Contract.Type.StartsWith("object|", StringComparison.Ordinal)
+                || !first.Contract.Type.EndsWith(suffix, StringComparison.Ordinal)
+                || !int.TryParse(first.Contract.Type.AsSpan(7, first.Contract.Type.Length - suffix.Length - 7), out _)) continue;
+            var prefix = first.Contract.Type[..^suffix.Length];
+            foreach (var (contract, unit) in group.Skip(1))
+            {
+                if (contract.References is not [var other] || other == name
+                    || !other.StartsWith("__Anon", StringComparison.Ordinal)
+                    || contract.Type != prefix + ":named(" + Encode(other) + ")") continue;
+                var a = graphs[first.Unit].FirstOrDefault(n => n.Name == name);
+                var b = graphs[unit].FirstOrDefault(n => n.Name == other);
+                if (a is null || b is null || a.Tagged || b.Tagged || a.IsEnum || b.IsEnum || a.Shape.IsIncomplete || b.Shape.IsIncomplete
+                    || a.Shape.IsUnion != b.Shape.IsUnion || a.Shape.Signature != b.Shape.Signature) continue;
+                var left = Root(name);
+                var right = Root(other);
+                if (left != right)
+                {
+                    if (string.CompareOrdinal(left, right) > 0) (left, right) = (right, left);
+                    parents[right] = left;
+                }
+            }
+        }
+        return parents.Keys.ToDictionary(name => name, Root, StringComparer.Ordinal);
     }
 
     private static IReadOnlyDictionary<string, string>[] PlanLinked(
@@ -272,22 +406,77 @@ internal static class AggregateIdentities
 
         var contracts = graphs.SelectMany((g, unit) => g.Linkage.Select(c => (Contract: c, Unit: unit)))
             .GroupBy(p => p.Contract.Symbol, StringComparer.Ordinal).ToArray();
+        var aliases = AnonymousObjectAliases(graphs, contracts);
+        if (aliases.Count != 0)
+        {
+            string Name(string name) => aliases.GetValueOrDefault(name, name);
+            AggregateLinkageContract CanonicalContract(AggregateLinkageContract contract)
+            {
+                if (!contract.References.Any(aliases.ContainsKey)) return contract;
+                var type = contract.Type;
+                foreach (var name in contract.References.Where(aliases.ContainsKey))
+                    type = type.Replace("named(" + Encode(name) + ")", "named(" + Encode(Name(name)) + ")", StringComparison.Ordinal);
+                return contract with { Type = type, References = contract.References.Select(Name).ToArray() };
+            }
+            var canonical = graphs.Select((graph, index) =>
+            {
+                if (!graph.Any(n => aliases.ContainsKey(n.Name))) return units[index];
+                var nodes = graph.Select(n => n with { Name = Name(n.Name), Dependencies = n.Dependencies.Select(Name).ToArray() }).ToArray();
+                if (nodes.Select(n => n.Name).Distinct(StringComparer.Ordinal).Count() != nodes.Length)
+                    throw new CompileException("conflicting anonymous object declarations in '" + units[index].Origin + "'");
+                return (units[index].Origin, (IReadOnlyList<AggregateIdentity>?)new AggregateIdentitySet(
+                    nodes, graph.Linkage.Select(CanonicalContract).ToArray())
+                    { Declarations = graph.Declarations.Select(CanonicalContract).ToArray() });
+            }).ToArray();
+            var plans = PlanLinked(canonical);
+            return graphs.Select((graph, i) => (IReadOnlyDictionary<string, string>)graph
+                .Where(n => aliases.ContainsKey(n.Name) || plans[i].ContainsKey(n.Name))
+                .ToDictionary(n => n.Name, n => plans[i].GetValueOrDefault(Name(n.Name), Name(n.Name)),
+                    StringComparer.Ordinal)).ToArray();
+        }
         var declarations = graphs.SelectMany((g, unit) => g.Declarations.Select(c => (Contract: c, Unit: unit)))
-            .GroupBy(p => (p.Contract.Symbol, Name: p.Contract.References.Single())).ToArray();
+            .GroupBy(p => p.Contract.Symbol, StringComparer.Ordinal).ToArray();
         for (int unit = 0; unit < graphs.Length; unit++)
         {
             var nodes = graphs[unit].ToDictionary(n => n.Name, StringComparer.Ordinal);
             var reachable = new HashSet<string>(StringComparer.Ordinal);
             void Visit(string name)
             {
+                if (!reachable.Add(name)) return;
                 if (!nodes.TryGetValue(name, out var node))
                     throw new CompileException("incomplete aggregate linkage graph; regenerate objects");
-                if (reachable.Add(name)) foreach (var dep in node.Dependencies) Visit(dep);
+                foreach (var dep in node.Dependencies) Visit(dep);
             }
+            var visitedRoots = new HashSet<string[]>();
             foreach (var root in graphs[unit].Linkage.Concat(graphs[unit].Declarations))
-                foreach (var name in root.References) Visit(name);
+                if (visitedRoots.Add(root.References))
+                    foreach (var name in root.References) Visit(name);
             if (nodes.Values.Any(n => n.Exposed != reachable.Contains(n.Name)))
                 throw new CompileException("incomplete aggregate linkage roots in '" + units[unit].Origin + "'; regenerate objects");
+        }
+        var contractConflicts = new Dictionary<string, (int First, int Second)>(StringComparer.Ordinal);
+        // GNU C permits an enum tag declaration without its definition. The
+        // backing type in that object's signature is only a placeholder. The
+        // complete definitions supply and validate it through the tag graph.
+        var incompleteEnumTags = all.Where(p => p.Node.IsEnum && p.Node.Shape.IsIncomplete)
+            .Select(p => p.Node.Name).ToHashSet(StringComparer.Ordinal);
+        var encodedEnumTags = incompleteEnumTags.Select(Encode).ToHashSet(StringComparer.Ordinal);
+        var normalizedEnumTypes = new Dictionary<string, string>(StringComparer.Ordinal);
+        string Signature(string type, string? projectedTag = null)
+        {
+            if (projectedTag != null && incompleteEnumTags.Contains(projectedTag))
+            {
+                // The per-tag declaration also carries a backing-type prefix
+                // when the enum is reachable through an aggregate field.
+                int separator = type.IndexOf('|');
+                if (separator >= 0) type = type[(separator + 1)..];
+            }
+            if (encodedEnumTags.Count == 0 || !type.Contains("enum(", StringComparison.Ordinal)) return type;
+            if (normalizedEnumTypes.TryGetValue(type, out var normalized)) return normalized;
+            normalized = EnumBackingType.Replace(type, match => encodedEnumTags.Contains(match.Groups[1].Value)
+                ? "enum(" + match.Groups[1].Value + ")" : match.Value);
+            normalizedEnumTypes.Add(type, normalized);
+            return normalized;
         }
         void CheckContracts(IEnumerable<(AggregateLinkageContract Contract, int Unit)> group, string symbol)
         {
@@ -295,20 +484,61 @@ internal static class AggregateIdentities
             var bounds = first.Contract.ArrayBounds.ToArray();
             foreach (var item in group.Skip(1))
             {
-                if (first.Contract.Type != item.Contract.Type
+                if ((first.Contract.Type != item.Contract.Type && Signature(first.Contract.Type) != Signature(item.Contract.Type))
                     || !first.Contract.References.SequenceEqual(item.Contract.References, StringComparer.Ordinal)
                     || bounds.Length != item.Contract.ArrayBounds.Length)
-                    ContractConflict(symbol, first.Unit, item.Unit);
+                {
+                    contractConflicts.TryAdd(symbol, (first.Unit, item.Unit));
+                    return;
+                }
                 for (int i = 0; i < bounds.Length; i++)
                 {
                     if (bounds[i] is { } known && item.Contract.ArrayBounds[i] is { } other && known != other)
-                        ContractConflict(symbol, first.Unit, item.Unit);
+                    {
+                        contractConflicts.TryAdd(symbol, (first.Unit, item.Unit));
+                        return;
+                    }
                     bounds[i] ??= item.Contract.ArrayBounds[i];
                 }
             }
         }
         foreach (var group in contracts) CheckContracts(group, group.Key);
-        foreach (var group in declarations) CheckContracts(group, group.Key.Symbol);
+        foreach (var group in declarations)
+        {
+            if (contractConflicts.ContainsKey(group.Key)) continue;
+            // Grouped declaration records share one projected signature. Each
+            // tag still has its own compatibility check and completed bounds.
+            var seen = new Dictionary<string, (string Type, int?[] Bounds, int Unit)>(StringComparer.Ordinal);
+            var compared = new HashSet<(string Type, string[] Tags, int?[] Bounds)>();
+            foreach (var (contract, unit) in group)
+            {
+                if (!compared.Add((contract.Type, contract.References, contract.ArrayBounds))) continue;
+                foreach (var name in contract.References)
+                {
+                    if (!seen.TryGetValue(name, out var previous))
+                    {
+                        seen.Add(name, (contract.Type, contract.ArrayBounds.ToArray(), unit));
+                        continue;
+                    }
+                    if ((previous.Type != contract.Type && Signature(previous.Type, name) != Signature(contract.Type, name))
+                        || previous.Bounds.Length != contract.ArrayBounds.Length)
+                    {
+                        contractConflicts.TryAdd(group.Key, (previous.Unit, unit));
+                        continue;
+                    }
+                    for (int i = 0; i < previous.Bounds.Length; i++)
+                    {
+                        if (previous.Bounds[i] is { } known && contract.ArrayBounds[i] is { } other && known != other)
+                            contractConflicts.TryAdd(group.Key, (previous.Unit, unit));
+                        previous.Bounds[i] ??= contract.ArrayBounds[i];
+                    }
+                }
+            }
+        }
+        if (contractConflicts.Count != 0)
+            throw new CompileException(string.Join("\n", contractConflicts.Select(entry =>
+                "conflicting external type contracts for '" + entry.Key + "' in '"
+                + units[entry.Value.First].Origin + "' and '" + units[entry.Value.Second].Origin + "'")));
         if (affected.Count == 0)
             return units.Select(_ => (IReadOnlyDictionary<string, string>)new Dictionary<string, string>(StringComparer.Ordinal)).ToArray();
 
@@ -361,11 +591,16 @@ internal static class AggregateIdentities
                 foreach (string name in first.Contract.References.Where(affected.Contains))
                     Join(lookup[first.Unit][name], lookup[item.Unit][name]);
         }
-        foreach (var group in declarations.Where(g => affected.Contains(g.Key.Name)))
+        foreach (var group in declarations)
         {
-            var first = group.First();
-            foreach (var item in group.Skip(1))
-                Join(lookup[first.Unit][group.Key.Name], lookup[item.Unit][group.Key.Name]);
+            var anchors = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (var (contract, unit) in group)
+                foreach (var name in contract.References)
+                {
+                    if (!lookup[unit].TryGetValue(name, out var index)) continue;
+                    if (anchors.TryGetValue(name, out var anchor)) Join(anchor, index);
+                    else anchors.Add(name, index);
+                }
         }
 
         Dictionary<int, int> Colors()
@@ -419,8 +654,6 @@ internal static class AggregateIdentities
         void Conflict(string name, IEnumerable<int> indices) => throw new CompileException(
             "conflicting aggregate declarations for '" + name + "' in "
             + string.Join(" and ", indices.Distinct().Select(i => "'" + units[i].Origin + "'")));
-        void ContractConflict(string symbol, int first, int second) => throw new CompileException(
-            "conflicting external type contracts for '" + symbol + "' in '" + units[first].Origin + "' and '" + units[second].Origin + "'");
     }
 
     // Only conflicts trigger partitioning. The reverse closure preserves typed
@@ -470,14 +703,25 @@ internal static class AggregateIdentities
         // Enum references use type-only aliases to survive C tag/ordinary-name
         // shadowing. Their exact encoded aliases and semantic marker payloads
         // must follow the same validated identity plan as the type tokens.
-        foreach (var line in source.Split('\n'))
+        StringBuilder? aliases = null;
+        int last = 0, offset = 0;
+        foreach (var line in source.AsSpan().EnumerateLines())
         {
-            if (!line.StartsWith(Compiler.EnumAliasMarker, StringComparison.Ordinal)) continue;
-            string token = line[Compiler.EnumAliasMarker.Length..];
-            if (!names.TryGetValue(token, out var relocated)) continue;
-            names[Compiler.EnumAliasName(token)] = Compiler.EnumAliasName(relocated);
-            source = source.Replace(line + "\n", Compiler.EnumAliasMarker + relocated + "\n", StringComparison.Ordinal);
+            if (line.StartsWith(Compiler.EnumAliasMarker, StringComparison.Ordinal))
+            {
+                string token = line[Compiler.EnumAliasMarker.Length..].ToString();
+                if (names.TryGetValue(token, out var relocated))
+                {
+                    names[Compiler.EnumAliasName(token)] = Compiler.EnumAliasName(relocated);
+                    aliases ??= new StringBuilder(source.Length);
+                    int tokenOffset = offset + Compiler.EnumAliasMarker.Length;
+                    aliases.Append(source, last, tokenOffset - last).Append(relocated);
+                    last = offset + line.Length;
+                }
+            }
+            offset += line.Length + 1;
         }
+        if (aliases != null) source = aliases.Append(source, last, source.Length - last).ToString();
         if (variants.Count != 0)
         {
             var partition = Hash(string.Join("\0", variants.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Value)));

@@ -1,16 +1,131 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 
 namespace DotCC;
 
 public static partial class Compiler
 {
     private static bool UsesInlineOptions(CSharpOutputOptions? options) =>
-        options?.DeduplicateStatic == true || options?.DeduplicateInline == true || options?.PruneUnusedInline == true || options?.ExportInline is { Count: > 0 };
+        options?.DeduplicateStatic == true || options?.DeduplicateInline == true || options?.PruneUnusedInline == true || options?.PruneUnusedStatic == true || options?.ExportInline is { Count: > 0 };
 
     private sealed record InlineOutput(string Functions, IReadOnlyList<CSharpFunctionSource> Parts,
         IReadOnlyDictionary<string, string> Types, IReadOnlyList<Backends.CSharpGlobalSource> Globals);
+
+    // For large RAM images, discard unreachable static inlines before joining
+    // their bodies and metadata across all objects. No other translation unit
+    // can call these names. Address uses and file-scope initialization remain
+    // roots. Inline exports and cross-object deduplication use the full graph.
+    private static string PruneFileLocalFunctions(string source, bool includeNonInline)
+    {
+        const string functionSection = "\n" + FragSect + "functions\n";
+        const string addressPrefix = "//!!dotcc-obj function-address:";
+        const string pointerPrefix = FragType + FunctionPointerNames.TypeKeyPrefix;
+        int headerEnd = source.IndexOf(functionSection, StringComparison.Ordinal);
+        if (headerEnd < 0) return source;
+        int start = headerEnd + functionSection.Length;
+        if (!source.AsSpan(start).StartsWith(FragFunction, StringComparison.Ordinal)) return source;
+
+        var candidates = new HashSet<string>(StringComparer.Ordinal);
+        var pending = new Stack<string>();
+        var header = source[..start];
+        foreach (var line in header.AsSpan().EnumerateLines())
+        {
+            if (line.StartsWith(InlineFunctionMetadata.Prefix, StringComparison.Ordinal))
+            {
+                var (name, info) = InlineFunctionMetadata.Parse(line.ToString());
+                if (info.IsStatic && (includeNonInline || info.IsInline) && !info.AddressUsed) candidates.Add(name);
+            }
+            else if (line.StartsWith(addressPrefix, StringComparison.Ordinal))
+                pending.Push(line[addressPrefix.Length..].ToString());
+        }
+        if (candidates.Count == 0) return source;
+        foreach (var name in InlineFunctionReferences.ReferencedSymbols(header)) pending.Push(name);
+
+        var functions = new Dictionary<string, (int Start, int End)>(StringComparer.Ordinal);
+        int position = start;
+        while (position < source.Length)
+        {
+            int nameEnd = source.IndexOf('\n', position);
+            if (nameEnd < 0) return source;
+            var name = source[(position + FragFunction.Length)..nameEnd];
+            int next = source.IndexOf("\n" + FragFunction, nameEnd, StringComparison.Ordinal);
+            int end = next < 0 ? source.Length : next + 1;
+            if (!functions.TryAdd(name, (position, end))) return source;
+            if (!candidates.Contains(name)) pending.Push(name);
+            position = end;
+        }
+        // Retain metadata for entries with no body so the ordinary linker
+        // can diagnose malformed input even when a function was never called.
+        candidates.IntersectWith(functions.Keys);
+        var visited = new HashSet<string>(StringComparer.Ordinal);
+        while (pending.TryPop(out var name))
+        {
+            if (!visited.Add(name) || !functions.TryGetValue(name, out var body)) continue;
+            candidates.Remove(name);
+            foreach (var reference in InlineFunctionReferences.ReferencedSymbols(source[body.Start..body.End]))
+                pending.Push(reference);
+        }
+        if (candidates.Count == 0) return source;
+
+        var result = new StringBuilder();
+        bool skipPointer = false;
+        foreach (var line in header.AsSpan().EnumerateLines())
+        {
+            if (line.StartsWith(InlineFunctionMetadata.Prefix, StringComparison.Ordinal))
+            {
+                var metadata = line[InlineFunctionMetadata.Prefix.Length..];
+                if (candidates.Contains(metadata[..metadata.IndexOf(' ')].ToString())) continue;
+            }
+            if (line.StartsWith(FragDef, StringComparison.Ordinal) && candidates.Contains(line[FragDef.Length..].ToString())) continue;
+            if (line.StartsWith(FragType, StringComparison.Ordinal) || line.StartsWith(FragSect, StringComparison.Ordinal))
+                skipPointer = line.StartsWith(pointerPrefix, StringComparison.Ordinal)
+                    && candidates.Contains(line[pointerPrefix.Length..].ToString());
+            if (!skipPointer) result.Append(line).Append('\n');
+        }
+        foreach (var (name, (first, end)) in functions.OrderBy(pair => pair.Value.Start))
+            if (!candidates.Contains(name)) result.Append(source, first, end - first);
+        return result.ToString();
+    }
+
+    // The source backend creates a typed pointer accessor for every address
+    // use before dead helper pruning. An address mentioned only by discarded
+    // code imposes no external link requirement. Preserve explicit host roots.
+    private static InlineOutput RemoveUnreferencedExternalAddresses(InlineOutput image,
+        HashSet<string> definitions, HashSet<string> requested)
+    {
+        const string prefix = FunctionPointerNames.TypeKeyPrefix;
+        var unused = image.Types.Keys.Where(key => key.StartsWith(prefix, StringComparison.Ordinal))
+            .Select(key => key[prefix.Length..]).Where(name => !definitions.Contains(name) && !requested.Contains(name))
+            .ToHashSet(StringComparer.Ordinal);
+        if (unused.Count == 0) return image;
+        // Relocatable C# spells every canonical address through this alias.
+        // An authored lookalike can only retain an additional declaration.
+        void KeepUses(string text)
+        {
+            const string owner = "DotCcPointers.";
+            int at = 0;
+            while ((at = text.IndexOf(owner, at, StringComparison.Ordinal)) >= 0)
+            {
+                int start = at += owner.Length;
+                while (at < text.Length && (char.IsAsciiLetterOrDigit(text[at]) || text[at] is '_' or '@')) ++at;
+                unused.Remove(text[start..at]);
+            }
+        }
+        foreach (var part in image.Parts) KeepUses(part.Text);
+        foreach (var declaration in image.Types.Values) KeepUses(declaration);
+        foreach (var global in image.Globals)
+        {
+            KeepUses(global.Initializer);
+            KeepUses(global.Field);
+            KeepUses(global.ThreadField);
+            KeepUses(global.StaticMembers);
+        }
+        var types = image.Types.ToDictionary(pair => pair.Key, pair => pair.Value, StringComparer.Ordinal);
+        foreach (var name in unused) types.Remove(prefix + name);
+        return image with { Types = types };
+    }
 
     private static InlineOutput ProcessInlineFunctions(IReadOnlyList<CSharpFunctionSource> sources,
         IReadOnlyDictionary<string, InlineFunctionMetadata> metadata, IReadOnlyDictionary<string, string> types,
@@ -23,7 +138,7 @@ public static partial class Compiler
             && (options?.DeduplicateStatic == true || function.IsInline && options?.DeduplicateInline == true);
         bool IsCandidate(InlineFunctionMetadata function) => CanDeduplicate(function)
             || function.IsInline && options?.ExportInline is { Count: > 0 };
-        if (enabled)
+        if (options?.DeduplicateStatic == true || options?.DeduplicateInline == true || options?.ExportInline is { Count: > 0 })
         {
             var entries = metadata.OrderBy(p => p.Key, StringComparer.Ordinal).ToArray();
             // Start with typed body equivalence, then refine by the identities of
@@ -100,7 +215,7 @@ public static partial class Compiler
                 }
         }
         var retained = sources.Where(s => !removed.Contains(s.Name)).ToArray();
-        if (options?.PruneUnusedInline == true)
+        if (options is { PruneUnusedInline: true } or { PruneUnusedStatic: true })
         {
             // Header-only static inlines are not library exports. Retaining an
             // uncalled helper would impose its external imports on consumers.
@@ -114,7 +229,7 @@ public static partial class Compiler
             var pending = new Stack<string>();
             var exports = (options.ExportInline ?? Array.Empty<string>()).Select(pattern => new InlineExportSelector(pattern)).ToArray();
             foreach (var source in sources)
-                if (!metadata.TryGetValue(source.Name, out var entry) || !entry.IsStatic || !entry.IsInline
+                if (!metadata.TryGetValue(source.Name, out var entry) || !entry.IsStatic || !entry.IsInline && !options.PruneUnusedStatic
                     || entry.AddressUsed || exports.Any(selector => selector.Matches(entry.OriginalName, source.Name)))
                     pending.Push(names.GetValueOrDefault(source.Name, source.Name));
             while (pending.TryPop(out var current))
@@ -138,10 +253,11 @@ public static partial class Compiler
             declarations.Add(key, InlineFunctionReferences.Rewrite(text, names));
         }
         return new(string.Join("\n\n", parts.Select(p => p.Text)), parts, declarations,
-            globals.Select(global => new Backends.CSharpGlobalSource(global.Name,
-                InlineFunctionReferences.Rewrite(global.Field, names),
-                InlineFunctionReferences.Rewrite(global.Initializer, names),
-                InlineFunctionReferences.Rewrite(global.ThreadField, names),
-                InlineFunctionReferences.Rewrite(global.StaticMembers, names))).ToArray());
+            globals.Select(global => global with {
+                Field = InlineFunctionReferences.Rewrite(global.Field, names),
+                Initializer = InlineFunctionReferences.Rewrite(global.Initializer, names),
+                ThreadField = InlineFunctionReferences.Rewrite(global.ThreadField, names),
+                StaticMembers = InlineFunctionReferences.Rewrite(global.StaticMembers, names),
+            }).ToArray());
     }
 }

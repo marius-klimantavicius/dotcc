@@ -13,6 +13,9 @@ internal sealed partial class CSharpBackend
     private string RenderStatementExpression(StatementExpression expression)
     {
         var eager = _canHoist;
+        if (!eager && expression.RequiresEnclosingControlFlow)
+            throw new IrUnsupportedException($"statement expression needs an enclosing function block for a control transfer at "
+                + $"{expression.Pos.File ?? "<source>"}:{expression.Pos} in '{_currentFnName}'");
         var outerAddresses = _globalAddressBases;
         var outerAddressReuse = _addressReuseAllowed;
         if (!eager)
@@ -31,7 +34,7 @@ internal sealed partial class CSharpBackend
         var temp = "__statementExpression" + _statementExpressionCounter++;
         try
         {
-            foreach (var statement in expression.Body.Stmts) Stmt(body, statement, 1);
+            foreach (var statement in expression.Body.Stmts) EmitBlockItem(body, statement, 1);
             if (expression.Value is { } value)
             {
                 if (isVoid) Stmt(body, new ExprStmt(value), 1);
@@ -75,7 +78,8 @@ internal sealed partial class CSharpBackend
             if (VaListLifetimeValidator.IsVaList(node.Type))
                 throw new IrUnsupportedException("statement expression delegate containing va_list");
             if (node is VarRef variable && !variable.Sym.IsGlobal && !locals.Contains(variable.Sym) && variable.Sym.AddressTaken)
-                throw new IrUnsupportedException("statement expression delegate capturing an address-taken local");
+                throw new IrUnsupportedException($"statement expression delegate capturing address-taken local '{variable.Sym.Name}' "
+                    + $"at {expression.Pos.File ?? "<source>"}:{expression.Pos}");
         });
     }
 }

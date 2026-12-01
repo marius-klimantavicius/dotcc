@@ -11,11 +11,11 @@ internal sealed partial class IrBuilder
     private readonly Dictionary<string, bool> _aggregateTags = new(StringComparer.Ordinal);
     private readonly HashSet<string> _runtimeAggregateTags = new(StringComparer.Ordinal);
 
-    private CType ReferenceAggregate(global::LALR.CC.LexicalGrammar.Item tag, bool isUnion)
+    private CType ReferenceAggregate(global::LALR.CC.LexicalGrammar.Item tag, bool isUnion, bool declaresTag = false)
     {
         var name = Tok(tag);
         RejectExternalDefinition(name);
-        name = AggregateName(name);
+        name = declaresTag ? DeclareAggregateTag(name) : FindAggregateTag(name);
         if (_macroEvaluation && !_aggregateTags.ContainsKey(name) && !_structFields.ContainsKey(name))
             throw new IrUnsupportedException("unknown aggregate in macro constant: " + name);
         // time.h and locale.h deliberately omit these bodies: the library owns
@@ -68,9 +68,13 @@ internal sealed partial class IrBuilder
     /// deliberately stay absent from the compiler's aggregate layout table.</summary>
     internal void FinishAggregateTypes()
     {
+        FinishTentativeArrays();
         foreach (var type in Types) RejectExternalDefinition(type.Name);
         foreach (var type in Enums) RejectExternalDefinition(type.Name);
         foreach (var global in Globals) RequireCompleteObject(global.Sym.Type, "object '" + global.Sym.Name + "'");
+        foreach (var name in _forwardEnumTags)
+            if (!_enumTypes.ContainsKey(name) && Enums.All(type => type.Name != name))
+                Enums.Add(new EnumTypeDef(name, CType.Int, []) { IsIncomplete = true });
         foreach (var tag in _aggregateTags)
         {
             if (!_runtimeAggregateTags.Contains(tag.Key) && _emittedTypes.Add(tag.Key))

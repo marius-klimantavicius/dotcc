@@ -156,7 +156,7 @@ symbols:
   - 'sizeof'      # 100 keyword — `sizeof(Type)` only (expr form deferred)
   - '.'           # 101 member access on value
   - '->'          # 102 member access on pointer
-  - MemberList    # 103 non-terminal: one or more struct member fields
+  - MemberList    # 103 non-terminal: aggregate member fields (may be empty in GNU C)
   - Member        # 104 non-terminal: single `Type ID ;` inside a struct body
   - 'typedef'     # 105 keyword — top-level type aliasing
   # TYPE_NAME — synthetic terminal: never emitted by the byte lexer. The
@@ -495,6 +495,16 @@ symbols:
   - U8StringArrayInitializer
   - ArrayDesignators
   - FnPtrAbstractTail
+  - 'asm'
+  - '__builtin_types_compatible_p'
+  - '__builtin_choose_expr'
+  - '__builtin_constant_p'
+  - MemberSemicolons
+  - GnuObjectAttrs
+  - '__label__'
+  - GnuLocalLabels
+  - GNU_LABEL_ADDRESS
+  - UncastUnary
 
 productions:
   # The parser's augmented start has one production. Put the empty-unit
@@ -577,7 +587,7 @@ productions:
       # action's emit value is empty so it doesn't appear inside the user-
       # function emit, which would violate C#'s top-level-statements-before-
       # type-declarations rule.
-      - { lhs: Fn, rhs: ['struct', ID, '{', MemberList, '}', ';'], action: structDef }
+      - { lhs: Fn, rhs: ['struct', ID, '{', MemberMark, MemberList, '}', ';'], action: structDef }
       # Inline tagged definitions and postfix attributes already reduce through
       # Type. Complete that path for an aggregate declaration without an object.
       - { lhs: Fn, rhs: [Type, ';'], action: aggregateTypeDeclaration }
@@ -603,7 +613,7 @@ productions:
       # the struct MemberList. Lowers to a C# struct with
       # [StructLayout(LayoutKind.Explicit)] and [FieldOffset(0)] on every
       # member — matches C's overlapping-storage semantics.
-      - { lhs: Fn, rhs: ['union', ID, '{', MemberList, '}', ';'], action: unionDef }
+      - { lhs: Fn, rhs: ['union', ID, '{', MemberMark, MemberList, '}', ';'], action: unionDef }
       # `typedef Type ID ;` — simple alias. Covers `typedef int Color;`,
       # `typedef int* IntPtr;`, and `typedef struct Foo Foo;` (the last one
       # because Type reduces from `struct ID`). The rewriter records the
@@ -628,24 +638,27 @@ productions:
       # tag — the visitor emits the C# struct under the alias name (since C#
       # has no separate tag namespace) plus an empty alias for the tag form
       # when they differ.
-      - { lhs: Fn, rhs: ['typedef', 'struct', ID, '{', MemberList, '}', TypedefNameList, ';'], action: typedefStruct }
-      - { lhs: Fn, rhs: ['typedef', 'struct', GnuFormatAttr, ID, '{', MemberList, '}', TypedefNameList, ';'], action: typedefAttributedStruct }
-      - { lhs: Fn, rhs: ['typedef', 'union', GnuFormatAttr, ID, '{', MemberList, '}', TypedefNameList, ';'], action: typedefAttributedUnion }
-      - { lhs: Fn, rhs: ['struct', GnuFormatAttr, ID, '{', MemberList, '}', ';'], action: attributedStruct }
-      - { lhs: Fn, rhs: ['union', GnuFormatAttr, ID, '{', MemberList, '}', ';'], action: attributedUnion }
+      - { lhs: Fn, rhs: ['typedef', 'struct', ID, '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefStruct }
+      - { lhs: Fn, rhs: ['typedef', 'struct', GnuFormatAttr, ID, '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefAttributedStruct }
+      - { lhs: Fn, rhs: ['typedef', 'union', GnuFormatAttr, ID, '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefAttributedUnion }
+      - { lhs: Fn, rhs: ['struct', GnuFormatAttr, ID, '{', MemberMark, MemberList, '}', ';'], action: attributedStruct }
+      - { lhs: Fn, rhs: ['union', GnuFormatAttr, ID, '{', MemberMark, MemberList, '}', ';'], action: attributedUnion }
       # `typedef struct { MemberList } ID ;` — ANONYMOUS (tagless) struct + alias,
       # the most common typedef-struct idiom in real C. Conflict-free with the
       # tagged form above: after `typedef struct`, an ID lookahead → tagged, a `{`
       # lookahead → tagless. Same emit as typedefStruct, minus the tag binding.
-      - { lhs: Fn, rhs: ['typedef', 'struct', '{', MemberList, '}', TypedefNameList, ';'], action: typedefStructAnon }
+      - { lhs: Fn, rhs: ['typedef', 'struct', '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefStructAnon }
+      - { lhs: Fn, rhs: ['typedef', 'struct', '{', MemberMark, MemberList, '}', GnuFormatAttr, TypedefNameList, ';'], action: typedefStructAnonPostAttribute }
       # `typedef union ID { MemberList } ID ;` and `typedef union { MemberList } ID ;`
       # — the union counterparts of the two struct forms above (Lua's core value
       # representation: `typedef union Value { … } Value;` in lobject.h). Same
       # tagged-vs-anonymous `ID` / `{` lookahead split. The emitted C# is a
       # [StructLayout(Explicit)] + [FieldOffset(0)] struct (overlapping storage =
       # C union), exactly like a plain `union ID { … };` def (unionDef).
-      - { lhs: Fn, rhs: ['typedef', 'union', ID, '{', MemberList, '}', TypedefNameList, ';'], action: typedefUnion }
-      - { lhs: Fn, rhs: ['typedef', 'union', '{', MemberList, '}', TypedefNameList, ';'], action: typedefUnionAnon }
+      - { lhs: Fn, rhs: ['typedef', 'union', ID, '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefUnion }
+      - { lhs: Fn, rhs: ['typedef', 'union', '{', MemberMark, MemberList, '}', TypedefNameList, ';'], action: typedefUnionAnon }
+      - { lhs: Fn, rhs: ['typedef', 'union', '{', MemberMark, MemberList, '}', GnuFormatAttr, TypedefNameList, ';'], action: typedefUnionAnonPostAttribute }
+      - { lhs: Fn, rhs: ['typedef', 'union', '{', MemberMark, MemberList, '}', TypedefNameList, GnuFormatAttr, ';'], action: typedefUnionAnonAliasAttribute }
       # `typedef enum Tag { EnumList } Alias ;` and `typedef enum { EnumList }
       # Alias ;` — the enum counterparts (Lua's `typedef enum { TM_INDEX, … }
       # TMS;` in ltm.h). Same tagged-vs-anonymous `ID` / `{` lookahead split as
@@ -669,12 +682,16 @@ productions:
       # comma-separated init-declarator semantics stay in lockstep
       # between file-scope and block-scope declarations.
       - { lhs: Fn, rhs: [Type, DeclItemList, ';'], action: globalDeclList }
+      - { lhs: Fn, rhs: [Type, ID, '=', '{', '}', ';'], action: globalEmptyInit }
       # File-scope `static T x;` — internal linkage + static storage duration.
       # In dotcc's single-program model internal-vs-external linkage is a no-op
       # for variables (they're never exported), so this lowers exactly like a
       # plain global: a field in DotCcGlobals. The `static` keyword is consumed.
       - { lhs: Fn, rhs: ['static', Type, DeclItemList, ';'], action: globalStaticDeclList }
+      - { lhs: Fn, rhs: ['static', Type, ID, '=', '{', '}', ';'], action: globalStaticEmptyInit }
       - { lhs: Fn, rhs: ['static', GnuFormatAttr, Type, DeclItemList, ';'], action: globalAttributedStaticDeclList }
+      - { lhs: Fn, rhs: ['static', GnuFormatAttr, Type, ID, '=', '{', InitList, '}', ';'], action: globalPreAttributedStaticStructInit }
+      - { lhs: Fn, rhs: ['static', GnuFormatAttr, Type, ID, '=', '{', MemberInitList, '}', ';'], action: globalPreAttributedStaticStructDesignated }
 
       # `extern` declarations. An extern function prototype (`extern T f(args);`)
       # and an extern variable declaration (`extern T x;`) DECLARE without
@@ -687,6 +704,7 @@ productions:
       - { lhs: Fn, rhs: ['extern', FnSig, ';'],              action: externFnProto }
       - { lhs: Fn, rhs: ['extern', FnSig, Block],            action: externFnDef }
       - { lhs: Fn, rhs: ['extern', Type, DeclItemList, ';'], action: externVarDecl }
+      - { lhs: Fn, rhs: ['extern', GnuFormatAttr, Type, DeclItemList, ';'], action: externAttributedVarDecl }
 
       # File-scope ARRAY declarations. A C file-scope array has static storage
       # duration and decays to a pointer; dotcc lowers each to a `T*` field in
@@ -695,6 +713,10 @@ productions:
       # `stackalloc` arrays use applies (the global's CType is recorded in
       # _globalArrayInfo). These mirror the block-scope `Decl → Type ID …` array
       # forms but emit a global field instead of a stackalloc local.
+      - { lhs: Fn, rhs: [Type, ID, '[', ']', '=', '{', '}', ';'], action: globalUnsizedArrayEmpty }
+      - { lhs: Fn, rhs: [Type, ID, ArrDims, '=', '{', '}', ';'], action: globalSizedArrayEmpty }
+      - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', '=', '{', '}', ';'], action: globalStaticUnsizedArrayEmpty }
+      - { lhs: Fn, rhs: ['static', Type, ID, ArrDims, '=', '{', '}', ';'], action: globalStaticSizedArrayEmpty }
       # Conflict-free with `globalDeclList` (`Type DeclItemList ;`) and `FnSig`:
       # after `Type ID` a `[` lookahead enters these forms, while `,`/`;`/`=`
       # stays on the DeclItem path and `(` goes to FnSig (`[` ∉ FOLLOW(DeclItem)).
@@ -705,6 +727,7 @@ productions:
       - { lhs: Fn, rhs: [Type, ID, '[', ']', ';'],                          action: globalArrIncomplete }
       - { lhs: Fn, rhs: [Type, ID, ArrDims, '=', '{', InitList, '}', ';'],  action: globalArrInit }
       - { lhs: Fn, rhs: [Type, ID, '[', ']', '=', '{', InitList, '}', ';'], action: globalArrInitImplicit }
+      - { lhs: Fn, rhs: [Type, ID, '[', ']', GnuObjectAttrs, '=', '{', InitList, '}', ';'], action: globalAttributedArrInitImplicit }
       - { lhs: Fn, rhs: [Type, ID, '[', ']', ArrDims, '=', '{', InitList, '}', ';'], action: globalArrInitOuterImplicit }
       - { lhs: Fn, rhs: [Type, ID, ArrDims, '=', StringArrayInitializer, ';'],           action: globalCharArrStrSized }
       - { lhs: Fn, rhs: [Type, ID, '[', ']', '=', StringArrayInitializer, ';'],          action: globalCharArrStr }
@@ -728,9 +751,11 @@ productions:
       - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', ';'],                          action: globalStaticArrIncomplete }
       - { lhs: Fn, rhs: ['static', Type, ID, ArrDims, '=', '{', InitList, '}', ';'],  action: globalStaticArrInit }
       - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', '=', '{', InitList, '}', ';'], action: globalStaticArrInitImplicit }
+      - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', GnuObjectAttrs, '=', '{', InitList, '}', ';'], action: globalStaticAttributedArrInitImplicit }
       - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', ArrDims, '=', '{', InitList, '}', ';'], action: globalStaticArrInitOuterImplicit }
       - { lhs: Fn, rhs: ['static', Type, ID, ArrDims, '=', StringArrayInitializer, ';'],           action: globalStaticCharArrStrSized }
       - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', '=', StringArrayInitializer, ';'],          action: globalStaticCharArrStr }
+      - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', GnuObjectAttrs, '=', StringArrayInitializer, ';'], action: globalStaticAttributedCharArrStr }
       - { lhs: Fn, rhs: ['static', Type, ID, ArrDims, '=', U16StringArrayInitializer, ';'],         action: globalStaticU16CharArrStrSized }
       - { lhs: Fn, rhs: ['static', Type, ID, '[', ']', '=', U16StringArrayInitializer, ';'],        action: globalStaticU16CharArrStr }
       - { lhs: Fn, rhs: ['static', Type, ID, ArrDims, '=', WStringArrayInitializer, ';'],           action: globalStaticWCharArrStrSized }
@@ -744,10 +769,13 @@ productions:
       - { lhs: Fn, rhs: [FnPtrArrayDeclarator, '=', E, ';'], action: globalFnPtrScalarInit }
       - { lhs: Fn, rhs: ['static', FnPtrArrayDeclarator, '=', E, ';'], action: globalStaticFnPtrScalarInit }
       - { lhs: Fn, rhs: [FnPtrArrayDeclarator, ';'], action: globalFnPtrArray }
+      - { lhs: Fn, rhs: [Type, '(', '*', GnuObjectAttrs, ID, ')', '(', ParamList, ')', ';'], action: globalAttributedFnPtr }
+      - { lhs: Fn, rhs: [Type, '(', '*', GnuObjectAttrs, ID, ')', '(', ')', ';'], action: globalAttributedFnPtrNoArgs }
       - { lhs: Fn, rhs: ['extern', FnPtrArrayDeclarator, ';'], action: externFnPtrDeclaration }
       - { lhs: Fn, rhs: ['static', FnPtrArrayDeclarator, ';'], action: globalStaticFnPtrArray }
       - { lhs: Fn, rhs: [FnPtrArrayDeclarator, '=', '{', InitList, '}', ';'], action: globalFnPtrArrayInit }
       - { lhs: Fn, rhs: ['static', FnPtrArrayDeclarator, '=', '{', InitList, '}', ';'], action: globalStaticFnPtrArrayInit }
+      - { lhs: Fn, rhs: ['static', GnuFormatAttr, FnPtrArrayDeclarator, '=', '{', InitList, '}', ';'], action: globalAttributedStaticFnPtrArrayInit }
       # File-scope `static T x = { … };` — static struct/union AGGREGATE init, the
       # file-scope twin of stmtStaticStructInit. Same emitter (a once-initialised
       # DotCcGlobals field), just no name mangling. Disjoint from the array forms
@@ -764,6 +792,7 @@ productions:
       # definition, vanishingly rare — left unsupported).
       - { lhs: Fn, rhs: ['extern', Type, ID, ArrDims, ';'],  action: externArr }
       - { lhs: Fn, rhs: ['extern', Type, ID, '[', ']', ArrDims, ';'], action: externArrOuterIncomplete }
+      - { lhs: Fn, rhs: [Type, ID, '[', ']', ArrDims, ';'], action: globalArrOuterIncomplete }
       - { lhs: Fn, rhs: ['extern', Type, ID, '[', ']', ';'], action: externArrIncomplete }
 
       # `_Static_assert(expr, "msg");` (C11) and `_Static_assert(expr);`
@@ -792,7 +821,10 @@ productions:
       # Keep it in parameter grammar so it does not become a general type qualifier.
       - { lhs: Param, rhs: ['register', Param], action: paramRegister }
       - { lhs: Param, rhs: [Type, ID], action: param }
+      - { lhs: Param, rhs: [Type, '(', ID, ')'], action: paramGrouped }
       - { lhs: Param, rhs: [Param, GnuFormatAttr], action: paramGnuAttributes }
+      - { lhs: Param, rhs: [GnuFormatAttr, Param], action: paramGnuPrefixAttributes }
+      - { lhs: Param, rhs: [Param, GnuFormatAttr, '*', ID], action: paramAttributedPointer }
       # Unnamed (abstract) parameter — `int f(int, char*)`, and the params of a
       # function-pointer type `int (*fp)(int, int)`. C allows a name-less
       # parameter in declarations / function-pointer types; the visitor
@@ -808,6 +840,7 @@ productions:
       - { lhs: Param, rhs: [Type, ID, '[', ']'],     action: paramArrayUnsized }
       - { lhs: Param, rhs: [Type, ID, '[', E, ']'],  action: paramArraySized }
       - { lhs: Param, rhs: [Type, ID, '[', 'static', E, ']'], action: paramArrayMinimum }
+      - { lhs: Param, rhs: [Type, ID, '[', 'static', 'const', E, ']'], action: paramConstArrayMinimum }
       # Only the outermost bound is discarded; inner dimensions determine
       # pointer-to-row stride, indexing and sizeof(*parameter).
       - { lhs: Param, rhs: [Type, ID, '[', E, ']', ArrDims], action: paramArrayRowsSized }
@@ -838,8 +871,8 @@ productions:
   # Otherwise Type's leftmost group reduces the tag reference before `{`.
   - derivation: none
     rules:
-      - { lhs: Type, rhs: ['struct', ID, '{', MemberList, '}'], action: typeTaggedStruct }
-      - { lhs: Type, rhs: ['union', ID, '{', MemberList, '}'], action: typeTaggedUnion }
+      - { lhs: Type, rhs: ['struct', ID, '{', MemberMark, MemberList, '}'], action: typeTaggedStruct }
+      - { lhs: Type, rhs: ['union', ID, '{', MemberMark, MemberList, '}'], action: typeTaggedUnion }
       - { lhs: Type, rhs: ['enum', ID, '{', EnumList, '}'], action: typeTaggedEnum }
       - { lhs: Type, rhs: ['enum', '{', EnumList, '}'], action: typeAnonymousEnum }
 
@@ -866,6 +899,9 @@ productions:
       # has already reduced to Type. Resume it without losing inline/qualifier
       # markers; semantic validation still rejects incompatible base types.
       - { lhs: Type, rhs: [Type, TYPE_NAME], action: typeAttributedSpecifierName }
+      - { lhs: Type, rhs: [Type, 'struct', ID], action: typeAttributedSpecifierStruct }
+      - { lhs: Type, rhs: [Type, 'union', ID], action: typeAttributedSpecifierUnion }
+      - { lhs: Type, rhs: [Type, 'enum', ID], action: typeAttributedSpecifierEnum }
       - { lhs: Type, rhs: [Type, TypeSpecList], action: typeAttributedSpecifierRun }
       # Storage is part of the declaration-specifier sequence. Keep it in the
       # syntax tree when alignment/qualifiers precede it; declaration binders
@@ -995,6 +1031,7 @@ productions:
       # is rule-2 promoted onto this terminal under c23.
       - { lhs: Type, rhs: ['typeof', '(', E, ')'],    action: typeofExpr }
       - { lhs: Type, rhs: ['typeof', '(', Type, ')'], action: typeofType }
+      - { lhs: Type, rhs: ['typeof', '(', Type, ArrDims, ')'], action: typeofArrayType }
 
   # TypeSpecList — accumulator of declaration-specifier keywords. Free
   # order: `long unsigned int` and `unsigned int long` and `int unsigned
@@ -1126,12 +1163,14 @@ productions:
       # GNU cleanup applies to the enclosing lexical scope, rather than the
       # declaration statement alone. The IR builder guards the following tail.
       - { lhs: Stmt, rhs: [GnuFormatAttr, Decl, ';'], action: stmtGnuDeclaration }
+      - { lhs: Stmt, rhs: [GnuFormatAttr, ';'], action: stmtGnuAttribute }
       # Block-scope `static T x;` / `static T x = C;` — static storage
       # duration, function-local visibility. Lowers to a mangled static field
       # in DotCcGlobals (one instance, persists across calls), with uses inside
       # the function rewritten to the mangled name. Scalars + plain (no-init)
       # structs via `Type DeclItemList`.
       - { lhs: Stmt, rhs: ['static', Type, DeclItemList, ';'], action: stmtStaticDecl }
+      - { lhs: Stmt, rhs: ['static', GnuFormatAttr, Type, DeclItemList, ';'], action: stmtAttributedStaticDecl }
       # Block-scope `static` ARRAYS. A local static array has the SAME static
       # storage duration as a file-scope array, so each lowers identically to
       # its `globalStatic*` file-scope counterpart — a pinned global field in
@@ -1164,6 +1203,7 @@ productions:
       # braces (a union/struct-typed field's init) are handled in the emitter.
       - { lhs: Stmt, rhs: ['static', Type, ID, '=', '{', InitList, '}', ';'], action: stmtStaticStructInit }
       - { lhs: Stmt, rhs: ['static', Type, ID, '=', '{', MemberInitList, '}', ';'], action: stmtStaticStructDesignated }
+      - { lhs: Stmt, rhs: ['static', Type, ID, '=', '{', '}', ';'], action: stmtStaticEmptyInit }
       # Block-scope (local) AGGREGATE TYPE DEFINITIONS — `struct Tag { … };`,
       # `union Tag { … };`, `enum Tag { … };` (and the C23 fixed-underlying-type
       # `enum Tag : Type { … };`) used as a STATEMENT. C lets a type be defined
@@ -1176,9 +1216,9 @@ productions:
       # (a `struct ID x;` declaration) on the `{` lookahead after the tag — exactly
       # the shift/reduce the file-scope pair already resolves. (Combined def+decl
       # `struct Tag { … } v;` is not supported here, matching file scope.)
-      - { lhs: Stmt, rhs: ['struct', ID, '{', MemberList, '}', ';'],            action: stmtStructDef }
+      - { lhs: Stmt, rhs: ['struct', ID, '{', MemberMark, MemberList, '}', ';'],            action: stmtStructDef }
       - { lhs: Stmt, rhs: [Type, ';'], action: stmtAggregateTypeDeclaration }
-      - { lhs: Stmt, rhs: ['union', ID, '{', MemberList, '}', ';'],             action: stmtUnionDef }
+      - { lhs: Stmt, rhs: ['union', ID, '{', MemberMark, MemberList, '}', ';'],             action: stmtUnionDef }
       - { lhs: Stmt, rhs: ['enum', ID, '{', EnumList, '}', ';'],                action: stmtEnumDef }
       - { lhs: Stmt, rhs: ['enum', '{', EnumList, '}', ';'], action: stmtEnumDefAnonymous }
       - { lhs: Stmt, rhs: ['enum', ID, ':', Type, '{', EnumList, '}', ';'],     action: stmtEnumDefTyped }
@@ -1186,14 +1226,26 @@ productions:
       # operator, result discarded) parses; the visitor splits it into
       # sequential statements.
       - { lhs: Stmt, rhs: [Expr, ';'],                     action: stmtExpr }
+      - { lhs: Stmt, rhs: ['asm', '(', StringSeq, ':', ':', ':', StringSeq, ')', ';'], action: stmtAsmClobber }
+      - { lhs: Stmt, rhs: ['asm', 'volatile', '(', StringSeq, ':', ':', ':', StringSeq, ')', ';'], action: stmtVolatileAsmClobber }
+      - { lhs: Stmt, rhs: ['asm', '(', StringSeq, ':', StringSeq, '(', E, ')', ')', ';'], action: stmtAsmOperand }
+      - { lhs: Stmt, rhs: ['asm', 'volatile', '(', StringSeq, ':', StringSeq, '(', E, ')', ')', ';'], action: stmtVolatileAsmOperand }
+      - { lhs: Stmt, rhs: ['asm', 'volatile', '(', StringSeq, ':', ':', StringSeq, '(', E, ')', ':', StringSeq, ')', ';'], action: stmtAsmInputClobber }
+      - { lhs: Stmt, rhs: ['asm', '(', StringSeq, ':', StringSeq, '(', E, ')', ':', StringSeq, '(', E, ')', ')', ';'], action: stmtAsmTiedOperand }
       - { lhs: Stmt, rhs: [Block] }
       # `goto label ;` and `label : Stmt` — direct lowering, C# accepts
       # identical syntax (and the same forward-reference semantics inside
       # a method body). Empty statement `;` so labels at the end of a
       # block can attach to something (`end: ;` — required pre-C23 anyway).
       - { lhs: Stmt, rhs: ['goto', ID, ';'],               action: stmtGoto }
+      - { lhs: Stmt, rhs: ['goto', '*', Expr, ';'],        action: stmtComputedGoto }
       - { lhs: Stmt, rhs: [ID, ':', Stmt],                 action: stmtLabel }
+      - { lhs: Stmt, rhs: [ID, ':', GnuFormatAttr, Expr, ';'], action: stmtAttributedExpressionLabel }
+      - { lhs: Stmt, rhs: ['__label__', GnuLocalLabels, ';'], action: stmtGnuLocalLabels }
+      - { lhs: GnuLocalLabels, rhs: [ID],                  action: gnuLocalLabelOne }
+      - { lhs: GnuLocalLabels, rhs: [ID, ',', GnuLocalLabels], action: gnuLocalLabelCons }
       - { lhs: Stmt, rhs: ['case', E, ':', Stmt],          action: caseLabel }
+      - { lhs: Stmt, rhs: ['case', E, '...', E, ':', Stmt], action: caseRangeLabel }
       - { lhs: Stmt, rhs: ['default', ':', Stmt],          action: defaultLabel }
       - { lhs: Stmt, rhs: [';'],                           action: stmtEmpty }
       # Block-scope `_Static_assert` — same two arities as the file-scope
@@ -1207,11 +1259,14 @@ productions:
       # on the shifted `;`).
       - { lhs: Stmt, rhs: ['[[', AttrList, ']', ']', Stmt], action: attrStmt }
 
-  # MemberList: one or more `Type ID ;` declarations inside a struct body.
+  # GNU C permits struct and union definitions with no members.
   - derivation: leftmost
     rules:
       - { lhs: MemberList, rhs: [Member, MemberList], action: membersCons }
-      - { lhs: MemberList, rhs: [Member],              action: membersOne }
+      - { lhs: MemberList, rhs: [Member, MemberSemicolons, MemberList], action: membersConsWithSemicolons }
+      - { lhs: MemberList, rhs: [],                   action: membersEmpty }
+      - { lhs: MemberSemicolons, rhs: [';'], action: memberSemicolon }
+      - { lhs: MemberSemicolons, rhs: [MemberSemicolons, ';'], action: memberSemicolons }
 
   - derivation: none
     rules:
@@ -1224,8 +1279,11 @@ productions:
       - { lhs: Member, rhs: [TYPE_NAME, ';'], action: anonymousTypedefMember }
       - { lhs: Member, rhs: ['struct', ID, ';'], action: anonymousStructTagMember }
       - { lhs: Member, rhs: ['union', ID, ';'], action: anonymousUnionTagMember }
+      - { lhs: Member, rhs: [Type, ';'], action: anonymousTypedMember }
       - { lhs: Member, rhs: [GnuFormatAttr, Member], action: structAttributedMember }
       - { lhs: Member, rhs: [Type, DeclItemList, ';'], action: structMemberList }
+      - { lhs: Member, rhs: ['_Static_assert', '(', E, ',', StringSeq, ')', ';'], action: memberStaticAssert }
+      - { lhs: Member, rhs: ['_Static_assert', '(', E, ')', ';'], action: memberStaticAssertNoMsg }
       # Bit-field declarators share their leading type across commas, including
       # anonymous padding. Widths remain in the IR for packing and accessors.
       - { lhs: Member, rhs: [Type, BitFieldList, ';'], action: structBitFieldList }
@@ -1242,6 +1300,8 @@ productions:
       # machinery block-scope multi-dim arrays use).
       - { lhs: Member, rhs: [Type, ID, ArrDims, ';'],     action: structArrMember }
       - { lhs: Member, rhs: [Type, ID, '[', ']', ';'],    action: structFlexArrMember }
+      - { lhs: Member, rhs: [Type, ID, '[', ']', ArrDims, ';'], action: structFlexArrayRowsMember }
+      - { lhs: Member, rhs: [Type, ID, '[', ']', GnuObjectAttrs, ';'], action: structAttributedFlexArrMember }
       # Pointer to array retains its row extent for field indexing and sizeof.
       - { lhs: Member, rhs: [Type, '(', '*', FnPtrArrayName, ')', ArrDims, ';'], action: structPtrToArrMember }
       # Function-pointer member `Ret (*name)(params);` — the struct-member
@@ -1275,6 +1335,8 @@ productions:
       # add one synthetic field of it to the parent, and rewrite promoted accesses
       # (`o.i` → `o.__anonN.i`) at member-access time.
       - { lhs: Member, rhs: ['union', '{', MemberMark, MemberList, '}', ';'], action: anonUnionMember }
+      - { lhs: Member, rhs: ['struct', GnuFormatAttr, '{', MemberMark, MemberList, '}', ';'], action: attributedAnonStructMember }
+      - { lhs: Member, rhs: ['union', GnuFormatAttr, '{', MemberMark, MemberList, '}', ';'], action: attributedAnonUnionMember }
       # NAMED nested aggregates `struct { … } name;` / `union { … } name;` — NOT
       # promoted: `name` is a real field of a synthesized nested type, accessed as
       # `o.name.inner`. The struct nested type is sequential, the union one gets
@@ -1343,6 +1405,9 @@ productions:
       # via the lexer hack (ID vs TYPE_NAME) + the fact that a Type never starts
       # with a plain ID.
       - { lhs: Decl, rhs: ['auto', ID, '=', E],       action: declAutoInfer }
+      - { lhs: Decl, rhs: ['auto', ID, GnuObjectAttrs, '=', E], action: declAutoInferAttributed }
+      - { lhs: Decl, rhs: ['const', 'auto', ID, '=', E], action: declConstAutoInfer }
+      - { lhs: Decl, rhs: ['const', 'auto', ID, GnuObjectAttrs, '=', E], action: declConstAutoInferAttributed }
       - { lhs: Decl, rhs: ['auto', Type, DeclItemList], action: declAutoStorage }
       # Register allocation is a compiler hint; the local retains automatic storage.
       - { lhs: Decl, rhs: ['register', Type, DeclItemList], action: declRegisterStorage }
@@ -1489,6 +1554,8 @@ productions:
     rules:
       - { lhs: TypedefName, rhs: [ID], action: typedefName }
       - { lhs: TypedefName, rhs: [ID, ArrDims], action: typedefArrayName }
+      - { lhs: TypedefName, rhs: [ID, '[', ']'], action: typedefIncompleteArrayName }
+      - { lhs: TypedefName, rhs: [ID, '[', ']', ArrDims], action: typedefIncompleteRowsName }
       - { lhs: TypedefNameTail, rhs: [TypedefName], action: typedefNameTailPlain }
       - { lhs: TypedefNameTail, rhs: ['*', TypedefNameTail], action: typedefNameTailPtr }
       - { lhs: TypedefNameTail, rhs: ['*', 'const', TypedefNameTail], action: typedefNameTailConstPtr }
@@ -1502,6 +1569,7 @@ productions:
       # An array in first position joins this list only when followed by a
       # comma; a standalone array keeps its existing declaration productions.
       - { lhs: DeclItemList, rhs: [ID, ArrDims, ',', DeclItemTail], action: declItemListArrayHead }
+      - { lhs: DeclItemList, rhs: [ID, '[', ']', ',', DeclItemTail], action: declItemListIncompleteArrayHead }
       - { lhs: DeclItemList, rhs: [ID, ArrDims, '=', '{', InitList, '}', ',', DeclItemTail], action: declItemListArrayHeadInit }
       - { lhs: DeclItemList, rhs: [ID, '[', ']', '=', '{', InitList, '}', ',', DeclItemTail], action: declItemListImplicitArrayHeadInit }
       - { lhs: DeclItemList, rhs: [ID, '[', ']', '=', StringArrayInitializer, ',', DeclItemTail], action: declItemListStringArrayHead }
@@ -1528,12 +1596,18 @@ productions:
       - { lhs: DeclItem, rhs: [GroupedObjectDeclarator, '=', '{', InitList, '}'], action: declItemGroupedBraceInit }
       - { lhs: DeclItem, rhs: [GroupedObjectDeclarator, ArrDims, '=', '{', InitList, '}'], action: declItemGroupedArrayInit }
       - { lhs: DeclItem, rhs: [ID, '=', E], action: declItemInit }
-      - { lhs: DeclItem, rhs: [ID, GnuFormatAttr], action: declItemGnuAttributes }
-      - { lhs: DeclItem, rhs: [ID, GnuFormatAttr, '=', E], action: declItemGnuAttributesInit }
+      - { lhs: DeclItem, rhs: [ID, GnuObjectAttrs], action: declItemGnuAttributes }
+      - { lhs: DeclItem, rhs: [ID, GnuObjectAttrs, '=', E], action: declItemGnuAttributesInit }
+      - { lhs: DeclItem, rhs: [ID, GnuObjectAttrs, '=', '{', '}'], action: declItemGnuAttributesEmpty }
+      - { lhs: DeclItem, rhs: [ID, GnuObjectAttrs, '=', '{', InitList, '}'], action: declItemGnuAttributesBrace }
+      - { lhs: DeclItem, rhs: [ID, GnuObjectAttrs, '=', '{', MemberInitList, '}'], action: declItemGnuAttributesBrace }
+      - { lhs: GnuObjectAttrs, rhs: [GnuFormatAttr] }
+      - { lhs: GnuObjectAttrs, rhs: [GnuObjectAttrs, GnuFormatAttr], action: gnuObjectAttrsPair }
       # A tail (non-first) init-declarator: a plain DeclItem, or one or more `*`
       # prefixes adding pointer levels onto the shared base type. The emitter
       # computes the tail's type as stripStars(Type) + Stars*'*'.
       - { lhs: DeclItemTail, rhs: [DeclItem],          action: declItemTailPlain }
+      - { lhs: DeclItemTail, rhs: [GnuFormatAttr, DeclItemTail], action: declItemTailPrefixAttributes }
       - { lhs: DeclItemTail, rhs: ['*', DeclItemTail], action: declItemTailPtr }
       - { lhs: DeclItemTail, rhs: ['*', 'const', DeclItemTail], action: declItemTailConstPtr }
       # An ARRAY declarator in tail (post-comma) position — `char *str=NULL,
@@ -1595,6 +1669,8 @@ productions:
       # Retain the initializer tree after the index: the selected array
       # element supplies the scalar/aggregate type during lowering.
       - { lhs: InitElem, rhs: [ArrayDesignators, '=', InitElem], action: initElemDesignated }
+      - { lhs: InitElem, rhs: ['{', '}'], action: initElemEmpty }
+      - { lhs: InitElem, rhs: ['[', E, '...', E, ']', '=', InitElem], action: initElemRange }
       - { lhs: InitElem, rhs: [ArrayDesignators, MemberInit], action: initElemArrayMembers }
 
   - derivation: leftmost
@@ -1606,6 +1682,8 @@ productions:
     rules:
       - { lhs: MemberInit, rhs: ['.', ID, '=', E], action: memberInit }
       - { lhs: MemberInit, rhs: ['.', ID, MemberInit], action: memberInitNested }
+      - { lhs: MemberInit, rhs: ['.', ID, ArrayDesignators, '=', InitElem], action: memberInitArraySelect }
+      - { lhs: MemberInit, rhs: ['.', ID, ArrayDesignators, MemberInit], action: memberInitArrayMembers }
       - { lhs: MemberInit, rhs: ['.', ID, '=', '{', InitList, '}'], action: memberInitBrace }
       - { lhs: MemberInit, rhs: ['.', ID, '=', '{', MemberInitList, '}'], action: memberInitDesignated }
       - { lhs: MemberInit, rhs: ['.', ID, '=', '{', '}'], action: memberInitEmpty }
@@ -1642,6 +1720,7 @@ productions:
       # The middle operand is a full expression, so its comma operators stay
       # inside the selected arm rather than terminating the conditional.
       - { lhs: E, rhs: [LOr, '?', Expr, ':', E], action: ternary }
+      - { lhs: E, rhs: [LOr, '?', ':', E], action: ternaryOmittedMiddle }
       - { lhs: E, rhs: [LOr] }
 
   - derivation: leftmost
@@ -1710,48 +1789,49 @@ productions:
       - { lhs: Mul, rhs: [Unary] }
 
   # Unary operators are right-associative: `--x` is `-(-x)`, `**p` is `*(*p)`.
-  # Cast `(Type) Unary` lives here too so its precedence matches real C
-  # (binds tighter than mul/div, looser than postfix calls). Disambiguates
-  # from `Primary -> '(' E ')'` by lookahead: after `(`, a Type-starting
-  # keyword (int/char/float/double/void) → cast; anything else → paren-expr.
+  # Casts and unary expressions share precedence. Keep a cast out of the
+  # immediate operand of sizeof/alignof: `sizeof(int) - 4` subtracts four
+  # from the size, while `sizeof((int)-4)` measures a cast expression.
   - derivation: rightmost
     rules:
-      - { lhs: Unary, rhs: ['*',  Unary], action: deref }
-      - { lhs: Unary, rhs: ['&',  Unary], action: addrOf }
-      - { lhs: Unary, rhs: ['-',  Unary], action: neg }
+      - { lhs: UncastUnary, rhs: ['*',  Unary], action: deref }
+      - { lhs: UncastUnary, rhs: ['&',  Unary], action: addrOf }
+      - { lhs: UncastUnary, rhs: [GNU_LABEL_ADDRESS, ID], action: labelAddress }
+      - { lhs: UncastUnary, rhs: ['-',  Unary], action: neg }
       # Unary plus (C89 §6.5.3.3) — value-preserving no-op beyond the integer
       # promotions. Real code spells it for symmetry (`sexp_inc(ctx, +1)`,
       # chibi's `(+1 | (x >> 63))` sign trick). Lowered to C#'s own unary `+`.
-      - { lhs: Unary, rhs: ['+',  Unary], action: uPlus }
-      - { lhs: Unary, rhs: ['~',  Unary], action: bNot }
+      - { lhs: UncastUnary, rhs: ['+',  Unary], action: uPlus }
+      - { lhs: UncastUnary, rhs: ['~',  Unary], action: bNot }
       # Logical `!` — C-truthy NOT. Lowers to `(Cond.B(E) ? 0 : 1)` so the
       # result is int (matching C: `!x` yields 0 or 1, never bool).
-      - { lhs: Unary, rhs: ['!',  Unary], action: lNot }
+      - { lhs: UncastUnary, rhs: ['!',  Unary], action: lNot }
       # Prefix ++/-- — right-associative like the rest of Unary. C and C#
       # both forbid stacking (`++++x` doesn't compile in either), but the
       # grammar lets them stack and the C# compiler will diagnose.
-      - { lhs: Unary, rhs: ['++', Unary], action: preInc }
-      - { lhs: Unary, rhs: ['--', Unary], action: preDec }
+      - { lhs: UncastUnary, rhs: ['++', UncastUnary], action: preInc }
+      - { lhs: UncastUnary, rhs: ['--', UncastUnary], action: preDec }
       - { lhs: Unary, rhs: ['(', Type, ')', Unary], action: cast }
       - { lhs: Unary, rhs: ['(', Type, '(', '*', ')', ArrDims, ')', Unary], action: castPointerToArray }
+      - { lhs: Unary, rhs: [UncastUnary] }
       # `sizeof(Type)` — emits C# `sizeof(T)` which works for unmanaged types
       # in unsafe context. All dotcc structs are unmanaged (only primitive
       # and pointer fields) so this is always valid.
-      - { lhs: Unary, rhs: ['sizeof', '(', Type, ')'], action: sizeofType }
-      - { lhs: Unary, rhs: ['sizeof', '(', Type, ArrDims, ')'], action: sizeofArrayType }
+      - { lhs: UncastUnary, rhs: ['sizeof', '(', Type, ')'], action: sizeofType }
+      - { lhs: UncastUnary, rhs: ['sizeof', '(', Type, ArrDims, ')'], action: sizeofArrayType }
       # `sizeof expr` — the operand's synthesized CType (propagated up through
       # EmitContent) gives the size. Conflict-free with `sizeof ( Type )`: the
       # TypeNameRewriter has already split `sizeof ( ID )` (parenthesized expr,
       # ID is not a TYPE_NAME) from `sizeof ( int )` / `sizeof ( typedefName )`
       # before the parser ever sees them — same lexer hack the cast rule relies on.
-      - { lhs: Unary, rhs: ['sizeof', Unary], action: sizeofExpr }
+      - { lhs: UncastUnary, rhs: ['sizeof', UncastUnary], action: sizeofExpr }
       # `_Alignof(Type)` (C11 §6.5.3.4) — alignment inspection, `sizeof(Type)`-
       # shaped. Folds at lowering to the layout model's constant (an integer
       # constant expression, so it composes with _Static_assert / array bounds /
-      # case labels). Type-name operand only — the GNU `_Alignof expr` extension
-      # is not provided (dotcc implements no GNU extensions).
-      - { lhs: Unary, rhs: ['_Alignof', '(', Type, ')'], action: alignofType }
-      - { lhs: Unary, rhs: [Postfix] }
+      # case labels). GNU __alignof__ also accepts an unevaluated expression.
+      - { lhs: UncastUnary, rhs: ['_Alignof', '(', Type, ')'], action: alignofType }
+      - { lhs: UncastUnary, rhs: ['_Alignof', UncastUnary], action: gnuAlignofExpr }
+      - { lhs: UncastUnary, rhs: [Postfix] }
 
   - derivation: leftmost
     rules:
@@ -1771,6 +1851,9 @@ productions:
       # with the unique `va_arg` terminal, so it's conflict-free with the call
       # rules above. Lowered to `(Type)ap.Next()` / `(Type)ap.NextPtr()`.
       - { lhs: Postfix, rhs: ['va_arg', '(', E, ',', Type, ')'], action: vaArgExpr }
+      - { lhs: Postfix, rhs: ['__builtin_types_compatible_p', '(', Type, ',', Type, ')'], action: builtinTypesCompatible }
+      - { lhs: Postfix, rhs: ['__builtin_choose_expr', '(', E, ',', E, ',', E, ')'], action: builtinChooseExpr }
+      - { lhs: Postfix, rhs: ['__builtin_constant_p', '(', E, ')'], action: builtinConstantP }
       # `offsetof(Type, member-designator)` — the byte offset of the member in
       # `Type`. The TYPE_NAME lexer hack lets the first operand be a Type (so a
       # bare typedef-name there is fine, unlike a value arg). The designator is
@@ -1953,12 +2036,14 @@ productions:
       - { lhs: AttrList, rhs: [Attr] }
       - { lhs: AttrList, rhs: [AttrList, ',', Attr],                 action: attrListCons }
       - { lhs: Attr, rhs: [ID],                                      action: attrIdent }
+      - { lhs: Attr, rhs: ['const'],                                 action: attrIdent }
       - { lhs: Attr, rhs: ['_Noreturn'],                             action: attrNoreturn }
       - { lhs: Attr, rhs: [ID, ':', ':', ID],                        action: attrNamespaced }
       - { lhs: Attr, rhs: [ID, '(', ')'],                            action: attrCallEmpty }
       - { lhs: Attr, rhs: [ID, '(', E, ')'],                         action: attrCall }
       - { lhs: Attr, rhs: [ID, '(', E, ',', E, ')'],                 action: attrCallTwo }
       - { lhs: Attr, rhs: [ID, '(', E, ',', E, ',', E, ')'],         action: attrCallThree }
+      - { lhs: Attr, rhs: [ID, '(', E, ',', E, ',', E, ',', E, ')'], action: attrCallFour }
       - { lhs: Attr, rhs: [ID, ':', ':', ID, '(', ')'],              action: attrNsCallEmpty }
       - { lhs: Attr, rhs: [ID, ':', ':', ID, '(', E, ')'],           action: attrNsCall }
 
@@ -2107,6 +2192,9 @@ lexer:
     # `va_arg` builtin — exact match; longest-match still lets `va_argX` lex as
     # an ordinary ID (the ID rule matches the longer run).
     - { symbol: 'va_arg',   match: 'va_arg' }
+    - { symbol: '__builtin_types_compatible_p', match: '__builtin_types_compatible_p' }
+    - { symbol: '__builtin_choose_expr', match: '__builtin_choose_expr' }
+    - { symbol: '__builtin_constant_p', match: '__builtin_constant_p' }
     - { symbol: 'offsetof', match: 'offsetof' }
     - { symbol: 'offsetof', match: '__builtin_offsetof' }
     - { symbol: 'typedef',  match: 'typedef' }
@@ -2298,6 +2386,7 @@ lexer:
     # visitor converts the octal value rather than emit it verbatim.
     - { symbol: NUM,    match: '[0-9](''?[0-9])*' }
     - { symbol: __attribute__, match: '__attribute(__)?' }
+    - { symbol: '__label__', match: '__label__' }
     - { symbol: ID,     match: '[a-zA-Z_][a-zA-Z_0-9]*' }
 
     # Whitespace + newlines: ignored. The preprocessor uses SourcePosition.Line

@@ -189,7 +189,10 @@ public sealed record CommaSeq(IReadOnlyList<CExpr> Items) : CExpr;
 public sealed record CommaOp(IReadOnlyList<CExpr> Items) : CExpr;
 
 /// <summary>GNU scoped statement expression. The final expression supplies its value.</summary>
-public sealed record StatementExpression(Block Body, CExpr? Value) : CExpr;
+public sealed record StatementExpression(Block Body, CExpr? Value) : CExpr
+{
+    public bool RequiresEnclosingControlFlow { get; init; }
+}
 
 /// <summary><c>sizeof</c> — of a type (<c>sizeof(int)</c>) or, when synthesized
 /// from <c>sizeof expr</c>, of the operand's type. Codegen prints C#'s
@@ -478,6 +481,9 @@ public sealed record NameRef(string RawName) : CExpr;
 public abstract record CStmt
 {
     public SrcPos Pos { get; init; }
+    // Builder-only GNU cleanup action for an automatic declaration. The
+    // enclosing lexical scope rewrites it into a DeferGuard.
+    internal CStmt? ScopeCleanup { get; init; }
 }
 
 /// <summary>A brace block with its own lexical scope.</summary>
@@ -494,9 +500,6 @@ public sealed record Seq(IReadOnlyList<CStmt> Stmts) : CStmt;
 /// (<c>int a = 0, b;</c>).</summary>
 public sealed record DeclStmt(IReadOnlyList<LocalDecl> Decls) : CStmt
 {
-    /// <summary>Builder-only GNU cleanup action, consumed when the enclosing
-    /// lexical block is restructured into a DeferGuard.</summary>
-    public CStmt? ScopeCleanup { get; init; }
     /// <summary>Set when the C23 <c>[[maybe_unused]]</c> attribute prefixed this
     /// block-scope declaration. The C# backend brackets the emitted local(s) with
     /// <c>#pragma warning disable / restore CS0168</c> (declared, never used),
@@ -613,7 +616,10 @@ public sealed record SwitchSection(IReadOnlyList<SwitchLabel> Labels, IReadOnlyL
 /// top-level sections, so a nested one becomes this free-standing labeled
 /// statement. C# codegen dispatches these switches to same-scope labels and
 /// explicit control-flow edges, preserving entry into nested blocks/loops.</summary>
-public sealed record CaseLabelStmt(CExpr? CaseExpr, CStmt Body) : CStmt;
+public sealed record CaseLabelStmt(CExpr? CaseExpr, CStmt Body) : CStmt
+{
+    public CExpr? HiExpr { get; init; }
+}
 
 /// <summary>A C23 <c>[[fallthrough]];</c> marker (opt-in <c>-Wimplicit-fallthrough</c>).
 /// dotcc's switch lowering already synthesizes C's implicit fall-through jump, so the
@@ -677,6 +683,7 @@ public readonly record struct StructField(string Name, CType Type, int? BitWidth
 {
     /// <summary>Final target spelling for a Zig member; Name remains its semantic source identity.</summary>
     public string? TargetName { get; init; }
+    public bool IsPacked { get; init; }
 
     /// <summary>True for any bit-field — named, anonymous, or zero-width.</summary>
     public bool IsBitField => BitWidth is not null;
@@ -693,6 +700,7 @@ public readonly record struct StructField(string Name, CType Type, int? BitWidth
 /// enumerator with its (auto-incremented or explicit) integer value.</summary>
 public sealed record EnumTypeDef(string Name, CType Underlying, IReadOnlyList<EnumMember> Members)
 {
+    internal bool IsIncomplete { get; init; }
     public bool IsNonExhaustive { get; init; }
 }
 

@@ -20,7 +20,7 @@ internal sealed partial class IrBuilder
 {
     // A typedef can supply the entire array declarator. Keep its shape for
     // indexing/sizeof, and use the same flattened storage as explicit arrays.
-    private ArrayDecl BuildFixedLocalArray(string name, CType type, int alignment, Item? initializer)
+    private ArrayDecl BuildFixedLocalArray(string name, CType type, int alignment, Item? initializer, bool zero = false)
     {
         var total = 1;
         var dimensions = new List<int>();
@@ -36,7 +36,8 @@ internal sealed partial class IrBuilder
             Kind = SymKind.Var, Type = type, Storage = Storage.Auto });
         return new ArrayDecl(symbol, element,
             new LitInt(total.ToString(System.Globalization.CultureInfo.InvariantCulture), total) { Type = CType.Int },
-            initializer is { } init ? BuildArrayElems(element, dimensions, ParseInitList(init)) : null);
+            initializer is { } init ? BuildArrayElems(element, dimensions, ParseInitList(init))
+                : zero ? BuildArrayElems(element, dimensions, []) : null);
     }
 
     // ---- structured brace-initializer tree -------------------------------
@@ -54,11 +55,18 @@ internal sealed partial class IrBuilder
     private sealed record InitPatchMembers(Item Members) : Init;
     private sealed record InitMember(string Path, Item Value) : Init;
     private sealed record InitAt(int Index, Init Value) : Init;
+    private sealed record InitRange(int First, int Last, Init Value) : Init;
+    private sealed record InitRepeated(Init Value) : Init;
 
     /// <summary>Parse an <c>InitList</c> (its element list, with the optional
     /// trailing comma) into the structured init tree.</summary>
     private List<Init> ParseInitList(Item initList)
     {
+        if (initList.Content is C.DeclItemListEmptyHead or C.DeclItemTailEmptyInit or C.DeclItemGnuAttributesEmpty)
+        {
+            if (_gate?.GnuExtensions != true) Gate(2023, "empty initializer", initList);
+            return [];
+        }
         if (initList.Content is C.StrSeqOne or C.StrSeqCons or C.StrArrayInitParens)
         {
             var segments = CollectStrSegments(initList);
@@ -73,7 +81,12 @@ internal sealed partial class IrBuilder
         // initializers converge on the same array node.
         void AddElem(Init e)
         {
-            if (e is InitVal { Value: EmbedData ed })
+            if (e is InitRange range)
+            {
+                for (int index = range.First; index <= range.Last; index++)
+                    items.Add(new InitAt(index, range.Value));
+            }
+            else if (e is InitVal { Value: EmbedData ed })
             {
                 GuardEmbedSize(ed.Bytes.Count);
                 var inv = System.Globalization.CultureInfo.InvariantCulture;
@@ -138,13 +151,25 @@ internal sealed partial class IrBuilder
     {
         C.InitElemExpr e => new InitVal(BuildExpr(e.Arg0)),
         C.InitElemNest nest => new InitGroup(ParseInitList(nest.Arg1)),
+        C.InitElemEmpty => Gated(_gate?.GnuExtensions == true ? 1990 : 2023, "empty initializer",
+            it, new InitGroup([])),
         C.InitElemMembers members => Gated(1999, "designated aggregate initializers", it, new InitMembers(members.Arg1)),
         C.InitElemDesignated d => Gated(1999, "array designators", it,
             ParseArrayDesignation(d.Arg0, ParseInitElem(d.Arg2))),
+        C.InitElemRange d => BuildRangeInitializer(d.Arg1, d.Arg3, d.Arg6),
         C.InitElemArrayMembers d => Gated(1999, "array member designators", it,
             ParseArrayDesignation(d.Arg0, new InitPatchMembers(d.Arg1))),
         _ => new InitVal(BuildExpr(it)),
     };
+
+    private InitRange BuildRangeInitializer(Item first, Item last, Item initializer)
+    {
+        var lower = ConstEval(BuildExpr(first));
+        var upper = ConstEval(BuildExpr(last));
+        if (lower is null || upper is null || lower < 0 || upper < lower || upper >= int.MaxValue)
+            throw new IrUnsupportedException("GNU array designator range needs ordered constant bounds");
+        return new InitRange((int)lower.Value, (int)upper.Value, new InitRepeated(ParseInitElem(initializer)));
+    }
 
     private Init ParseArrayDesignation(Item item, Init value)
     {
@@ -199,6 +224,8 @@ internal sealed partial class IrBuilder
 
     private CExpr BuildFieldInitializer(CType type, Init initializer)
     {
+        if (initializer is InitRepeated repeated)
+            return CheckRepeatedInitializer(BuildFieldInitializer(type, repeated.Value));
         // stdarg's cursor has a managed ref-like representation rather than
         // native struct fields. C's braced zero initialization still means its
         // empty state, before va_start/va_copy establishes a borrowed cursor.
@@ -232,6 +259,22 @@ internal sealed partial class IrBuilder
             InitGroup { Items.Count: 1 } group => BuildFieldInitializer(type, group.Items[0]),
             _ => throw new IrUnsupportedException("invalid initializer for aggregate member"),
         };
+    }
+
+    private CExpr CheckRepeatedInitializer(CExpr expression)
+    {
+        // GNU evaluates a range's initializer once. Constants and relocations
+        // can be emitted at every destination without observable evaluation.
+        bool IsConstant(CExpr value) => value switch
+        {
+            StructInit aggregate => aggregate.Members.All(field => IsConstant(field.Value)),
+            InlineArrayInit array => array.Elems.All(IsConstant),
+            DefaultLit or LitStr or LitU16Str or LitU32Str => true,
+            _ => TryEvalTop(value, allowCalls: false) is not null,
+        };
+        if (!IsConstant(expression))
+            throw new IrUnsupportedException("GNU array designator range requires a constant initializer");
+        return expression;
     }
 
     private bool TryInlineStringInitializer(CType.Array array, Init initializer, out List<CExpr> values)
@@ -316,9 +359,21 @@ internal sealed partial class IrBuilder
     private void SetDesignatedMember(CType type, List<FieldInit> members, string field, Item valueItem)
     {
         var canonical = ((CType.Named)type.Unqualified).Name;
-        if (field.IndexOf('.') is var separator && separator >= 0)
+        var separator = field.IndexOf('.');
+        var outer = separator >= 0 ? field[..separator] : field;
+        if (_promoted.TryGetValue(canonical, out var promoted) && promoted.TryGetValue(outer, out var path))
         {
-            var outer = field[..separator];
+            SelectUnionMember(path.Hidden);
+            var index = members.FindIndex(member => member.Name == path.Hidden);
+            var nestedType = new CType.Named(path.Nested);
+            var nestedMembers = index >= 0 && members[index].Value is StructInit previous
+                ? previous.Members.ToList() : new List<FieldInit>();
+            SetDesignatedMember(nestedType, nestedMembers, field, valueItem);
+            Store(index, new FieldInit(path.Hidden, nestedType, new StructInit(nestedMembers) { Type = nestedType }));
+            return;
+        }
+        if (separator >= 0)
+        {
             var outerFields = StructFieldsOf(type);
             int selectedIndex = outerFields.FindIndex(member => member.Name == outer);
             if (selectedIndex < 0)
@@ -332,27 +387,24 @@ internal sealed partial class IrBuilder
             Store(index, new FieldInit(outer, selectedField.Type, new StructInit(nested) { Type = selectedField.Type }));
             return;
         }
-        if (_promoted.TryGetValue(canonical, out var promoted) && promoted.TryGetValue(field, out var path))
-        {
-            SelectUnionMember(path.Hidden);
-            var index = members.FindIndex(member => member.Name == path.Hidden);
-            var nestedType = new CType.Named(path.Nested);
-            var nestedMembers = index >= 0 && members[index].Value is StructInit previous
-                ? previous.Members.ToList() : new List<FieldInit>();
-            SetDesignatedMember(nestedType, nestedMembers, field, valueItem);
-            Store(index, new FieldInit(path.Hidden, nestedType, new StructInit(nestedMembers) { Type = nestedType }));
-            return;
-        }
-
         var fields = StructFieldsOf(type);
         var fieldIndex = fields.FindIndex(member => member.Name == field);
         if (fieldIndex < 0)
             throw new IrUnsupportedException($"unknown initializer member '{field}' in struct/union '{canonical}'");
         var definition = fields[fieldIndex];
         SelectUnionMember(field);
-        Store(members.FindIndex(member => member.Name == field),
-            new FieldInit(field, definition.Type, TryBuildStaticFlexibleMember(type, definition, valueItem, out var flexible)
-                ? flexible : BuildDeclaratorInitializer(definition.Type, valueItem)));
+        int memberIndex = members.FindIndex(member => member.Name == field);
+        var previousValue = memberIndex < 0 ? null : members[memberIndex].Value;
+        var value = valueItem.Content switch
+        {
+            C.MemberInitArraySelect array => SetDesignatedArrayMember(definition.Type, previousValue,
+                ParseArrayDesignation(array.Arg2, ParseInitElem(array.Arg4))),
+            C.MemberInitArrayMembers array => SetDesignatedArrayMember(definition.Type, previousValue,
+                ParseArrayDesignation(array.Arg2, new InitPatchMembers(array.Arg3))),
+            _ => TryBuildStaticFlexibleMember(type, definition, valueItem, out var flexible)
+                ? flexible : BuildDeclaratorInitializer(definition.Type, valueItem),
+        };
+        Store(memberIndex, new FieldInit(field, definition.Type, value));
 
         void SelectUnionMember(string name)
         {
@@ -364,6 +416,21 @@ internal sealed partial class IrBuilder
             if (index < 0) members.Add(member);
             else members[index] = member;
         }
+    }
+
+    private InlineArrayInit SetDesignatedArrayMember(CType field, CExpr? previous, Init initializer)
+    {
+        if (field.Unqualified is not CType.Array array)
+            throw new IrUnsupportedException("array designator applied to a non-array member");
+        var dimensions = new List<int>();
+        for (CType current = array; current.Unqualified is CType.Array dimension; current = dimension.Element)
+            dimensions.Add(dimension.Count is > 0 ? dimension.Count.Value
+                : throw new IrUnsupportedException("array designator on a flexible or zero-length member"));
+        var previousValues = (previous as InlineArrayInit)?.Elems;
+        var values = dimensions.Count == 1
+            ? DesignatedArrayValues(array.FlatElement, [initializer], dimensions[0], previousValues)
+            : MultidimensionalDesignatedArrayValues(array.FlatElement, [initializer], dimensions, previousValues);
+        return new InlineArrayInit(array.FlatElement, values) { Type = field };
     }
 
     /// <summary>The struct/union fields named by <paramref name="type"/>, or throw
@@ -396,6 +463,8 @@ internal sealed partial class IrBuilder
                 case C.MemberInitBrace m: outp.Add((prefix + Tok(m.Arg1), m.Arg4)); break;
                 case C.MemberInitDesignated m: outp.Add((prefix + Tok(m.Arg1), m.Arg4)); break;
                 case C.MemberInitEmpty m: outp.Add((prefix + Tok(m.Arg1), mi)); break;
+                case C.MemberInitArraySelect m: outp.Add((prefix + Tok(m.Arg1), mi)); break;
+                case C.MemberInitArrayMembers m: outp.Add((prefix + Tok(m.Arg1), mi)); break;
                 default: throw new IrUnsupportedException(TypeName(mi.Content));
             }
         }
@@ -513,7 +582,8 @@ internal sealed partial class IrBuilder
             : throw new IrUnsupportedException("nested brace in an implicitly-sized scalar array")).ToList();
     }
 
-    private List<CExpr> MultidimensionalDesignatedArrayValues(CType elem, IReadOnlyList<Init> items, IReadOnlyList<int> dims)
+    private List<CExpr> MultidimensionalDesignatedArrayValues(CType elem, IReadOnlyList<Init> items, IReadOnlyList<int> dims,
+        IReadOnlyList<CExpr>? previous = null)
     {
         var strides = new int[dims.Count];
         int total = 1;
@@ -524,7 +594,7 @@ internal sealed partial class IrBuilder
         }
         CExpr zero = elem.Unqualified is CType.Named named && _structFields.ContainsKey(named.Name)
             ? new DefaultLit { Type = elem } : Zero;
-        var values = Enumerable.Repeat(zero, total).ToList();
+        var values = Enumerable.Range(0, total).Select(index => index < previous?.Count ? previous[index] : zero).ToList();
         int cursor = 0;
         foreach (var item in items)
         {
@@ -554,11 +624,12 @@ internal sealed partial class IrBuilder
             }
             if (offset >= total)
                 throw new IrUnsupportedException("too many initializers for array");
-            if (depth < dims.Count && value is InitGroup group)
+            if (depth < dims.Count)
             {
-                var row = BuildArrayElems(elem, dims.Skip(depth).ToArray(), group.Items);
-                for (int index = 0; index < row.Count; ++index) values[offset + index] = row[index];
-                cursor = offset + row.Count;
+                var rowType = MakeArrayType(elem, dims.Skip(depth).ToArray());
+                var row = (InlineArrayInit)BuildFieldInitializer(rowType, value);
+                for (int index = 0; index < row.Elems.Count; ++index) values[offset + index] = row.Elems[index];
+                cursor = offset + row.Elems.Count;
             }
             else
             {
@@ -574,7 +645,8 @@ internal sealed partial class IrBuilder
     /// undesignated value fills the cursor, both advance it (a later write to the
     /// same index wins). <paramref name="declaredSize"/> is the constant size, or
     /// -1 to derive it from the highest index touched (the implicit form).</summary>
-    private List<CExpr> DesignatedArrayValues(CType elem, IReadOnlyList<Init> items, int declaredSize)
+    private List<CExpr> DesignatedArrayValues(CType elem, IReadOnlyList<Init> items, int declaredSize,
+        IReadOnlyList<CExpr>? previous = null)
     {
         var slots = new Dictionary<int, CExpr>();
         int cursor = 0, maxIndex = -1;
@@ -584,7 +656,8 @@ internal sealed partial class IrBuilder
             {
                 case InitAt d:
                     cursor = d.Index;
-                    slots[cursor] = ApplyArrayInitializer(elem, slots.GetValueOrDefault(cursor), d.Value);
+                    var existing = slots.GetValueOrDefault(cursor) ?? (cursor < previous?.Count ? previous[cursor] : null);
+                    slots[cursor] = ApplyArrayInitializer(elem, existing, d.Value);
                     break;
                 default: slots[cursor] = BuildFieldInitializer(elem, it); break;
             }
@@ -594,7 +667,7 @@ internal sealed partial class IrBuilder
         var size = declaredSize >= 0 ? declaredSize : maxIndex + 1;
         if (maxIndex >= size) { throw new IrUnsupportedException($"array designator index {maxIndex} is out of bounds for [{size}]"); }
         var outp = new List<CExpr>(size);
-        for (var i = 0; i < size; i++) { outp.Add(slots.TryGetValue(i, out var v) ? v
+        for (var i = 0; i < size; i++) { outp.Add(slots.TryGetValue(i, out var v) ? v : i < previous?.Count ? previous[i]
             : elem.Unqualified is CType.Named named && _structFields.ContainsKey(named.Name)
                 ? new DefaultLit { Type = elem } : Zero); }
         return outp;
@@ -821,17 +894,36 @@ internal sealed partial class IrBuilder
     /// store). When <paramref name="csName"/> is non-null this is a static local —
     /// the field takes that mangled name and an alias symbol is registered so
     /// in-function uses resolve to it; otherwise it's a file-scope name.</summary>
-    private void BuildGlobalArr(Item typeItem, Item nameItem, Item? dimsItem, Item? initItem, string? csName, bool inferOuter = false, int alignment = 0)
+    private void BuildAttributedGlobalArray(Item type, Item name, Item? dimensions, Item? initializer, Item attributes)
+    {
+        var placement = ReadGnuObjectAttributes(attributes, allowSection: true);
+        _declaringInternalGlobal |= DeclarationStorage(type) == Storage.Static;
+        BuildGlobalArr(type, name, dimensions, initializer, null, alignment: placement.Alignment, section: placement.Section);
+    }
+
+    private void BuildEmptyGlobalArray(Item type, Item name, Item? dimensions)
+    {
+        if (_gate?.GnuExtensions != true) Gate(2023, "empty initializer", name);
+        BuildGlobalArr(type, name, dimensions, null, null, empty: true);
+    }
+
+    private void BuildGlobalArr(Item typeItem, Item nameItem, Item? dimsItem, Item? initItem, string? csName,
+        bool inferOuter = false, int alignment = 0, string? section = null, bool empty = false)
     {
         _sawThreadLocalSpec = false;
         var element = csName is not null ? ResolveStaticLocalType(typeItem) : ResolveType(typeItem);
         var threadLocal = _sawThreadLocalSpec;
-        BuildGlobalArr(element, nameItem, dimsItem, initItem, csName, Math.Max(alignment, DeclarationAlignment(typeItem, element)), inferOuter, threadLocal);
+        BuildGlobalArr(element, nameItem, dimsItem, initItem, csName,
+            Math.Max(alignment, DeclarationAlignment(typeItem, element)), inferOuter, threadLocal, section, empty);
     }
 
-    private void BuildGlobalArr(CType elem, Item nameItem, Item? dimsItem, Item? initItem, string? csName, int alignment = 0, bool inferOuter = false, bool threadLocal = false)
+    private void BuildGlobalArr(CType elem, Item nameItem, Item? dimsItem, Item? initItem, string? csName,
+        int alignment = 0, bool inferOuter = false, bool threadLocal = false, string? section = null, bool empty = false)
     {
         var name = Tok(nameItem);
+        var placement = ReadArrayPlacement(ref dimsItem, allowSection: true);
+        section = MergeSections(section, placement.Section);
+        alignment = Math.Max(alignment, placement.Alignment);
         var dims = dimsItem is { } di ? TryConstDims(di) ?? throw new IrUnsupportedException("file-scope array requires a constant bound") : null;
 
         // An object's identifier is in scope in its own initializer. In
@@ -842,7 +934,7 @@ internal sealed partial class IrBuilder
         {
             Name = name, Type = provisionalType, Kind = SymKind.Var, Storage = Storage.Static,
             IsGlobal = true, IsThreadLocal = threadLocal, Alignment = alignment,
-        }, SrcPos.From(nameItem)) : null;
+        }, SrcPos.From(nameItem), section) : null;
         if (csName is null && declaration is null) return;
         var local = csName is not null ? new Symbol
         {
@@ -851,11 +943,23 @@ internal sealed partial class IrBuilder
         } : null;
         if (local is not null) _symbols.DeclareAlias(local);
 
+        // A typedef naming a row contributes its own dimensions to the
+        // allocation and initializer, just like explicit trailing brackets.
+        if (elem.Unqualified is CType.Array)
+        {
+            inferOuter |= dims is null;
+            dims = dims is null ? [] : [.. dims];
+            while (elem.Unqualified is CType.Array row)
+            {
+                dims.Add(row.Count ?? throw new IrUnsupportedException("array element has incomplete type"));
+                elem = row.Element;
+            }
+        }
         CType arrType;
         CExpr init;
-        if (initItem is { } ii)
+        if (initItem is not null || empty)
         {
-            var items = ParseInitList(ii);
+            var items = initItem is null ? [] : ParseInitList(initItem);
             if (inferOuter) dims = InferOuterArrayDimensions(elem, dims, items);
             var elems = BuildArrayElems(elem, dims, items);
             arrType = dims is { Count: >= 1 } ? MakeArrayType(elem, dims) : new CType.Array(elem, elems.Count);
@@ -876,12 +980,13 @@ internal sealed partial class IrBuilder
         if (local is not null)
         {
             local.Type = arrType;
+            BindSection(local, section);
             RegisterStaticLocal(local, init);
         }
         else
         {
             declaration!.Symbol.Type = arrType;
-            DefineRegisteredGlobal(declaration, init, initItem is not null, SrcPos.From(nameItem));
+            DefineRegisteredGlobal(declaration, init, initItem is not null || empty, SrcPos.From(nameItem));
         }
     }
 
@@ -906,11 +1011,15 @@ internal sealed partial class IrBuilder
     /// <summary>A file-scope / static-local char array initialized from a string
     /// literal (<c>char tag[] = "…"</c>) — a pinned byte array of the decoded bytes
     /// plus the NUL, zero-padded to an explicit size (or truncated, C's rule).</summary>
-    private void BuildGlobalCharArr(Item typeItem, Item nameItem, Item strSeqItem, Item? dimsItem, string? csName, bool wide = false)
+    private void BuildGlobalCharArr(Item typeItem, Item nameItem, Item strSeqItem, Item? dimsItem, string? csName,
+        bool wide = false, int alignment = 0, string? section = null)
     {
         _sawThreadLocalSpec = false;
         var elem = csName is not null ? ResolveStaticLocalType(typeItem) : ResolveType(typeItem);
         var threadLocal = _sawThreadLocalSpec;
+        var placement = ReadArrayPlacement(ref dimsItem, allowSection: true);
+        section = MergeSections(section, placement.Section);
+        alignment = Math.Max(alignment, placement.Alignment);
         var bytes = WideArrValues(elem, strSeqItem, wide);
         bytes.Add(0);   // NUL
         var dims = dimsItem is { } di ? TryConstDims(di) : null;
@@ -922,8 +1031,15 @@ internal sealed partial class IrBuilder
             var v = i < bytes.Count ? bytes[i] : 0;   // zero-pad beyond the string
             elems.Add(new LitInt(v.ToString(inv), v) { Type = CType.Int });
         }
-        AddGlobalArray(Tok(nameItem), new CType.Array(elem, total),
-            new PinnedArray(elem, elems, null) { Type = new CType.Pointer(elem) }, csName, DeclarationAlignment(typeItem, elem), threadLocal);
+        var previousSection = _resolvedSection;
+        _resolvedSection = MergeSections(previousSection, section);
+        try
+        {
+            AddGlobalArray(Tok(nameItem), new CType.Array(elem, total),
+                new PinnedArray(elem, elems, null) { Type = new CType.Pointer(elem) }, csName,
+                Math.Max(alignment, DeclarationAlignment(typeItem, elem)), threadLocal);
+        }
+        finally { _resolvedSection = previousSection; }
     }
 
     /// <summary>An <c>extern T a[N];</c> / <c>extern T a[];</c> declaration — storage
@@ -940,16 +1056,33 @@ internal sealed partial class IrBuilder
 
     private void BuildExternArr(CType elem, Item nameItem, Item? dimsItem, bool threadLocal = false, bool outerIncomplete = false)
     {
+        var placement = ReadArrayPlacement(ref dimsItem, allowSection: true);
         var dims = dimsItem is { } di ? TryConstDims(di) : null;
         CType type = dims is { Count: >= 1 } ? MakeArrayType(elem, dims) : new CType.Pointer(elem);
         // Only the outer dimension is unknown: preserve the complete row type
         // so decay, indexing, and sizeof(row) keep the correct byte stride.
         if (outerIncomplete) type = new CType.Array(type, 0);
-        var symbol = _symbols.Declare(new Symbol { Name = Tok(nameItem), Kind = SymKind.Var, Type = type, Storage = Storage.Extern, IsGlobal = true, IsThreadLocal = threadLocal });
+        var symbol = _symbols.Declare(new Symbol { Name = Tok(nameItem), Kind = SymKind.Var, Type = type, Storage = Storage.Extern,
+            IsGlobal = true, IsThreadLocal = threadLocal, Alignment = placement.Alignment });
+        BindSection(symbol, placement.Section);
         _externalArrayLinkageTypes[symbol] = outerIncomplete
             ? new CType.Array(((CType.Array)type).Element, null)
             : dims is { Count: >= 1 } ? type : new CType.Array(elem, null);
         symbol.DeclaredArrayType = (CType.Array)_externalArrayLinkageTypes[symbol];
+    }
+
+    private (int Alignment, string? Section) ReadArrayPlacement(ref Item? dimensions, bool allowSection)
+    {
+        int alignment = 0;
+        string? section = null;
+        while (dimensions?.Content is C.ArrDimsGnuAttributes attributed)
+        {
+            var placement = ReadGnuObjectAttributes(attributed.Arg1, allowSection);
+            section = MergeSections(section, placement.Section);
+            alignment = Math.Max(alignment, placement.Alignment);
+            dimensions = attributed.Arg0;
+        }
+        return (alignment, section);
     }
 
     /// <summary>A block-scope <c>static T a[…]</c> — a pinned global field under a

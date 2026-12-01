@@ -1,11 +1,4 @@
 {
-  "resourceProof": {
-    "path": "/home/marius/p/dotcc/cpython/artifacts/owner-a-r32-20261018/v23/actual-resources.json",
-    "sha256": "baba4f18b3f892275f126a5be04a41477aff707cf772c69b1edf49118fe27f00",
-    "compilerLibrarySha256": "d7caacb16813ab9b1a39ff7745f9404e2f3d2863b674bfbedceab16b5fe17022",
-    "runtimeResourceCount": 84,
-    "headerResourceCount": 68
-  },
   "imports": {
     "PosixErf": {
       "runtimeModule": "MathIeeeLib.cs",
@@ -13,8 +6,7 @@
       "symbol": "erf",
       "declaration": "[DllImport(\"libm.so.6\", EntryPoint = \"erf\", SetLastError = true)] private static extern double PosixErf(double value);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d42bf73b2455e92c47b0468bedc7ce4a257911bae0923bc1f2ff2903a70c937e",
-      "resourceName": "DotCC.Runtime.MathIeeeLib.cs"
+      "sourceSha256": "93684b0a4baae6c4a788c494123a1d1b00658615140869647d54df19238c3919"
     },
     "PosixErfc": {
       "runtimeModule": "MathIeeeLib.cs",
@@ -22,8 +14,7 @@
       "symbol": "erfc",
       "declaration": "[DllImport(\"libm.so.6\", EntryPoint = \"erfc\", SetLastError = true)] private static extern double PosixErfc(double value);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d42bf73b2455e92c47b0468bedc7ce4a257911bae0923bc1f2ff2903a70c937e",
-      "resourceName": "DotCC.Runtime.MathIeeeLib.cs"
+      "sourceSha256": "93684b0a4baae6c4a788c494123a1d1b00658615140869647d54df19238c3919"
     },
     "PosixMmap": {
       "runtimeModule": "MemoryMappingLib.cs",
@@ -31,8 +22,7 @@
       "symbol": "mmap",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"mmap\", SetLastError = true)] private static extern void* PosixMmap(void* address, ulong length, int protection, int flags, int descriptor, long offset);",
       "memberRole": "private static extern member",
-      "sourceSha256": "230ada9ece2f7cb0f8c7edb4b8c16cab391397d93dbdfd262c4dc34a4f462ca0",
-      "resourceName": "DotCC.Runtime.MemoryMappingLib.cs"
+      "sourceSha256": "3e054117868a118cba8c21fed708ac6e18d6d120a3dffeb58d4ef6a904748efc"
     },
     "PosixMunmap": {
       "runtimeModule": "MemoryMappingLib.cs",
@@ -40,8 +30,7 @@
       "symbol": "munmap",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"munmap\", SetLastError = true)] private static extern int PosixMunmap(void* address, ulong length);",
       "memberRole": "private static extern member",
-      "sourceSha256": "230ada9ece2f7cb0f8c7edb4b8c16cab391397d93dbdfd262c4dc34a4f462ca0",
-      "resourceName": "DotCC.Runtime.MemoryMappingLib.cs"
+      "sourceSha256": "3e054117868a118cba8c21fed708ac6e18d6d120a3dffeb58d4ef6a904748efc"
     },
     "PosixGetuid": {
       "runtimeModule": "PasswdLib.cs",
@@ -49,8 +38,7 @@
       "symbol": "getuid",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getuid\")] private static extern uint PosixGetuid();",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "PosixGeteuid": {
       "runtimeModule": "PasswdLib.cs",
@@ -58,8 +46,7 @@
       "symbol": "geteuid",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"geteuid\")] private static extern uint PosixGeteuid();",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "PosixGetgid": {
       "runtimeModule": "PasswdLib.cs",
@@ -67,8 +54,7 @@
       "symbol": "getgid",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getgid\")] private static extern uint PosixGetgid();",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "PosixGetegid": {
       "runtimeModule": "PasswdLib.cs",
@@ -76,8 +62,7 @@
       "symbol": "getegid",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getegid\")] private static extern uint PosixGetegid();",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "PosixGetpwuidR": {
       "runtimeModule": "PasswdLib.cs",
@@ -85,8 +70,7 @@
       "symbol": "getpwuid_r",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getpwuid_r\")] private static extern int PosixGetpwuidR(uint uid, LinuxPasswd* record, byte* buffer, ulong length, LinuxPasswd** result);",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "PosixGetpwnamR": {
       "runtimeModule": "PasswdLib.cs",
@@ -94,8 +78,7 @@
       "symbol": "getpwnam_r",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getpwnam_r\")] private static extern int PosixGetpwnamR(byte* name, LinuxPasswd* record, byte* buffer, ulong length, LinuxPasswd** result);",
       "memberRole": "private static extern member",
-      "sourceSha256": "8864c043aba5c426fe0ba3c87cf497a00d69e7b0be86d0eeabff31254ed46647",
-      "resourceName": "DotCC.Runtime.PasswdLib.cs"
+      "sourceSha256": "50f5156119846f3046405919b021634fd15983455a516322531b13c0c32dc3cf"
     },
     "HostOpenDirectory": {
       "runtimeModule": "PosixFsLib.cs",
@@ -103,8 +86,7 @@
       "symbol": "opendir",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"opendir\", SetLastError = true)] private static extern nint HostOpenDirectory(byte* path);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "HostReadDirectory": {
       "runtimeModule": "PosixFsLib.cs",
@@ -112,8 +94,7 @@
       "symbol": "readdir",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"readdir\", SetLastError = true)] private static extern byte* HostReadDirectory(nint directory);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "HostCloseDirectory": {
       "runtimeModule": "PosixFsLib.cs",
@@ -121,8 +102,7 @@
       "symbol": "closedir",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"closedir\", SetLastError = true)] private static extern int HostCloseDirectory(nint directory);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "PosixOpenFile": {
       "runtimeModule": "PosixFsLib.cs",
@@ -130,8 +110,7 @@
       "symbol": "open",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"open\", SetLastError = true)] private static extern int PosixOpenFile(byte* path, int flags, int mode);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "PosixSymbolicLink": {
       "runtimeModule": "PosixFsLib.cs",
@@ -139,8 +118,7 @@
       "symbol": "symlink",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"symlink\", SetLastError = true)] private static extern int PosixSymbolicLink(byte* target, byte* linkpath);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "PosixReadLink": {
       "runtimeModule": "PosixFsLib.cs",
@@ -148,8 +126,7 @@
       "symbol": "readlink",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"readlink\", SetLastError = true)] private static extern long PosixReadLink(byte* path, byte* buf, ulong bufsiz);",
       "memberRole": "private static extern member",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "ResizeFile": {
       "runtimeModule": "PosixFsLib.cs",
@@ -157,8 +134,7 @@
       "symbol": "ftruncate",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"ftruncate\", SetLastError = true)] static extern int ResizeFile(SafeFileHandle handle, long size);",
       "memberRole": "ftruncate-local static extern (compiler-lowered private static)",
-      "sourceSha256": "4d9c60fa038c96667e3134cf845117758f5bf1b61907a6f707be816ca96d4e24",
-      "resourceName": "DotCC.Runtime.PosixFsLib.cs"
+      "sourceSha256": "b1f18e3eee6119fc12e84e2461926a2bbe9a20854c4b35c0552fcfaa1248e323"
     },
     "HostStat": {
       "runtimeModule": "PosixLib.cs",
@@ -166,8 +142,7 @@
       "symbol": "stat",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"stat\", SetLastError = true)] private static extern int HostStat(byte* path, LinuxX64Stat* metadata);",
       "memberRole": "private static extern member",
-      "sourceSha256": "474fa05fc1d921f1737e9d78bfaa7fc843929c2b6df140e2bc5d0e5f35ccde8e",
-      "resourceName": "DotCC.Runtime.PosixLib.cs"
+      "sourceSha256": "be61fccac0eb7cad444df608c73cb16cb96e7ab214b2abaf4ec54fa7ddb4e091"
     },
     "HostLStat": {
       "runtimeModule": "PosixLib.cs",
@@ -175,8 +150,7 @@
       "symbol": "lstat",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"lstat\", SetLastError = true)] private static extern int HostLStat(byte* path, LinuxX64Stat* metadata);",
       "memberRole": "private static extern member",
-      "sourceSha256": "474fa05fc1d921f1737e9d78bfaa7fc843929c2b6df140e2bc5d0e5f35ccde8e",
-      "resourceName": "DotCC.Runtime.PosixLib.cs"
+      "sourceSha256": "be61fccac0eb7cad444df608c73cb16cb96e7ab214b2abaf4ec54fa7ddb4e091"
     },
     "HostFStat": {
       "runtimeModule": "PosixLib.cs",
@@ -184,8 +158,7 @@
       "symbol": "fstat",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"fstat\", SetLastError = true)] private static extern int HostFStat(int descriptor, LinuxX64Stat* metadata);",
       "memberRole": "private static extern member",
-      "sourceSha256": "474fa05fc1d921f1737e9d78bfaa7fc843929c2b6df140e2bc5d0e5f35ccde8e",
-      "resourceName": "DotCC.Runtime.PosixLib.cs"
+      "sourceSha256": "be61fccac0eb7cad444df608c73cb16cb96e7ab214b2abaf4ec54fa7ddb4e091"
     },
     "PosixUtime": {
       "runtimeModule": "PosixTimestampLib.cs",
@@ -193,8 +166,7 @@
       "symbol": "utime",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"utime\", SetLastError = true)] private static extern int PosixUtime(byte* path, void* times);",
       "memberRole": "private static extern member",
-      "sourceSha256": "3da2d24af882153d2ca9673a93dedcdef73dc24e869c336d1f1f4acf7d061307",
-      "resourceName": "DotCC.Runtime.PosixTimestampLib.cs"
+      "sourceSha256": "3da2d24af882153d2ca9673a93dedcdef73dc24e869c336d1f1f4acf7d061307"
     },
     "HostSignalAction": {
       "runtimeModule": "ProcessSignalLib.cs",
@@ -202,8 +174,7 @@
       "symbol": "sigaction",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"sigaction\", SetLastError = true)] private static extern int HostSignalAction(int sig, LinuxSignalAction* action, LinuxSignalAction* previous);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d3c45e8358fa76ea62c7087b760b50b47302928fe4500b7dd4e6423587a186c7",
-      "resourceName": "DotCC.Runtime.ProcessSignalLib.cs"
+      "sourceSha256": "7b57e7f0ed178a310acd997c6db7753eb69ea4a2d74290b5c68669d2d4055e33"
     },
     "PosixRaise": {
       "runtimeModule": "ProcessSignalLib.cs",
@@ -211,8 +182,7 @@
       "symbol": "raise",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"raise\", SetLastError = true)] private static extern int PosixRaise(int sig);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d3c45e8358fa76ea62c7087b760b50b47302928fe4500b7dd4e6423587a186c7",
-      "resourceName": "DotCC.Runtime.ProcessSignalLib.cs"
+      "sourceSha256": "7b57e7f0ed178a310acd997c6db7753eb69ea4a2d74290b5c68669d2d4055e33"
     },
     "PosixProcessTimes": {
       "runtimeModule": "ProcessTimesLib.cs",
@@ -220,8 +190,7 @@
       "symbol": "times",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"times\", SetLastError = true)] private static extern long PosixProcessTimes(void* buffer);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d7b12bd840f9ecb457aab2780142d93031022241c2680d42cd24730a46a392a4",
-      "resourceName": "DotCC.Runtime.ProcessTimesLib.cs"
+      "sourceSha256": "d7b12bd840f9ecb457aab2780142d93031022241c2680d42cd24730a46a392a4"
     },
     "PosixProcessClockSysconf": {
       "runtimeModule": "ProcessTimesLib.cs",
@@ -229,8 +198,7 @@
       "symbol": "sysconf",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"sysconf\", SetLastError = true)] private static extern long PosixProcessClockSysconf(int name);",
       "memberRole": "private static extern member",
-      "sourceSha256": "d7b12bd840f9ecb457aab2780142d93031022241c2680d42cd24730a46a392a4",
-      "resourceName": "DotCC.Runtime.ProcessTimesLib.cs"
+      "sourceSha256": "d7b12bd840f9ecb457aab2780142d93031022241c2680d42cd24730a46a392a4"
     },
     "PosixRecordLock": {
       "runtimeModule": "RecordLockLib.cs",
@@ -238,8 +206,7 @@
       "symbol": "fcntl",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"fcntl\", SetLastError = true)] private static extern int PosixRecordLock(int fd, int cmd, void* arg);",
       "memberRole": "private static extern member",
-      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655",
-      "resourceName": "DotCC.Runtime.RecordLockLib.cs"
+      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655"
     },
     "PosixFlock": {
       "runtimeModule": "RecordLockLib.cs",
@@ -247,8 +214,7 @@
       "symbol": "flock",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"flock\", SetLastError = true)] private static extern int PosixFlock(int fd, int operation);",
       "memberRole": "private static extern member",
-      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655",
-      "resourceName": "DotCC.Runtime.RecordLockLib.cs"
+      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655"
     },
     "RecordLockSeek": {
       "runtimeModule": "RecordLockLib.cs",
@@ -256,8 +222,7 @@
       "symbol": "lseek",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"lseek\", SetLastError = true)] private static extern long RecordLockSeek(int fd, long offset, int whence);",
       "memberRole": "private static extern member",
-      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655",
-      "resourceName": "DotCC.Runtime.RecordLockLib.cs"
+      "sourceSha256": "2841074dbff045fb3ad5a66856a8fd623ddab7d09a4b5c163fb065286e8f1655"
     },
     "ResolverHostErrno": {
       "runtimeModule": "ResolverLib.cs",
@@ -265,8 +230,7 @@
       "symbol": "__errno_location",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"__errno_location\")] private static extern int* ResolverHostErrno();",
       "memberRole": "private static extern member",
-      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f",
-      "resourceName": "DotCC.Runtime.ResolverLib.cs"
+      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f"
     },
     "HostGetNameInfo": {
       "runtimeModule": "ResolverLib.cs",
@@ -274,8 +238,7 @@
       "symbol": "getnameinfo",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getnameinfo\")] private static extern int HostGetNameInfo(void* address, uint addressLength, byte* host, uint hostLength, byte* service, uint serviceLength, int flags);",
       "memberRole": "private static extern member",
-      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f",
-      "resourceName": "DotCC.Runtime.ResolverLib.cs"
+      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f"
     },
     "HostGetHostByName": {
       "runtimeModule": "ResolverLib.cs",
@@ -283,8 +246,7 @@
       "symbol": "gethostbyname_r",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"gethostbyname_r\")] private static extern int HostGetHostByName(byte* name, void* record, byte* buffer, nuint capacity, void** result, int* hostError);",
       "memberRole": "private static extern member",
-      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f",
-      "resourceName": "DotCC.Runtime.ResolverLib.cs"
+      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f"
     },
     "HostGetAddrInfo": {
       "runtimeModule": "ResolverLib.cs",
@@ -292,8 +254,7 @@
       "symbol": "getaddrinfo",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"getaddrinfo\")] private static extern int HostGetAddrInfo(byte* name, byte* service, ResolverInfo* hints, ResolverInfo** result);",
       "memberRole": "private static extern member",
-      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f",
-      "resourceName": "DotCC.Runtime.ResolverLib.cs"
+      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f"
     },
     "HostFreeAddrInfo": {
       "runtimeModule": "ResolverLib.cs",
@@ -301,8 +262,519 @@
       "symbol": "freeaddrinfo",
       "declaration": "[DllImport(\"libc\", EntryPoint = \"freeaddrinfo\")] private static extern void HostFreeAddrInfo(ResolverInfo* result);",
       "memberRole": "private static extern member",
-      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f",
-      "resourceName": "DotCC.Runtime.ResolverLib.cs"
+      "sourceSha256": "3dd78c66d7f2d4ad5577509f8dc779614946ebb11eb8d7c0f9ed730c52296f3f"
+    },
+    "NativeCalendarLocaltime": {
+      "runtimeModule": "CalendarTimezoneLib.cs",
+      "library": "libc",
+      "symbol": "localtime_r",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"localtime_r\")] private static extern tm* NativeCalendarLocaltime(long* timer, tm* result);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "2e033cbeeac5baca234813153fe07f60b7874bd791677a3fa844e1ca3baaf437"
+    },
+    "NativeCalendarMktime": {
+      "runtimeModule": "CalendarTimezoneLib.cs",
+      "library": "libc",
+      "symbol": "mktime",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"mktime\", SetLastError = true)] private static extern long NativeCalendarMktime(tm* value);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "2e033cbeeac5baca234813153fe07f60b7874bd791677a3fa844e1ca3baaf437"
+    },
+    "NativeCalendarStrftime": {
+      "runtimeModule": "CalendarTimezoneLib.cs",
+      "library": "libc",
+      "symbol": "strftime",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"strftime\")] private static extern nuint NativeCalendarStrftime(byte* output, nuint capacity, byte* format, tm* value);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "2e033cbeeac5baca234813153fe07f60b7874bd791677a3fa844e1ca3baaf437"
+    },
+    "HostLinuxGetrandom": {
+      "runtimeModule": "LinuxEntropyLib.cs",
+      "library": "libc",
+      "symbol": "getrandom",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"getrandom\", SetLastError = true)] private static extern long HostLinuxGetrandom(void* buffer, ulong count, uint flags);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cf85515750e9f045c298d6fa060f1a2300b20e0670c907c9c519d7a08e05914a"
+    },
+    "HostLinuxFutex": {
+      "runtimeModule": "LinuxFutexLib.cs",
+      "library": "libc",
+      "symbol": "syscall",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"syscall\", SetLastError = true)] private static extern long HostLinuxFutex(long number, void* address, uint operation, uint value, void* timeout, void* secondAddress, uint thirdValue);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "45c72e851686cba54f51730aacb31d13d59dc74b2a4dcb7b87fc46ed83d713c7"
+    },
+    "HostLinuxStatx": {
+      "runtimeModule": "LinuxStatxLib.cs",
+      "library": "libc",
+      "symbol": "statx",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"statx\", SetLastError = true)] private static extern int HostLinuxStatx(int descriptor, byte* path, uint flags, uint mask, void* output);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d26ffa8cdbaeea66eefd8ade1a2b595f628307e0c59ad21a0c0305881bd910b6"
+    },
+    "LocaleGlibcVersion": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "gnu_get_libc_version",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"gnu_get_libc_version\")] private static extern byte* LocaleGlibcVersion();",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocalePipe": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "pipe2",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"pipe2\", SetLastError = true)] private static extern int LocalePipe(int* descriptors, int flags);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleClose": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "close",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"close\", SetLastError = true)] private static extern int LocaleClose(int descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleActionsInit": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn_file_actions_init",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn_file_actions_init\")] private static extern int LocaleActionsInit(LocaleSpawnActions* actions);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleActionsDestroy": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn_file_actions_destroy",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn_file_actions_destroy\")] private static extern int LocaleActionsDestroy(LocaleSpawnActions* actions);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleActionsOpen": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn_file_actions_addopen",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn_file_actions_addopen\")] private static extern int LocaleActionsOpen(LocaleSpawnActions* actions, int descriptor, byte* path, int flags, uint mode);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleActionsDup": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn_file_actions_adddup2",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn_file_actions_adddup2\")] private static extern int LocaleActionsDup(LocaleSpawnActions* actions, int descriptor, int destination);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleActionsClose": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn_file_actions_addclose",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn_file_actions_addclose\")] private static extern int LocaleActionsClose(LocaleSpawnActions* actions, int descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleSpawn": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "posix_spawn",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_spawn\")] private static extern int LocaleSpawn(int* process, byte* executable, LocaleSpawnActions* actions, void* attributes, byte** argv, byte** envp);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "LocaleWaitPid": {
+      "runtimeModule": "LocaleProcessLib.cs",
+      "library": "libc",
+      "symbol": "waitpid",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"waitpid\", SetLastError = true)] private static extern int LocaleWaitPid(int process, int* status, int options);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd6f031233c9b5958e5a796a5b9cbae7ad023b7649771da63a4d653b63e033d4"
+    },
+    "PosixMadvise": {
+      "runtimeModule": "MemoryMappingLib.cs",
+      "library": "libc",
+      "symbol": "madvise",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"madvise\", SetLastError = true)] private static extern int PosixMadvise(void* address, ulong length, int advice);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "3e054117868a118cba8c21fed708ac6e18d6d120a3dffeb58d4ef6a904748efc"
+    },
+    "PosixMlock": {
+      "runtimeModule": "MemoryMappingLib.cs",
+      "library": "libc",
+      "symbol": "mlock",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"mlock\", SetLastError = true)] private static extern int PosixMlock(void* address, ulong length);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "3e054117868a118cba8c21fed708ac6e18d6d120a3dffeb58d4ef6a904748efc"
+    },
+    "PosixMunlock": {
+      "runtimeModule": "MemoryMappingLib.cs",
+      "library": "libc",
+      "symbol": "munlock",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"munlock\", SetLastError = true)] private static extern int PosixMunlock(void* address, ulong length);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "3e054117868a118cba8c21fed708ac6e18d6d120a3dffeb58d4ef6a904748efc"
+    },
+    "BackendNativeBacktrace": {
+      "runtimeModule": "PosixBackendDiagnosticsLib.cs",
+      "library": "libc",
+      "symbol": "backtrace",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"backtrace\")] private static extern int BackendNativeBacktrace(void* buffer, int capacity);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "9d332d9399451e93053b670521212e05e6accf8bc21de3c4cb902970311f6222"
+    },
+    "BackendNativeBacktraceSymbols": {
+      "runtimeModule": "PosixBackendDiagnosticsLib.cs",
+      "library": "libc",
+      "symbol": "backtrace_symbols",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"backtrace_symbols\", SetLastError = true)] private static extern byte** BackendNativeBacktraceSymbols(void* buffer, int count);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "9d332d9399451e93053b670521212e05e6accf8bc21de3c4cb902970311f6222"
+    },
+    "BackendNativeFree": {
+      "runtimeModule": "PosixBackendDiagnosticsLib.cs",
+      "library": "libc",
+      "symbol": "free",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"free\")] private static extern void BackendNativeFree(void* pointer);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "9d332d9399451e93053b670521212e05e6accf8bc21de3c4cb902970311f6222"
+    },
+    "BackendNativeDirectoryStat": {
+      "runtimeModule": "PosixBackendDirectoryLib.cs",
+      "library": "libc",
+      "symbol": "fstat",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"fstat\", SetLastError = true)] private static extern int BackendNativeDirectoryStat(SafeFileHandle descriptor, LinuxX64Stat* metadata);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cbf9e41d1d0c3c5a68fdc7a778027ecff93a91f56d538aea4e4472ab492f0a0d"
+    },
+    "BackendNativeDirectorySync": {
+      "runtimeModule": "PosixBackendDirectoryLib.cs",
+      "library": "libc",
+      "symbol": "fsync",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"fsync\", SetLastError = true)] private static extern int BackendNativeDirectorySync(SafeFileHandle descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cbf9e41d1d0c3c5a68fdc7a778027ecff93a91f56d538aea4e4472ab492f0a0d"
+    },
+    "BackendNativeDirectorySeek": {
+      "runtimeModule": "PosixBackendDirectoryLib.cs",
+      "library": "libc",
+      "symbol": "lseek",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"lseek\", SetLastError = true)] private static extern long BackendNativeDirectorySeek(SafeFileHandle descriptor, long offset, int whence);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cbf9e41d1d0c3c5a68fdc7a778027ecff93a91f56d538aea4e4472ab492f0a0d"
+    },
+    "BackendNativeLgamma": {
+      "runtimeModule": "PosixBackendMathLib.cs",
+      "library": "libm.so.6",
+      "symbol": "lgamma_r",
+      "declaration": "[DllImport(\"libm.so.6\", EntryPoint = \"lgamma_r\", SetLastError = true)] private static extern double BackendNativeLgamma(double value, int* sign);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "7c6e6e006fc2808db1a7d2f8514e02190b8a005db096ebd5587411cf0eb55abf"
+    },
+    "BackendNativeTgamma": {
+      "runtimeModule": "PosixBackendMathLib.cs",
+      "library": "libm.so.6",
+      "symbol": "tgamma",
+      "declaration": "[DllImport(\"libm.so.6\", EntryPoint = \"tgamma\", SetLastError = true)] private static extern double BackendNativeTgamma(double value);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "7c6e6e006fc2808db1a7d2f8514e02190b8a005db096ebd5587411cf0eb55abf"
+    },
+    "BackendNativeGetifaddrs": {
+      "runtimeModule": "PosixBackendNetworkLib.cs",
+      "library": "libc",
+      "symbol": "getifaddrs",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"getifaddrs\", SetLastError = true)] private static extern int BackendNativeGetifaddrs(void** result);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b71e707548e63a86c000ac0f4c5fdc2468ff7bfb267f0388d89413329d5ee1c7"
+    },
+    "BackendNativeFreeifaddrs": {
+      "runtimeModule": "PosixBackendNetworkLib.cs",
+      "library": "libc",
+      "symbol": "freeifaddrs",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"freeifaddrs\")] private static extern void BackendNativeFreeifaddrs(void* list);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b71e707548e63a86c000ac0f4c5fdc2468ff7bfb267f0388d89413329d5ee1c7"
+    },
+    "BackendNativeGetrlimit": {
+      "runtimeModule": "PosixBackendProcessLib.cs",
+      "library": "libc",
+      "symbol": "getrlimit",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"getrlimit\", SetLastError = true)] private static extern int BackendNativeGetrlimit(int resource, void* limit);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "789c81ba715aa38e8160f35c2c473770b3a396e0dc5229edd20dadafa6e713db"
+    },
+    "BackendNativeFallocate": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "posix_fallocate",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"posix_fallocate\")] private static extern int BackendNativeFallocate(SafeFileHandle descriptor, long offset, long length);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeFchmod": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "fchmod",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"fchmod\", SetLastError = true)] private static extern int BackendNativeFchmod(int descriptor, uint mode);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeClose": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "close",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"close\", SetLastError = true)] private static extern int BackendNativeClose(int descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeMkdir": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "mkdir",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"mkdir\", SetLastError = true)] private static extern int BackendNativeMkdir(byte* path, uint mode);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeChmod": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "chmod",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"chmod\", SetLastError = true)] private static extern int BackendNativeChmod(byte* path, uint mode);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeFdatasync": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "fdatasync",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"fdatasync\", SetLastError = true)] private static extern int BackendNativeFdatasync(SafeFileHandle descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeCopyFileRange": {
+      "runtimeModule": "PosixBackendStorageLib.cs",
+      "library": "libc",
+      "symbol": "copy_file_range",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"copy_file_range\", SetLastError = true)] private static extern long BackendNativeCopyFileRange(SafeFileHandle input, long* inputOffset, SafeFileHandle output, long* outputOffset, ulong count, uint flags);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "b3365d32fc33c72b8f37afe769fea1a10bff89560127374ecf6debe57c4f677a"
+    },
+    "BackendNativeStrtof": {
+      "runtimeModule": "PosixBackendTextLib.cs",
+      "library": "libc",
+      "symbol": "strtof_l",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"strtof_l\", SetLastError = true)] private static extern float BackendNativeStrtof(byte* text, byte** end, nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "cd56831368f1d9bdcc16e4ef26dc6b9da9e700ed53e4b1178509085269961180"
+    },
+    "HostSharedMemoryOpen": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "shm_open",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"shm_open\", SetLastError = true)] private static extern int HostSharedMemoryOpen(byte* name, int flags, uint mode);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "HostSharedMemoryUnlink": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "shm_unlink",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"shm_unlink\", SetLastError = true)] private static extern int HostSharedMemoryUnlink(byte* name);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "HostGetTerminal": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "tcgetattr",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"tcgetattr\", SetLastError = true)] private static extern int HostGetTerminal(SafeFileHandle descriptor, void* attributes);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "HostSetTerminal": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "tcsetattr",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"tcsetattr\", SetLastError = true)] private static extern int HostSetTerminal(SafeFileHandle descriptor, int action, void* attributes);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "HostGetStandardTerminal": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "tcgetattr",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"tcgetattr\", SetLastError = true)] private static extern int HostGetStandardTerminal(int descriptor, void* attributes);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "HostSetStandardTerminal": {
+      "runtimeModule": "PosixHostLib.cs",
+      "library": "libc",
+      "symbol": "tcsetattr",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"tcsetattr\", SetLastError = true)] private static extern int HostSetStandardTerminal(int descriptor, int action, void* attributes);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "d5a5637b06208e8fd228cfd0f23b1acd01791c2241419ecba13d9a1826f4c811"
+    },
+    "PositionedLinuxRead": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "pread",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"pread\", SetLastError = true)] private static extern long PositionedLinuxRead(SafeFileHandle handle, void* buffer, ulong count, long offset);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PositionedLinuxWrite": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "pwrite",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"pwrite\", SetLastError = true)] private static extern long PositionedLinuxWrite(SafeFileHandle handle, void* buffer, ulong count, long offset);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PositionedLinuxReadVector": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "preadv",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"preadv\", SetLastError = true)] private static extern long PositionedLinuxReadVector(SafeFileHandle handle, void* vectors, int count, long offset);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PositionedLinuxWriteVector": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "pwritev",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"pwritev\", SetLastError = true)] private static extern long PositionedLinuxWriteVector(SafeFileHandle handle, void* vectors, int count, long offset);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PositionedLinuxSyncFilesystem": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "syncfs",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"syncfs\", SetLastError = true)] private static extern int PositionedLinuxSyncFilesystem(SafeFileHandle handle);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PositionedLinuxSyncRange": {
+      "runtimeModule": "PosixIoLib.cs",
+      "library": "libc",
+      "symbol": "sync_file_range",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sync_file_range\", SetLastError = true)] private static extern int PositionedLinuxSyncRange(SafeFileHandle handle, long offset, long count, uint flags);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "e23f97776f9133fa8833c4a736b1a88064acd9af5f79a957dfbdbe84fa4073e5"
+    },
+    "PosixNativeNewlocale": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "newlocale",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"newlocale\")] private static extern nint PosixNativeNewlocale(int mask, byte* name, nint basis);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "PosixNativeFreelocale": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "freelocale",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"freelocale\")] private static extern void PosixNativeFreelocale(nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "PosixNativeWctype": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "wctype_l",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"wctype_l\")] private static extern ulong PosixNativeWctype(byte* name, nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "PosixNativeWctrans": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "wctrans_l",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"wctrans_l\")] private static extern nint PosixNativeWctrans(byte* name, nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "PosixNativeIswctype": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "iswctype_l",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"iswctype_l\")] private static extern int PosixNativeIswctype(uint c, ulong kind, nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "PosixNativeTowctrans": {
+      "runtimeModule": "PosixLocaleLib.cs",
+      "library": "libc",
+      "symbol": "towctrans_l",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"towctrans_l\")] private static extern uint PosixNativeTowctrans(uint c, nint transform, nint locale);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "6c1f42705c648e73f859c4cddd7b06b4e57399c6b03dd56c9e69f63e2db50a9d"
+    },
+    "HostSemInit": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_init",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_init\", SetLastError = true)] private static extern int HostSemInit(void* storage, int shared, uint value);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "HostSemDestroy": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_destroy",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_destroy\", SetLastError = true)] private static extern int HostSemDestroy(void* storage);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "HostSemWait": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_wait",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_wait\", SetLastError = true)] private static extern int HostSemWait(void* storage);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "HostSemTryWait": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_trywait",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_trywait\", SetLastError = true)] private static extern int HostSemTryWait(void* storage);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "HostSemPost": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_post",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_post\", SetLastError = true)] private static extern int HostSemPost(void* storage);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "HostSemGetValue": {
+      "runtimeModule": "PosixSemaphoreLib.cs",
+      "library": "libc",
+      "symbol": "sem_getvalue",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"sem_getvalue\", SetLastError = true)] private static extern int HostSemGetValue(void* storage, int* value);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "32c352ea0aa914ae85680bd0c778e21360ee89e325a3c1c56d31d717e9196921"
+    },
+    "LinuxSocketPair": {
+      "runtimeModule": "SocketPairLib.cs",
+      "library": "libc",
+      "symbol": "socketpair",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"socketpair\", SetLastError = true)] private static extern int LinuxSocketPair(int domain, int type, int protocol, int* descriptors);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "2ae6017fec592728706537fe68d250851e66577f3cc8539fa84ab7d2682d857e"
+    },
+    "LinuxPairClose": {
+      "runtimeModule": "SocketPairLib.cs",
+      "library": "libc",
+      "symbol": "close",
+      "declaration": "[DllImport(\"libc\", EntryPoint = \"close\")] private static extern int LinuxPairClose(int descriptor);",
+      "memberRole": "private static extern member",
+      "sourceSha256": "2ae6017fec592728706537fe68d250851e66577f3cc8539fa84ab7d2682d857e"
     }
   }
 }

@@ -74,7 +74,8 @@ def prepare(ctx):
         metadata = [line[len(marker):].split(' ') for line in obj.read_text().splitlines() if line.startswith(marker)]
         bindings = []
         for name in embedding['export_inline']:
-            matches = [row[0] for row in metadata if len(row) == 6 and row[1] == name]
+            matches = [row[0] for row in metadata if (len(row) == 6 or len(row) == 7 and row[6] == '1')
+                       and row[1] == name]
             if len(matches) != 1:
                 raise RuntimeError('Expected one real Host inline definition for '+name)
             linkage.extend(['--export-inline',name+'='+matches[0]])

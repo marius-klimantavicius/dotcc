@@ -94,7 +94,7 @@ internal sealed partial class IrBuilder
             // still impose an explicitly declared alignment on the owner.
             aggregate.Fields.Add(new LayoutField { Name = field.Name,
                 Type = field.Type.Unqualified is CType.VoidType ? "z:void" : LayoutType(field.Type),
-                BitWidth = field.BitWidth, Alignment = field.Alignment });
+                BitWidth = field.BitWidth, Alignment = field.Alignment, IsPacked = field.IsPacked });
         return aggregate;
     }
 

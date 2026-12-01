@@ -32,6 +32,7 @@ internal sealed record ObjectAggregateMetadata(bool IsIncomplete, bool IsUnion, 
             shape.Append('|').Append(Atom(field.Name)).Append(':').Append(described)
                 .Append(':').Append(field.BitWidth?.ToString(CultureInfo.InvariantCulture) ?? "-")
                 .Append(':').Append(field.Alignment).Append(':').Append(field.IsAnonymousAggregate);
+            if (field.IsPacked) shape.Append(":packed");
         }
         var zig = type.ZigStorage is { } storage ? ZigStorageObjectMetadata.Contract(storage)
             : type.ZigZeroOwner is { } owner ? ZigStorageObjectMetadata.ZeroOwnerContract(owner) : null;

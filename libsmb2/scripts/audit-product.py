@@ -27,17 +27,15 @@ ALLOWED_IMPORTS = {
     'secur32.dll': {'AcquireCredentialsHandleW', 'InitializeSecurityContextW', 'QueryContextAttributesW',
                     'FreeContextBuffer', 'DeleteSecurityContext', 'FreeCredentialsHandle'},
 }
-# Exact current shared-runtime declarations. The sealed source/resource proof
-# binds these additions; no other member, library or product role is approved.
-RUNTIME_BINDINGS = json.loads((ROOT / 'config/runtime-imports.json').read_text())
-RUNTIME_RESOURCE_PROOF = RUNTIME_BINDINGS['resourceProof']
-RUNTIME_IMPORTS = RUNTIME_BINDINGS['imports']
+# Exact shared-runtime declarations. Bind them to this product's current
+# compiler, source and raw runtime bytes before admitting any exception.
+RUNTIME_IMPORTS = json.loads((ROOT / 'config/runtime-imports.json').read_text())['imports']
 
 DYNAMIC_CODE = re.compile(r'\b(?:Reflection\.Emit|DynamicMethod|AssemblyBuilder|TypeBuilder|'
                           r'Assembly\.Load(?:From|File)?\s*\(|Expression\s*\.\s*Compile\s*\(|'
                           r'Marshal\.GetDelegateForFunctionPointer|Marshal\.GetFunctionPointerForDelegate)')
 IMPORT = re.compile(r'\[(?:[\w:.]+\.)?(DllImport|LibraryImport)(?:Attribute)?\(\s*"([^"\n]+)"([^]]*)\)\]'
-                    r'\s*((?:public|private|internal|protected|static|extern|partial|unsafe|\w+[?*]?|\s)+)'
+                    r'\s*((?:\w+\s+)*[\w:.]+[?*]*(?:\[\])*)'
                     r'\s+(\w+)\s*\(', re.MULTILINE)
 LEXICAL = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.DOTALL)
 # User-approved exception for Kerberos.NET's assembly-level analysis warnings.
@@ -53,24 +51,16 @@ def without_comments(text):
 
 
 def runtime_source_binding():
-    """Reuse the sealed actual 84-resource proof and strict selected tool closure."""
-    from production_support import selected_tool, validate_tool_closure
-    proof = Path(RUNTIME_RESOURCE_PROOF['path'])
-    if sha(proof) != RUNTIME_RESOURCE_PROOF['sha256']:
-        raise RuntimeError('Shared runtime resource proof changed')
-    resources = json.loads(proof.read_text())
-    closure = validate_tool_closure(selected_tool())
-    if (closure.get('DotCC.Lib.dll') != RUNTIME_RESOURCE_PROOF['compilerLibrarySha256']
-            or resources['compilerLibrarySha256'] != closure['DotCC.Lib.dll']
-            or resources['runtimeResourceCount'] != 84 or resources['headerResourceCount'] != 68):
-        raise RuntimeError('Selected compiler differs from the exact runtime resource proof')
+    from production_support import existing_product_binding
+    binding = existing_product_binding(ROOT, 'TranslatedLibsmb2', 'async')
+    runtime = binding['runtime']
     for rule in RUNTIME_IMPORTS.values():
-        path = ROOT.parent / 'DotCC.Libc' / rule['runtimeModule']
-        source = next((row for row in resources['sources'] if row['resourceName'] == rule['resourceName']), None)
-        if (source is None or source['source'] != str(path) or source['sha256'] != rule['sourceSha256']
-                or sha(path) != rule['sourceSha256']):
-            raise RuntimeError('Exact shared runtime source changed: ' + rule['runtimeModule'])
-    return RUNTIME_RESOURCE_PROOF
+        path = str(ROOT.parent / 'DotCC.Libc' / rule['runtimeModule'])
+        source = runtime['sources'].get(path)
+        if (source is None or source['sha256'] != rule['sourceSha256']
+                or not source.get('rawSectionSha256')):
+            raise RuntimeError('Approved shared runtime source or raw binding differs: ' + rule['runtimeModule'])
+    return dict(receipt=binding['receipt'], receiptSha256=binding['receiptSha256'], **runtime)
 
 
 def runtime_import_rule(assembly, relative, original, code, match, module):

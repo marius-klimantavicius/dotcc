@@ -413,6 +413,8 @@ public static partial class Compiler
                 public static bool B(uint x) => x != 0;
                 public static bool B(long x) => x != 0;
                 public static bool B(ulong x) => x != 0;
+                public static bool B(global::System.Int128 x) => x != 0;
+                public static bool B(global::System.UInt128 x) => x != 0;
                 public static bool B(nint x) => x != 0;
                 public static bool B(nuint x) => x != 0;
                 public static bool B(sbyte x) => x != 0;
@@ -526,6 +528,26 @@ public static partial class Compiler
             globalOwnerMembers = globals.ContextMembers;
             threadGlobalOwnerMembers = "";
         }
+        if (globals.SectionImageEnd is { } sectionEnd)
+        {
+            var size = sectionEnd.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var mask = (globals.SectionImageAlignment - 1).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            globalOwnerMembers = (globals.Fields.Length == 0 ? "" :
+                $"    [FixedAddressValueType]\n    public static {globalsType} {globals.GlobalName};\n") + $$"""
+                internal static nuint {{SectionBaseMember}};
+
+                public static unsafe void {{SectionInitMethod}}(void* ram, ulong bytes)
+                {
+                    if (ram == null || bytes < {{size}}UL || ((nuint)ram & {{mask}}) != 0)
+                        throw new global::System.ArgumentException("RAM mapping does not satisfy section placement");
+                    if ({{SectionBaseMember}} != 0)
+                        throw new global::System.InvalidOperationException("Section image was already initialized");
+                    global::System.Runtime.InteropServices.NativeMemory.Clear(ram, (nuint){{size}}UL);
+                    {{SectionBaseMember}} = (nuint)ram;
+            {{globals.SectionLiteralInit}}{{initialization.Calls}}    }
+            {{initialization.Members}}
+            """;
+        }
 
         // Build the [UnmanagedCallersOnly] wrappers. Skip varargs functions —
         // C# `params` collections aren't a valid signature for the attribute and
@@ -595,7 +617,7 @@ public static partial class Compiler
             {{threadGlobalsDeclaration}}
 
             // Storage requiring per-thread or explicit alignment semantics.
-            {{(managedLibrary ? "public " : "")}}static unsafe class {{globalsType}}Special
+            {{globals.SectionStorageTypes}}{{(managedLibrary ? "public " : "")}}{{(globals.SectionStorageBase == null ? "static" : "abstract")}} unsafe class {{globalsType}}Special{{(globals.SectionStorageBase is { } storageBase ? " : " + storageBase : "")}}
             {
             {{globals.StaticMembers}}}
 
@@ -616,6 +638,8 @@ public static partial class Compiler
                 public static bool B(uint x) => x != 0;
                 public static bool B(long x) => x != 0;
                 public static bool B(ulong x) => x != 0;
+                public static bool B(global::System.Int128 x) => x != 0;
+                public static bool B(global::System.UInt128 x) => x != 0;
                 public static bool B(nint x) => x != 0;
                 public static bool B(nuint x) => x != 0;
                 public static bool B(sbyte x) => x != 0;

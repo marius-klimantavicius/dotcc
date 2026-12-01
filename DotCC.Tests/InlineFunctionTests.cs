@@ -24,6 +24,22 @@ public sealed class InlineFunctionTests
         Methods(exported, "unused").ShouldBe(1);
         exported.ShouldContain("unavailable_native(");
     }
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void File_local_pruning_preserves_callbacks_and_drops_uncalled_private_chains(bool link)
+    {
+        const string header = "int unavailable(void); static int dead_leaf(void) { return unavailable(); } "
+            + "static int dead_parent(void) { return dead_leaf(); } static int callback(int x) { return x + 3; } "
+            + "static int helper(int x) { return x + 1; }";
+        var source = Translate(link, header, First + "\nint (*hook)(int) = callback;", Second,
+            new(PruneUnusedStatic: true));
+        source.ShouldNotContain("unavailable(");
+        Methods(source, "dead_parent").ShouldBe(0);
+        Methods(source, "callback").ShouldBe(1);
+        Methods(source, "helper").ShouldBe(2);
+    }
+
     private static string Translate(bool link, string header, string first, string second, CSharpOutputOptions? options)
     {
         var dir = Path.Combine(Path.GetTempPath(), "dotcc-inline-" + Guid.NewGuid().ToString("N"));

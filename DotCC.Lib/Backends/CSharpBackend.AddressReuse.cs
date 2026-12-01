@@ -58,6 +58,7 @@ internal sealed partial class CSharpBackend
         Block block => block.Stmts,
         Seq sequence => sequence.Stmts,
         Labeled label => new[] { label.Body },
+        CaseLabelStmt label => new[] { label.Body },
         If branch => branch.Else is { } other ? new[] { branch.Then, other } : new[] { branch.Then },
         While loop => new[] { loop.Body },
         DoWhile loop => new[] { loop.Body },
@@ -154,9 +155,12 @@ internal sealed partial class CSharpBackend
     {
         var counts = new Dictionary<Symbol, int>(ReferenceEqualityComparer.Instance);
         bool hasEntryLabel = false;
-        if (_addressReuseAllowed)
-            WalkAddressStatements(block, statement => hasEntryLabel |= statement is Labeled or CaseLabelStmt or SetjmpCapture,
-                expression => { if (AddressUse(expression) is { } root) counts[root] = counts.GetValueOrDefault(root) + 1; });
+        WalkAddressStatements(block, statement => hasEntryLabel |= statement is Labeled or CaseLabelStmt or SetjmpCapture,
+            expression =>
+            {
+                if (_addressReuseAllowed && AddressUse(expression) is { } root)
+                    counts[root] = counts.GetValueOrDefault(root) + 1;
+            });
         var previous = _globalAddressBases;
         _globalAddressBases = new(previous, ReferenceEqualityComparer.Instance);
         output.Append(Pad(indentation)).Append("{\n");
@@ -164,8 +168,11 @@ internal sealed partial class CSharpBackend
         _stableAddressDeclarations = "";
         int level = indentation + 1;
         bool invalidated = false;
-        foreach (var statement in block.Stmts)
+        CStmt? previousStatement = null;
+        foreach (var item in block.Stmts)
         {
+            var statement = FoldTestAfterStore(previousStatement, item);
+            previousStatement = item;
             // Objects can later be linked into contextual storage. Calls may
             // change that owner, including in a nested branch; do not retain a
             // cached owner/address over such a boundary. No field value is cached.
@@ -193,8 +200,9 @@ internal sealed partial class CSharpBackend
                     _globalAddressBases.Add(root, "((" + storageType + "*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref " + name + "))");
                 }
             }
-            Stmt(output, statement, level);
+            EmitBlockItem(output, statement, level);
             if (callBarrier) _globalAddressBases.Clear();
+            if (!hasEntryLabel && TerminatesAfterFolding(statement)) break;
         }
         output.Append(Pad(indentation)).Append("}\n");
         if (invalidated) previous.Clear();

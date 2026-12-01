@@ -41,10 +41,10 @@ public sealed class LocalTypeDefTests
         {
             var emitted = Compiler.EmitCSharp(new[] { src });
             // the type is hoisted (lives in the top-level type-decls section)
-            emitted.ShouldContain("unsafe partial struct cD");
+            emitted.ShouldMatch(@"unsafe partial struct __dotcc_tag_\d+_cD\b");
             // the definition statement itself emits nothing — there's no inline
             // `struct cD {` left in the method body
-            emitted.ShouldContain("cD x = default;");
+            emitted.ShouldMatch(@"__dotcc_tag_\d+_cD x = default;");
         }
         finally { File.Delete(src); }
     }
@@ -61,7 +61,7 @@ public sealed class LocalTypeDefTests
         try
         {
             var emitted = Compiler.EmitCSharp(new[] { src });
-            emitted.ShouldContain("enum local_e : int");
+            emitted.ShouldMatch(@"enum __dotcc_tag_\d+_local_e : int");
             emitted.ShouldContain("LB = 5");
             // enumerators resolve to the C# enum members
             emitted.ShouldContain("local_e.LA");
@@ -84,7 +84,7 @@ public sealed class LocalTypeDefTests
         {
             var emitted = Compiler.EmitCSharp(new[] { src });
             emitted.ShouldContain("LayoutKind.Explicit");
-            emitted.ShouldContain("unsafe partial struct local_u");
+            emitted.ShouldMatch(@"unsafe partial struct __dotcc_tag_\d+_local_u\b");
         }
         finally { File.Delete(src); }
     }
@@ -103,7 +103,7 @@ public sealed class LocalTypeDefTests
         try
         {
             var emitted = Compiler.EmitCSharp(new[] { src });
-            emitted.ShouldContain("unsafe partial struct cD");
+            emitted.ShouldMatch(@"unsafe partial struct __dotcc_tag_\d+_cD\b");
         }
         finally { File.Delete(src); }
     }

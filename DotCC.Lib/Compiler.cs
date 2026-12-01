@@ -166,6 +166,10 @@ public static partial class Compiler
         if (sourceIdentity is not null && inputPaths.Any(IsZigSource))
             throw new CompileException("--source-root currently supports C sources; Zig module identities require a separate module-root contract");
         ValidateOutputOptions(outputOptions, emit);
+        if (outputOptions?.RuntimeGnuGuards == true)
+            throw new CompileException("--runtime-gnu-guards requires a managed section-layout link");
+        if (outputOptions?.SectionLayout is not null)
+            throw new CompileException("--section-layout requires relocatable object inputs");
         bool nested = outputOptions?.NestTypes == true;
         bool usesZig = inputPaths.Any(p => p.EndsWith(".zig", StringComparison.OrdinalIgnoreCase));
         bool includeZig = IncludeZigRuntime(outputOptions, usesZig);
@@ -185,7 +189,9 @@ public static partial class Compiler
         var convGate = (warnings & WarningFlags.Conversion) != 0 ? new ConversionGate() : null;
         // Objects retain public types so managed linking requires no textual
         // rewriting of type declarations or their inline-array wrapper types.
-        var cg = Backends.CSharpBackend.Run(irBuilder, convGate, publicTypes: emit is EmitMode.ManagedLib or EmitMode.Object, relocatable: asObject || namespaceName != null || nested, pointerClass: HelperClass(libraryMode ? libraryClass : "DotCcProgram", "FunctionPointers"), inlineMetadata: asObject || UsesInlineOptions(outputOptions), instanceMethods: outputOptions?.InstanceMethods == true, stableFunctionPointers: preprocessing?.StableFunctionPointers, aggregateTokens: asObject, aggregateData: outputOptions?.AggregateData == true);
+        if (outputOptions?.EmitRamData == true && usesZig)
+            throw new CompileException("--ram-data requires a C translation unit");
+        var cg = Backends.CSharpBackend.Run(irBuilder, convGate, publicTypes: emit is EmitMode.ManagedLib or EmitMode.Object, relocatable: asObject || namespaceName != null || nested, pointerClass: HelperClass(libraryMode ? libraryClass : "DotCcProgram", "FunctionPointers"), inlineMetadata: asObject || UsesInlineOptions(outputOptions), instanceMethods: outputOptions?.InstanceMethods == true, stableFunctionPointers: preprocessing?.StableFunctionPointers, aggregateTokens: asObject, aggregateData: outputOptions?.AggregateData == true, ramData: outputOptions?.EmitRamData == true);
         if (convGate is { HasAny: true })
         {
             foreach (var d in convGate.Diagnostics) { Console.Error.WriteLine("dotcc: warning: " + d); }
@@ -241,8 +247,12 @@ public static partial class Compiler
             var objDefs = irBuilder.Functions.SelectMany(f => new[] { f.Sym.Name, f.Sym.TargetName })
                 .Concat(irBuilder.Globals.Select(g => g.Sym.Name))
                 .Distinct(StringComparer.Ordinal);
-            return SingleSource(SerializeFragment(cg.Functions, cg.TypeDeclarations ?? new Dictionary<string, string>(), cg.Aliases, cg.Globals, cg.MainArity,
-                objImports, objDefs, cg.MainReturnsVoid, cg.MainReturnsErrUnion, cg.MainErrPayloadIsVoid, cg.FunctionSources, preprocessing?.ProfileHash ?? "none", usesZig, aggregateMetadata: cg.AggregateMetadata, aggregateIdentities: irBuilder.AggregateIdentityGraph(cg.UsedFunctionAddresses), anonymousTypedefs: irBuilder.AnonymousTypedefs, inlineMetadata: cg.InlineMetadata, globalNames: irBuilder.Globals.Select(g => g.Sym.TargetName), usedFunctionAddresses: cg.UsedFunctionAddresses, functionOverrides: irBuilder.FunctionOverrideMetadata, externalTypes: preprocessing?.ExternalTypes, instanceMethods: outputOptions?.InstanceMethods == true, weakFunctions: irBuilder.Functions.Where(f => f.Sym.IsWeak).Select(f => f.Sym.TargetName), weakReferences: irBuilder.ReferencedWeakFunctionNames, sourceAbiForeignProof: SourceAbiObjectProof(irBuilder), managedBoundarySourceTypes: zigOptions?.StdlibTypes == ZigStdlibTypeModel.Source, logicalUnits: logicalUnits));
+            var fragment = SerializeFragment(cg.Functions, cg.TypeDeclarations ?? new Dictionary<string, string>(), cg.Aliases, cg.Globals, cg.MainArity,
+                objImports, objDefs, cg.MainReturnsVoid, cg.MainReturnsErrUnion, cg.MainErrPayloadIsVoid, cg.FunctionSources, preprocessing?.ProfileHash ?? "none", usesZig, aggregateMetadata: cg.AggregateMetadata, aggregateIdentities: irBuilder.AggregateIdentityGraph(cg.UsedFunctionAddresses, compactDeclarations: outputOptions?.EmitRamData == true), anonymousTypedefs: irBuilder.AnonymousTypedefs, inlineMetadata: cg.InlineMetadata, globalNames: irBuilder.Globals.Select(g => g.Sym.TargetName), usedFunctionAddresses: cg.UsedFunctionAddresses, functionOverrides: irBuilder.FunctionOverrideMetadata, externalTypes: preprocessing?.ExternalTypes, instanceMethods: outputOptions?.InstanceMethods == true, weakFunctions: irBuilder.Functions.Where(f => f.Sym.IsWeak).Select(f => f.Sym.TargetName), weakReferences: irBuilder.ReferencedWeakFunctionNames, sourceAbiForeignProof: SourceAbiObjectProof(irBuilder), managedBoundarySourceTypes: zigOptions?.StdlibTypes == ZigStdlibTypeModel.Source, logicalUnits: logicalUnits, externalSectionStorage: cg.ExternalSectionStorage,
+                requestedFunctionAddresses: preprocessing?.StableFunctionPointers is { Count: > 0 } stable
+                    ? irBuilder.FunctionPointerCandidates.Where(symbol => stable.Contains(symbol.Name)).Select(symbol => symbol.TargetName) : null,
+                weakData: irBuilder.Globals.Where(g => g.Sym.IsWeak).Select(g => g.Sym.TargetName));
+            return SingleSource(fragment + SerializeSectionPlacements(irBuilder, outputOptions?.EmitRamData == true));
         }
         if (UsesInlineOptions(outputOptions))
         {

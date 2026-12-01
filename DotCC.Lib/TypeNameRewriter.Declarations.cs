@@ -7,10 +7,11 @@ namespace DotCC;
 
 internal sealed partial class TypeNameRewriter
 {
-    private readonly int _commaSymbol, _equalsSymbol, _forSymbol;
-    private sealed class DeclarationContext(bool parameters = false)
+    private readonly int _commaSymbol, _equalsSymbol, _forSymbol, _genericSymbol;
+    private sealed class DeclarationContext(bool parameters = false, bool genericSelection = false)
     {
         public bool Parameters { get; } = parameters;
+        public bool GenericSelection { get; } = genericSelection;
         public bool Active;
         public bool Initializer;
     }
@@ -37,7 +38,8 @@ internal sealed partial class TypeNameRewriter
         {
             var parameters = token.ID == _openParenSymbol && context.Active && !context.Initializer
                 && !afterType && _previousSymbol != _forSymbol;
-            contexts.Push(new DeclarationContext(parameters));
+            var genericSelection = token.ID == _openParenSymbol && _previousSymbol == _genericSymbol;
+            contexts.Push(new DeclarationContext(parameters, genericSelection));
         }
         else if (token.ID == _closeParenSymbol || token.ID == _closeBracketSymbol || token.ID == _closeBraceSymbol)
         {
@@ -54,7 +56,7 @@ internal sealed partial class TypeNameRewriter
         else if (token.ID == _commaSymbol)
         {
             context.Initializer = false;
-            if (context.Parameters) context.Active = false;
+            if (context.Parameters || context.GenericSelection) context.Active = false;
             return context.Active;
         }
         else if (_typeSpecifiers.Contains(token.ID) || afterTag)

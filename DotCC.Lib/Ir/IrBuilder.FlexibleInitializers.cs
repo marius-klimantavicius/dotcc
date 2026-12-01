@@ -9,6 +9,18 @@ internal sealed partial class IrBuilder
 {
     private CType? _staticFlexibleInitializerType;
 
+    // sizeof the record excludes its GNU statically initialized flexible tail.
+    // Reserve the complete object before the linker places its next neighbor.
+    internal long FlexibleObjectSize(GlobalVar global)
+    {
+        var init = (FlexibleAggregateInit)global.Init!;
+        var owner = StructCanonical(global.Sym.Type)!;
+        int offset = CreateLayoutModel().Offset(owner, new[] { init.Field });
+        long element = SizeOfConst(init.Element) ?? throw new IrUnsupportedException("unknown flexible element size");
+        long header = SizeOfConst(global.Sym.Type) ?? throw new IrUnsupportedException("unknown flexible header size");
+        return System.Math.Max(header, checked(offset + element * init.Elems.Count));
+    }
+
     private CExpr BuildStaticAggregateInitializer(CType type, Func<CExpr> build)
     {
         var previous = _staticFlexibleInitializerType;

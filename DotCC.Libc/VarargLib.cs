@@ -47,6 +47,25 @@ public readonly struct VaArg
     public static implicit operator VaArg(CBool v) => new((int)v, 0);
     public static unsafe implicit operator VaArg(void* p) => new((long)p, 0);
 
+    public static unsafe VaArg FromAggregate<T>(T value) where T : unmanaged
+    {
+        if (sizeof(T) > sizeof(long))
+            throw new System.NotSupportedException("Variadic aggregates must fit in one 64-bit argument slot.");
+        long bits = 0;
+        System.Buffer.MemoryCopy(&value, &bits, sizeof(long), sizeof(T));
+        return new(bits, 0);
+    }
+
+    public unsafe T AsAggregate<T>() where T : unmanaged
+    {
+        if (sizeof(T) > sizeof(long))
+            throw new System.NotSupportedException("Variadic aggregates must fit in one 64-bit argument slot.");
+        long bits = _bits;
+        T value = default;
+        System.Buffer.MemoryCopy(&bits, &value, sizeof(T), sizeof(T));
+        return value;
+    }
+
     // TO the type requested by `va_arg(ap, T)`, which the emitter lowers to
     // `(T)ap.Next()`. A typedef alias resolves through C# (e.g. `(size_t)` is
     // `(ulong)`), so no per-typedef knowledge is needed here. Pointer reads go
@@ -86,6 +105,33 @@ public ref struct VaList
     // to `(T)ap.NextPtr()`. Both advance the cursor by one.
     public VaArg Next() => _args[_i++];
     public unsafe void* NextPtr() => (void*)_args[_i++];
+
+    public void End() { }
+}
+
+/// <summary>A variadic cursor with unmanaged storage. The caller of the
+/// constructor pins the argument pack until the variadic function returns.
+/// Copies have independent positions and the same argument lifetime.</summary>
+public unsafe struct NativeVaList
+{
+    private readonly VaArg* _args;
+    private readonly int _length;
+    private int _index;
+
+    public NativeVaList(VaArg* args, int length)
+    {
+        _args = args;
+        _length = length;
+        _index = 0;
+    }
+
+    public VaArg Next()
+    {
+        if ((uint)_index >= (uint)_length) throw new System.IndexOutOfRangeException();
+        return _args[_index++];
+    }
+
+    public void* NextPtr() => (void*)Next();
 
     public void End() { }
 }

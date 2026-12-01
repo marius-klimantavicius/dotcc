@@ -79,6 +79,9 @@ public sealed class Symbol
     /// is built + folded (hence settable), so the name resolves in every ICE
     /// position via <c>ConstEval</c>.</summary>
     public long ConstValue { get; set; }
+    internal bool? ConstantReturnTruth { get; set; }
+    internal long? GnuFoldedLocal { get; set; }
+    internal long[]? GnuInlineArgumentValues { get; set; }
     /// <summary>The identifier the backend emits (set by
     /// <see cref="SymbolTable.Declare"/> via the target's <see cref="INameLegalizer"/>:
     /// escaped, and uniquified when the target forbids shadowing).</summary>
@@ -133,6 +136,9 @@ public sealed class Symbol
     /// applies supported constant scalar initializers on each thread, and on
     /// each program owner when contextual storage is selected.</summary>
     public bool IsThreadLocal { get; init; }
+
+    internal string? LinkSection { get; set; }
+    internal GnuCallDiagnostic? CallDiagnostic { get; set; }
 
     /// <summary>True for a C23 <c>constexpr</c> object declaration. The symbol's
     /// <see cref="Type"/> is const-qualified (writes reject via the standard
@@ -296,10 +302,12 @@ public sealed class SymbolTable
     /// set, in the innermost scope, WITHOUT recomputing it — for a function-scope
     /// <c>static</c> local, whose backing field is named (and made program-unique)
     /// by the builder, not by the per-function rename here.</summary>
-    public Symbol DeclareAlias(Symbol sym)
+    public Symbol DeclareAlias(Symbol sym) => DeclareAlias(sym.Name, sym);
+
+    internal Symbol DeclareAlias(string name, Symbol sym)
     {
         _usedNames.Add(sym.TargetName);
-        _scopes[^1][sym.Name] = sym;
+        _scopes[^1][name] = sym;
         return sym;
     }
 

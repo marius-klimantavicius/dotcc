@@ -44,6 +44,10 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
     private readonly int _threadLocalSymbol;
     private readonly int _staticSymbol;
     private readonly int _externSymbol;
+    private readonly int _logicalAndSymbol;
+    private readonly int _labelAddressSymbol;
+    private readonly HashSet<int> _expressionPrefixSymbols;
+    private int _previousSymbol = -1;
 
     /// <summary>
     /// Promotion table, keyed by identifier spelling. <c>MinVersion</c> is the
@@ -68,6 +72,14 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
         _threadLocalSymbol = map["_Thread_local"];
         _staticSymbol = map["static"];
         _externSymbol = map["extern"];
+        _logicalAndSymbol = map["&&"];
+        _labelAddressSymbol = map["GNU_LABEL_ADDRESS"];
+        _expressionPrefixSymbols = new HashSet<int>(new[]
+        {
+            "=", "(", "[", "{", ",", ";", ":", "?", "return", "case",
+            "+", "-", "*", "/", "%", "~", "!", "&", "|", "^", "&&", "||",
+            "==", "!=", "<", ">", "<=", ">=", "<<", ">>",
+        }.Select(spelling => map[spelling]));
 
         _promotions = new Dictionary<string, (int, int, string)>(StringComparer.Ordinal)
         {
@@ -100,6 +112,21 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
             // Promotion follows macro expansion, so explicit definitions win.
             ["__inline"] = (1990, map["inline"], "inline"),
             ["__inline__"] = (1990, map["inline"], "inline"),
+            ["__signed"] = (1990, map["signed"], "signed"),
+            ["__signed__"] = (1990, map["signed"], "signed"),
+            ["__const"] = (1990, map["const"], "const"),
+            ["__const__"] = (1990, map["const"], "const"),
+            ["__volatile"] = (1990, map["volatile"], "volatile"),
+            ["__volatile__"] = (1990, map["volatile"], "volatile"),
+            ["__asm"] = (1990, map["asm"], "asm"),
+            ["__asm__"] = (1990, map["asm"], "asm"),
+            ["__auto_type"] = (1990, map["auto"], "__auto_type"),
+            ["__builtin_va_list"] = (1990, map["TYPE_NAME"], "VaList"),
+            ["__dotcc_unmanaged_va_list"] = (1990, map["TYPE_NAME"], "__dotcc_unmanaged_va_list"),
+            ["__builtin_va_arg"] = (1990, map["va_arg"], "va_arg"),
+            ["__builtin_va_start"] = (1990, _idSymbol, "va_start"),
+            ["__builtin_va_end"] = (1990, _idSymbol, "va_end"),
+            ["__builtin_va_copy"] = (1990, _idSymbol, "va_copy"),
 
             // C23 makes `static_assert` a first-class keyword (the C11 form is
             // `_Static_assert`, with the lowercase macro living in <assert.h>).
@@ -115,19 +142,22 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
             // an ID. The `_Noreturn` spelling itself is always a keyword.
             ["noreturn"] = (2023, map["_Noreturn"], "_Noreturn"),
 
-            // C23 `typeof` / `typeof_unqual` — yield a type. Both promote onto the
-            // `typeof` terminal (dotcc drops qualifiers, so typeof_unqual behaves
-            // identically). Pre-C23 they stay ordinary identifiers.
+            // Preserve the unqual spelling for the binder. GNU reserves the
+            // underscored spellings even in ISO dialects.
             ["__typeof"] = (1990, map["typeof"], "typeof"),
             ["__typeof__"] = (1990, map["typeof"], "typeof"),
-            ["typeof"]        = (2023, map["typeof"], "typeof"),
-            ["typeof_unqual"] = (2023, map["typeof"], "typeof"),
+            ["__typeof_unqual"] = (1990, map["typeof"], "typeof_unqual"),
+            ["__typeof_unqual__"] = (1990, map["typeof"], "typeof_unqual"),
+            ["typeof"]        = (dialect.GnuExtensions ? 1990 : 2023, map["typeof"], "typeof"),
+            ["typeof_unqual"] = (2023, map["typeof"], "typeof_unqual"),
 
             // C23 makes `alignof` / `alignas` first-class keywords (the C11 forms
             // are `_Alignof` / `_Alignas`, with the lowercase macros living in
             // <stdalign.h>). Promote onto the existing terminals under c23;
             // pre-C23 they stay IDs and the <stdalign.h> macro path applies.
             ["alignof"] = (2023, map["_Alignof"], "_Alignof"),
+            ["__alignof"] = (1990, map["_Alignof"], "__alignof__"),
+            ["__alignof__"] = (1990, map["_Alignof"], "__alignof__"),
             ["alignas"] = (2023, map["_Alignas"], "_Alignas"),
 
             // C23 makes `thread_local` a first-class keyword (the C11 form is
@@ -142,6 +172,7 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
             // ordinary identifier.
             ["constexpr"] = (2023, map["constexpr"], "constexpr"),
         };
+        if (dialect.GnuExtensions) _promotions["asm"] = (1990, map["asm"], "asm");
     }
 
     protected override void ProcessToken(Item token)
@@ -169,16 +200,26 @@ internal sealed class DialectKeywordRewriter : RewritingTokenStream
         {
             if (next.ID == _staticSymbol || next.ID == _externSymbol)
             {
-                Emit(next);
-                Emit(token);
+                EmitToken(next);
+                EmitToken(token);
             }
             else
             {
-                Emit(token);
+                EmitToken(token);
                 ProcessToken(next);
             }
             return;
         }
+        EmitToken(token);
+    }
+
+    private void EmitToken(Item token)
+    {
+        // A distinct prefix terminal lets the parser reduce a completed
+        // operand before a binary &&, including sizeof(type) && alignof(type).
+        if (token.ID == _logicalAndSymbol && _expressionPrefixSymbols.Contains(_previousSymbol))
+            token = SourceFileOrigin.Rewrite(token, _labelAddressSymbol, "&&");
+        _previousSymbol = token.ID;
         Emit(token);
     }
 }

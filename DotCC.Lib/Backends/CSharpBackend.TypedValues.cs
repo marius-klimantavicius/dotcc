@@ -89,6 +89,8 @@ internal sealed partial class CSharpBackend
     {
         if (target.Unqualified is CType.Prim or CType.Enum && target.Unqualified != CType.Bool
             && IsBooleanRendered(value)) return BooleanIntegerText(value);
+        if (target.Unqualified is CType.Pointer or CType.Func && value.Type.Unqualified is CType.Enum)
+            return $"({Expr(DecayEnum(value))})";
         var inner = value;
         while (inner is Paren parenthesized) inner = parenthesized.Inner;
         // C# can parse (CBool)*p or (System.UInt128)*p as multiplication,

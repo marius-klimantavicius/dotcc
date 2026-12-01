@@ -38,7 +38,7 @@ internal sealed partial class IrBuilder
         var identity = (object?)origin.Content ?? origin;
         if (_anonymousNames.TryGetValue(identity, out var existing)) return NameAnonymousAggregate(existing);
         var source = SourceFileOrigin.Of(origin)?.Identity ?? TranslationUnitIdentity ?? _file;
-        var location = source + "\n" + SourceMappedItem.Physical(origin).ByteOffset.ToString(System.Globalization.CultureInfo.InvariantCulture)
+        var location = source + "\n" + SourceFileOrigin.PositionKey(origin)
             + (isUnion ? "\nunion" : "\nstruct");
         var occurrence = _anonymousNameOccurrences.GetValueOrDefault(location);
         _anonymousNameOccurrences[location] = occurrence + 1;
@@ -286,13 +286,17 @@ internal sealed partial class IrBuilder
                     case "warn_unused_result": _pendingAttrNodiscard = ""; break;
                     case "deprecated": _pendingAttrDeprecated ??= ""; break;
                     case "always_inline": break; // optimization hint; no observable C behavior
-                    case "noinline": case "no_instrument_function": break;
+                    case "noinline": case "no_instrument_function": case "no_profile_instrument_function":
+                    case "no_stack_protector": case "cold": break;
+                    case "used": case "nonstring": break;
+                    case "gnu_inline": _pendingAttrGnuInline = true; break;
                     // Native headers use these optimizer promises. Leaving
                     // calls effectful and potentially throwing is conservative.
                     case "nothrow": case "leaf": case "const": case "pure": break;
                     case "nonnull": break; // diagnostic/optimization promise; no runtime checks
                     case "malloc": break; // allocation/aliasing optimization hint
-                    default: throw new IrUnsupportedException("unsupported GNU attribute: " + Tok(a.Arg0));
+                    default: throw new IrUnsupportedException($"unsupported GNU attribute: {Tok(a.Arg0)} at "
+                        + $"{SourceFileOrigin.Of(a.Arg0)?.Name ?? "<source>"}:{a.Arg0.Position.Line}");
                 }
                 break;
             case C.AttrCall a when Tok(a.Arg0).Trim('_') == "alloc_size":
@@ -301,6 +305,14 @@ internal sealed partial class IrBuilder
             case C.AttrCall a when Tok(a.Arg0).Trim('_') == "deprecated":
                 _pendingAttrDeprecated ??= TryStringLiteral(a.Arg2)
                     ?? throw new IrUnsupportedException("GNU deprecated requires a string literal");
+                break;
+            case C.AttrCall a when Tok(a.Arg0).Trim('_') == "no_sanitize" && TryStringLiteral(a.Arg2) is not null:
+                break; // This backend does not insert native C sanitizer checks.
+            case C.AttrCall a when Tok(a.Arg0).Trim('_') == "section":
+                _pendingSection = MergeSections(_pendingSection, ReadSectionName(a.Arg2));
+                break;
+            case C.AttrCall a when Tok(a.Arg0).Trim('_') is "error" or "warning":
+                _pendingCallDiagnostic = ReadCallDiagnostic(a.Arg2, Tok(a.Arg0).Trim('_') == "error");
                 break;
             case C.AttrCall a when Tok(a.Arg0).Trim('_') == "nonnull":
                 ValidateAttributeArgumentIndex(a.Arg2, "nonnull");
@@ -314,6 +326,12 @@ internal sealed partial class IrBuilder
                 ValidateAttributeArgumentIndex(a.Arg4, "nonnull");
                 ValidateAttributeArgumentIndex(a.Arg6, "nonnull");
                 break;
+            case C.AttrCallFour a when Tok(a.Arg0).Trim('_') == "nonnull":
+                ValidateAttributeArgumentIndex(a.Arg2, "nonnull");
+                ValidateAttributeArgumentIndex(a.Arg4, "nonnull");
+                ValidateAttributeArgumentIndex(a.Arg6, "nonnull");
+                ValidateAttributeArgumentIndex(a.Arg8, "nonnull");
+                break;
             case C.AttrCall a when Tok(a.Arg0).Trim('_') == "visibility":
                 // Default visibility is already the ordinary external export
                 // contract. Other visibility modes need explicit link semantics.
@@ -324,6 +342,11 @@ internal sealed partial class IrBuilder
                 ValidateAllocationSizeIndex(a.Arg2);
                 ValidateAllocationSizeIndex(a.Arg4);
                 break;
+            case C.AttrCall a when Tok(a.Arg0).Trim('_') == "assume_aligned":
+            case C.AttrCallTwo aligned when Tok(aligned.Arg0).Trim('_') == "assume_aligned":
+                break; // The backend makes no alignment assumptions about returned pointers.
+            case C.AttrCall a when Tok(a.Arg0).Trim('_') == "counted_by" && a.Arg2.Content is C.Var:
+                break;
             case C.AttrCallThree a when Tok(a.Arg0).Trim('_') == "format":
                 // The format archetype is a name, not a variable expression.
                 // Parse it through the same argument grammar as alloc_size so
@@ -333,6 +356,8 @@ internal sealed partial class IrBuilder
                         "strftime" or "__strftime__" or "strfmon" or "__strfmon__" or "gnu_printf" or "gnu_scanf"))
                     throw new IrUnsupportedException("unsupported GNU format archetype");
                 break;
+            case C.AttrCall a: throw new IrUnsupportedException($"unsupported GNU attribute: {Tok(a.Arg0)} at "
+                + $"{SourceFileOrigin.Of(a.Arg0)?.Name ?? "<source>"}:{a.Arg0.Position.Line}");
             default: throw new IrUnsupportedException("unsupported GNU attribute: " + TypeName(item.Content));
         }
     }
@@ -352,12 +377,19 @@ internal sealed partial class IrBuilder
 
     private void BuildTopLevel(Item fn)
     {
+        _resolvedSection = null;
+        _signatureCallDiagnostic = null;
         _globalDeclarationSyntax = fn;
-        _declaringInternalGlobal = fn.Content is C.GlobalStaticDeclList
+        _declaringInternalGlobal = fn.Content is C.GlobalStaticDeclList or C.GlobalStaticEmptyInit or C.GlobalStaticArrIncomplete
+            or C.GlobalStaticSizedArrayEmpty or C.GlobalStaticUnsizedArrayEmpty
             or C.GlobalAttributedStaticDeclList or C.GlobalAttributedStaticArr or C.GlobalAttributedStaticArrInit
+            or C.GlobalPreAttributedStaticStructInit or C.GlobalPreAttributedStaticStructDesignated
             or C.GlobalStaticArr or C.GlobalStaticArrInit or C.GlobalStaticArrInitImplicit or C.GlobalStaticArrInitOuterImplicit
+            or C.GlobalStaticAttributedArrInitImplicit
             or C.GlobalStaticFnPtrScalarInit or C.GlobalStaticFnPtrArray or C.GlobalStaticFnPtrArrayInit
+            or C.GlobalAttributedStaticFnPtrArrayInit
             or C.GlobalStaticCharArrStr or C.GlobalStaticCharArrStrSized
+            or C.GlobalStaticAttributedCharArrStr
             or C.GlobalStaticU16CharArrStr or C.GlobalStaticU16CharArrStrSized
             or C.GlobalStaticWCharArrStr or C.GlobalStaticWCharArrStrSized
             or C.GlobalStaticU32CharArrStr or C.GlobalStaticU32CharArrStrSized
@@ -384,16 +416,43 @@ internal sealed partial class IrBuilder
             {
                 var noreturn = _pendingAttrNoreturn;
                 var weak = _pendingAttrWeak;
+                var gnuInline = _pendingAttrGnuInline;
                 var nodiscard = _pendingAttrNodiscard;
                 var deprecated = _pendingAttrDeprecated;
                 var weakApplications = _weakFunctionAttributeApplications;
-                ValidateGnuFormatAttribute(a.Arg0);
-                var requiresWeakFunction = _pendingAttrWeak;
+                var weakDataApplications = _weakDataAttributeApplications;
+                var section = _pendingSection;
+                var sectionApplications = _sectionApplications;
+                var callDiagnostic = _pendingCallDiagnostic;
+                var diagnosticApplications = _callDiagnosticApplications;
+                var alignment = _pendingGlobalAlignment;
+                var alignmentApplications = _globalAlignmentApplications;
+                var objectAlignment = TryGnuScalarAlignment(a.Arg0, out var requested, allowSection: true);
+                if (objectAlignment)
+                {
+                    _pendingGlobalAlignment = Math.Max(_pendingGlobalAlignment, requested);
+                    _pendingSection = MergeSections(_pendingSection, _resolvedSection);
+                }
+                else ValidateGnuFormatAttribute(a.Arg0);
+                var requiresWeakSymbol = _pendingAttrWeak;
+                var requiresSection = _pendingSection is not null;
+                var requiresDiagnostic = _pendingCallDiagnostic is not null;
                 BuildTopLevel(a.Arg1);
-                if (requiresWeakFunction && weakApplications == _weakFunctionAttributeApplications)
-                    throw new IrUnsupportedException("GNU weak attribute on a non-function declaration");
+                if (requiresWeakSymbol && weakApplications == _weakFunctionAttributeApplications
+                    && weakDataApplications == _weakDataAttributeApplications)
+                    throw new IrUnsupportedException("GNU weak attribute requires a function or file-scope data declaration");
+                if (requiresSection && sectionApplications == _sectionApplications)
+                    throw new IrUnsupportedException("GNU section attribute requires a function or a file-scope object");
+                if (requiresDiagnostic && diagnosticApplications == _callDiagnosticApplications)
+                    throw new IrUnsupportedException("GNU call diagnostic attribute requires a function");
+                if (objectAlignment && requested != 0 && alignmentApplications == _globalAlignmentApplications)
+                    throw new IrUnsupportedException("GNU aligned attribute requires an object declaration");
+                _pendingGlobalAlignment = alignment;
+                _pendingSection = section;
+                _pendingCallDiagnostic = callDiagnostic;
                 _pendingAttrNoreturn = noreturn;
                 _pendingAttrWeak = weak;
+                _pendingAttrGnuInline = gnuInline;
                 _pendingAttrNodiscard = nodiscard;
                 _pendingAttrDeprecated = deprecated;
                 break;
@@ -407,14 +466,33 @@ internal sealed partial class IrBuilder
                 break;
             }
             case C.FuncDef d: BuildFuncDef(d.Arg0, d.Arg1); break;
-            case C.ExternFnDef d: BuildFuncDef(d.Arg1, d.Arg2); break;
+            case C.ExternFnDef d: BuildFuncDef(d.Arg1, d.Arg2, spelledExtern: true); break;
             case C.FuncProto p: RegisterProto(p.Arg0); break;
             case C.ExternFnProto p: RegisterProto(p.Arg1); break;
             case C.GlobalDeclList g: BuildGlobalDecls(g.Arg0, g.Arg1, Storage.Static); break;
             case C.GlobalStaticDeclList g: BuildGlobalDecls(g.Arg1, g.Arg2, Storage.Static, isStatic: true); break;
-            case C.GlobalAttributedStaticDeclList g: BuildGlobalDecls(g.Arg2, g.Arg3, Storage.Static, isStatic: true, alignment: GnuObjectAlignment(g.Arg1)); break;
-            case C.GlobalAttributedStaticArr g: BuildGlobalArr(g.Arg2, g.Arg3, g.Arg4, null, null, alignment: GnuObjectAlignment(g.Arg1)); break;
-            case C.GlobalAttributedStaticArrInit g: BuildGlobalArr(g.Arg2, g.Arg3, g.Arg4, g.Arg7, null, alignment: GnuObjectAlignment(g.Arg1)); break;
+            case C.GlobalEmptyInit g: BuildGlobalStructInit(g.Arg0, g.Arg1, null); break;
+            case C.GlobalStaticEmptyInit g: BuildGlobalStructInit(g.Arg1, g.Arg2, null); break;
+            case C.GlobalUnsizedArrayEmpty g: BuildEmptyGlobalArray(g.Arg0, g.Arg1, null); break;
+            case C.GlobalSizedArrayEmpty g: BuildEmptyGlobalArray(g.Arg0, g.Arg1, g.Arg2); break;
+            case C.GlobalStaticUnsizedArrayEmpty g: BuildEmptyGlobalArray(g.Arg1, g.Arg2, null); break;
+            case C.GlobalStaticSizedArrayEmpty g: BuildEmptyGlobalArray(g.Arg1, g.Arg2, g.Arg3); break;
+            case C.GlobalArrIncomplete g: DeclareTentativeArray(g.Arg0, g.Arg1); break;
+            case C.GlobalStaticArrIncomplete g: DeclareTentativeArray(g.Arg1, g.Arg2); break;
+            case C.GlobalArrOuterIncomplete g:
+                var arrayStorage = DeclarationStorage(g.Arg0);
+                if (arrayStorage == Storage.Extern) BuildExternArr(g.Arg0, g.Arg1, g.Arg4, outerIncomplete: true);
+                else
+                {
+                    _declaringInternalGlobal |= arrayStorage == Storage.Static;
+                    DeclareTentativeArray(g.Arg0, g.Arg1, g.Arg4);
+                }
+                break;
+            case C.GlobalAttributedStaticDeclList g:
+                BuildGlobalDecls(g.Arg2, g.Arg3, Storage.Static, isStatic: true, attributes: g.Arg1);
+                break;
+            case C.GlobalAttributedStaticArr g: BuildAttributedGlobalArray(g.Arg2, g.Arg3, g.Arg4, null, g.Arg1); break;
+            case C.GlobalAttributedStaticArrInit g: BuildAttributedGlobalArray(g.Arg2, g.Arg3, g.Arg4, g.Arg7, g.Arg1); break;
             // File-scope arrays — pinned global backing store (plain and `static`
             // lower identically; internal linkage is a no-op for a never-exported
             // variable). Sized, brace-initialized, and implicit-`[]` forms.
@@ -424,19 +502,36 @@ internal sealed partial class IrBuilder
             case C.GlobalStaticArrInit g: BuildGlobalArr(g.Arg1, g.Arg2, g.Arg3, g.Arg6, null); break;
             case C.GlobalArrInitImplicit g: BuildGlobalArr(g.Arg0, g.Arg1, null, g.Arg6, null); break;
             case C.GlobalStaticArrInitImplicit g: BuildGlobalArr(g.Arg1, g.Arg2, null, g.Arg7, null); break;
+            case C.GlobalAttributedArrInitImplicit g: BuildAttributedGlobalArray(g.Arg0, g.Arg1, null, g.Arg7, g.Arg4); break;
+            case C.GlobalStaticAttributedArrInitImplicit g: BuildAttributedGlobalArray(g.Arg1, g.Arg2, null, g.Arg8, g.Arg5); break;
             case C.GlobalArrInitOuterImplicit g: BuildGlobalArr(g.Arg0, g.Arg1, g.Arg4, g.Arg7, null, inferOuter: true); break;
             case C.GlobalStaticArrInitOuterImplicit g: BuildGlobalArr(g.Arg1, g.Arg2, g.Arg5, g.Arg8, null, inferOuter: true); break;
             case C.GlobalFnPtrScalarInit g: BuildGlobalFnPtrArray(g.Arg0, g.Arg2, scalarInitializer: true); break;
             case C.GlobalStaticFnPtrScalarInit g: BuildGlobalFnPtrArray(g.Arg1, g.Arg3, scalarInitializer: true); break;
             case C.GlobalFnPtrArray g: BuildGlobalFnPtrArray(g.Arg0, null); break;
+            case C.GlobalAttributedFnPtr g: BuildAttributedGlobalCallback(g.Arg0, g.Arg3, g.Arg4, g.Arg7); break;
+            case C.GlobalAttributedFnPtrNoArgs g: BuildAttributedGlobalCallback(g.Arg0, g.Arg3, g.Arg4, null); break;
             case C.ExternFnPtrDeclaration g: BuildGlobalFnPtrArray(g.Arg1, null, isExtern: true); break;
             case C.GlobalStaticFnPtrArray g: BuildGlobalFnPtrArray(g.Arg1, null); break;
             case C.GlobalFnPtrArrayInit g: BuildGlobalFnPtrArray(g.Arg0, g.Arg3); break;
             case C.GlobalStaticFnPtrArrayInit g: BuildGlobalFnPtrArray(g.Arg1, g.Arg4); break;
+            case C.GlobalAttributedStaticFnPtrArrayInit g:
+            {
+                var placement = ReadGnuObjectAttributes(g.Arg1, allowSection: true);
+                BuildGlobalFnPtrArray(g.Arg2, g.Arg5, explicitAlignment: placement.Alignment, section: placement.Section);
+                break;
+            }
             // File-scope char arrays from a string literal.
             case C.GlobalCharArrStr g: BuildGlobalCharArr(g.Arg0, g.Arg1, g.Arg5, null, null); break;
             case C.GlobalCharArrStrSized g: BuildGlobalCharArr(g.Arg0, g.Arg1, g.Arg4, g.Arg2, null); break;
             case C.GlobalStaticCharArrStr g: BuildGlobalCharArr(g.Arg1, g.Arg2, g.Arg6, null, null); break;
+            case C.GlobalStaticAttributedCharArrStr g:
+            {
+                var placement = ReadGnuObjectAttributes(g.Arg5, allowSection: true);
+                BuildGlobalCharArr(g.Arg1, g.Arg2, g.Arg7, null, null,
+                    alignment: placement.Alignment, section: placement.Section);
+                break;
+            }
             case C.GlobalStaticCharArrStrSized g: BuildGlobalCharArr(g.Arg1, g.Arg2, g.Arg5, g.Arg3, null); break;
             // char16_t file-scope arrays from a u"…" literal (same shapes, u16 decode).
             case C.GlobalU16CharArrStr g: BuildGlobalCharArr(g.Arg0, g.Arg1, g.Arg5, null, null, wide: true); break;
@@ -464,12 +559,27 @@ internal sealed partial class IrBuilder
             case C.ExternArrOuterIncomplete g: BuildExternArr(g.Arg1, g.Arg2, g.Arg5, outerIncomplete: true); break;
             // `static T x = { … };` at file scope — a once-initialised struct/union field.
             case C.GlobalStaticStructInit g: BuildGlobalStructInit(g.Arg1, g.Arg2, g.Arg5); break;
+            case C.GlobalPreAttributedStaticStructInit g:
+            {
+                var placement = ReadGnuObjectAttributes(g.Arg1, allowSection: true);
+                BuildGlobalStructInit(g.Arg2, g.Arg3, g.Arg6, placement.Alignment, placement.Section);
+                break;
+            }
             case C.GlobalStructInit g: BuildGlobalStructInit(g.Arg0, g.Arg1, g.Arg4); break;
             case C.GlobalStaticStructDesignated g: BuildGlobalStructDesignated(g.Arg1, g.Arg2, g.Arg5); break;
+            case C.GlobalPreAttributedStaticStructDesignated g:
+            {
+                var placement = ReadGnuObjectAttributes(g.Arg1, allowSection: true);
+                BuildGlobalStructDesignated(g.Arg2, g.Arg3, g.Arg6, placement.Alignment, placement.Section);
+                break;
+            }
             case C.GlobalStructDesignated g: BuildGlobalStructDesignated(g.Arg0, g.Arg1, g.Arg4); break;
             // `extern T x;` declares the name + type for resolution but emits no
             // field — the definition lives in another TU (dotcc whole-program model).
             case C.ExternVarDecl g: BuildGlobalDecls(g.Arg1, g.Arg2, Storage.Extern); break;
+            case C.ExternAttributedVarDecl g:
+                BuildGlobalDecls(g.Arg2, g.Arg3, Storage.Extern, attributes: g.Arg1);
+                break;
             // Bind each typedef declarator, preserving pointer and array shape.
             // ResolveType's TypeName case sees through each alias everywhere.
             case C.TypedefAlias t: BuildTypedefList(t.Arg1, t.Arg2); break;
@@ -483,17 +593,27 @@ internal sealed partial class IrBuilder
             case C.TypedefEnum e: BuildEnumTypedef(Tok(e.Arg2), e.Arg4, e.Arg6); break;
             case C.TypedefEnumAnon e: BuildEnumTypedef(null, e.Arg3, e.Arg5); break;
             // struct/union definitions.
-            case C.TypedefAttributedStruct s: BuildAggregateTypedef(Tok(s.Arg3), s.Arg5, s.Arg7, false, GnuAggregateAlignment(s.Arg2), pack: GnuAggregatePack(s.Arg2, fn), pragmaPack: SourcePacking.Of(fn)); break;
-            case C.TypedefAttributedUnion s: BuildAggregateTypedef(Tok(s.Arg3), s.Arg5, s.Arg7, true, GnuAggregateAlignment(s.Arg2), pack: GnuAggregatePack(s.Arg2, fn), pragmaPack: SourcePacking.Of(fn)); break;
-            case C.AttributedStruct s: BuildStructDef(Tok(s.Arg2), s.Arg4, null, false, GnuAggregateAlignment(s.Arg1), pack: GnuAggregatePack(s.Arg1, fn), pragmaPack: SourcePacking.Of(fn)); break;
-            case C.AttributedUnion s: BuildStructDef(Tok(s.Arg2), s.Arg4, null, true, GnuAggregateAlignment(s.Arg1), pack: GnuAggregatePack(s.Arg1, fn), pragmaPack: SourcePacking.Of(fn)); break;
+            case C.TypedefAttributedStruct s: BuildAggregateTypedef(Tok(s.Arg3), s.Arg6, s.Arg8, false, GnuAggregateAlignment(s.Arg2), pack: GnuAggregatePack(s.Arg2, fn), pragmaPack: SourcePacking.Of(fn)); break;
+            case C.TypedefAttributedUnion s: BuildAggregateTypedef(Tok(s.Arg3), s.Arg6, s.Arg8, true, GnuAggregateAlignment(s.Arg2), pack: GnuAggregatePack(s.Arg2, fn), pragmaPack: SourcePacking.Of(fn)); break;
+            case C.AttributedStruct s: BuildStructDef(Tok(s.Arg2), s.Arg5, null, false, GnuAggregateAlignment(s.Arg1), pack: GnuAggregatePack(s.Arg1, fn), pragmaPack: SourcePacking.Of(fn)); break;
+            case C.AttributedUnion s: BuildStructDef(Tok(s.Arg2), s.Arg5, null, true, GnuAggregateAlignment(s.Arg1), pack: GnuAggregatePack(s.Arg1, fn), pragmaPack: SourcePacking.Of(fn)); break;
             case C.AggregateTypeDeclaration d: BuildAggregateTypeDeclaration(d.Arg0, fn); break;
-            case C.StructDef s: BuildStructDef(Tok(s.Arg1), s.Arg3, null, isUnion: false, pack: SourcePacking.Of(fn)); break;
-            case C.UnionDef s: BuildStructDef(Tok(s.Arg1), s.Arg3, null, isUnion: true, pack: SourcePacking.Of(fn)); break;
-            case C.TypedefStruct s: BuildAggregateTypedef(Tok(s.Arg2), s.Arg4, s.Arg6, false, pack: SourcePacking.Of(fn)); break;
-            case C.TypedefUnion s: BuildAggregateTypedef(Tok(s.Arg2), s.Arg4, s.Arg6, true, pack: SourcePacking.Of(fn)); break;
-            case C.TypedefStructAnon s: BuildAggregateTypedef(null, s.Arg3, s.Arg5, false, pack: SourcePacking.Of(fn)); break;
-            case C.TypedefUnionAnon s: BuildAggregateTypedef(null, s.Arg3, s.Arg5, true, pack: SourcePacking.Of(fn)); break;
+            case C.StructDef s: BuildStructDef(Tok(s.Arg1), s.Arg4, null, isUnion: false, pack: SourcePacking.Of(fn)); break;
+            case C.UnionDef s: BuildStructDef(Tok(s.Arg1), s.Arg4, null, isUnion: true, pack: SourcePacking.Of(fn)); break;
+            case C.TypedefStruct s: BuildAggregateTypedef(Tok(s.Arg2), s.Arg5, s.Arg7, false, pack: SourcePacking.Of(fn)); break;
+            case C.TypedefUnion s: BuildAggregateTypedef(Tok(s.Arg2), s.Arg5, s.Arg7, true, pack: SourcePacking.Of(fn)); break;
+            case C.TypedefStructAnon s: BuildAggregateTypedef(null, s.Arg4, s.Arg6, false, pack: SourcePacking.Of(fn)); break;
+            case C.TypedefUnionAnon s: BuildAggregateTypedef(null, s.Arg4, s.Arg6, true, pack: SourcePacking.Of(fn)); break;
+            case C.TypedefStructAnonPostAttribute s:
+                BuildAggregateTypedef(null, s.Arg4, s.Arg7, false, GnuAggregateAlignment(s.Arg6),
+                    pack: GnuAggregatePack(s.Arg6, fn), pragmaPack: SourcePacking.Of(fn));
+                break;
+            case C.TypedefUnionAnonPostAttribute s:
+                BuildAttributedUnionTypedef(s.Arg4, s.Arg7, s.Arg6, fn);
+                break;
+            case C.TypedefUnionAnonAliasAttribute s:
+                BuildAttributedUnionTypedef(s.Arg4, s.Arg6, s.Arg7, fn);
+                break;
             // Both forward-declaration productions share this syntax node.
             // Preserve the keyword: an opaque union still has a distinct C
             // identity/kind even though its managed placeholder has no fields.
@@ -516,17 +636,19 @@ internal sealed partial class IrBuilder
     /// generated globals-struct field;
     /// Repeated tentative declarations share storage; an <c>extern</c> declaration
     /// emits storage only when it has an initializer.</summary>
-    private void BuildGlobalDecls(Item typeItem, Item listItem, Storage storage, bool isStatic = false, int alignment = 0)
+    private void BuildGlobalDecls(Item typeItem, Item listItem, Storage storage, bool isStatic = false, Item? attributes = null)
     {
         _sawNoreturnSpec = false;
         _sawInlineSpec = false;
         _sawThreadLocalSpec = false; // consumed below: set by THIS declaration's spec resolution
         _sawConstexprSpec = false;   // same discipline
+        var (alignment, section) = attributes is { } list ? ReadGnuObjectAttributes(list, allowSection: true) : (0, null);
         WalkDeclList(typeItem, listItem, (name, initItem, type) =>
         {
             if (type.Unqualified is CType.Func { IsFunctionType: true } functionType)
             {
-                RegisterTypedefFunction(name, functionType, initItem, typeItem, isStatic);
+                var symbol = RegisterTypedefFunction(name, functionType, initItem, typeItem, isStatic);
+                BindSection(symbol, section);
                 return;
             }
             // Array typedefs use ordinary declarators but still own array
@@ -540,7 +662,8 @@ internal sealed partial class IrBuilder
                     Name = name, Kind = SymKind.Var, Storage = storage, IsGlobal = true,
                     Type = type, Alignment = Math.Max(alignment, DeclarationAlignment(typeItem, type)),
                     IsThreadLocal = _sawThreadLocalSpec,
-                }, SrcPos.From(typeItem));
+                    IsWeak = _resolvedWeakData,
+                }, SrcPos.From(typeItem), section);
                 if (arrayDeclaration is not null && storage != Storage.Extern)
                 {
                     var count = 1;
@@ -569,7 +692,8 @@ internal sealed partial class IrBuilder
                 Type = _sawConstexprSpec ? type.WithQuals(TypeQual.Const) : type,
                 IsThreadLocal = _sawThreadLocalSpec,
                 IsConstexpr = _sawConstexprSpec,
-            }, SrcPos.From(typeItem));
+                IsWeak = _resolvedWeakData,
+            }, SrcPos.From(typeItem), section);
             if (declaration is null) return;
             var sym = declaration.Symbol;
             if (storage != Storage.Extern || initItem is not null)
@@ -587,7 +711,18 @@ internal sealed partial class IrBuilder
                 if (sym.IsConstexpr) { BindConstexpr(sym, gInit, SrcPos.From(typeItem)); }
                 DefineRegisteredGlobal(declaration, gInit, initItem is not null, SrcPos.From(typeItem));
             }
-        });
+        }, allowPlacement: true, registerAlias: isStatic || _declaringInternalGlobal
+            ? RegisterInternalObjectAlias : null, allowWeakData: !_declaringInternalGlobal && !isStatic);
+    }
+
+    private void RegisterInternalObjectAlias(string name, string target, CType type)
+    {
+        if (_symbols.Resolve(target) is not { Kind: SymKind.Var, IsGlobal: true } symbol
+            || !_internalGlobals.Contains(symbol) || !CompatibleGlobalTypes(type, symbol.Type))
+            throw new IrUnsupportedException($"GNU object alias '{name}' requires a compatible local target '{target}'");
+        if (_symbols.Resolve(name) is not null)
+            throw new IrUnsupportedException($"duplicate object alias '{name}'");
+        _symbols.DeclareAlias(name, symbol);
     }
 
     /// <summary>A prototype declares the function (so calls resolve + we know its
@@ -602,6 +737,7 @@ internal sealed partial class IrBuilder
     // AttrFn case), consumed by the wrapped function declaration and cleared on unwind.
     private bool _sawNoreturnSpec;
     private bool _sawInlineSpec;
+    private bool _sawGnuInlineSpec;
     private string? _sawNodiscardSpec;
     private string? _sawDeprecatedSpec;
     // TLS specifier on a file-scope or block-static declaration. Automatic
@@ -622,6 +758,7 @@ internal sealed partial class IrBuilder
     // both). The declared symbol binds its ConstEval'd value.
     private bool _sawConstexprSpec;
     private bool _pendingAttrNoreturn;
+    private bool _pendingAttrGnuInline;
     private string? _pendingAttrDeprecated;
     // The recognized C23 `[[nodiscard]]` / `[[nodiscard("reason")]]` of an enclosing
     // `[[…]]` specifier (null = absent, "" = message-less), consumed by the wrapped
@@ -790,6 +927,8 @@ internal sealed partial class IrBuilder
     {
         if (_sawNoreturnSpec || _pendingAttrNoreturn) { sym.IsNoReturn = true; }
         RememberWeakFunctionDeclaration(sym.Name, sym.Storage == Storage.Static);
+        BindSection(sym);
+        BindCallDiagnostic(sym);
         if (_sawInlineSpec) { sym.IsInline = true; }
         if ((_pendingAttrDeprecated ?? _sawDeprecatedSpec) is { } dep && sym.Deprecated is null) { sym.Deprecated = dep; }
         if ((_pendingAttrNodiscard ?? _sawNodiscardSpec) is { } nd && sym.Nodiscard is null) { sym.Nodiscard = nd; }
@@ -814,13 +953,17 @@ internal sealed partial class IrBuilder
         }
     }
 
-    private void RegisterProto(Item fnSig, bool blockScope = false)
+    private void RegisterProto(Item fnSig, bool blockScope = false, Item? attributes = null)
     {
+        _resolvedSection = null;
+        _signatureCallDiagnostic = null;
         _sawNoreturnSpec = false;
         _sawInlineSpec = false;
+        _sawGnuInlineSpec = false;
         _sawWeakSpec = false;
         _sawNodiscardSpec = null;
         _sawDeprecatedSpec = null;
+        if (attributes is { } list) ValidateGnuSignatureAttributes(list);
         var sig = ExtractFnSig(fnSig);
         if (blockScope && sig.IsStatic)
             throw new IrUnsupportedException("block-scope function declaration cannot specify static storage");
@@ -876,14 +1019,19 @@ internal sealed partial class IrBuilder
     private readonly HashSet<string> _referencedExternData = new(StringComparer.Ordinal);
     private readonly HashSet<string> _definedGlobalNames = new(StringComparer.Ordinal);
 
-    private void BuildFuncDef(Item fnSig, Item block)
+    private void BuildFuncDef(Item fnSig, Item block, bool spelledExtern = false)
     {
+        _resolvedSection = null;
+        _signatureCallDiagnostic = null;
         _sawNoreturnSpec = false;
         _sawInlineSpec = false;
+        _sawGnuInlineSpec = false;
         _sawWeakSpec = false;
         _sawNodiscardSpec = null;
         _sawDeprecatedSpec = null;
         var sig = ExtractFnSig(fnSig);
+        if (_sawInlineSpec && (_sawGnuInlineSpec || _pendingAttrGnuInline) && (spelledExtern || sig.IsExtern))
+            throw new IrUnsupportedException("GNU extern inline definition of '" + sig.Name + "'");
         if (_staticFunctionSymbols.ContainsKey((FunctionUnitIdentity, sig.Name))) sig = sig with { IsStatic = true };
         RememberWeakFunctionDeclaration(sig.Name, sig.IsStatic);
         RequireCompleteObject(sig.Return, "function return");
@@ -968,8 +1116,13 @@ internal sealed partial class IrBuilder
 
         funcSym.IsMacroGenerated = sig.MacroGenerated;
         ApplyFnMarkers(funcSym);
+        _pendingSection = null;
+        _resolvedSection = null;
+        _pendingCallDiagnostic = null;
+        _signatureCallDiagnostic = null;
         // A function's linkage annotation does not apply to declarations in its body.
         _pendingAttrWeak = false;
+        _pendingAttrGnuInline = false;
         _sawWeakSpec = false;
         _sawNodiscardSpec = null;
         _sawDeprecatedSpec = null;
@@ -983,18 +1136,22 @@ internal sealed partial class IrBuilder
         _setjmpCalls.Clear(); // per-function stray-setjmp tracking (see the field)
         _currentFnName = sig.Name; // drives the `__func__` predefined identifier
         _currentRet = (funcSym.Type as CType.Func)?.Return; // drives return const-discard
-        _symbols.EnterScope(); // parameter scope
+        EnterCScope(); // parameter scope
         var paramSyms = new List<Symbol>(sig.Params.Count);
         foreach (var (pType, pName) in sig.Params)
         {
             paramSyms.Add(_symbols.Declare(new Symbol { Name = pName, Kind = SymKind.Param, Type = pType }));
         }
-        var built = BuildBlock(block);
+        _computedGoto = new ComputedGotoLabels();
+        Block built;
+        try { built = BuildBlock(block); }
+        finally { _computedGoto = null; }
+        FinishGnuConstantQueries();
         // Reject a setjmp in an unmodeled position BEFORE malloc-promote — it may re-clone
         // a stray call's containing expression and orphan the tracked reference.
         RejectStraySetjmp();
         var body = PromoteMallocs(built);
-        _symbols.ExitScope();
+        ExitCScope();
 
         AddFunctionDefinition(new FuncDef(funcSym, paramSyms, body, sig.Variadic));
     }
@@ -1066,7 +1223,8 @@ internal sealed partial class IrBuilder
 
     // ---- function signatures --------------------------------------------
 
-    private readonly record struct FnSig(CType Return, string Name, List<ParamInfo> Params, bool Variadic, bool IsStatic, bool MacroGenerated = false);
+    private readonly record struct FnSig(CType Return, string Name, List<ParamInfo> Params, bool Variadic,
+        bool IsStatic, bool MacroGenerated = false, bool IsExtern = false);
 
     private FnSig ExtractFnSig(Item it) => ApplyOrderedFunctionStorage(it, ExtractFnSigCore(it));
 
@@ -1106,7 +1264,7 @@ internal sealed partial class IrBuilder
 
     private FnSig ExtractSpecifierBeforeStorage(Item signature, bool noreturn, bool isStatic = true)
     {
-        var result = ExtractFnSig(signature) with { IsStatic = isStatic };
+        var result = ExtractFnSig(signature) with { IsStatic = isStatic, IsExtern = !isStatic };
         if (noreturn) _sawNoreturnSpec = true;
         else _sawInlineSpec = true;
         return result;
@@ -1138,10 +1296,19 @@ internal sealed partial class IrBuilder
                 // (C99 §6.7.5.3p7 applies through a typedef too).
                 case C.ParamRegister p: Walk(p.Arg1); break;
                 case C.ParamGnuAttributes p: ValidateGnuObjectAttribute(p.Arg1); Walk(p.Arg0); break;
+                case C.ParamGnuPrefixAttributes p: ValidateGnuObjectAttribute(p.Arg0); Walk(p.Arg1); break;
+                case C.ParamAttributedPointer p when p.Arg0.Content is C.ParamUnnamed inner:
+                {
+                    var pointee = ResolveGnuAttributedType(inner.Arg0, p.Arg1);
+                    acc.Add(new(PointerType(pointee), Tok(p.Arg3)));
+                    break;
+                }
                 case C.Param p: acc.Add(new(DecayParam(ResolveType(p.Arg0)), Tok(p.Arg1))); break;
+                case C.ParamGrouped p: acc.Add(new(DecayParam(ResolveType(p.Arg0)), Tok(p.Arg2))); break;
                 case C.ParamUnnamed p: acc.Add(new(DecayParam(ResolveType(p.Arg0)), "_p" + unnamed++)); break;
                 case C.ParamArrayUnsized p: acc.Add(new(new CType.Pointer(ResolveType(p.Arg0)), Tok(p.Arg1))); break;
                 case C.ParamArrayMinimum p: acc.Add(new(MinimumArrayParameter(p.Arg0, p.Arg4, it), Tok(p.Arg1))); break;
+                case C.ParamConstArrayMinimum p: acc.Add(new(MinimumArrayParameter(p.Arg0, p.Arg5, it).WithQuals(TypeQual.Const), Tok(p.Arg1))); break;
                 case C.ParamArraySized p: acc.Add(new(new CType.Pointer(ResolveType(p.Arg0)), Tok(p.Arg1))); break;
                 case C.ParamArrayRowsSized p: acc.Add(new(ArrayRowParameter(p.Arg0, p.Arg5), Tok(p.Arg1))); break;
                 case C.ParamArrayRowsUnsized p: acc.Add(new(ArrayRowParameter(p.Arg0, p.Arg4), Tok(p.Arg1))); break;
@@ -1213,7 +1380,7 @@ internal sealed partial class IrBuilder
     private static CType.Func FunctionTypedefType(FnSig sig) =>
         new(sig.Return, sig.Params.Select(p => p.Type).ToArray(), sig.Variadic) { IsFunctionType = true };
 
-    private void RegisterTypedefFunction(string name, CType.Func type, Item? initializer, Item source, bool isStatic = false)
+    private Symbol RegisterTypedefFunction(string name, CType.Func type, Item? initializer, Item source, bool isStatic = false)
     {
         if (initializer is not null) throw new IrUnsupportedException("function declaration cannot have an initializer: " + name);
         var sig = new FnSig(type.Return, name,
@@ -1222,6 +1389,7 @@ internal sealed partial class IrBuilder
         ApplyFnMarkers(sym);
         BindFunctionOverride(sym, sig, source);
         if (!_fnDefSites.ContainsKey(name)) _protoOnlyFuncs[name] = sym;
+        return sym;
     }
 
     private static CType PointerType(CType type) => type.Unqualified is CType.Func { IsFunctionType: true } f
@@ -1240,18 +1408,21 @@ internal sealed partial class IrBuilder
     /// enum's <see cref="CType"/> — the <see cref="CType.Enum"/>, or
     /// <see cref="CType.Int"/> for the anonymous form — so a typedef caller can alias
     /// the name to it.</summary>
-    private CType RegisterEnum(string? tag, Item? baseType, Item enumList, string? typedefName = null)
+    private CType RegisterEnum(string? tag, Item? baseType, Item enumList, string? typedefName = null,
+        bool packed = false, int modeBytes = 0)
     {
         var underlying = baseType is { } bt ? ResolveType(bt) : CType.Int;
         if (baseType is { } baseItem) { Gate(2023, "enum with a fixed underlying type", baseItem); }
         // The C# enum name: the tag, else the typedef alias; anonymous + un-typedef'd
         // ⇒ null ⇒ plain int constants.
-        var enumName = tag is not null ? AggregateName(tag)
+        var enumName = tag is not null ? DeclareAggregateTag(tag)
             : typedefName is not null && StableAnonymousNames ? AnonymousTypedefName(enumList, typedefName) : typedefName;
         if (tag is not null) _taggedAggregates.Add(enumName!);
         CType.Enum? enumType = enumName is null ? null : new CType.Enum(enumName, underlying);
         var members = new List<EnumMember>();
-        long next = 0;
+        var symbols = new List<Symbol>();
+        System.Int128 next = 0;
+        System.Int128 minimum = 0, maximum = 0;
         var pending = new Stack<Item>();
         pending.Push(enumList);
         while (pending.TryPop(out var item))
@@ -1270,26 +1441,83 @@ internal sealed partial class IrBuilder
         {
             if (valueItem is { } vi)
             {
-                next = ConstEval(BuildExpr(vi))
+                next = ConstEval128(RequireNoRuntimeIntrinsic(BuildExpr(vi), "non-constant enum initializer"))
                     ?? throw new IrUnsupportedException("non-constant enum initializer for " + name);
             }
-            _symbols.Declare(new Symbol
+            minimum = System.Int128.Min(minimum, next);
+            maximum = System.Int128.Max(maximum, next);
+            CType literalType = next >= int.MinValue && next <= int.MaxValue ? CType.Int
+                : next >= 0 && next <= uint.MaxValue ? CType.UInt
+                : next <= long.MaxValue ? CType.Long : CType.ULong;
+            var storageType = enumType is null ? literalType : underlying;
+            if (next < long.MinValue || next > ulong.MaxValue ||
+                next > long.MaxValue && baseType is not null
+                    && storageType.Unqualified is not CType.Prim { Integer: true, Signed: false, Bytes: 8 })
+                throw new IrUnsupportedException("out-of-range enum initializer for " + name);
+            var bits = unchecked((long)next);
+            var symbol = new Symbol
             {
                 Name = name, Kind = SymKind.EnumConst,
-                Type = (CType?)enumType ?? CType.Int, ConstValue = next, IsGlobal = true,
-            });
-            if (_symbols.AtFileScope) EnumConstants.Add((name, underlying, next));
-            if (enumType is not null) { members.Add(new EnumMember(name, next)); }
+                Type = enumType is null ? storageType
+                    : next > long.MaxValue && baseType is null ? enumType with { Underlying = CType.ULong } : enumType,
+                ConstValue = bits, IsGlobal = true,
+            };
+            _symbols.Declare(symbol);
+            symbols.Add(symbol);
+            if (enumType is not null) { members.Add(new EnumMember(name, bits)); }
             next++;
+        }
+        if (baseType is null && (packed || modeBytes != 0 || minimum < int.MinValue || maximum > int.MaxValue))
+        {
+            if (minimum < 0 && maximum > long.MaxValue)
+                throw new IrUnsupportedException("enum values require more than 64 bits");
+            underlying = EnumStorage(minimum, maximum, packed, modeBytes);
+            if (enumType is not null) enumType = enumType with { Underlying = underlying };
         }
         if (enumType is not null)
         {
             if (baseType is null)
-                enumType = enumType with { BitFieldSigned = members.Any(m => m.Value < 0) };
-            if (tag is not null) { _enumTypes[tag] = enumType; }
+                enumType = enumType with { BitFieldSigned = minimum < 0 };
+            if (tag is not null) { _enumTypes[enumName!] = enumType; }
+            var duplicate = members.FindIndex(member => member.Name == tag || member.Name == enumName);
+            if (duplicate >= 0)
+                members[duplicate] = members[duplicate] with
+                {
+                    TargetName = OwnTypeMemberName(members[duplicate].Name, members.Select(member => member.Name)),
+                };
             if (Enums.All(e => e.Name != enumName)) { Enums.Add(new EnumTypeDef(enumName!, underlying, members)); }
+            foreach (var symbol in symbols) symbol.Type = enumType;
         }
-        return (CType?)enumType ?? CType.Int;
+        if (_symbols.AtFileScope)
+            foreach (var symbol in symbols)
+                EnumConstants.Add((symbol.Name, enumType is null ? symbol.Type : underlying, symbol.ConstValue));
+        return (CType?)enumType ?? underlying;
+    }
+
+    private static CType EnumStorage(System.Int128 minimum, System.Int128 maximum, bool packed, int modeBytes)
+    {
+        var bytes = minimum >= 0
+            ? maximum <= byte.MaxValue ? 1 : maximum <= ushort.MaxValue ? 2 : maximum <= uint.MaxValue ? 4 : 8
+            : minimum >= sbyte.MinValue && maximum <= sbyte.MaxValue ? 1
+            : minimum >= short.MinValue && maximum <= short.MaxValue ? 2
+            : minimum >= int.MinValue && maximum <= int.MaxValue ? 4 : 8;
+        if (modeBytes != 0 && bytes > modeBytes)
+            throw new IrUnsupportedException("enum value does not fit the requested GNU mode");
+        bytes = modeBytes != 0 ? modeBytes : packed ? bytes : Math.Max(4, bytes);
+        return (bytes, minimum < 0) switch
+        {
+            (1, true) => CType.SChar, (1, false) => CType.UChar,
+            (2, true) => CType.Short, (2, false) => CType.UShort,
+            (4, true) => CType.Int, (4, false) => CType.UInt,
+            (8, true) => CType.Long, _ => CType.ULong,
+        };
+    }
+
+    private static System.Int128 EnumConstantValue(Symbol symbol, CType type)
+    {
+        var storage = type.Unqualified is CType.Enum enumeration ? enumeration.Underlying : type;
+        return storage.Unqualified is CType.Prim { Integer: true, Signed: false, Bytes: 8 }
+            ? unchecked((ulong)symbol.ConstValue) : (System.Int128)symbol.ConstValue;
     }
 
     /// <summary>The constant byte size of a type — the layout model for a user
@@ -1315,7 +1543,14 @@ internal sealed partial class IrBuilder
     /// the Zig front-end folds it straight to a literal; surfaced here because <see cref="Layout"/> is
     /// private and the layout model (natural alignment, struct = max field alignment) lives in this
     /// type.</summary>
-    internal int AlignOfConst(CType t) => Layout(t).Align;
+    internal int AlignOfConst(CType t) => Math.Max(Layout(t).Align, NamedAlignment(t));
+
+    private static int NamedAlignment(CType type) => type.Unqualified switch
+    {
+        CType.Named => type.AlignmentOverride,
+        CType.Array array => NamedAlignment(array.Element),
+        _ => 0,
+    };
 
     // ---- structs / unions ------------------------------------------------
 
@@ -1327,7 +1562,7 @@ internal sealed partial class IrBuilder
     {
         var canonical = tag ?? alias ?? throw new IrUnsupportedException("struct with neither tag nor typedef name");
         RejectExternalDefinition(canonical);
-        canonical = AggregateName(canonical);
+        canonical = tagged && tag is not null ? DeclareAggregateTag(canonical) : AggregateName(canonical);
         if (tagged) _taggedAggregates.Add(canonical);
         if (_emittedTypes.Add(canonical))
         {
@@ -1450,6 +1685,18 @@ internal sealed partial class IrBuilder
                 case C.AnonymousTypedefMember am: AddExistingAnonymousMember(ResolveTypeName(Tok(am.Arg0)), owner, fields); break;
                 case C.AnonymousStructTagMember am: AddExistingAnonymousMember(ReferenceAggregate(am.Arg1, false), owner, fields); break;
                 case C.AnonymousUnionTagMember am: AddExistingAnonymousMember(ReferenceAggregate(am.Arg1, true), owner, fields); break;
+                case C.AnonymousTypedMember am:
+                    Gate(2011, "anonymous struct/union member", m);
+                    AddExistingAnonymousMember(ResolveType(am.Arg0), owner, fields);
+                    break;
+                case C.MemberStaticAssert assertion:
+                    Gate(2011, "_Static_assert", m);
+                    CheckStaticAssert(assertion.Arg2, assertion.Arg4, SrcPos.From(m));
+                    break;
+                case C.MemberStaticAssertNoMsg assertion:
+                    if (_gate?.GnuExtensions != true) Gate(2023, "_Static_assert with no message", m);
+                    CheckStaticAssert(assertion.Arg2, null, SrcPos.From(m));
+                    break;
                 case C.StructAttributedMember sm:
                 {
                     var alignment = GnuObjectAlignment(sm.Arg0);
@@ -1460,13 +1707,27 @@ internal sealed partial class IrBuilder
                     break;
                 }
                 case C.StructMemberList sm:
-                    WalkDeclList(sm.Arg0, sm.Arg1, (name, _, type) => fields.Add(new StructField(name, type, IsFlexibleArray: type is CType.Array { Count: 0 }, Alignment: DeclarationAlignment(sm.Arg0, type))));
+                {
+                    HashSet<string>? packed = null;
+                    WalkDeclList(sm.Arg0, sm.Arg1, (name, _, type) => fields.Add(new StructField(name, type,
+                        IsFlexibleArray: type is CType.Array { Count: 0 }, Alignment: DeclarationAlignment(sm.Arg0, type))
+                        { IsPacked = packed?.Contains(name) == true }), aggregateMembers: true,
+                        registerPacked: name => (packed ??= new(StringComparer.Ordinal)).Add(name));
                     break;
+                }
                 // C11 anonymous struct/union member — its fields are promoted into
                 // the parent. Held in a generated nested aggregate + a hidden field;
                 // each inner name is recorded so `parent.inner` routes through it.
                 case C.AnonStructMember am: Gate(2011, "anonymous struct/union member", m); AddAnonMember(am.Arg3, owner, fields, isUnion: false, SourcePacking.Of(m)); break;
                 case C.AnonUnionMember am: Gate(2011, "anonymous struct/union member", m); AddAnonMember(am.Arg3, owner, fields, isUnion: true, SourcePacking.Of(m)); break;
+                case C.AttributedAnonStructMember am:
+                    Gate(2011, "anonymous struct/union member", m);
+                    AddAnonMember(am.Arg4, owner, fields, isUnion: false, SourcePacking.Of(m), am.Arg1);
+                    break;
+                case C.AttributedAnonUnionMember am:
+                    Gate(2011, "anonymous struct/union member", m);
+                    AddAnonMember(am.Arg4, owner, fields, isUnion: true, SourcePacking.Of(m), am.Arg1);
+                    break;
                 // A NAMED member of a nested aggregate type — `struct {…} m;` /
                 // `struct Tag {…} m;` (and union forms). Define the (tagged or
                 // synthesized) type, then add `m` of that type — no promotion.
@@ -1502,8 +1763,16 @@ internal sealed partial class IrBuilder
                 }
                 case C.StructArrMember sm:
                 {
-                    var dims = TryConstDims(sm.Arg2) ?? throw new IrUnsupportedException("non-constant struct array bound");
-                    fields.Add(AlignedField(sm.Arg0, sm.Arg1, MakeArrayType(ResolveType(sm.Arg0), dims)));
+                    var bounds = sm.Arg2;
+                    var alignment = 0;
+                    while (bounds.Content is C.ArrDimsGnuAttributes attributed)
+                    {
+                        alignment = Math.Max(alignment, GnuObjectAlignment(attributed.Arg1));
+                        bounds = attributed.Arg0;
+                    }
+                    var dims = TryConstDims(bounds) ?? throw new IrUnsupportedException("non-constant struct array bound");
+                    var field = AlignedField(sm.Arg0, sm.Arg1, MakeArrayType(ResolveType(sm.Arg0), dims));
+                    fields.Add(field with { Alignment = Math.Max(field.Alignment, alignment) });
                     break;
                 }
                 // C99 flexible array member: contributes alignment but no element
@@ -1512,6 +1781,22 @@ internal sealed partial class IrBuilder
                     Gate(1999, "flexible array member", m);
                     fields.Add(AlignedField(sm.Arg0, sm.Arg1, new CType.Array(ResolveType(sm.Arg0), 0), flexible: true));
                     break;
+                case C.StructFlexArrayRowsMember sm:
+                {
+                    Gate(1999, "flexible array member", m);
+                    var dimensions = TryConstDims(sm.Arg4) ?? throw new IrUnsupportedException("non-constant flexible array row extent");
+                    var row = MakeArrayType(ResolveType(sm.Arg0), dimensions);
+                    fields.Add(AlignedField(sm.Arg0, sm.Arg1, new CType.Array(row, 0), flexible: true));
+                    break;
+                }
+                case C.StructAttributedFlexArrMember sm:
+                {
+                    Gate(1999, "flexible array member", m);
+                    var field = AlignedField(sm.Arg0, sm.Arg1, new CType.Array(ResolveType(sm.Arg0), 0), flexible: true);
+                    var attributes = ReadGnuObjectAttributes(sm.Arg4, allowSection: false);
+                    fields.Add(field with { Alignment = Math.Max(field.Alignment, attributes.Alignment) });
+                    break;
+                }
                 // `Ret (*name)(params);` — a function-pointer member. Same
                 // FnPtrType lowering as the typedef/param fn-ptr forms (codegen
                 // emits a `delegate*` field).
@@ -1576,8 +1861,11 @@ internal sealed partial class IrBuilder
                     pendingMembers.Push(cons.Arg1);
                     pendingMembers.Push(cons.Arg0);
                     break;
-                case C.MembersOne one:
-                    pendingMembers.Push(one.Arg0);
+                case C.MembersEmpty:
+                    break;
+                case C.MembersConsWithSemicolons cons:
+                    pendingMembers.Push(cons.Arg2);
+                    pendingMembers.Push(cons.Arg0);
                     break;
                 default:
                     Member(member);
@@ -1588,8 +1876,23 @@ internal sealed partial class IrBuilder
             foreach (var field in fields)
                 if (!field.IsAnonymousAggregate && promotedMembers.ContainsKey(field.Name))
                     throw new IrUnsupportedException("ambiguous anonymous member: " + field.Name);
+        var sourceOwner = GeneratedAggregateOrigins.GetValueOrDefault(owner, owner);
+        var duplicate = fields.FindIndex(field => field.Name == owner || field.Name == sourceOwner);
+        if (duplicate >= 0)
+            fields[duplicate] = fields[duplicate] with
+            {
+                TargetName = OwnTypeMemberName(fields[duplicate].Name, fields.Select(field => field.Name)),
+            };
         foreach (var field in fields) RequireCompleteObject(field.Type, "member '" + owner + "." + field.Name + "'");
         return fields;
+    }
+
+    private static string OwnTypeMemberName(string member, IEnumerable<string> siblings)
+    {
+        var used = new HashSet<string>(siblings, StringComparer.Ordinal);
+        var name = "__dotcc_member_" + member;
+        while (used.Contains(name)) name += "_";
+        return name;
     }
 
     /// <summary>Add a C11 anonymous struct/union member: build it as a generated
@@ -1597,16 +1900,13 @@ internal sealed partial class IrBuilder
     /// each inner field as promoted (so <c>parent.inner</c> rewrites to
     /// <c>parent.hidden.inner</c> at access time, keeping the union's overlap /
     /// the struct's sequential layout).</summary>
-    private void AddAnonMember(Item innerMemberList, string owner, List<StructField> parentFields, bool isUnion, int pack)
+    private void AddAnonMember(Item innerMemberList, string owner, List<StructField> parentFields, bool isUnion,
+        int pragmaPack, Item? attributes = null)
     {
         var nested = AnonymousAggregateName(innerMemberList, isUnion);
-        _structPacks[nested] = pack;
-        var innerFields = BuildStructFields(innerMemberList, nested);
-        _structFields[nested] = innerFields;
-        _structIsUnion[nested] = isUnion;
-        _structPacks[nested] = pack;
-        Types.Add(new StructTypeDef(nested, innerFields, isUnion, Pack: pack));
-
+        var alignment = attributes is null ? 0 : GnuAggregateAlignment(attributes);
+        var pack = attributes is null ? pragmaPack : GnuAggregatePack(attributes, innerMemberList);
+        BuildStructDef(nested, innerMemberList, null, isUnion, alignment, pack, pragmaPack, tagged: false);
         AddExistingAnonymousMember(new CType.Named(nested), owner, parentFields);
     }
 
@@ -1636,7 +1936,7 @@ internal sealed partial class IrBuilder
     /// of that type — unlike an anonymous member, the fields are NOT promoted.</summary>
     private void AddNamedNested(string? tag, Item innerMemberList, string member, List<StructField> parentFields, bool isUnion, bool pointer = false, Item? dimensions = null, bool flexible = false, int pack = 0)
     {
-        var typeName = tag is null ? AnonymousAggregateName(innerMemberList, isUnion) : AggregateName(tag);
+        var typeName = tag is null ? AnonymousAggregateName(innerMemberList, isUnion) : DeclareAggregateTag(tag);
         if (tag is not null) _taggedAggregates.Add(typeName);
         if (_emittedTypes.Add(typeName))
         {
@@ -1732,14 +2032,14 @@ internal sealed partial class IrBuilder
         C.TypeName t => ResolveTypeName(Tok(t.Arg0)),
         // `enum Tag` as a type — the registered real C# enum, or plain int if the
         // tag is unknown (forward/opaque) or names an anonymous int-constant enum.
-        C.TypeEnum te => _enumTypes.TryGetValue(Tok(te.Arg1), out var et) ? et : CType.Int,
+        C.TypeEnum te => ResolveEnumTag(Tok(te.Arg1)),
         C.TypeTaggedEnum t => RegisterEnum(Tok(t.Arg1), null, t.Arg3),
         C.TypeAnonymousEnum t => RegisterEnum(null, null, t.Arg2),
         // `struct Tag` / `union Tag` as a type — the canonical C# struct name.
         C.TypeStruct t => ReferenceAggregate(t.Arg1, isUnion: false),
         C.TypeUnion t => ReferenceAggregate(t.Arg1, isUnion: true),
-        C.TypeTaggedStruct t => ResolveTaggedAggregate(Tok(t.Arg1), t.Arg3, isUnion: false, SourcePacking.Of(it)),
-        C.TypeTaggedUnion t => ResolveTaggedAggregate(Tok(t.Arg1), t.Arg3, isUnion: true, SourcePacking.Of(it)),
+        C.TypeTaggedStruct t => ResolveTaggedAggregate(Tok(t.Arg1), t.Arg4, isUnion: false, SourcePacking.Of(it)),
+        C.TypeTaggedUnion t => ResolveTaggedAggregate(Tok(t.Arg1), t.Arg4, isUnion: true, SourcePacking.Of(it)),
         // Inline anonymous aggregate used as a type — `union { int i; float f; } u;`
         // (a NAMED member/var of an unnamed aggregate). Synthesize a struct name.
         C.TypeAnonStruct t => ResolveAnonAggregate(it, t.Arg3, isUnion: false),
@@ -1751,16 +2051,21 @@ internal sealed partial class IrBuilder
         // `inline` (→ [MethodImpl(AggressiveInlining)]) and `_Noreturn` (gated C11,
         // → [DoesNotReturn]). The TYPE_NAME is the whole base type.
         C.TypeSpecThenName t => SpecsThenName(t, it),
-        C.TypeAttributedSpecifierName t => AttributedSpecifierName(t.Arg0, t.Arg1, it),
+        C.TypeAttributedSpecifierName t => AttributedSpecifierType(t.Arg0, ResolveTypeName(Tok(t.Arg1)), it),
+        C.TypeAttributedSpecifierStruct t => AttributedSpecifierType(t.Arg0, ReferenceAggregate(t.Arg2, false), it),
+        C.TypeAttributedSpecifierUnion t => AttributedSpecifierType(t.Arg0, ReferenceAggregate(t.Arg2, true), it),
+        C.TypeAttributedSpecifierEnum t => AttributedSpecifierType(t.Arg0, ResolveEnumTag(Tok(t.Arg2)), it),
         C.TypeAttributedSpecifierRun t => AttributedSpecifierRun(t.Arg0, t.Arg1, it),
         C.TypeSpecThenStruct t => SpecsThenType(t.Arg0, ReferenceAggregate(t.Arg2, false), it),
         C.TypeSpecThenUnion t => SpecsThenType(t.Arg0, ReferenceAggregate(t.Arg2, true), it),
-        C.TypeSpecThenEnum t => SpecsThenType(t.Arg0, _enumTypes.TryGetValue(Tok(t.Arg2), out var type) ? type : CType.Int, it),
+        C.TypeSpecThenEnum t => SpecsThenType(t.Arg0, ResolveEnumTag(Tok(t.Arg2)), it),
         // C23 `typeof(expr)` / `typeof(type)` — the expr form reads the operand's
         // synthesized CType (qualifiers dropped, as `typeof_unqual` does); the type
         // form unwraps to that type. The expr isn't evaluated (only its type taken).
-        C.TypeofExpr t => BuildExpr(t.Arg2).Type.Unqualified,
-        C.TypeofType t => ResolveType(t.Arg2),
+        C.TypeofExpr t => TypeofResult(t.Arg0, TypeofOperand(BuildExpr(t.Arg2))),
+        C.TypeofType t => TypeofResult(t.Arg0, ResolveType(t.Arg2)),
+        C.TypeofArrayType t => TypeofResult(t.Arg0, MakeArrayType(ResolveType(t.Arg2),
+            TryConstDims(t.Arg3) ?? throw new IrUnsupportedException("typeof array type requires constant bounds"))),
         // A function-pointer type `Ret (*)(params)` — abstract declarator (a cast
         // target, a typedef target, a sizeof operand): lowers to CType.Func.
         C.TypeFnPtr t => FnPtrType(t.Arg0, t.Arg5),
@@ -1779,28 +2084,49 @@ internal sealed partial class IrBuilder
     private readonly Dictionary<object, CType> _anonAggregates = new(ReferenceEqualityComparer.Instance);
     private int _anonAggrSeq;
 
-    private List<string> AttributedDeclarationSpecs(Item inner)
+    // typeof preserves a function designator. A subsequent star forms a
+    // callback, whereas typeof on the callback variable itself adds a level.
+    private static CType TypeofOperand(CExpr operand)
+    {
+        var value = Unparen(operand);
+        if (value.Type.Unqualified is CType.Func function &&
+            (value is VarRef { Sym.Kind: SymKind.Func } or Unary { Op: UnOp.Deref, Operand.Type.Unqualified: CType.Func }))
+            return function with { IsFunctionType = true };
+        return operand.Type;
+    }
+
+    private static CType TypeofResult(Item keyword, CType type)
+        => Tok(keyword) == "typeof_unqual" ? RemoveTypeofQualifiers(type) : type;
+
+    private static CType RemoveTypeofQualifiers(CType type)
+        => type is CType.Array array
+            ? array with { Quals = TypeQual.None, Element = RemoveTypeofQualifiers(array.Element) }
+            : type with { Quals = TypeQual.None };
+
+    private List<string> AttributedDeclarationSpecs(Item inner, ref int alignment)
     {
         switch (inner.Content)
         {
-            case C.TypeStoragePre storage: return AttributedDeclarationSpecs(storage.Arg1);
-            case C.TypeStoragePost storage: return AttributedDeclarationSpecs(storage.Arg0);
+            case C.TypeStoragePre storage: return AttributedDeclarationSpecs(storage.Arg1, ref alignment);
+            case C.TypeStoragePost storage: return AttributedDeclarationSpecs(storage.Arg0, ref alignment);
             case C.TypeGnuAttributes attributes:
-                ValidateGnuSignatureAttributes(attributes.Arg1);
-                return AttributedDeclarationSpecs(attributes.Arg0);
+                if (TryGnuScalarAlignment(attributes.Arg1, out var requested, allowSection: true))
+                    alignment = Math.Max(alignment, requested);
+                else ValidateGnuSignatureAttributes(attributes.Arg1);
+                return AttributedDeclarationSpecs(attributes.Arg0, ref alignment);
             case C.TypeFromSpec run:
                 return CollectSpecs(run.Arg0);
-            case C.TypeConstPre q: return QualifiedSpecs(q.Arg1, "const");
-            case C.TypeConstPost q: return QualifiedSpecs(q.Arg0, "const");
-            case C.TypeVolatile q: return QualifiedSpecs(q.Arg1, "volatile");
-            case C.TypeVolatilePost q: return QualifiedSpecs(q.Arg0, "volatile");
-            case C.TypeAtomic q: return QualifiedSpecs(q.Arg1, "_Atomic");
-            case C.TypeAlignasExpr q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg4);
-            case C.TypeAlignasType q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg4);
-            case C.TypeAlignasExprPost q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg0);
-            case C.TypeAlignasTypePost q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg0);
+            case C.TypeConstPre q: return QualifiedSpecs(q.Arg1, "const", ref alignment);
+            case C.TypeConstPost q: return QualifiedSpecs(q.Arg0, "const", ref alignment);
+            case C.TypeVolatile q: return QualifiedSpecs(q.Arg1, "volatile", ref alignment);
+            case C.TypeVolatilePost q: return QualifiedSpecs(q.Arg0, "volatile", ref alignment);
+            case C.TypeAtomic q: return QualifiedSpecs(q.Arg1, "_Atomic", ref alignment);
+            case C.TypeAlignasExpr q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg4, ref alignment);
+            case C.TypeAlignasType q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg4, ref alignment);
+            case C.TypeAlignasExprPost q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg0, ref alignment);
+            case C.TypeAlignasTypePost q: Gate(2011, "_Alignas", inner); return AttributedDeclarationSpecs(q.Arg0, ref alignment);
             case C.TypeAttributedSpecifierRun continuation:
-                var specs = AttributedDeclarationSpecs(continuation.Arg0);
+                var specs = AttributedDeclarationSpecs(continuation.Arg0, ref alignment);
                 specs.AddRange(CollectSpecs(continuation.Arg1));
                 return specs;
             default:
@@ -1808,38 +2134,71 @@ internal sealed partial class IrBuilder
         }
     }
 
-    private List<string> QualifiedSpecs(Item inner, string qualifier)
+    private List<string> QualifiedSpecs(Item inner, string qualifier, ref int alignment)
     {
-        var specs = AttributedDeclarationSpecs(inner);
+        var specs = AttributedDeclarationSpecs(inner, ref alignment);
         specs.Add(qualifier);
         return specs;
     }
 
     private CType AttributedSpecifierRun(Item inner, Item following, Item source)
     {
-        var specs = AttributedDeclarationSpecs(inner);
+        int alignment = 0;
+        var specs = AttributedDeclarationSpecs(inner, ref alignment);
         specs.AddRange(CollectSpecs(following));
         var type = ResolveSpecs(specs, SrcPos.From(source));
-        return specs.Contains("_Atomic") ? AtomicType(type, source) : type;
+        if (specs.Contains("_Atomic")) type = AtomicType(type, source);
+        return type with { AlignmentOverride = Math.Max(type.AlignmentOverride, alignment) };
     }
 
-    private CType AttributedSpecifierName(Item inner, Item name, Item source)
+    private CType AttributedSpecifierType(Item inner, CType type, Item source)
     {
-        var specs = AttributedDeclarationSpecs(inner);
+        int alignment = 0;
+        var specs = AttributedDeclarationSpecs(inner, ref alignment);
         if (specs.Any(spec => spec is not ("inline" or "_Noreturn" or "_Thread_local" or "const" or "volatile")))
             throw new IrUnsupportedException("multiple base types in declaration");
         RecordDeclSpecs(specs, SrcPos.From(source));
-        var type = ResolveTypeName(Tok(name));
         if (specs.Contains("const")) type = type.WithQuals(TypeQual.Const);
         if (specs.Contains("volatile")) type = type.WithQuals(TypeQual.Volatile);
-        return type;
+        return type with { AlignmentOverride = Math.Max(type.AlignmentOverride, alignment) };
     }
 
     private CType ResolveGnuAttributedType(Item inner, Item attributes)
     {
+        var enumMode = GnuEnumModeBytes(attributes);
+        if (enumMode != 0)
+        {
+            if (inner.Content is C.TypeTaggedEnum tagged)
+                return RegisterEnum(Tok(tagged.Arg1), null, tagged.Arg3, modeBytes: enumMode);
+            if (inner.Content is C.TypeAnonymousEnum anonymous)
+                return RegisterEnum(null, null, anonymous.Arg2, modeBytes: enumMode);
+        }
+        if (IsGnuPackedOnly(attributes))
+        {
+            if (inner.Content is C.TypeTaggedEnum tagged)
+                return RegisterEnum(Tok(tagged.Arg1), null, tagged.Arg3, packed: true);
+            if (inner.Content is C.TypeAnonymousEnum anonymous)
+                return RegisterEnum(null, null, anonymous.Arg2, packed: true);
+        }
+        if (inner.Content is C.TypeTaggedStruct or C.TypeTaggedUnion or C.TypeAnonStruct or C.TypeAnonUnion
+            && HasGnuAggregateLayout(attributes))
+        {
+            var pack = GnuAggregatePack(attributes, inner);
+            var aggregateAlignment = GnuAggregateAlignment(attributes);
+            return inner.Content switch
+            {
+                C.TypeTaggedStruct tagged => ResolveTaggedAggregate(Tok(tagged.Arg1), tagged.Arg4, false, pack, aggregateAlignment),
+                C.TypeTaggedUnion tagged => ResolveTaggedAggregate(Tok(tagged.Arg1), tagged.Arg4, true, pack, aggregateAlignment),
+                C.TypeAnonStruct anonymous => ResolveAnonAggregate(inner, anonymous.Arg3, false, pack, aggregateAlignment),
+                C.TypeAnonUnion anonymous => ResolveAnonAggregate(inner, anonymous.Arg3, true, pack, aggregateAlignment),
+                _ => throw new IrUnsupportedException("invalid attributed aggregate definition"),
+            };
+        }
         var type = ResolveType(inner);
-        if (TryGnuScalarAlignment(attributes, out var alignment))
-            return WithScalarAlignment(type, alignment);
+        if (TryGnuScalarAlignment(attributes, out var alignment, allowSection: true))
+            return type.Unqualified is CType.Named or CType.Array
+                ? type with { AlignmentOverride = Math.Max(type.AlignmentOverride, alignment) }
+                : WithScalarAlignment(type, alignment, attributes);
         ValidateGnuSignatureAttributes(attributes);
         return type;
     }
@@ -1848,39 +2207,51 @@ internal sealed partial class IrBuilder
     {
         var pending = _pendingAttrNoreturn;
         var weak = _pendingAttrWeak;
+        var gnuInline = _pendingAttrGnuInline;
         var nodiscard = _pendingAttrNodiscard;
         var deprecated = _pendingAttrDeprecated;
+        var section = _pendingSection;
+        var callDiagnostic = _pendingCallDiagnostic;
         ValidateGnuFormatAttribute(attributes);
         _sawNoreturnSpec |= _pendingAttrNoreturn;
         _sawWeakSpec |= _pendingAttrWeak;
+        _sawGnuInlineSpec |= _pendingAttrGnuInline;
         _sawNodiscardSpec ??= _pendingAttrNodiscard;
         _sawDeprecatedSpec ??= _pendingAttrDeprecated;
+        _resolvedSection = MergeSections(_resolvedSection, _pendingSection);
+        _signatureCallDiagnostic ??= _pendingCallDiagnostic;
         _pendingAttrNoreturn = pending;
         _pendingAttrWeak = weak;
+        _pendingAttrGnuInline = gnuInline;
         _pendingAttrNodiscard = nodiscard;
         _pendingAttrDeprecated = deprecated;
+        _pendingSection = section;
+        _pendingCallDiagnostic = callDiagnostic;
     }
 
-    private CType ResolveAnonAggregate(Item typeItem, Item memberListItem, bool isUnion)
+    private CType ResolveAnonAggregate(Item typeItem, Item? memberListItem, bool isUnion, int? pack = null,
+        int alignment = 0)
     {
         var identity = (object?)typeItem.Content ?? typeItem;
         if (_anonAggregates.TryGetValue(identity, out var cached)) { return cached; }
         var name = AnonymousAggregateName(typeItem, isUnion);
         var named = new CType.Named(name);
         _anonAggregates[identity] = named;
-        _structPacks[name] = SourcePacking.Of(typeItem);
-        var fields = BuildStructFields(memberListItem, name);
+        if (!_emittedTypes.Add(name)) return named;
+        _structPacks[name] = pack ?? SourcePacking.Of(typeItem);
+        var fields = memberListItem is { } members ? BuildStructFields(members, name, SourcePacking.Of(typeItem)) : [];
         _structFields[name] = fields;
         _structIsUnion[name] = isUnion;
-        _structPacks[name] = SourcePacking.Of(typeItem);
-        Types.Add(new StructTypeDef(name, fields, isUnion, Pack: _structPacks[name]));
+        _structAlignments[name] = alignment;
+        Types.Add(new StructTypeDef(name, fields, isUnion, Alignment: alignment, Pack: _structPacks[name]));
         return named;
     }
 
-    private CType ResolveTaggedAggregate(string tag, Item memberList, bool isUnion, int pack = 0)
+    private CType ResolveTaggedAggregate(string tag, Item memberList, bool isUnion, int pack = 0, int alignment = 0)
     {
-        var name = AggregateName(tag);
-        if (!_emittedTypes.Contains(name)) BuildStructDef(tag, memberList, null, isUnion, pack: pack);
+        var name = DeclareAggregateTag(tag);
+        if (!_emittedTypes.Contains(name)) BuildStructDef(tag, memberList, null, isUnion,
+            pack: pack, alignment: alignment, pragmaPack: SourcePacking.Of(memberList));
         return new CType.Named(name);
     }
 
@@ -1890,6 +2261,8 @@ internal sealed partial class IrBuilder
     /// whose spelling the backend emits verbatim.</summary>
     private CType ResolveTypeName(string name)
     {
+        if (name == "__dotcc_unmanaged_va_list")
+            return new CType.Named("NativeVaList") { IsExternal = true, ExternalLayout = new(16, 8) };
         var type = _symbols.Resolve(name) is { Kind: SymKind.Typedef } local ? local.Type
             : _typedefs.TryGetValue(name, out var t) ? t : new CType.Named(name);
         return RequireSupportedTypedef(type, name);
@@ -1970,15 +2343,39 @@ internal sealed partial class IrBuilder
     /// enum constant). Gated C11.</summary>
     private CExpr FoldAlignof(C.AlignofType a, Item it)
     {
-        Gate(2011, "_Alignof", it);
-        var type = ResolveType(a.Arg2);
+        if (Tok(a.Arg0) != "__alignof__") Gate(2011, "_Alignof", it);
+        return FoldAlignment(ResolveType(a.Arg2), it);
+    }
+
+    private CExpr FoldGnuAlignof(C.GnuAlignofExpr operand, Item it)
+    {
+        if (Tok(operand.Arg0) != "__alignof__")
+            throw new IrUnsupportedException("_Alignof requires a type name");
+        var expression = Unparen(BuildExpr(operand.Arg1));
+        if (expression is VarRef variable)
+            return FoldAlignment(expression.Type, it, variable.Sym.Alignment);
+        if (expression is Member member
+            && StructCanonical(MemberOwnerType(member.Base.Type, member.Arrow)) is { } owner
+            && _structFields.TryGetValue(owner, out var fields))
+        {
+            var field = fields.FirstOrDefault(f => f.Name == member.Field);
+            if (field.BitWidth is not null)
+                throw new IrUnsupportedException("__alignof__ applied to a bit-field");
+            return FoldAlignment(expression.Type, it, field.Alignment, _structPacks.GetValueOrDefault(owner));
+        }
+        return FoldAlignment(expression.Type, it);
+    }
+
+    private CExpr FoldAlignment(CType type, Item it, int alignment = 0, int pack = 0)
+    {
         RuntimeLayoutUses.Add(new(type, "_Alignof", new SrcPos(it.Position.Line, it.Position.Column)));
         long align;
-        try { align = AlignOfConst(type); }
+        try { align = Math.Max(AlignOfConst(type), alignment); }
         catch (IrUnsupportedException exception)
         {
             throw new IrUnsupportedException("_Alignof: " + exception.Message);
         }
+        if (pack != 0) align = Math.Min(align, pack);
         return new LitInt(align.ToString(System.Globalization.CultureInfo.InvariantCulture), align) { Type = CType.SizeT };
     }
 
@@ -2086,7 +2483,8 @@ internal sealed partial class IrBuilder
         var requested = RequestedDeclarationAlignment(type);
         if (requested != 0)
             CheckAlignasStrictEnough(requested, declaredType ?? ResolveType(type), type);
-        return Math.Max(requested, (declaredType ?? ResolveType(type)).AlignmentOverride);
+        var complete = declaredType ?? ResolveType(type);
+        return Math.Max(requested, Math.Max(complete.AlignmentOverride, NamedAlignment(complete)));
     }
 
     private int RequestedDeclarationAlignment(Item type) => type.Content switch
@@ -2117,8 +2515,8 @@ internal sealed partial class IrBuilder
     {
         if (alignment < 0 || (alignment != 0 && (alignment & (alignment - 1)) != 0))
             throw new IrUnsupportedException("requested alignment is not a positive power of 2");
-        if (alignment > 128)
-            throw new IrUnsupportedException("requested alignment must be no greater than 128");
+        if (alignment > 65536)
+            throw new IrUnsupportedException("requested alignment must be no greater than 65536");
         return (int)alignment;
     }
 
@@ -2132,6 +2530,11 @@ internal sealed partial class IrBuilder
             C.AttrCall a when Tok(a.Arg0).Trim('_') == "aligned" =>
                 CheckedAlignment(ConstEval(BuildExpr(a.Arg2)) ?? throw new IrUnsupportedException("non-constant GNU alignment")),
             C.AttrIdent a when Tok(a.Arg0).Trim('_') == "packed" => 0,
+            C.AttrIdent a when Tok(a.Arg0).Trim('_') == "aligned" => GnuMaximumNaturalAlignment,
+            C.AttrIdent a when Tok(a.Arg0).Trim('_') is "unused" or "deprecated" => 0,
+            C.AttrCall a when Tok(a.Arg0).Trim('_') == "deprecated" && TryStringLiteral(a.Arg2) is not null => 0,
+            C.AttrIdent a => throw UnsupportedAttribute(a.Arg0),
+            C.AttrCall a => throw UnsupportedAttribute(a.Arg0),
             _ => throw new IrUnsupportedException("unsupported GNU aggregate attribute"),
         };
         return Walk(attrs.Arg3);
@@ -2291,12 +2694,21 @@ internal sealed partial class IrBuilder
         switch (it.Content)
         {
             case C.Block b:
-                _symbols.EnterScope();
+                EnterCScope();
+                Dictionary<string, string>? labels = null;
                 // C90 requires all declarations to precede statements in a block; a
                 // declaration after a statement ("mixed declarations") is C99+.
                 var sawNonDecl = false;
                 FlattenStmts(b.Arg2, x =>
                 {
+                    if (x.Content is C.StmtGnuLocalLabels local)
+                    {
+                        if (sawNonDecl || stmts.Count != 0)
+                            throw new IrUnsupportedException("GNU local labels must precede block declarations and statements");
+                        if (labels is null) _localLabelScopes.Push(labels = new(StringComparer.Ordinal));
+                        DeclareLocalLabels(local.Arg1, labels);
+                        return;
+                    }
                     if (x.Content is C.StmtDecl) { if (sawNonDecl) { Gate(1999, "mixed declarations and code", x); } }
                     else { sawNonDecl = true; }
                     stmts.Add(BuildStmt(x));
@@ -2305,7 +2717,8 @@ internal sealed partial class IrBuilder
                 // block is the goto-restart body, so recognition is necessarily block-level.
                 stmts = RewriteSetjmpCaptures(stmts);
                 stmts = RewriteScopeCleanups(stmts);
-                _symbols.ExitScope();
+                if (labels is not null) _localLabelScopes.Pop();
+                ExitCScope();
                 break;
             case C.BlockEmpty:
                 break;
@@ -2337,6 +2750,14 @@ internal sealed partial class IrBuilder
 
     private CStmt BuildStmt(Item it)
     {
+        var section = _resolvedSection;
+        _resolvedSection = null;
+        try { return BuildStatement(it); }
+        finally { _resolvedSection = section; }
+    }
+
+    private CStmt BuildStatement(Item it)
+    {
         var pos = SrcPos.From(it);
         switch (it.Content)
         {
@@ -2344,9 +2765,16 @@ internal sealed partial class IrBuilder
             case C.BlockEmpty: return BuildBlock(it);
             case C.StmtDecl d: return BuildDeclStmt(d.Arg0) with { Pos = pos };
             case C.StmtGnuDeclaration d: return BuildGnuCleanupDeclaration(d.Arg0, d.Arg1) with { Pos = pos };
+            case C.StmtGnuAttribute attribute:
+                if (attribute.Arg0.Content is C.GnuFunctionAttrs { Arg3.Content: C.AttrIdent name }
+                    && Tok(name.Arg0).Trim('_') == "fallthrough")
+                    return new FallthroughMarker { Pos = pos };
+                throw new IrUnsupportedException("unsupported GNU null statement attribute");
             case C.StmtStaticDecl s: return BuildStmtStaticDecl(s) with { Pos = pos };
+            case C.StmtAttributedStaticDecl s: return BuildStaticLocalDecls(s.Arg2, s.Arg3, s.Arg1) with { Pos = pos };
             case C.StmtStaticStructInit s: return BuildStmtStaticStructInit(s.Arg1, s.Arg2, s.Arg5, designated: false) with { Pos = pos };
             case C.StmtStaticStructDesignated s: return BuildStmtStaticStructInit(s.Arg1, s.Arg2, s.Arg5, designated: true) with { Pos = pos };
+            case C.StmtStaticEmptyInit s: return BuildOrderedEmptyStatic(new(s.Arg1, s.Arg2, OrderedDeclarationKind.Empty)) with { Pos = pos };
             // Block-scope `static` arrays — pinned global storage under a mangled
             // name (same static storage duration as a file-scope array).
             case C.StmtStaticArr s: return BuildStaticLocalArr(s.Arg1, s.Arg2, s.Arg3, null) with { Pos = pos };
@@ -2369,8 +2797,8 @@ internal sealed partial class IrBuilder
             // type has no storage, so C allows this; dotcc hoists the definition
             // into the top-level type section (deduped by tag, exactly as a
             // file-scope definition) and the statement emits nothing.
-            case C.StmtStructDef s: BuildStructDef(Tok(s.Arg1), s.Arg3, null, isUnion: false, pack: SourcePacking.Of(it)); return EmptyStmt(pos);
-            case C.StmtUnionDef s: BuildStructDef(Tok(s.Arg1), s.Arg3, null, isUnion: true, pack: SourcePacking.Of(it)); return EmptyStmt(pos);
+            case C.StmtStructDef s: BuildStructDef(Tok(s.Arg1), s.Arg4, null, isUnion: false, pack: SourcePacking.Of(it)); return EmptyStmt(pos);
+            case C.StmtUnionDef s: BuildStructDef(Tok(s.Arg1), s.Arg4, null, isUnion: true, pack: SourcePacking.Of(it)); return EmptyStmt(pos);
             case C.StmtAggregateTypeDeclaration d: BuildAggregateTypeDeclaration(d.Arg0, it); return EmptyStmt(pos);
             // Block-scope `_Static_assert(expr[, "msg"]);` — compile-time only,
             // evaluated exactly like the file-scope forms; a holding assertion
@@ -2401,6 +2829,12 @@ internal sealed partial class IrBuilder
                 CheckNodiscardDiscarded(stmtExpr, pos);
                 return new ExprStmt(stmtExpr) { Pos = pos };
             }
+            case C.StmtAsmClobber a: return BuildAsmClobber(a.Arg2, a.Arg6, pos);
+            case C.StmtVolatileAsmClobber a: return BuildAsmClobber(a.Arg3, a.Arg7, pos);
+            case C.StmtAsmOperand a: return BuildAsmOperand(a.Arg2, a.Arg4, a.Arg6, pos);
+            case C.StmtVolatileAsmOperand a: return BuildAsmOperand(a.Arg3, a.Arg5, a.Arg7, pos);
+            case C.StmtAsmInputClobber a: return BuildAsmInputClobber(a.Arg3, a.Arg6, a.Arg8, a.Arg11, pos);
+            case C.StmtAsmTiedOperand a: return BuildAsmTiedOperand(a.Arg2, a.Arg4, a.Arg6, a.Arg9, a.Arg11, pos);
             case C.StmtEmpty: return new Block(System.Array.Empty<CStmt>()) { Pos = pos };
             case C.StmtIf s:
             {
@@ -2435,9 +2869,21 @@ internal sealed partial class IrBuilder
             // A case/default label NESTED in a switch body statement (Duff's device).
             // BuildSwitch handles the top-level ones; a nested one reaches here.
             case C.CaseLabel cl: return new CaseLabelStmt(RequireNoRuntimeIntrinsic(BuildExpr(cl.Arg1), "case label"), BuildStmt(cl.Arg3)) { Pos = pos };
+            case C.CaseRangeLabel cl:
+                var range = BuildCaseRange(cl);
+                return new CaseLabelStmt(range.CaseExpr, BuildStmt(cl.Arg5)) { HiExpr = range.HiExpr, Pos = pos };
             case C.DefaultLabel dl: return new CaseLabelStmt(null, BuildStmt(dl.Arg2)) { Pos = pos };
-            case C.StmtGoto s: return new Goto(Tok(s.Arg1)) { Pos = pos };
-            case C.StmtLabel s: return new Labeled(Tok(s.Arg0), BuildStmt(s.Arg2)) { Pos = pos };
+            case C.StmtGoto s: return new Goto(ResolveLocalLabel(Tok(s.Arg1))) { Pos = pos };
+            case C.StmtComputedGoto s: return BuildComputedGoto(s.Arg2) with { Pos = pos };
+            case C.StmtLabel s:
+                var label = ResolveLocalLabel(Tok(s.Arg0));
+                _statementExpressionLabels?.Add(label);
+                return new Labeled(label, BuildStmt(s.Arg2)) { Pos = pos };
+            case C.StmtAttributedExpressionLabel s:
+                if (s.Arg2.Content is not C.GnuFunctionAttrs { Arg3.Content: C.AttrIdent annotation }
+                    || Tok(annotation.Arg0).Trim('_') is not ("unused" or "hot" or "cold"))
+                    throw new IrUnsupportedException("unsupported GNU label attribute");
+                return new Labeled(ResolveLocalLabel(Tok(s.Arg0)), new ExprStmt(BuildCommaExpr(s.Arg3))) { Pos = pos };
             // A block-scope enum definition has no storage — register its
             // constants and emit nothing (an empty block).
             case C.StmtEnumDefAnonymous s: RegisterEnum(null, null, s.Arg2); return EmptyStmt(pos);
@@ -2488,6 +2934,12 @@ internal sealed partial class IrBuilder
                     labels.Add(new SwitchLabel(RequireNoRuntimeIntrinsic(BuildExpr(cl.Arg1), "case label")));
                     Walk(cl.Arg3);
                     break;
+                case C.CaseRangeLabel cl:
+                    if (body.Count > 0) { Flush(); }
+                    open = true;
+                    labels.Add(BuildCaseRange(cl));
+                    Walk(cl.Arg5);
+                    break;
                 case C.DefaultLabel dl:
                     if (body.Count > 0) { Flush(); }
                     open = true;
@@ -2516,10 +2968,10 @@ internal sealed partial class IrBuilder
             }
         }
 
-        _symbols.EnterScope();
+        EnterCScope();
         foreach (var it in raw) { Walk(it); }
         Flush();
-        _symbols.ExitScope();
+        ExitCScope();
         if ((_warnings & WarningFlags.ImplicitFallthrough) != 0) { CheckImplicitFallthrough(sections); }
         // `switch (setjmp(env)) { … }` — a value-capturing setjmp whose region is exactly
         // this switch. Rewrite the subject to a synthetic capture var reset to 0 and wrap
@@ -2602,9 +3054,13 @@ internal sealed partial class IrBuilder
     /// possibly under a stack of goto labels (<c>a: b: case 1: stmt</c>) — the
     /// shape <see cref="BuildSwitch"/> must split so the goto labels land AFTER
     /// the case labels in the emitted section (C# label placement).</summary>
+    private SwitchLabel BuildCaseRange(C.CaseRangeLabel label) => new(
+        RequireNoRuntimeIntrinsic(BuildExpr(label.Arg1), "case range"),
+        RequireNoRuntimeIntrinsic(BuildExpr(label.Arg3), "case range"));
+
     private static bool LeadsToCase(Item it) => it.Content switch
     {
-        C.CaseLabel or C.DefaultLabel => true,
+        C.CaseLabel or C.CaseRangeLabel or C.DefaultLabel => true,
         C.StmtLabel ls => LeadsToCase(ls.Arg2),
         _ => false,
     };
@@ -2773,7 +3229,10 @@ internal sealed partial class IrBuilder
         C.Decl => BuildDecl(it),
         // `auto x = E;` (C23 type inference) and `auto Type x …` (redundant
         // pre-C23 storage class). See BuildDeclAutoInfer / BuildDeclList.
-        C.DeclAutoInfer d => BuildDeclAutoInfer(d),
+        C.DeclAutoInfer d => BuildDeclAutoInfer(d.Arg0, d.Arg1, d.Arg3),
+        C.DeclAutoInferAttributed d => BuildDeclAutoInfer(d.Arg0, d.Arg1, d.Arg4, attributes: d.Arg2),
+        C.DeclConstAutoInfer d => BuildDeclAutoInfer(d.Arg1, d.Arg2, d.Arg4, TypeQual.Const),
+        C.DeclConstAutoInferAttributed d => BuildDeclAutoInfer(d.Arg1, d.Arg2, d.Arg5, TypeQual.Const, d.Arg3),
         C.DeclAutoStorage d => BuildDeclList(d.Arg1, d.Arg2),
         C.DeclRegisterStorage d => BuildDeclList(d.Arg1, d.Arg2),
         C.DeclFunctionProto d => BuildBlockFunctionPrototype(d.Arg0),
@@ -2795,11 +3254,12 @@ internal sealed partial class IrBuilder
         C.DeclU32CharArrStrSized d => BuildDeclCharArrStr(d.Arg0, d.Arg1, CharArrSize(d.Arg2), d.Arg4, wide: true),
         C.DeclU8CharArrStr d => BuildDeclCharArrStr(d.Arg0, d.Arg1, null, d.Arg5, wide: true),
         C.DeclU8CharArrStrSized d => BuildDeclCharArrStr(d.Arg0, d.Arg1, CharArrSize(d.Arg2), d.Arg4, wide: true),
-        C.DeclStructInit d => BuildDeclStructInit(d),
+        C.DeclStructInit d => BuildDeclStructInit(d.Arg0, d.Arg1, d.Arg4),
         // `T x = { .field = … };` — C99 designated struct/union initializer.
-        C.DeclStructDesignated d => BuildLocalInit(d.Arg1, ResolveType(d.Arg0), () => BuildStructDesignated(ResolveType(d.Arg0), d.Arg4), DeclarationAlignment(d.Arg0)),
+        C.DeclStructDesignated d => BuildDeclStructInit(d.Arg0, d.Arg1, d.Arg4, designated: true),
         // `T x = {};` — C23 empty initializer (zero value).
-        C.DeclEmptyInit d => Gated(2023, "empty initializer", d.Arg1, BuildLocalInit(d.Arg1, ResolveType(d.Arg0), () => new DefaultLit { Type = ResolveType(d.Arg0) }, DeclarationAlignment(d.Arg0))),
+        C.DeclEmptyInit d => Gated(_gate?.GnuExtensions == true ? 1990 : 2023, "empty initializer", d.Arg1,
+            BuildDeclStructInit(d.Arg0, d.Arg1, null)),
         C.DeclArr d => BuildArrDecl(d.Arg0, d.Arg1, d.Arg2, null, implicitSize: false),
         C.DeclArrEmptyInit d => BuildArrDecl(d.Arg0, d.Arg1, d.Arg2, null, implicitSize: false),
         C.DeclArrInit d => BuildArrDecl(d.Arg0, d.Arg1, d.Arg2, d.Arg5, implicitSize: false),
@@ -2828,9 +3288,11 @@ internal sealed partial class IrBuilder
     /// in the function's scope. The statement itself emits nothing.</summary>
     private CStmt BuildStmtStaticDecl(C.StmtStaticDecl n) => BuildStaticLocalDecls(n.Arg1, n.Arg2);
 
-    private CStmt BuildStaticLocalDecls(Item typeItem, Item declarators)
+    private CStmt BuildStaticLocalDecls(Item typeItem, Item declarators, Item? attributes = null)
     {
         _sawThreadLocalSpec = false;
+        var placement = attributes is null ? (Alignment: 0, Section: (string?)null) : ReadGnuObjectAttributes(attributes, allowSection: true);
+        _resolvedSection = MergeSections(_resolvedSection, placement.Section);
         WalkDeclList(typeItem, declarators, (name, initItem, type) =>
         {
             if (type.Unqualified is CType.Array array)
@@ -2848,46 +3310,60 @@ internal sealed partial class IrBuilder
                 var initializer = initItem is { } values
                     ? new PinnedArray(element, BuildArrayElems(element, dimensions, ParseInitList(values)), null) { Type = new CType.Pointer(element) }
                     : new PinnedArray(element, null, new LitInt(total.ToString(System.Globalization.CultureInfo.InvariantCulture), total) { Type = CType.Int }) { Type = new CType.Pointer(element) };
-                AddGlobalArray(name, type, initializer, $"{_symbols.Escape(name)}__s{_staticLocalSeq++}", DeclarationAlignment(typeItem, type), _sawThreadLocalSpec);
+                AddGlobalArray(name, type, initializer, $"{_symbols.Escape(name)}__s{_staticLocalSeq++}",
+                    Math.Max(placement.Alignment, DeclarationAlignment(typeItem, type)), _sawThreadLocalSpec);
                 return;
             }
             var sym = new Symbol
             {
-                Name = name, Kind = SymKind.Var, Type = type, Alignment = DeclarationAlignment(typeItem, type),
+                Name = name, Kind = SymKind.Var, Type = type,
+                Alignment = Math.Max(placement.Alignment, DeclarationAlignment(typeItem, type)),
                 Storage = Storage.Static, IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec,
                 TargetName = $"{_symbols.Escape(name)}__s{_staticLocalSeq++}",
             };
             CExpr? slInit = null;
             if (initItem is { } ii) { slInit = BuildStaticAggregateInitializer(sym.Type, () => BuildDeclaratorInitializer(sym.Type, ii)); EnsureNotEmbed(slInit); CheckQualifierDiscard(slInit, sym.Type, SrcPos.From(ii), "initialization"); }
             RegisterStaticLocal(sym, slInit);
-        }, staticLocal: true);
+        }, staticLocal: true, allowPlacement: true);
         return new DeclStmt(System.Array.Empty<LocalDecl>());
     }
 
     /// <summary>File-scope <c>static T x = { … };</c> — a once-initialised
     /// globals-struct field with a positional aggregate initializer.</summary>
-    private void BuildGlobalStructInit(Item typeItem, Item nameItem, Item initListItem)
+    private void BuildGlobalStructInit(Item typeItem, Item nameItem, Item? initListItem,
+        int alignment = 0, string? section = null)
     {
         _sawThreadLocalSpec = false;
+        if (initListItem is null && _gate?.GnuExtensions != true) Gate(2023, "empty initializer", nameItem);
         var type = ResolveType(typeItem);
         var position = SrcPos.From(nameItem);
         var declaration = RegisterScalarGlobal(new Symbol
         {
-            Name = Tok(nameItem), Alignment = DeclarationAlignment(typeItem, type), Kind = SymKind.Var, Type = type, Storage = Storage.Static, IsGlobal = true,
+            Name = Tok(nameItem), Alignment = Math.Max(alignment, DeclarationAlignment(typeItem, type)),
+            Kind = SymKind.Var, Type = type, Storage = Storage.Static, IsGlobal = true,
             IsThreadLocal = _sawThreadLocalSpec,
-        }, position);
+        }, position, section);
         if (declaration is null) return;
         CExpr initializer;
         if (type.Unqualified is CType.Array array)
         {
             var dimensions = new List<int>();
-            for (CType current = array; current.Unqualified is CType.Array dimension; current = dimension.Element)
+            bool inferOuter = array.Count is null;
+            for (CType current = inferOuter ? array.Element : array; current.Unqualified is CType.Array dimension; current = dimension.Element)
                 dimensions.Add(dimension.Count ?? throw new IrUnsupportedException("initialized array typedef requires complete constant bounds"));
             var element = array.FlatElement;
-            initializer = new PinnedArray(element, BuildArrayElems(element, dimensions, ParseInitList(initListItem)), null)
+            var items = initListItem is null ? [] : ParseInitList(initListItem);
+            IReadOnlyList<int>? shape = inferOuter && dimensions.Count == 0 ? null
+                : inferOuter ? InferOuterArrayDimensions(element, dimensions, items) : dimensions;
+            var values = BuildArrayElems(element, shape, items);
+            if (inferOuter)
+                declaration.Symbol.Type = (shape is null ? new CType.Array(element, values.Count)
+                    : MakeArrayType(element, shape)).WithQuals(type.Quals);
+            initializer = new PinnedArray(element, values, null)
                 { Type = new CType.Pointer(element) };
         }
-        else initializer = BuildStaticAggregateInitializer(type, () => BuildAggregateInit(type, initListItem));
+        else initializer = initListItem is null ? new DefaultLit { Type = type }
+            : BuildStaticAggregateInitializer(type, () => BuildAggregateInit(type, initListItem));
         ValidateThreadAggregateInitializer(declaration.Symbol, initializer);
         DefineRegisteredGlobal(declaration, initializer, hasInitializer: true, position);
     }
@@ -3026,7 +3502,32 @@ internal sealed partial class IrBuilder
         return new StructField(Tok(identifier), type, Alignment: DeclarationAlignment(returnType, type));
     }
 
-    private void BuildGlobalFnPtrArray(Item declarator, Item? initItem, bool scalarInitializer = false, bool isExtern = false)
+    private void BuildAttributedGlobalCallback(Item result, Item attributes, Item name, Item? parameters)
+    {
+        _sawThreadLocalSpec = false;
+        var callback = FnPtrType(result, parameters);
+        var placement = ReadGnuObjectAttributes(attributes, allowSection: true);
+        DeclareGlobalCallback(name, callback, Math.Max(DeclarationAlignment(result, callback), placement.Alignment),
+            null, isExtern: false, placement.Section);
+    }
+
+    private void DeclareGlobalCallback(Item name, CType callback, int alignment,
+        Item? initItem, bool isExtern, string? section = null)
+    {
+        var declaration = RegisterScalarGlobal(new Symbol
+        {
+            Name = Tok(name), Kind = SymKind.Var, Storage = isExtern ? Storage.Extern : Storage.Static,
+            IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec, Type = callback, Alignment = alignment,
+        }, SrcPos.From(name), section);
+        if (declaration is not null && !isExtern)
+        {
+            var initializer = initItem is { } value ? BuildExpr(value) : null;
+            DefineRegisteredGlobal(declaration, initializer, initItem is not null, SrcPos.From(name));
+        }
+    }
+
+    private void BuildGlobalFnPtrArray(Item declarator, Item? initItem, bool scalarInitializer = false, bool isExtern = false,
+        int explicitAlignment = 0, string? section = null)
     {
         _sawThreadLocalSpec = false;
         var (returnType, arrayName, callback) = CallbackDeclarator(declarator);
@@ -3034,16 +3535,7 @@ internal sealed partial class IrBuilder
         {
             if (initItem != null && !scalarInitializer)
                 throw new IrUnsupportedException("brace initializer for a scalar function pointer");
-            var declaration = RegisterScalarGlobal(new Symbol {
-                Name = Tok(scalar.Arg0), Kind = SymKind.Var, Storage = isExtern ? Storage.Extern : Storage.Static,
-                IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec, Type = callback,
-                Alignment = DeclarationAlignment(returnType, callback),
-            }, SrcPos.From(declarator));
-            if (declaration != null && !isExtern)
-            {
-                var init = initItem is { } value ? BuildExpr(value) : null;
-                DefineRegisteredGlobal(declaration, init, initItem != null, SrcPos.From(declarator));
-            }
+            DeclareGlobalCallback(scalar.Arg0, callback, DeclarationAlignment(returnType, callback), initItem, isExtern);
             return;
         }
         if (scalarInitializer)
@@ -3057,11 +3549,14 @@ internal sealed partial class IrBuilder
         };
         var element = callback;
         var threadLocal = _sawThreadLocalSpec;
-        var alignment = DeclarationAlignment(returnType, element);
+        var alignment = Math.Max(explicitAlignment, DeclarationAlignment(returnType, element));
         var inferOuter = arrayName.Content is C.FnPtrArrayNameImplicitOuter;
         if (isExtern && inferOuter) throw new IrUnsupportedException("extern callback array with an incomplete outer dimension");
         if (isExtern) BuildExternArr(element, name, dimensions, threadLocal);
-        else BuildGlobalArr(element, name, dimensions, initItem, null, inferOuter: inferOuter, alignment: alignment, threadLocal: threadLocal);
+        else if (initItem is null && arrayName.Content is C.FnPtrArrayNameImplicit && section is null)
+            DeclareTentativeArray(element, name, threadLocal, alignment);
+        else BuildGlobalArr(element, name, dimensions, initItem, null, inferOuter: inferOuter,
+            alignment: alignment, threadLocal: threadLocal, section: section);
     }
 
     private CStmt BuildLocalCallback(Item declarator, Item? initializer, bool braces = false)
@@ -3118,6 +3613,7 @@ internal sealed partial class IrBuilder
     /// only in the dropped <c>auto</c> keyword.</summary>
     private CStmt BuildDeclList(Item typeItem, Item listItem)
     {
+        var (declarationCleanup, declarationAlignment) = PeelCleanupAttributes(ref typeItem);
         // Most declarations are all-scalar → one DeclStmt (the historical shape).
         // An ARRAY declarator in the list (`char *str=NULL, numbuf[LEN];`) lowers
         // to its own ArrayDecl (stackalloc) interleaved in source order; the whole
@@ -3146,12 +3642,14 @@ internal sealed partial class IrBuilder
                         $"'{name}': only integer constexpr objects are supported (float/pointer/struct/array constexpr is not built yet)");
                 }
                 Flush();
-                stmts.Add(BuildFixedLocalArray(name, type, DeclarationAlignment(typeItem, type), initItem));
+                stmts.Add(BuildFixedLocalArray(name, type,
+                    Math.Max(declarationAlignment, DeclarationAlignment(typeItem, type)), initItem));
                 return;
             }
             var sym = _symbols.Declare(new Symbol
             {
-                Name = name, Alignment = DeclarationAlignment(typeItem, type), Kind = SymKind.Var, Storage = Storage.Auto,
+                Name = name, Alignment = Math.Max(declarationAlignment, DeclarationAlignment(typeItem, type)),
+                Kind = SymKind.Var, Storage = Storage.Auto,
                 // const-qualified for the same write-to-const coverage as the
                 // file-scope form.
                 Type = _sawConstexprSpec ? type.WithQuals(TypeQual.Const) : type,
@@ -3160,10 +3658,25 @@ internal sealed partial class IrBuilder
             CExpr? sInit = null;
             if (initItem is { } ii) { sInit = BuildDeclaratorInitializer(sym.Type, ii); EnsureNotEmbed(sInit); CheckQualifierDiscard(sInit, sym.Type, SrcPos.From(ii), "initialization"); }
             if (sym.IsConstexpr) { BindConstexpr(sym, sInit, SrcPos.From(typeItem)); }
+            else RecordLocalInitializer(sym, sInit);
             scalars.Add(new LocalDecl(sym, sInit));
+        }, registerCleanup: (name, cleanup) =>
+        {
+            if (scalars.Count == 0 || scalars[^1].Sym.Name != name)
+            {
+                if (stmts.LastOrDefault() is not ArrayDecl array || array.Sym.Name != name)
+                    throw new IrUnsupportedException("GNU cleanup requires an automatic object");
+                stmts[^1] = AddCleanup(array, cleanup);
+                return;
+            }
+            var local = scalars[^1];
+            scalars.RemoveAt(scalars.Count - 1);
+            Flush();
+            stmts.Add(AddCleanup(new DeclStmt([local]), cleanup));
         });
         Flush();
-        return stmts.Count == 1 ? stmts[0] : new Seq(stmts);
+        CStmt built = stmts.Count == 1 ? stmts[0] : new Seq(stmts);
+        return declarationCleanup is null ? built : AddCleanup(built, declarationCleanup);
     }
 
     /// <summary>Interpret each list initializer against its own declarator type.
@@ -3175,8 +3688,8 @@ internal sealed partial class IrBuilder
             BuildFieldInitializer(type, new InitGroup(ParseInitList(initializer))),
         C.MemberInitListOne or C.MemberInitListCons or C.MemberInitListTrail =>
             BuildStructDesignated(type, initializer),
-        C.DeclItemListEmptyHead or C.DeclItemTailEmptyInit or C.MemberInitEmpty =>
-            Gated(2023, "empty initializer", initializer,
+        C.DeclItemListEmptyHead or C.DeclItemTailEmptyInit or C.DeclItemGnuAttributesEmpty or C.MemberInitEmpty =>
+            Gated(_gate?.GnuExtensions == true ? 1990 : 2023, "empty initializer", initializer,
                 BuildFieldInitializer(type, new InitGroup(System.Array.Empty<Init>()))),
         _ when type.Unqualified is CType.Array =>
             BuildFieldInitializer(type, new InitVal(BuildExpr(initializer))),
@@ -3188,13 +3701,26 @@ internal sealed partial class IrBuilder
     /// every expression, so the declared symbol simply takes the initializer's
     /// type and lowers like any scalar local (codegen prints the inferred C#
     /// type). gcc <c>__auto_type</c> / C++ <c>auto</c> / C# <c>var</c> shape.</summary>
-    private DeclStmt BuildDeclAutoInfer(C.DeclAutoInfer n)
+    private DeclStmt BuildDeclAutoInfer(Item keyword, Item name, Item initializer,
+        TypeQual qualifiers = default, Item? attributes = null)
     {
-        Gate(2023, "auto` type inference", n.Arg1);
-        var init = BuildExpr(n.Arg3);
+        var gnu = Tok(keyword) == "__auto_type";
+        if (!gnu) Gate(2023, "auto` type inference", name);
+        var init = BuildExpr(initializer);
         EnsureNotEmbed(init);
-        var sym = _symbols.Declare(new Symbol { Name = Tok(n.Arg1), Kind = SymKind.Var, Type = init.Type, Storage = Storage.Auto });
-        return new DeclStmt(new[] { new LocalDecl(sym, init) });
+        var type = (gnu ? LvalueConvert(init.Type) : init.Type).WithQuals(qualifiers);
+        string? cleanup = null;
+        var alignment = attributes is { } list
+            ? ReadGnuObjectAttributes(list, allowSection: false, allowCleanup: function => cleanup = function).Alignment : 0;
+        var sym = _symbols.Declare(new Symbol
+        {
+            Name = Tok(name), Kind = SymKind.Var, Type = type, Storage = Storage.Auto, Alignment = alignment,
+        });
+        if (gnu && _statementExpressionLabels is { Count: 0 } && type.IsInteger &&
+            !init.Type.IsVolatile && ConstEval(init) is { } constant)
+            _gnuAutoConstants.Add(sym, constant);
+        var local = new LocalDecl(sym, init);
+        return new DeclStmt([local]) { ScopeCleanup = cleanup is null ? null : CleanupCall(sym, cleanup) };
     }
 
     /// <summary>Walk a comma-separated init-declarator list, invoking
@@ -3204,10 +3730,16 @@ internal sealed partial class IrBuilder
     /// each subsequent declarator rebuilds its type from the pointer-stripped
     /// element plus its own <c>*</c>s (so <c>int *a, b;</c> ⇒ a:int*, b:int).
     /// Shared by local (<see cref="BuildDecl"/>) and file-scope declarations.</summary>
-    private void WalkDeclList(Item typeItem, Item listItem, Action<string, Item?, CType> add, bool staticLocal = false)
+    private void WalkDeclList(Item typeItem, Item listItem, Action<string, Item?, CType> add,
+        bool staticLocal = false, bool aggregateMembers = false, bool allowPlacement = false,
+        Action<string, string>? registerCleanup = null, Action<string>? registerPacked = null,
+        Action<string, string, CType>? registerAlias = null, bool allowWeakData = false)
     {
         var baseType = staticLocal ? ResolveStaticLocalType(typeItem) : ResolveType(typeItem);
+        if (_resolvedSection is not null && !allowPlacement)
+            throw new IrUnsupportedException("GNU section placement requires static storage");
         var threadLocal = _sawThreadLocalSpec;
+        int? incompleteCount = aggregateMembers ? 0 : null;
         var originalAdd = add;
         add = (name, initializer, type) =>
         {
@@ -3236,6 +3768,42 @@ internal sealed partial class IrBuilder
                 dimensions.AddRange(TryConstDims(more) ?? throw new IrUnsupportedException("non-constant grouped array bound"));
             add(name, initializer, dimensions.Count == 0 ? type : MakeArrayType(type, dimensions));
         }
+        void AddAttributed(Item name, Item attributes, Item? initializer, CType type)
+        {
+            if (!allowPlacement)
+            {
+                string? cleanup = null;
+                var localAlignment = ReadGnuObjectAttributes(attributes, allowSection: false,
+                    allowCleanup: registerCleanup is null ? null : selected => cleanup = selected,
+                    registerPacked: registerPacked is null ? null : () => registerPacked(Tok(name))).Alignment;
+                if (localAlignment > type.AlignmentOverride) type = type with { AlignmentOverride = localAlignment };
+                add(Tok(name), initializer, type);
+                if (cleanup is not null) registerCleanup!(Tok(name), cleanup);
+                return;
+            }
+            var previous = _resolvedSection;
+            var previousWeak = _resolvedWeakData;
+            string? alias = null;
+            bool weak = false;
+            var (alignment, section) = ReadGnuObjectAttributes(attributes, allowSection: true,
+                allowAlias: registerAlias is null ? null : target =>
+                {
+                    if (alias is not null) throw new IrUnsupportedException("duplicate GNU object alias attribute");
+                    alias = target;
+                }, allowWeak: allowWeakData ? () => weak = true : null);
+            if (alias is not null)
+            {
+                if (initializer is not null || section is not null || alignment != 0)
+                    throw new IrUnsupportedException("GNU object alias cannot define independent storage");
+                registerAlias!(Tok(name), alias, type);
+                return;
+            }
+            _resolvedSection = MergeSections(previous, section);
+            _resolvedWeakData = weak;
+            if (alignment > type.AlignmentOverride) type = type with { AlignmentOverride = alignment };
+            try { add(Tok(name), initializer, type); }
+            finally { _resolvedSection = previous; _resolvedWeakData = previousWeak; }
+        }
         void WalkTail(Item it, CType tailType)
         {
             switch (it.Content)
@@ -3247,6 +3815,10 @@ internal sealed partial class IrBuilder
                 case C.DeclItemTailPtr p: WalkTail(p.Arg1, PointerType(tailType)); break;
                 case C.DeclItemTailConstPtr p: WalkTail(p.Arg2, PointerType(tailType).WithQuals(TypeQual.Const)); break;
                 case C.DeclItemTailPlain t: WalkTail(t.Arg0, tailType); break;
+                case C.DeclItemTailPrefixAttributes t:
+                    var placement = ReadGnuObjectAttributes(t.Arg0, allowSection: false);
+                    WalkTail(t.Arg1, tailType with { AlignmentOverride = Math.Max(tailType.AlignmentOverride, placement.Alignment) });
+                    break;
                 case C.DeclItemGrouped d: AddGrouped(d.Arg0, null, null, tailType); break;
                 case C.DeclItemGroupedArray d: AddGrouped(d.Arg0, d.Arg1, null, tailType); break;
                 case C.DeclItemGroupedInit d: AddGrouped(d.Arg0, null, d.Arg2, tailType); break;
@@ -3254,8 +3826,10 @@ internal sealed partial class IrBuilder
                 case C.DeclItemGroupedArrayInit d: AddGrouped(d.Arg0, d.Arg1, d.Arg4, tailType); break;
                 case C.DeclItem di: add(Tok(di.Arg0), null, tailType); break;
                 case C.DeclItemInit di: add(Tok(di.Arg0), di.Arg2, tailType); break;
-                case C.DeclItemGnuAttributes di: ValidateGnuObjectAttribute(di.Arg1); add(Tok(di.Arg0), null, tailType); break;
-                case C.DeclItemGnuAttributesInit di: ValidateGnuObjectAttribute(di.Arg1); add(Tok(di.Arg0), di.Arg3, tailType); break;
+                case C.DeclItemGnuAttributes di: AddAttributed(di.Arg0, di.Arg1, null, tailType); break;
+                case C.DeclItemGnuAttributesInit di: AddAttributed(di.Arg0, di.Arg1, di.Arg3, tailType); break;
+                case C.DeclItemGnuAttributesEmpty di: AddAttributed(di.Arg0, di.Arg1, it, tailType); break;
+                case C.DeclItemGnuAttributesBrace di: AddAttributed(di.Arg0, di.Arg1, di.Arg4, tailType); break;
                 case C.DeclItemTailBraceInit di: add(Tok(di.Arg0), di.Arg3, tailType); break;
                 case C.DeclItemTailDesignatedInit di: add(Tok(di.Arg0), di.Arg3, tailType); break;
                 case C.DeclItemTailEmptyInit di: add(Tok(di.Arg0), it, tailType); break;
@@ -3264,8 +3838,8 @@ internal sealed partial class IrBuilder
                 // array of int*); the consumer decides the lowering (local →
                 // ArrayDecl/stackalloc, struct member → fixed buffer).
                 case C.DeclItemTailFlexArr a:
-                    Gate(1999, "flexible array member", it);
-                    add(Tok(a.Arg0), null, new CType.Array(tailType, 0));
+                    if (aggregateMembers) Gate(1999, "flexible array member", it);
+                    add(Tok(a.Arg0), null, new CType.Array(tailType, incompleteCount));
                     break;
                 case C.DeclItemTailArr a:
                     add(Tok(a.Arg0), null, MakeArrayType(tailType,
@@ -3301,6 +3875,11 @@ internal sealed partial class IrBuilder
                         TryConstDims(a.Arg1) ?? throw new IrUnsupportedException("non-constant array bound in a multi-declarator head")));
                     WalkTail(a.Arg3, element);
                     break;
+                case C.DeclItemListIncompleteArrayHead a:
+                    if (aggregateMembers) Gate(1999, "flexible array member", it);
+                    add(Tok(a.Arg0), null, new CType.Array(baseType, incompleteCount));
+                    WalkTail(a.Arg4, element);
+                    break;
                 case C.DeclItemListArrayHeadInit a:
                     add(Tok(a.Arg0), a.Arg4, MakeArrayType(baseType,
                         TryConstDims(a.Arg1) ?? throw new IrUnsupportedException("non-constant array bound in a multi-declarator head")));
@@ -3320,10 +3899,12 @@ internal sealed partial class IrBuilder
                     or C.DeclItemGroupedBraceInit or C.DeclItemGroupedArrayInit:
                     WalkTail(it, baseType); break;
                 case C.DeclItemInit di: add(Tok(di.Arg0), di.Arg2, baseType); break;
-                case C.DeclItemGnuAttributes di: ValidateGnuObjectAttribute(di.Arg1); add(Tok(di.Arg0), null, baseType); break;
-                case C.DeclItemGnuAttributesInit di: ValidateGnuObjectAttribute(di.Arg1); add(Tok(di.Arg0), di.Arg3, baseType); break;
+                case C.DeclItemGnuAttributes di: AddAttributed(di.Arg0, di.Arg1, null, baseType); break;
+                case C.DeclItemGnuAttributesInit di: AddAttributed(di.Arg0, di.Arg1, di.Arg3, baseType); break;
+                case C.DeclItemGnuAttributesEmpty di: AddAttributed(di.Arg0, di.Arg1, it, baseType); break;
+                case C.DeclItemGnuAttributesBrace di: AddAttributed(di.Arg0, di.Arg1, di.Arg4, baseType); break;
                 case C.DeclItemTailPlain t: WalkTail(t.Arg0, element); break;
-                case C.DeclItemTailPtr or C.DeclItemTailConstPtr: WalkTail(it, element); break;
+                case C.DeclItemTailPtr or C.DeclItemTailConstPtr or C.DeclItemTailPrefixAttributes: WalkTail(it, element); break;
                 case C.DeclItemTailFlexArr or C.DeclItemTailArr or C.DeclItemTailArrInit or C.DeclItemTailImplicitArrInit: WalkTail(it, element); break;
                 case C.DeclItemTailStringArray or C.DeclItemTailSizedStringArray: WalkTail(it, element); break;
                 case C.DeclItemTailBraceInit or C.DeclItemTailDesignatedInit or C.DeclItemTailEmptyInit: WalkTail(it, element); break;
@@ -3428,6 +4009,7 @@ internal sealed partial class IrBuilder
     {
         RequireCompleteObject(elem, "array element");
         var name = Tok(nameItem);
+        alignment = Math.Max(alignment, ReadArrayPlacement(ref dimsItem, allowSection: false).Alignment);
         var dims = dimsItem is { } di ? TryConstDims(di) : null;
 
         CType arrType;
@@ -3514,12 +4096,16 @@ internal sealed partial class IrBuilder
     /// <summary><c>struct Point p = {3, 4};</c> — a local declaration with a
     /// positional aggregate initializer. Types the symbol as the struct and
     /// builds a <see cref="StructInit"/> from the brace list.</summary>
-    private CStmt BuildDeclStructInit(C.DeclStructInit n)
+    private CStmt BuildDeclStructInit(Item specifier, Item name, Item? initializer, bool designated = false)
     {
-        var type = ResolveType(n.Arg0);
-        if (type.Unqualified is CType.Array)
-            return BuildFixedLocalArray(Tok(n.Arg1), type, DeclarationAlignment(n.Arg0), n.Arg4);
-        return BuildLocalInit(n.Arg1, type, () => BuildAggregateInit(type, n.Arg4), DeclarationAlignment(n.Arg0));
+        var (cleanup, alignment) = PeelCleanupAttributes(ref specifier);
+        var type = ResolveType(specifier);
+        alignment = Math.Max(alignment, DeclarationAlignment(specifier, type));
+        CStmt declaration = type.Unqualified is CType.Array
+            ? BuildFixedLocalArray(Tok(name), type, alignment, initializer, zero: initializer is null)
+            : BuildLocalInit(name, type, () => initializer is not { } init ? new DefaultLit { Type = type }
+                : designated ? BuildStructDesignated(type, init) : BuildAggregateInit(type, init), alignment);
+        return cleanup is null ? declaration : AddCleanup(declaration, cleanup);
     }
 
     /// <summary>Declare a single block local of <paramref name="type"/> with an
@@ -3530,6 +4116,7 @@ internal sealed partial class IrBuilder
         var sym = _symbols.Declare(new Symbol { Name = Tok(nameItem), Alignment = alignment, Kind = SymKind.Var, Type = type, Storage = Storage.Auto });
         var init = buildInitializer();
         EnsureNotEmbed(init);
+        RecordLocalInitializer(sym, init);
         return new DeclStmt(new[] { new LocalDecl(sym, init) });
     }
 
@@ -3555,18 +4142,20 @@ internal sealed partial class IrBuilder
     private CExpr BuildAggregateInit(CType type, Item initListItem) =>
         BuildFieldInitializer(type, new InitGroup(ParseInitList(initListItem)));
 
-    private For BuildForDecl(C.StmtForDecl s)
+    private CStmt BuildForDecl(C.StmtForDecl s)
     {
         // for ( <decl> ; <cond> ; <post> ) <body> — Arg2 is the ScopeEnter epsilon;
         // Decl=Arg3, ForCond=Arg5, ForPost=Arg7, body=Arg9 (see legacy StmtForDecl).
-        _symbols.EnterScope();
+        EnterCScope();
         Gate(1999, "for-loop initializer declaration", s.Arg3);
         var init = BuildDeclStmt(s.Arg3);
         var cond = BuildForCond(s.Arg5);
         var post = BuildForPost(s.Arg7);
         var body = BuildStmt(s.Arg9);
-        _symbols.ExitScope();
-        return new For(init, cond, post, body);
+        ExitCScope();
+        return HasScopeCleanup(init)
+            ? new Block(RewriteScopeCleanups([init, new For(null, cond, post, body)]))
+            : new For(init, cond, post, body);
     }
 
     private CExpr? BuildForCond(Item it) => it.Content switch
@@ -3664,7 +4253,9 @@ internal sealed partial class IrBuilder
             C.LNot u => Un(UnOp.LogNot, u.Arg1),
             C.Deref u => Un(UnOp.Deref, u.Arg1),
             C.AddrOf u => Un(UnOp.AddrOf, u.Arg1),
+            C.LabelAddress u => BuildLabelAddress(u.Arg1),
             C.Ternary t => BuildTernary(t),
+            C.TernaryOmittedMiddle t => BuildTernaryOmittedMiddle(t.Arg0, t.Arg3),
             C.Subscript s => BuildIndex(s),
             C.MemberDot m => BuildMember(m.Arg0, m.Arg2, arrow: false),
             C.MemberArrow m => BuildMember(m.Arg0, m.Arg2, arrow: true),
@@ -3683,6 +4274,10 @@ internal sealed partial class IrBuilder
             // like sizeof), so it composes with _Static_assert / array bounds /
             // case labels with no IR node of its own.
             C.AlignofType a => FoldAlignof(a, it),
+            C.GnuAlignofExpr a => FoldGnuAlignof(a, it),
+            C.BuiltinTypesCompatible b => BuildTypesCompatible(b.Arg2, b.Arg4),
+            C.BuiltinChooseExpr b => BuildChooseExpr(b.Arg2, b.Arg4, b.Arg6),
+            C.BuiltinConstantP b => BuildConstantP(b.Arg2),
             C.GenericSelect g => BuildGenericSelect(g, it),
             C.OffsetofExpr o => BuildOffsetof(o),
             // `va_arg(ap, T)` — special syntax (its 2nd operand is a type).
@@ -3700,6 +4295,8 @@ internal sealed partial class IrBuilder
             _ => throw new IrUnsupportedException(TypeName(it.Content)),
         };
         var result = e with { Pos = pos };
+        if (result is ComptimeFold query && it.Content is C.BuiltinConstantP)
+            _gnuConstantQueries.Add(query);
         SourceAbiValidation.Expression(result);
         if (result is Assign assign && Unparen(assign.Target) is RuntimeIntrinsic)
             throw new IrUnsupportedException("runtime intrinsic result is not an lvalue");
@@ -3717,10 +4314,10 @@ internal sealed partial class IrBuilder
     }
 
     private CExpr BuildTernary(C.Ternary t)
+        => BuildTernary(BuildExpr(t.Arg0), BuildExpr(t.Arg2), BuildExpr(t.Arg4));
+
+    private CExpr BuildTernary(CExpr cond, CExpr then, CExpr els)
     {
-        var cond = BuildExpr(t.Arg0);
-        var then = BuildExpr(t.Arg2);
-        var els = BuildExpr(t.Arg4);
         static bool IsPtrish(CType candidate) => candidate.Unqualified is CType.Pointer or CType.Array or CType.Func;
         CType type;
         if (IsPtrish(then.Type) || IsPtrish(els.Type))
@@ -3899,8 +4496,8 @@ internal sealed partial class IrBuilder
             CType.Array a => new CType.Pointer(a.Element),
             var u => u,
         };
-        var lPtr = l.Unqualified is CType.Pointer or CType.Array;
-        var rPtr = r.Unqualified is CType.Pointer or CType.Array;
+        var lPtr = l.Unqualified is CType.Pointer or CType.Array or CType.Func;
+        var rPtr = r.Unqualified is CType.Pointer or CType.Array or CType.Func;
         if (op is BinOp.Add or BinOp.Sub && (lPtr || rPtr))
         {
             return lPtr && rPtr ? CType.Long : Decay(lPtr ? l : r);
@@ -3916,8 +4513,8 @@ internal sealed partial class IrBuilder
     {
         var le = BuildExpr(l);
         RejectStatementExpressionStorage(le);
-        ReportConstWrite(le, SrcPos.From(l), "assignment of");
         var re = BuildExpr(r);
+        ReportConstWrite(le, SrcPos.From(l), "assignment of", op is null ? re : null);
         // Plain `p = q` losing a pointee const is a qualifier discard (compound
         // assignment doesn't convert the RHS to the LHS pointer type).
         if (op is null) { CheckQualifierDiscard(re, le.Type, SrcPos.From(l), "assignment"); }
@@ -3932,8 +4529,15 @@ internal sealed partial class IrBuilder
     /// (<c>*p</c> where <c>p</c> is <c>const T*</c>), and a const array element.
     /// Skipped when the write's position is in a system header (the user isn't to
     /// blame for the runtime's own decls).</summary>
-    private void ReportConstWrite(CExpr target, SrcPos pos, string verb)
+    private void ReportConstWrite(CExpr target, SrcPos pos, string verb, CExpr? stored = null)
     {
+        if (Unparen(target) is VarRef variable)
+        {
+            if (stored is null || !_gnuAutoConstants.TryGetValue(variable.Sym, out var previous) ||
+                FoldIntegerStore(variable.Type, stored) != previous)
+                _gnuAutoConstants.Remove(variable.Sym);
+            _pointerInitializers.Remove(variable.Sym);
+        }
         if (!target.Type.IsConst || pos.IsSystemHeader) { return; }
         var what = Unparen(target) is VarRef v ? $"variable '{v.Sym.Name}'" : "location";
         Diagnostics.Add(new Diagnostic(Severity.Error, $"{verb} read-only {what}", pos, _file));
@@ -4015,9 +4619,12 @@ internal sealed partial class IrBuilder
         // gives any address-taken local/param a linear-memory frame slot. Set here, at
         // the one site every `&` node is built, so the fact is complete and no backend
         // has to re-derive it by walking the tree.
-        if (op == UnOp.AddrOf && Unparen(oe) is VarRef { Sym: { Kind: SymKind.Var or SymKind.Param } sym })
+        if (op == UnOp.AddrOf)
         {
-            sym.AddressTaken = true;
+            var storage = Unparen(oe);
+            while (storage is Member { Arrow: false } field) storage = Unparen(field.Base);
+            if (storage is VarRef { Sym: { Kind: SymKind.Var or SymKind.Param } sym })
+                sym.AddressTaken = true;
         }
         CType t = op switch
         {
@@ -4040,6 +4647,8 @@ internal sealed partial class IrBuilder
             },
             _ => oe.Type,
         };
+        if (op == UnOp.AddrOf && NullBasedMemberOffset(oe) is { } offset)
+            return new Cast(t, offset) { Type = t };
         return new Unary(op, oe) { Type = t, IsLValue = op == UnOp.Deref };
     }
 
@@ -4060,7 +4669,7 @@ internal sealed partial class IrBuilder
             // an anonymous int-constant enum lowers to its literal integer value.
             return sym.Type.Unqualified is CType.Enum
                 ? new EnumConstRef(sym) { Type = sym.Type }
-                : new LitInt(sym.ConstValue.ToString(System.Globalization.CultureInfo.InvariantCulture), sym.ConstValue) { Type = CType.Int };
+                : SpliceInt(new CtInt(EnumConstantValue(sym, sym.Type), sym.Type));
         }
         if (sym is not null)
         {
@@ -4139,6 +4748,7 @@ internal sealed partial class IrBuilder
                 var n = Math.Min(args.Count, ps.Count);
                 for (var i = 0; i < n; i++)
                 {
+                    args[i] = BindTransparentUnionArgument(args[i], ps[i]);
                     CheckQualifierDiscard(args[i], ps[i], args[i].Pos, $"passing argument {i + 1} to '{name}'");
                 }
             }
@@ -4166,13 +4776,16 @@ internal sealed partial class IrBuilder
             if (callee is Unary { Op: UnOp.Deref } u && IsFuncPtr(u.Operand.Type)) { callee = u.Operand; continue; }
             break;
         }
-        var rty = callee.Type switch
+        var signature = callee.Type.Unqualified switch
         {
-            CType.Func f2 => f2.Return,
-            CType.Pointer { Pointee: CType.Func f3 } => f3.Return,
-            _ => CType.Int,
+            CType.Func function => function,
+            CType.Pointer { Pointee.Unqualified: CType.Func function } => function,
+            _ => null,
         };
-        return new IndirectCall(callee, args) { Type = rty };
+        if (signature is not null)
+            for (var i = 0; i < Math.Min(args.Count, signature.Params.Count); i++)
+                args[i] = BindTransparentUnionArgument(args[i], signature.Params[i]);
+        return new IndirectCall(callee, args) { Type = signature?.Return ?? CType.Int };
     }
 
     /// <summary>True when <paramref name="t"/> is a function pointer (or a bare
@@ -4209,59 +4822,103 @@ internal sealed partial class IrBuilder
 
     // ---- literals --------------------------------------------------------
 
-    /// <summary>Resolve and validate a constant member designator against the shared
-    /// storage layout, retaining its request for constant-emission cross-checking.</summary>
-    private CExpr BuildOffsetof(C.OffsetofExpr n)
+    /// <summary>Resolve a member designator against the shared storage layout.
+    /// GNU nonconstant indices add their scaled offset at runtime.</summary>
+    private CExpr BuildOffsetof(C.OffsetofExpr n) => BuildMemberOffset(ResolveType(n.Arg2), CollectOffsetofPath(n.Arg4));
+
+    // Linux also expresses offsets as &((struct T *)0)->array[index].
+    // Taking this address computes a displacement without loading T. CLR
+    // field-address instructions would instead null-check the base pointer.
+    private CExpr? NullBasedMemberOffset(CExpr value)
     {
-        var structType = ResolveType(n.Arg2);
-        var path = CollectOffsetofPath(n.Arg4);
+        value = Unparen(value);
+        if (value is not (Member or Index)) return null;
+        var path = new List<(string? Name, CExpr? Index)>();
+        while (true)
+        {
+            switch (value)
+            {
+                case Index index when SourceObjectType(index.Base).Unqualified is CType.Array:
+                    path.Add((null, index.Idx));
+                    value = Unparen(index.Base);
+                    break;
+                case Member member:
+                    path.Add((member.Field, null));
+                    value = Unparen(member.Base);
+                    if (!member.Arrow) break;
+                    if (value.Type.Unqualified is not CType.Pointer { Pointee.Unqualified: CType.Named root }
+                        || value is not (Cast or NullPtr) || FoldMacroConstant(value) is not { } folded
+                        || !IsFoldedNull(folded)) return null;
+                    path.Reverse();
+                    return BuildMemberOffset(root, path);
+                default: return null;
+            }
+        }
+    }
+
+    private CExpr BuildMemberOffset(CType structType, IReadOnlyList<(string? Name, CExpr? Index)> path)
+    {
         if (structType.Unqualified is not CType.Named root)
             throw new IrUnsupportedException("offsetof requires an aggregate type");
         var normalized = new List<string>();
+        var scaledIndices = new List<CExpr>();
         CType? memberType = structType;
         foreach (var segment in path)
         {
-            if (segment.StartsWith("[", StringComparison.Ordinal))
+            if (segment.Index is { } index)
             {
-                memberType = (memberType?.Unqualified as CType.Array)?.Element;
-                normalized.Add(segment);
+                if (memberType?.Unqualified is not CType.Array array)
+                    throw new IrUnsupportedException("offsetof index requires an array member");
+                memberType = array.Element;
+                if (ConstEval(index) is long value and >= 0 and <= int.MaxValue)
+                {
+                    normalized.Add("[" + value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]");
+                    continue;
+                }
+                if (!index.Type.IsInteger)
+                    throw new IrUnsupportedException("offsetof array index requires an integer expression");
+                normalized.Add("[0]");
+                var stride = new SizeOfExpr(memberType) { Type = CType.SizeT };
+                scaledIndices.Add(new Binary(BinOp.Mul, new Cast(CType.SizeT, index) { Type = CType.SizeT }, stride)
+                    { Type = CType.SizeT });
                 continue;
             }
+            var name = segment.Name!;
             while (memberType?.Unqualified is CType.Named container
-                && _promoted.TryGetValue(container.Name, out var promoted) && promoted.TryGetValue(segment, out var route))
+                && _promoted.TryGetValue(container.Name, out var promoted) && promoted.TryGetValue(name, out var route))
             {
                 normalized.Add(route.Hidden);
                 memberType = new CType.Named(route.Nested);
             }
-            normalized.Add(segment);
+            normalized.Add(name);
             if (memberType?.Unqualified is not CType.Named named || !_structFields.TryGetValue(named.Name, out var fields))
                 throw new IrUnsupportedException("Invalid offsetof member designator");
             memberType = null;
             foreach (var field in fields)
-                if (field.Name == segment) { memberType = field.Type; break; }
+                if (field.Name == name) { memberType = field.Type; break; }
         }
         OffsetOfConstPath(root.Name, normalized);
-        return new OffsetOf(structType, normalized, memberType) { Type = CType.SizeT };
+        CExpr offset = new OffsetOf(structType, normalized, memberType) { Type = CType.SizeT };
+        foreach (var index in scaledIndices)
+            offset = new Binary(BinOp.Add, offset, index) { Type = CType.SizeT };
+        return offset;
     }
 
     /// <summary>Flatten an <c>OffsetofPath</c> parse tree (<c>ID ('.' ID)*</c>)
     /// into its segment names, in source order.</summary>
-    private List<string> CollectOffsetofPath(Item it)
+    private List<(string? Name, CExpr? Index)> CollectOffsetofPath(Item it)
     {
-        var segs = new List<string>();
+        var segs = new List<(string?, CExpr?)>();
         void Walk(Item node)
         {
             switch (node.Content)
             {
-                case C.OffsetofPathCons c: Walk(c.Arg0); segs.Add(Tok(c.Arg2)); break;
-                case C.OffsetofPathOne o: segs.Add(Tok(o.Arg0)); break;
-                case C.OffsetofPathTypeName o: segs.Add(Tok(o.Arg0)); break;
+                case C.OffsetofPathCons c: Walk(c.Arg0); segs.Add((Tok(c.Arg2), null)); break;
+                case C.OffsetofPathOne o: segs.Add((Tok(o.Arg0), null)); break;
+                case C.OffsetofPathTypeName o: segs.Add((Tok(o.Arg0), null)); break;
                 case C.OffsetofPathIndex index:
                     Walk(index.Arg0);
-                    var value = ConstEval(BuildExpr(index.Arg2));
-                    if (value is null or < 0 or > int.MaxValue)
-                        throw new IrUnsupportedException("offsetof array index must be a nonnegative integer constant");
-                    segs.Add("[" + value.Value.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]");
+                    segs.Add((null, BuildExpr(index.Arg2)));
                     break;
                 default: throw new IrUnsupportedException(TypeName(node.Content));
             }

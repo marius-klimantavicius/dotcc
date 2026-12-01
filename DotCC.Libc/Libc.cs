@@ -439,11 +439,13 @@ public static unsafe partial class Libc
     /// <c>strlen(s)</c> — bytes before the first <c>0</c> in
     /// <paramref name="s"/>. UB if <paramref name="s"/> is null (matches C).
     /// </summary>
-    public static int strlen(byte* s)
+    public static int strlen(byte* s) => checked((int)StrlenSize(s));
+
+    public static ulong StrlenSize(byte* s)
     {
-        int n = 0;
-        while (s[n] != 0) { n++; }
-        return n;
+        byte* end = s;
+        while (*end != 0) end++;
+        return (ulong)(end - s);
     }
 
     /// <summary>

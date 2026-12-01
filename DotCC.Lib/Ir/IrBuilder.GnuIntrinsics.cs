@@ -1,6 +1,8 @@
 #nullable enable
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Numerics;
 
 namespace DotCC.Ir;
 
@@ -31,18 +33,123 @@ internal sealed partial class IrBuilder
             // evaluations and the LP64 result width; the hint changes no value.
             return new Call(name, args, new[] { CType.Long, CType.Long }) { Type = CType.Long };
         }
-        if (GnuBitCount(name) is not null)
+        if (GnuBitCount(name) is { } bitCount)
         {
             RequireCount(1);
             if (!args[0].Type.IsArithmetic) throw Bad("requires an arithmetic argument");
+            if (ConstEval128(args[0]) is { } value)
+            {
+                ulong bits = bitCount.Wide ? unchecked((ulong)value) : unchecked((uint)value);
+                if (bits != 0 || bitCount.Operation == "PopCount")
+                {
+                    int foldedCount = bitCount.Operation switch
+                    {
+                        "LeadingZeroCount" => bitCount.Wide ? BitOperations.LeadingZeroCount(bits)
+                            : BitOperations.LeadingZeroCount((uint)bits),
+                        "TrailingZeroCount" => BitOperations.TrailingZeroCount(bits),
+                        _ => BitOperations.PopCount(bits),
+                    };
+                    return new LitInt(foldedCount.ToString(System.Globalization.CultureInfo.InvariantCulture), foldedCount)
+                        { Type = CType.Int };
+                }
+            }
             return new Call(name, args) { Type = CType.Int };
         }
         if (name is "__builtin_bswap16" or "__builtin_bswap32" or "__builtin_bswap64")
         {
             RequireCount(1);
             if (!args[0].Type.IsArithmetic) throw Bad("requires an arithmetic argument");
-            return new Call(name, args) { Type = name == "__builtin_bswap16" ? CType.UShort
-                : name == "__builtin_bswap32" ? CType.UInt : CType.ULong };
+            var type = name == "__builtin_bswap16" ? CType.UShort : name == "__builtin_bswap32" ? CType.UInt : CType.ULong;
+            if (ConstEval128(args[0]) is { } value)
+            {
+                ulong swapped = name switch
+                {
+                    "__builtin_bswap16" => BinaryPrimitives.ReverseEndianness(unchecked((ushort)value)),
+                    "__builtin_bswap32" => BinaryPrimitives.ReverseEndianness(unchecked((uint)value)),
+                    _ => BinaryPrimitives.ReverseEndianness(unchecked((ulong)value)),
+                };
+                return SpliceInt(new CtInt(swapped, type));
+            }
+            return new Call(name, args) { Type = type };
+        }
+        if (name is "__builtin_memcpy" or "__builtin_memmove" or "__builtin_memset")
+        {
+            RequireCount(3);
+            var addressType = new CType.Pointer(CType.Void);
+            return new Call(name, args, [addressType, name == "__builtin_memset" ? CType.Int : addressType, CType.SizeT])
+                { Type = addressType };
+        }
+        if (name == "__builtin_strlen")
+        {
+            RequireCount(1);
+            if (Unparen(args[0]) is LitStr literal)
+            {
+                var bytes = DotCC.EmitHelpers.StringByteValues(literal.Segments);
+                int terminator = bytes.IndexOf(0);
+                int length = terminator < 0 ? bytes.Count : terminator;
+                return new LitInt(length.ToString(System.Globalization.CultureInfo.InvariantCulture), length)
+                    { Type = CType.SizeT };
+            }
+            return new Call(name, args, [new CType.Pointer(CType.Char.WithQuals(TypeQual.Const))]) { Type = CType.SizeT };
+        }
+        if (name == "__builtin_strcmp")
+        {
+            RequireCount(2);
+            if (Unparen(args[0]) is LitStr leftString && Unparen(args[1]) is LitStr rightString)
+            {
+                var leftBytes = DotCC.EmitHelpers.StringByteValues(leftString.Segments);
+                var rightBytes = DotCC.EmitHelpers.StringByteValues(rightString.Segments);
+                for (int index = 0; ; index++)
+                {
+                    int leftByte = index < leftBytes.Count ? leftBytes[index] : 0;
+                    int rightByte = index < rightBytes.Count ? rightBytes[index] : 0;
+                    if (leftByte == rightByte && leftByte != 0) continue;
+                    int comparison = leftByte.CompareTo(rightByte);
+                    return new LitInt(comparison.ToString(System.Globalization.CultureInfo.InvariantCulture), comparison)
+                        { Type = CType.Int };
+                }
+            }
+            var text = new CType.Pointer(CType.Char.WithQuals(TypeQual.Const));
+            return new Call(name, args, [text, text]) { Type = CType.Int };
+        }
+        if (name == "__builtin_ffs")
+        {
+            RequireCount(1);
+            if (!args[0].Type.IsInteger) throw Bad("requires an integer argument");
+            return new Call(name, args, [CType.Int]) { Type = CType.Int };
+        }
+        if (name == "__builtin_extract_return_addr")
+        {
+            RequireCount(1);
+            var returnPointer = new CType.Pointer(CType.Void);
+            return new Cast(returnPointer, args[0]) { Type = returnPointer };
+        }
+        if (name == "__builtin_prefetch")
+        {
+            if (args.Count is < 1 or > 3 || args.Count > 1 && ConstEval(args[1]) is not (0 or 1)
+                || args.Count == 3 && ConstEval(args[2]) is not (>= 0 and <= 3))
+                throw Bad("requires a pointer and optional constant access and locality hints");
+            return new Call(name, args, [new CType.Pointer(CType.Void), CType.Int, CType.Int]) { Type = CType.Void };
+        }
+        if (GnuOverflowOperation(name) is not null)
+        {
+            RequireCount(3);
+            if (GnuOverflowInteger(args[0].Type) is not { } left || GnuOverflowInteger(args[1].Type) is not { } right
+                || args[2].Type.Unqualified is not CType.Pointer { Pointee: { IsConst: false, IsAtomic: false } destination }
+                || destination.Unqualified is not CType.Prim { Integer: true } outputInteger
+                || outputInteger == CType.Bool || outputInteger.Bytes is not (1 or 2 or 4 or 8 or 16))
+                throw Bad("requires two integers and a writable pointer to a non-boolean integer result");
+            return new Call(name, args, [left, right, args[2].Type]) { Type = CType.Bool };
+        }
+        if (name is "__builtin_object_size" or "__builtin_dynamic_object_size")
+        {
+            RequireCount(2);
+            if ((args[0].Type.Unqualified is not (CType.Pointer or CType.Array) && !IsNullPointerConstant(args[0]))
+                || ConstEval(args[1]) is not { } mode || mode is < 0 or > 3)
+                throw Bad("requires a pointer and an integer constant mode between 0 and 3");
+            bool subobject = (mode & 1) != 0;
+            long? size = Backends.CSharpBackend.IsPure(args[0]) ? GnuPointerExtent(args[0], subobject) : null;
+            return SpliceInt(new CtInt(size is { } known ? known : (mode & 2) == 0 ? ulong.MaxValue : 0, CType.SizeT));
         }
         if (!name.StartsWith("__sync_", StringComparison.Ordinal)
             && !name.StartsWith("__atomic_", StringComparison.Ordinal)) return null;
@@ -51,6 +158,12 @@ internal sealed partial class IrBuilder
             RequireCount(0);
             return new Call(name, args) { Type = CType.Void };
         }
+        if (name is "__atomic_thread_fence" or "__atomic_signal_fence")
+        {
+            RequireCount(1);
+            CheckOrder(0, false, false);
+            return new Call(name, args, [CType.Int]) { Type = CType.Void };
+        }
         bool compare = name is "__sync_val_compare_and_swap" or "__sync_bool_compare_and_swap"
             or "__atomic_compare_exchange_n";
         bool load = name == "__atomic_load_n";
@@ -58,7 +171,10 @@ internal sealed partial class IrBuilder
         bool exchange = name is "__sync_lock_test_and_set" or "__atomic_exchange_n";
         string? operation = GnuAtomicOperation(name);
         if (!compare && !load && !store && !exchange && operation is null)
+        {
+            if (_symbols.Resolve(name) is not null) return null;
             throw Bad("unsupported GNU atomic builtin");
+        }
         int count = name == "__atomic_compare_exchange_n" ? 6 : compare ? 3
             : name == "__sync_lock_release" ? 1 : load ? 2
             : name.StartsWith("__atomic_", StringComparison.Ordinal) ? 3 : 2;
@@ -103,6 +219,22 @@ internal sealed partial class IrBuilder
                 throw Bad("invalid memory order " + order);
         }
     }
+
+    internal static int? GnuOverflowOperation(string name) => name switch
+    {
+        "__builtin_add_overflow" => 0,
+        "__builtin_sub_overflow" => 1,
+        "__builtin_mul_overflow" => 2,
+        _ => null,
+    };
+
+    private static CType? GnuOverflowInteger(CType type) => type.Unqualified switch
+    {
+        CType.Enum value => GnuOverflowInteger(value.Underlying),
+        CType.Prim { Name: "_Bool" } => CType.Int,
+        CType.Prim { Integer: true, Bytes: 1 or 2 or 4 or 8 or 16 } integer => integer,
+        _ => null,
+    };
 
     internal static (string Operation, bool Wide)? GnuBitCount(string name) => name switch
     {

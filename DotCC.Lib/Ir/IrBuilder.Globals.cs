@@ -27,6 +27,49 @@ internal sealed partial class IrBuilder
     internal IReadOnlyCollection<Symbol> InternalGlobals => _internalGlobals;
     private bool _declaringInternalGlobal;
     private Item? _globalDeclarationSyntax;
+    private bool _resolvedWeakData;
+    private int _weakDataAttributeApplications;
+    private int _pendingGlobalAlignment;
+    private int _globalAlignmentApplications;
+    private readonly HashSet<ScalarGlobalDeclaration> _tentativeArrays = new();
+
+    private void DeclareTentativeArray(Item type, Item name, Item? rowBounds = null)
+    {
+        _sawThreadLocalSpec = false;
+        var element = ResolveType(type);
+        if (rowBounds is not null)
+            element = MakeArrayType(element, TryConstDims(rowBounds)
+                ?? throw new IrUnsupportedException("tentative array needs constant inner bounds"));
+        DeclareTentativeArray(element, name, _sawThreadLocalSpec, DeclarationAlignment(type, element));
+    }
+
+    private void DeclareTentativeArray(CType element, Item name, bool threadLocal, int alignment)
+    {
+        var declaration = RegisterScalarGlobal(new Symbol
+        {
+            Name = Tok(name), Kind = SymKind.Var, Type = new CType.Array(element, null),
+            Storage = Storage.Static, IsGlobal = true, IsThreadLocal = threadLocal, Alignment = alignment,
+        }, SrcPos.From(name));
+        if (declaration is not null) _tentativeArrays.Add(declaration);
+    }
+
+    private void FinishTentativeArrays()
+    {
+        foreach (var declaration in _tentativeArrays)
+        {
+            if (declaration.StorageIndex >= 0) continue;
+            var array = (CType.Array)declaration.Symbol.Type.Unqualified;
+            var count = array.Count ?? 1;
+            declaration.Symbol.Type = array with { Count = count };
+            int storageCount = count;
+            for (var row = array.Element.Unqualified; row is CType.Array dimension; row = dimension.Element.Unqualified)
+                storageCount = checked(storageCount * dimension.StorageCount);
+            var length = new LitInt(storageCount.ToString(System.Globalization.CultureInfo.InvariantCulture), storageCount) { Type = CType.Int };
+            DefineRegisteredGlobal(declaration, new PinnedArray(array.FlatElement, null, length)
+                { Type = new CType.Pointer(array.FlatElement) }, hasInitializer: false, default);
+        }
+        _tentativeArrays.Clear();
+    }
 
     private (string Unit, string Name) ScalarGlobalKey(string name, Storage semanticStorage)
     {
@@ -58,8 +101,20 @@ internal sealed partial class IrBuilder
         else _scalarGlobalTargetOwners.Add(candidate.Name, (key.Unit, candidate));
     }
 
-    private ScalarGlobalDeclaration? RegisterScalarGlobal(Symbol candidate, SrcPos position)
+    private ScalarGlobalDeclaration? RegisterScalarGlobal(Symbol candidate, SrcPos position, string? section = null)
     {
+        if (_pendingAttrWeak)
+        {
+            if (_declaringInternalGlobal)
+                throw new IrUnsupportedException("GNU weak data requires external linkage");
+            candidate.IsWeak = true;
+            _weakDataAttributeApplications++;
+        }
+        if (_pendingGlobalAlignment != 0)
+        {
+            candidate.Alignment = Math.Max(candidate.Alignment, _pendingGlobalAlignment);
+            _globalAlignmentApplications++;
+        }
         // Storage.Static is also the legacy representation of external global
         // definitions. The declaration's semantic linkage is tracked separately.
         var semanticStorage = _declaringInternalGlobal ? Storage.Static : Storage.Extern;
@@ -71,9 +126,11 @@ internal sealed partial class IrBuilder
             declaration = new ScalarGlobalDeclaration(candidate);
             _scalarGlobals.Add(key, declaration);
             if (key.Unit.Length != 0) _internalGlobals.Add(declaration.Symbol);
+            BindSection(candidate, section);
             return declaration;
         }
-        if (!CompatibleGlobalTypes(declaration.Symbol.Type, candidate.Type))
+        if (!CompatibleGlobalTypes(declaration.Symbol.Type with { AlignmentOverride = 0 },
+            candidate.Type with { AlignmentOverride = 0 }))
         {
             Diagnostics.Add(new Diagnostic(Severity.Error,
                 $"conflicting types for global '{candidate.Name}'", position, _file));
@@ -85,7 +142,10 @@ internal sealed partial class IrBuilder
                 $"conflicting storage specifiers for global '{candidate.Name}'", position, _file));
             return null;
         }
-        declaration.Symbol.Alignment = Math.Max(declaration.Symbol.Alignment, candidate.Alignment);
+        declaration.Symbol.Alignment = Math.Max(declaration.Symbol.Alignment,
+            Math.Max(candidate.Alignment, candidate.Type.AlignmentOverride));
+        declaration.Symbol.IsWeak |= candidate.IsWeak;
+        BindSection(declaration.Symbol, section);
         if (key.Unit.Length != 0) _internalGlobals.Add(declaration.Symbol);
         _symbols.DeclareAlias(declaration.Symbol);
         return declaration;
@@ -128,6 +188,9 @@ internal sealed partial class IrBuilder
         declaration.HasInitializer |= hasInitializer;
         if (hasInitializer)
         {
+            if (symbol.Type.IsConst && _internalGlobals.Contains(symbol)
+                && FoldIntegerInitializer(symbol, initializer) is { } constant)
+                symbol.GnuFoldedLocal = constant;
             declaration.DefinitionSyntax = _globalDeclarationSyntax;
             declaration.DefinitionUnits.Add(FunctionUnitIdentity);
         }
@@ -142,6 +205,7 @@ internal sealed partial class IrBuilder
             (CType.Array a, CType.Array b) => (a.Count == b.Count || a.Count is null || b.Count is null)
                 && CompatibleGlobalTypes(a.Element, b.Element),
             (CType.Func a, CType.Func b) => CompatibleFunctionTypes(a, b),
+            (CType.Enum a, CType.Enum b) => a.Name == b.Name,
             _ => left == right,
         };
     }

@@ -188,15 +188,32 @@ def baseline(stage):
         args = [str(stage / "src/valkey-server"), "--bind", "127.0.0.1", "--port", str(port), "--protected-mode", "yes", "--save", "", "--appendonly", "yes" if aof else "no", "--appendfsync", "always", "--auto-aof-rewrite-percentage", "0", "--io-threads", "1", "--dir", str(directory), "--logfile", str(directory / "server.log")]
         process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         deadline = time.monotonic() + 15
-        while time.monotonic() < deadline:
-            if process.poll() is not None: raise RuntimeError((directory / "server.log").read_text())
-            try:
-                client = Resp(port)
-                if client.command("PING") == b"PONG": return process, client, port
-            except OSError: time.sleep(.05)
-        process.kill()
-        process.wait()
-        raise TimeoutError("native server readiness")
+        try:
+            while time.monotonic() < deadline:
+                if process.poll() is not None:
+                    raise RuntimeError((directory / "server.log").read_text())
+                client = None
+                ready = False
+                try:
+                    client = Resp(port)
+                    ready = client.command("PING") == b"PONG"
+                    if ready:
+                        return process, client, port
+                except OSError:
+                    pass
+                except RuntimeError as error:
+                    if not str(error).startswith("LOADING "):
+                        raise
+                finally:
+                    if client is not None and not ready:
+                        client.close()
+                time.sleep(.05)
+            raise TimeoutError("native server readiness")
+        except BaseException:
+            if process.poll() is None:
+                process.kill()
+            process.wait()
+            raise
     def stop(process, client):
         try:
             try: client.command("SHUTDOWN", "NOSAVE")
@@ -242,8 +259,11 @@ def baseline(stage):
 
 
 def upstream_baseline(stage):
+    # Valkey applies the test's per-server dir before binding. The short
+    # relative path names the same socket the Tcl harness tracks by absolute path.
     command = ["./runtest", "--single", "unit/protocol", "--clients", "1", "--timeout", "120",
-               "--config", "save", "", "--config", "auto-aof-rewrite-percentage", "0"]
+               "--config", "save", "", "--config", "auto-aof-rewrite-percentage", "0",
+               "--config", "unixsocket", "socket"]
     log_path = ARTIFACTS / "upstream-protocol.log"
     with log_path.open("w") as log:
         subprocess.run(command, cwd=stage, stdout=log, stderr=subprocess.STDOUT, check=True)

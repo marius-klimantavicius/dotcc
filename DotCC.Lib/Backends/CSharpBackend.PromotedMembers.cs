@@ -35,6 +35,14 @@ internal sealed partial class CSharpBackend
                 // translated C continues to use its resolved storage path.
                 if (field.Type.Unqualified is CType.Array || field.Name == owner.Name) continue;
                 var type = field.Type.WithQuals(inherited);
+                if (IsZeroSizedAggregate(type))
+                {
+                    // The promoted alias has the same zero extent as its physical field.
+                    // A CLR byref cannot project through a storage-free value property.
+                    output.Append("    public ").Append(Cs(type)).Append(' ').Append(FieldTarget(field))
+                        .Append(type.IsConst ? " { get => default; }\n" : " { get => default; set { } }\n");
+                    continue;
+                }
                 if (type.IsAtomic || type.IsVolatile)
                 {
                     // Bit-field properties cannot be passed by ref. Aggregate

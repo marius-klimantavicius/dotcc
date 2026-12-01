@@ -162,6 +162,22 @@ class CommandLocks(unittest.TestCase):
         with module.generator_lock(ctx):
             self.run_tool()
 
+    def test_native_generator_waits_for_the_previous_owner(self):
+        from campaigns.delivery import lock
+        path = self.root / "generator.lock"
+        started = threading.Event()
+        def acquire():
+            started.set()
+            with lock(path, wait=True):
+                return True
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with lock(path):
+                waiter = pool.submit(acquire)
+                self.assertTrue(started.wait(5))
+                with self.assertRaises(TimeoutError):
+                    waiter.result(timeout=0.1)
+            self.assertTrue(waiter.result(timeout=5))
+
     def test_native_inventory_runs_under_state_lock_without_double_native_lock(self):
         from types import SimpleNamespace
         spec = importlib.util.spec_from_file_location("a23_inventory", SCRIPTS.parent / "cpython/scripts/inventory.py")

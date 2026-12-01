@@ -122,7 +122,13 @@ Probe scripts save failures as evidence; their successful completion does not
 mean the generated library compiles. Inspect the recorded stage exit codes.
 These diagnostic probes do not establish transport correctness.
 
-Separate native reference (test peer only):
+The normal verification campaign builds the pinned native reference before
+packet-crypto or managed-peer and prepares the pinned aioquic environment when
+the independent-peer tests need it. Both references are test-only. With
+`--fetch never`, the pinned archives and wheels must already be cached in
+`ref/`.
+
+To run the reference checks separately:
 
 ```sh
 python3 msquic/scripts/inventory.py

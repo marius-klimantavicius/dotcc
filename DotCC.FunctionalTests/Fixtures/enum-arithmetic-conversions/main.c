@@ -9,6 +9,13 @@ static int length(unsigned int kind) {
 }
 
 int main(void) {
+    enum Tag flags[] = { FIRST, SECOND };
+    int i = 0;
+    flags[i++] += (enum Tag)1;
+    flags[0] &= ~1;
+    enum Tag *cursor = flags;
+    cursor += (enum Tag)1;
+    if (flags[0] != FIRST || i != 1 || *cursor != SECOND) return 5;
     unsigned int kind = 5;
     int nested = 2 + ((kind - FIRST) >> 1);
     int mixed = ((kind - FIRST) & 1) + (nested > 2);

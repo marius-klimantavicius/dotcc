@@ -63,7 +63,8 @@ public static partial class Compiler
     private static IReadOnlyDictionary<string, string> BuildSourceFiles(string functions,
         IReadOnlyList<CSharpFunctionSource>? parts, string aliases, EmitMode emit, string libraryClass,
         string importsClass, bool importsAreStatic, SourceSplit split, int splitSize, string? namespaceName, bool nested,
-        Func<string, string, bool, string> shell, bool instanceMethods = false, string? runtimeOwner = null)
+        Func<string, string, bool, string> shell, bool instanceMethods = false, string? runtimeOwner = null,
+        IReadOnlyDictionary<string, string>? localOwners = null)
     {
         bool library = emit is EmitMode.ManagedLib or EmitMode.SharedLib;
         var owner = library ? libraryClass : "DotCcProgram";
@@ -93,12 +94,13 @@ public static partial class Compiler
             + (emit == EmitMode.ManagedLib ? "public " : "internal ") + $"{(instanceMethods ? "sealed" : "static")} unsafe partial class {owner}\n{{\n";
         const string footer = "\n}\n";
         var group = new StringBuilder();
+        var localGroups = new Dictionary<string, StringBuilder>(StringComparer.Ordinal);
         int groupBytes = Encoding.UTF8.GetByteCount(header + footer), index = 0;
         string firstName = "";
         var filenames = new HashSet<string>(files.Keys, StringComparer.OrdinalIgnoreCase);
         void Flush()
         {
-            if (group.Length == 0) return;
+            if (group.Length == 0 && localGroups.Count == 0) return;
             var member = split == SourceSplit.Function
                 ? new string(firstName.TrimStart('@')
                     .Select(c => char.IsAsciiLetterOrDigit(c) || c == '_' ? c : '_').ToArray())
@@ -109,16 +111,25 @@ public static partial class Compiler
             // C names are case-sensitive, filenames are not on every host.
             // Keep ordinary names clean and disambiguate only real collisions.
             while (!filenames.Add(filename)) filename = $"{stem}.{duplicate++}.cs";
+            foreach (var (container, methods) in localGroups)
+                group.Append("    internal static unsafe partial class ").Append(container)
+                    .Append("\n    {\n").Append(methods).Append("    }\n");
+            localGroups.Clear();
             files[filename] = header + group + footer;
             group.Clear();
             groupBytes = Encoding.UTF8.GetByteCount(header + footer);
         }
         foreach (var part in parts)
         {
-            if (group.Length == 0) firstName = part.Name;
+            if (group.Length == 0 && localGroups.Count == 0) firstName = part.Name;
             var method = IndentBlock(part.Text.Replace("static unsafe ",
                 library ? "public static unsafe " : "internal static unsafe ").Replace("/*__dotcc_instance_method__*/ unsafe ", "public unsafe "), "    ") + "\n\n";
-            group.Append(method);
+            if (localOwners != null && localOwners.TryGetValue(part.Name, out var container))
+            {
+                if (!localGroups.TryGetValue(container, out var body)) localGroups.Add(container, body = new());
+                body.Append(method);
+            }
+            else group.Append(method);
             groupBytes = checked(groupBytes + Encoding.UTF8.GetByteCount(method));
             // Append first, then close on the first crossing. A large method is
             // kept whole even if it exceeds the requested target on its own.

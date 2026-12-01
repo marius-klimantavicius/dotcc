@@ -50,7 +50,11 @@ def calendar_timezone(ctx, suite):
 
 
 def initializer(ctx, suite):
-    report = helper(ctx.root / "scripts/initializer.py").run(ctx, suite)
+    # Translation already runs the full initializer gate to build its companion.
+    # A standalone test has no such result and runs the same gate itself.
+    report = ctx.receipt.get("pglite_initializer")
+    if report is None:
+        report = helper(ctx.root / "scripts/initializer.py").run(ctx, suite)
     ctx.receipt["pglite_initializer_validation"] = report
     return report
 

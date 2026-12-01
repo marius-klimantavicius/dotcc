@@ -306,3 +306,27 @@ processed static inventories, whole-assembly-rooted NativeAOT publication and
 execution, and native dependency checks. Each variant records two ignored
 warnings and zero blocking warnings. The full verifier was not rerun after this
 policy change; the other test results above are unchanged.
+
+### Current shared-runtime audit binding
+
+The shared-runtime import audit binds the current async campaign receipt, both
+generated products, the selected compiler resources and the raw embedded
+runtime. Exceptions are tied to the exact declaration, containing type,
+runtime module and reviewed module digest. The newer exact records cover
+shared host services such as filesystem and memory operations, calendar and
+locale, synchronization, entropy, socket pairs, diagnostics, and scalar math.
+The locale spawn records apply only to the pinned shared adapter whose exported
+`popen` accepts `locale -a` and chooses a fixed executable path. The futex syscall
+record applies only to its pinned Linux futex wrapper. The underlying native
+symbols do not receive generic allowlist entries.
+
+The December 1 refresh added 64 declarations. In both compiled forms, following
+resolved IL calls, function references and type initializers from the SMB API
+found paths to eight of those declarations. `smb2_set_password_from_file`
+reaches `close` and `fchmod` through the shared `fopen` implementation.
+`smb2_alloc_init` reaches the shared runtime's locale initialization through
+`calloc`. That initialization references `freelocale`, `iswctype_l`,
+`newlocale`, `towctrans_l`, `wctrans_l` and `wctype_l`. Starting at every
+method on the translated C type gave the same result. The whole-assembly audit
+also inventories the other 56 declarations. These counts describe static
+references. Runtime invocation and frequency require separate measurements.

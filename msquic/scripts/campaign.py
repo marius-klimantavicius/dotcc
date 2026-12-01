@@ -51,6 +51,21 @@ def finish(ctx):
 names = ("platform-host", "packet-crypto", "tls-adapter", "datapath-host", "managed-peer",
          "managed-api", "public-consumer", "managed-net-quic", "malformed-corpus", "endpoint-controls",
          "injected-host", "managed-independent", "cid-rotation", "recovery")
+
+
+def before_suite(ctx, suite):
+    if suite.name in ("packet-crypto", "managed-peer"):
+        key = ("test-reference", "msquic", "native")
+        if key not in ctx.session:
+            ctx.script("native-oracle.py", "--jobs", str(ctx.options.jobs), label="native-oracle", timeout=7200)
+            ctx.session.add(key)
+    if suite.name in ("managed-independent", "cid-rotation"):
+        key = ("test-reference", "msquic", "independent")
+        if key not in ctx.session:
+            ctx.script("independent-peer.py", label="independent-peer-setup", timeout=1800)
+            ctx.session.add(key)
+
+
 def script_arguments(ctx, suite, script, args):
     if ctx.options.mode == "jit" and script != "test-packet-crypto.py":
         args.append("--jit-only")
@@ -77,4 +92,5 @@ recipe = Recipe("msquic", "TranslatedMsQuic", ("default",),
                 dependencies=("picotls",), supports_fast=True, validate_options=validate_options,
                 consumer=Consumer(property="MsQuicProject", arguments=("certificates", "{work}/{label}-certificates"),
                                   build_arguments=("-m:1", "-p:BuildInParallel=false")),
-                default_suites=("consumer",), verify_suites=names, before_translate=gates, after_translate=finish)
+                default_suites=("consumer",), verify_suites=names, before_translate=gates, after_translate=finish,
+                before_suite=before_suite)

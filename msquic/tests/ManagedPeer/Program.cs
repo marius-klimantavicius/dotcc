@@ -92,13 +92,14 @@ internal static unsafe class Program
                     finalRemotePort = MsQuicHost.DatagramEndpoint(&remote).Port;
                 // Test-only actual core storage, sampled after SHUTDOWN_COMPLETE
                 // and before close: the active path is kept in slot zero upstream.
-                var path = ((QUIC_CONNECTION*)peer.Connection)->Paths[0];
+                var pathSet = &((QUIC_CONNECTION*)peer.Connection)->Paths;
+                Require(pathSet->Count <= MsQuic.QUIC_MAX_PATH_COUNT, "Invalid native path count");
+                var path = pathSet->Paths[0];
                 finalActivePathValidated = path.InUse != 0 && path.IsActive != 0 && path.IsPeerValidated != 0;
-                var connection = (QUIC_CONNECTION*)peer.Connection;
                 var paths = new List<string>();
-                for (int i = 0; i < connection->PathsCount; i++)
+                for (int i = 0; i < pathSet->Count; i++)
                 {
-                    var observed = connection->Paths[i];
+                    var observed = pathSet->Paths[i];
                     int port = MsQuicHost.DatagramEndpoint(&observed.Route.RemoteAddress).Port;
                     paths.Add("{\"id\":" + observed.ID + ",\"in_use\":" + observed.InUse + ",\"active\":" + observed.IsActive +
                         ",\"peer_validated\":" + observed.IsPeerValidated + ",\"send_challenge\":" + observed.SendChallenge +

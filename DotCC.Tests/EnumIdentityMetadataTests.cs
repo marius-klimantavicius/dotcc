@@ -46,4 +46,27 @@ public sealed class EnumIdentityMetadataTests
         Should.Throw<CompileException>(() => AggregateIdentities.Plan(new (string, System.Collections.Generic.IReadOnlyList<AggregateIdentity>?)[] {
             ("first.c", Graph("shared", 19)), ("second.c", Graph("shared", 23)) })).Message.ShouldContain("conflicting aggregate declarations");
     }
+
+    [Fact]
+    public void Forward_enum_links_to_its_packed_definition_but_rejects_incompatible_definitions()
+    {
+        AggregateIdentitySet Graph(CType backing, bool forward, long value)
+        {
+            var shape = AggregateIdentities.EnumShape(new("Token", backing, forward ? [] : [new("A", value)])
+                { IsIncomplete = forward });
+            var type = new CType.Func(CType.Void, [new CType.Enum("Token", backing)], Variadic: false);
+            return new([new("Token", "Token", true, true, [], shape, true)],
+                [AggregateIdentities.LinkageContract("shared", type)])
+                { Declarations = [AggregateIdentities.DeclarationContract("shared", type, "Token", backing)] };
+        }
+
+        var units = new (string, System.Collections.Generic.IReadOnlyList<AggregateIdentity>?)[]
+        {
+            ("forward.c", Graph(CType.Int, true, 0)),
+            ("packed.c", Graph(CType.UChar, false, 19)),
+        };
+        AggregateIdentities.Plan(units).ShouldAllBe(renames => renames.Count == 0);
+        Should.Throw<CompileException>(() => AggregateIdentities.Plan([.. units, ("wide.c", Graph(CType.Int, false, 19))]))
+            .Message.ShouldContain("conflicting aggregate declarations");
+    }
 }

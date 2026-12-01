@@ -13,6 +13,7 @@ internal sealed class LayoutField
     public string Type = "";
     public int? BitWidth;
     public int Alignment;
+    public bool IsPacked;
 }
 internal sealed class LayoutAggregate
 {
@@ -204,7 +205,7 @@ internal sealed class OffsetLayoutModel
         {
             var field = aggregate.Fields[index];
             var layout = Type(field.Type);
-            var alignment = Math.Max(field.Alignment, layout.Alignment);
+            var alignment = MemberAlignment(aggregate, field, layout.Alignment);
             if (field.BitWidth is int width)
             {
                 var capacity = checked(layout.Size * 8);
@@ -278,7 +279,7 @@ internal sealed class OffsetLayoutModel
 
     private static int MemberAlignment(LayoutAggregate aggregate, LayoutField field, int natural)
     {
-        int requested = Math.Max(field.Alignment, natural);
+        int requested = Math.Max(field.Alignment, field.IsPacked ? 1 : natural);
         return aggregate.Pack == 0 ? requested : Math.Min(requested, aggregate.Pack);
     }
 
@@ -328,14 +329,14 @@ internal sealed class OffsetLayoutModel
     }
     private static void ValidateAlignment(int alignment)
     {
-        if (alignment < 0 || alignment > 128 || (alignment != 0 && (alignment & (alignment - 1)) != 0))
+        if (alignment < 0 || alignment > 65536 || (alignment != 0 && (alignment & (alignment - 1)) != 0))
             throw new OffsetLayoutException("Invalid requested alignment: " + alignment);
     }
     private static long RoundUpBits(long value, int alignment) => checked((value + alignment - 1) / alignment * alignment);
     public int Offset(string name, IReadOnlyList<string> path)
     {
         if (path.Count == 0) throw new OffsetLayoutException("Empty offsetof member designator");
-        var totalBits = 0;
+        long totalBits = 0;
         var currentType = "n:" + name;
         foreach (var segment in path)
         {
@@ -347,7 +348,7 @@ internal sealed class OffsetLayoutModel
                     throw new OffsetLayoutException("Invalid indexed offsetof designator: " + segment);
                 var end = currentType.IndexOf(':', 2);
                 currentType = currentType.Substring(end + 1);
-                totalBits = checked(totalBits + checked(index * Type(currentType).Size * 8));
+                totalBits = checked(totalBits + (long)index * Type(currentType).Size * 8);
                 continue;
             }
             if (!currentType.StartsWith("n:", StringComparison.Ordinal))
@@ -358,10 +359,10 @@ internal sealed class OffsetLayoutModel
             if (field == null) throw new OffsetLayoutException("Unknown offsetof member: " + name + "." + segment);
             if (field.BitWidth != null && aggregate.ZigStorage is null) throw new OffsetLayoutException("offsetof cannot address bit-field: " + name + "." + field.Name);
             var layout = Aggregate(name);
-            totalBits = checked(totalBits + (aggregate.ZigStorage is not null ? layout.ZigBitOffsets[field.Name] : layout.Offsets[field.Name] * 8));
+            totalBits = checked(totalBits + (aggregate.ZigStorage is not null ? layout.ZigBitOffsets[field.Name] : (long)layout.Offsets[field.Name] * 8));
             currentType = field.Type;
         }
-        return totalBits / 8;
+        return checked((int)(totalBits / 8));
     }
     private static int RoundUp(int value, int alignment) => checked((value + alignment - 1) / alignment * alignment);
 }
@@ -444,8 +445,12 @@ internal sealed class OffsetDocument
             if (aggregate.ZigStorage is not null)
                 text.Append("zig-storage\t").Append(Encode(aggregate.ZigStorage)).Append('\n');
             foreach (var field in aggregate.Fields)
+            {
                 text.Append("field\t").Append(Encode(field.Name)).Append('\t').Append(Encode(field.Type)).Append('\t')
-                    .Append(field.BitWidth?.ToString(CultureInfo.InvariantCulture) ?? "-").Append('\t').Append(field.Alignment).Append('\n');
+                    .Append(field.BitWidth?.ToString(CultureInfo.InvariantCulture) ?? "-").Append('\t').Append(field.Alignment);
+                if (field.IsPacked) text.Append("\tpacked");
+                text.Append('\n');
+            }
         }
         foreach (var request in Requests.OrderBy(r => r.Name, StringComparer.Ordinal))
             text.Append(NeedsPathCodec(request.Aggregate, request.Path) ? "request-path-v2\t" : "request\t")
@@ -480,8 +485,9 @@ internal sealed class OffsetDocument
                         aggregate.ZigZeroOwner = Decode(fields[1]); aggregate.ZigSourceIdentity = ZigStorageObjectMetadata.ReadContract(aggregate.ZigZeroOwner).Identity; break;
                     case "zig-storage" when fields.Length == 2 && aggregate != null && aggregate.ZigStorage is null:
                         aggregate.ZigStorage = Decode(fields[1]); aggregate.ZigSourceIdentity = ZigStorageObjectMetadata.ReadContract(aggregate.ZigStorage).Identity; break;
-                    case "field" when (fields.Length is 4 or 5) && aggregate != null:
-                        aggregate.Fields.Add(new LayoutField { Name = Decode(fields[1]), Type = Decode(fields[2]), BitWidth = fields[3] == "-" ? (int?)null : int.Parse(fields[3], CultureInfo.InvariantCulture), Alignment = fields.Length == 5 ? int.Parse(fields[4], CultureInfo.InvariantCulture) : 0 }); break;
+                    case "field" when (fields.Length is 4 or 5 || fields.Length == 6 && fields[5] == "packed") && aggregate != null:
+                        aggregate.Fields.Add(new LayoutField { Name = Decode(fields[1]), Type = Decode(fields[2]), BitWidth = fields[3] == "-" ? (int?)null : int.Parse(fields[3], CultureInfo.InvariantCulture),
+                            Alignment = fields.Length >= 5 ? int.Parse(fields[4], CultureInfo.InvariantCulture) : 0, IsPacked = fields.Length == 6 }); break;
                     case "request" or "request-path-v2" when fields.Length == 5:
                         if (!fields[1].StartsWith("__DotccOffset_", StringComparison.Ordinal) || fields[1].Any(c => !char.IsLetterOrDigit(c) && c != '_'))
                             throw new OffsetLayoutException("Invalid offset declaration name");

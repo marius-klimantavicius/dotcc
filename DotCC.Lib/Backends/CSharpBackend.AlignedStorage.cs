@@ -16,7 +16,7 @@ internal sealed partial class CSharpBackend
         if (aggregate.Alignment != 0 || aggregate.Pack != 0) return true;
         foreach (var field in aggregate.Fields)
         {
-            if (field.Alignment != 0) return true;
+            if (field.Alignment != 0 || field.IsPacked) return true;
             var type = field.Type;
             while (type.StartsWith("a:", StringComparison.Ordinal) || type.StartsWith("o:", StringComparison.Ordinal))
                 type = type.StartsWith("o:", StringComparison.Ordinal) ? type[2..] : type[(type.IndexOf(':', 2) + 1)..];
@@ -28,6 +28,7 @@ internal sealed partial class CSharpBackend
     }
     private int TypeAlignment(CType type)
     {
+        if (type.Unqualified is CType.Named && type.AlignmentOverride != 0) return type.AlignmentOverride;
         if (type.Unqualified is CType.Vector { IsMask: false, UsesStorage: true, SizeOf: 128 })
             return _offsetModel.Type(IrBuilder.LayoutType(type)).Alignment;
         if (type.Unqualified is CType.Named named && !HasRequestedTypeAlignment(named.Name)) return 8;

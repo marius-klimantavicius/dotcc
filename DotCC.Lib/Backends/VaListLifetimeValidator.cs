@@ -117,7 +117,8 @@ internal static class VaListLifetimeValidator
     {
         var local = new HashSet<Symbol>(ReferenceEqualityComparer.Instance);
         foreach (var expression in expressions)
-            if (expression is Call { Callee: "va_start", Args.Count: > 0 } start && CursorSymbol(start.Args[0]) is { } symbol)
+            if (expression is Call { Callee: "va_start", Args.Count: > 0 } start
+                && IsVaList(start.Args[0].Type) && CursorSymbol(start.Args[0]) is { } symbol)
                 local.Add(symbol);
         bool changed;
         do
@@ -252,7 +253,9 @@ internal static class VaListLifetimeValidator
         }
     }
 
-    private static void Visit(CStmt statement, Action<CExpr> action, List<LocalDecl> declarations, List<Return> returns)
+    internal static void Walk(CStmt statement, Action<CExpr> action) => Visit(statement, action, null, null);
+
+    private static void Visit(CStmt statement, Action<CExpr> action, List<LocalDecl>? declarations, List<Return>? returns)
     {
         void Expr(CExpr? e) { if (e is not null) Walk(e, action); }
         void Stmt(CStmt? s) { if (s is not null) Visit(s, action, declarations, returns); }
@@ -264,20 +267,29 @@ internal static class VaListLifetimeValidator
             case DeclStmt d:
                 foreach (var declaration in d.Decls)
                 {
-                    if (IsCursorReference(declaration.Sym.Type)) Fail("local cursor pointer storage is unsupported", d.Pos);
-                    CheckType(declaration.Sym.Type, d.Pos); declarations.Add(declaration); Expr(declaration.Init);
+                    if (declarations is not null)
+                    {
+                        if (IsCursorReference(declaration.Sym.Type)) Fail("local cursor pointer storage is unsupported", d.Pos);
+                        CheckType(declaration.Sym.Type, d.Pos);
+                        declarations.Add(declaration);
+                    }
+                    Expr(declaration.Init);
                 }
                 break;
             case ArrayDecl a:
-                if (ContainsCursor(a.Element) || IsCursorReference(a.Element)) Fail("array storage of va_list is unsupported", a.Pos);
-                CheckType(a.Element, a.Pos); Expr(a.CountExpr); if (a.Inits is { } initializers) foreach (var init in initializers) Expr(init);
+                if (declarations is not null)
+                {
+                    if (ContainsCursor(a.Element) || IsCursorReference(a.Element)) Fail("array storage of va_list is unsupported", a.Pos);
+                    CheckType(a.Element, a.Pos);
+                }
+                Expr(a.CountExpr); if (a.Inits is { } initializers) foreach (var init in initializers) Expr(init);
                 break;
             case ExprStmt e: Expr(e.Expr); break;
             case If i: Expr(i.Cond); Stmt(i.Then); Stmt(i.Else); break;
             case While w: Expr(w.Cond); Stmt(w.Body); break;
             case DoWhile w: Stmt(w.Body); Expr(w.Cond); break;
             case For f: Stmt(f.Init); Expr(f.Cond); Expr(f.Post); Stmt(f.Body); break;
-            case Return r: returns.Add(r); Expr(r.Value); break;
+            case Return r: returns?.Add(r); Expr(r.Value); break;
             case Labeled l: Stmt(l.Body); break;
             case SetjmpGuard s: Expr(s.Env); Stmt(s.TryBody); Stmt(s.CatchBody); break;
             case SetjmpCapture s: Expr(s.Env); Expr(s.Target); Stmt(s.Body); break;

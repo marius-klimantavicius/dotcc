@@ -19,13 +19,6 @@ internal sealed partial class CSharpBackend
             case Member { Field: "Value" } member when IsZeroOptional(member.Base.Type):
                 rendered = ($"{MemberBase(member)}{(member.Arrow ? "->" : ".")}Value", PPostfix);
                 return true;
-            case Unary { Op: UnOp.Deref } read when IsEmptyPayload(read.Type):
-                rendered = ($"ZigOptionalZero<{Cs(read.Type)}>.Read((void*)({Expr(read.Operand)}))", PPrimary);
-                return true;
-            case Assign { Target: Unary { Op: UnOp.Deref } place } write when IsEmptyPayload(place.Type):
-                if (write.CompoundOp is not null) throw new IrUnsupportedException("compound assignment to an empty payload");
-                rendered = ($"ZigOptionalZero<{Cs(place.Type)}>.Write((void*)({Expr(place.Operand)}), {Coerced(write.Value, place.Type)})", PPrimary);
-                return true;
         }
         return false;
     }

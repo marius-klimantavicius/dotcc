@@ -59,15 +59,21 @@ public sealed class Libsmb2SyntaxTests
     }
 
     [Theory]
-    [InlineData("return 7;")]
     [InlineData("break;")]
     [InlineData("continue;")]
     [InlineData("if (1) break;")]
-    [InlineData("while (1) { return 7; }")]
     public void Unsupported_statement_expression_control_transfer_is_rejected(string body)
     {
         Should.Throw<CompileException>(() => Emit("int main(void) { return ({ " + body + " 2; }); }"))
             .Message.ShouldContain("statement expression");
+    }
+
+    [Theory]
+    [InlineData("return 7;")]
+    [InlineData("while (1) { return 7; }")]
+    public void Statement_expression_can_return_from_its_enclosing_function(string body)
+    {
+        Emit("int main(void) { return ({ " + body + " 2; }); }").ShouldContain("return 7;");
     }
 
     [Fact]
@@ -85,10 +91,11 @@ public sealed class Libsmb2SyntaxTests
     }
 
     [Fact]
-    public void Lazy_statement_expression_rejects_address_taken_capture()
+    public void Lazy_statement_expression_preserves_address_taken_storage()
     {
-        Should.Throw<CompileException>(() => Emit("int main(void) { int value = 7; int *p = &value; return *p && ({ value; }); }"))
-            .Message.ShouldContain("capturing an address-taken local");
+        var code = Emit("int main(void) { int value = 7; int *p = &value; return *p && ({ value; }); }");
+        code.ShouldContain("&value");
+        code.ShouldContain("*p");
     }
 
     [Fact]

@@ -95,7 +95,10 @@ class PipelineTests(unittest.TestCase):
             directory = self.repo / project / "bin/Release/net10.0"
             directory.mkdir(parents=True)
             (directory / dll).write_text("test-only tool identity")
-            (directory / "tool.deps.json").write_text("{}")
+            (directory / Path(dll).with_suffix(".deps.json")).write_text("{}")
+            (directory / Path(dll).with_suffix(".runtimeconfig.json")).write_text("{}")
+            if project == "DotCC":
+                (directory / "DotCC.Lib.dll").write_text("test-only library identity")
         self.bin = self.repo / "test tools"
         self.bin.mkdir()
         dotnet = self.bin / "dotnet"

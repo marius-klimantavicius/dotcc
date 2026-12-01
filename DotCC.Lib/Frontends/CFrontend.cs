@@ -55,7 +55,9 @@ internal sealed class CFrontend : IFrontend
         // Each unit is parsed once; one override session spans the invocation.
         Item ParseUnit(string unitPath, global::LALR.CC.Parser parser, bool quiet, DialectGate? gate = null)
         {
-            var sourceMap = new PhysicalSourceMap(File.ReadAllText(unitPath), filename: Path.GetFileName(unitPath), identity: req.SourceIdentity?.File(unitPath) ?? Path.GetFullPath(unitPath), physicalPath: Path.GetFullPath(unitPath));
+            var text = File.ReadAllText(unitPath);
+            var preprocessed = PreprocessedSource.Read(text);
+            var sourceMap = new PhysicalSourceMap(preprocessed?.Text ?? text, filename: Path.GetFileName(unitPath), identity: req.SourceIdentity?.File(unitPath) ?? Path.GetFullPath(unitPath), physicalPath: Path.GetFullPath(unitPath));
             var source = sourceMap.Text;
             // #embed search path: the TU's own directory first, then the -I dirs
             // (first-wins, mirroring #include). Resolved on the filesystem since
@@ -81,7 +83,7 @@ internal sealed class CFrontend : IFrontend
             // expansion (so an included header's `#define bool _Bool` wins and
             // the table simply doesn't fire) and BEFORE the typedef rewriter
             // (so e.g. `typedef bool MyBool;` under c23 sees `_Bool`).
-            using var physicalTokens = new PhysicalPositionRewriter(cTokens);
+            using var physicalTokens = new PhysicalPositionRewriter(cTokens, preprocessed);
             using var dialectRewriter = new DialectKeywordRewriter(physicalTokens, activeDialect);
             // TypeNameRewriter: the C lexer hack. Promotes ID → TYPE_NAME for
             // any name previously bound by a `typedef`. Sits AFTER macro
@@ -144,7 +146,7 @@ internal sealed class CFrontend : IFrontend
         {
             var builder = new Ir.IrBuilder(typeNames is null && !discovery ? gate : null, names ?? new Backends.CSharpNameLegalizer(), embeds, warnings)
             { StableAnonymousNames = req.ObjectMode || naming || multiple || req.SourceIdentity is not null, AnonymousTypeNames = typeNames,
-                SourceAbi = req.Preprocessing?.SourceAbi ?? new CSourceAbi() };
+                SourceAbi = req.Preprocessing?.SourceAbi ?? new CSourceAbi(), AllowSectionAttributes = req.ObjectMode };
             builder.ConfigureExternalTypes(req.Preprocessing?.ExternalTypes);
             builder.ConfigureFunctionOverrides(req.Preprocessing);
             return builder;

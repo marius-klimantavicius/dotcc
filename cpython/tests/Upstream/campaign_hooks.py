@@ -47,10 +47,18 @@ def reviewed_acceptance(ctx, cell, artifacts, compilation_review, label):
     if (compiled['assembly_sha256'] != actual['sha256']
             or compiled['mvid'] != actual['mvid']):
         raise RuntimeError('Completed compilation review selects different actual library')
-    gate = acceptance_gate(ctx)
     policy = ctx.root/'tests/ActualQualificationR40/five-exceptions.json'
-    result = gate.evaluate_integrated(paths['rawReport'],paths['rawJournal'],paths['actualInputProof'],
-        paths['executionProof'],paths['commands'],policy,paths['configurationCoverage'])
+    if 'nativeExceptions' in artifacts:
+        from campaigns.recipes import helper
+        gate = helper(ctx.root/'tests/Upstream/current_acceptance.py')
+        native = checked_reference(artifacts['nativeExceptions'])
+        inventory = ctx.root/'tests/Upstream/inventory.frozen.json'
+        result = gate.evaluate_current(paths['rawReport'],paths['rawJournal'],paths['actualInputProof'],
+            paths['executionProof'],paths['commands'],policy,inventory,paths['configurationCoverage'],native)
+    else:
+        gate = acceptance_gate(ctx)
+        result = gate.evaluate_integrated(paths['rawReport'],paths['rawJournal'],paths['actualInputProof'],
+            paths['executionProof'],paths['commands'],policy,paths['configurationCoverage'])
     if result['actualLibrary']['sha256'] != actual['sha256'] or result['actualLibrary']['mvid'] != actual['mvid']:
         raise RuntimeError('Upstream acceptance selects different actual library')
     report = ctx.artifacts/(label+'-acceptance.json')
@@ -158,7 +166,10 @@ def run_suite(ctx, suite):
     if completed:
         return completed_cells(ctx,products,list(modes(ctx)),completed,profile_audit)
     index_path = os.environ.get('DOTCC_CPYTHON_TEST_PROFILE_EVIDENCE')
-    if not index_path or not Path(index_path).is_absolute():
+    if not index_path:
+        current = helper(ctx.root/'tests/Upstream/current.py')
+        return current.run(ctx,suite,products,list(modes(ctx)),profile_audit,retain_report,reviewed_acceptance)
+    if not Path(index_path).is_absolute():
         raise RuntimeError('Explicit test-profile compiled/lifetime evidence index required')
     evidence = json.loads(Path(index_path).read_text())
     identities = {form:profile_audit.identity(ctx.root,form,product,evidence['receipt'])

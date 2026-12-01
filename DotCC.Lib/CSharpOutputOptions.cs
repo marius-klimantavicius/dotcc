@@ -14,4 +14,5 @@ public sealed record CSharpOutputOptions(bool NestTypes = false, RuntimeProfile 
     bool LiteralPool = false, bool StateContext = false,
     bool InstanceMethods = false, System.Collections.Generic.IReadOnlyList<string>? ExportEnum = null,
     bool DeduplicateStatic = false, bool PruneUnusedInline = false, bool AggregateData = false, bool ExportManagedSymbols = false,
-    System.Collections.Generic.IReadOnlyList<string>? ManagedReferences = null);
+    System.Collections.Generic.IReadOnlyList<string>? ManagedReferences = null, string? SectionLayout = null, bool EmitRamData = false,
+    bool RuntimeGnuGuards = false, bool PruneUnusedStatic = false);

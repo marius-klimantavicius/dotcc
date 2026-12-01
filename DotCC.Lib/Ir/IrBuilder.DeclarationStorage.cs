@@ -44,6 +44,9 @@ internal sealed partial class IrBuilder
                 case C.TypeGnuAttributes a: type = a.Arg0; break;
                 case C.TypeAttributedSpecifierRun a: type = a.Arg0; break;
                 case C.TypeAttributedSpecifierName a: type = a.Arg0; break;
+                case C.TypeAttributedSpecifierStruct a: type = a.Arg0; break;
+                case C.TypeAttributedSpecifierUnion a: type = a.Arg0; break;
+                case C.TypeAttributedSpecifierEnum a: type = a.Arg0; break;
                 case C.TypePtr p: type = p.Arg0; break;
                 case C.TypePtrQualConst p: type = p.Arg0; break;
                 case C.TypePtrQualVolatile p: type = p.Arg0; break;
@@ -71,6 +74,7 @@ internal sealed partial class IrBuilder
         return type is { } declarationType ? DeclarationStorage(declarationType) switch
         {
             Storage.Static => result with { IsStatic = true },
+            Storage.Extern => result with { IsExtern = true },
             Storage.Auto or Storage.Register => throw new IrUnsupportedException("automatic storage on a function declaration"),
             _ => result,
         } : result;
@@ -161,6 +165,8 @@ internal sealed partial class IrBuilder
                 BuildGlobalDecls(d.Type, d.Name, storage, isStatic: storage == Storage.Static); break;
             case OrderedDeclarationKind.Array when storage == Storage.Extern && d.Initializer is null:
                 DeclareOrderedExternArray(d); break;
+            case OrderedDeclarationKind.Array when d.Initializer is null && d.Bounds is null:
+                DeclareTentativeArray(d.Type, d.Name); break;
             case OrderedDeclarationKind.Array:
                 BuildGlobalArr(d.Type, d.Name, d.Bounds, d.Initializer, null, inferOuter: d.InferOuter); break;
             case OrderedDeclarationKind.Aggregate:
@@ -214,20 +220,24 @@ internal sealed partial class IrBuilder
     {
         _sawThreadLocalSpec = false;
         var element = blockScope ? ResolveStaticLocalType(d.Type) : ResolveType(d.Type);
-        var dimensions = d.Bounds is { } bounds ? TryConstDims(bounds)
+        var declarator = d.Bounds;
+        var placement = ReadArrayPlacement(ref declarator, allowSection: true);
+        var dimensions = declarator is { } bounds ? TryConstDims(bounds)
             ?? throw new IrUnsupportedException("extern array requires constant bounds") : null;
         var type = dimensions is { Count: > 0 } ? MakeArrayType(element, dimensions) : new CType.Array(element, null);
         var candidate = new Symbol { Name = Tok(d.Name), Kind = SymKind.Var, Type = type,
             Storage = Storage.Extern, IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec,
-            Alignment = DeclarationAlignment(d.Type, type), TargetName = _symbols.Escape(Tok(d.Name)) };
+            Alignment = Math.Max(placement.Alignment, DeclarationAlignment(d.Type, type)),
+            TargetName = _symbols.Escape(Tok(d.Name)) };
         var key = ScalarGlobalKey(candidate.Name, Storage.Extern);
         if (blockScope && !_scalarGlobals.ContainsKey(key))
         {
             NameRegisteredGlobal(candidate, key);
+            BindSection(candidate, placement.Section);
             _scalarGlobals.Add(key, new ScalarGlobalDeclaration(candidate));
             _symbols.DeclareAlias(candidate);
         }
-        else RegisterScalarGlobal(candidate, SrcPos.From(d.Name));
+        else RegisterScalarGlobal(candidate, SrcPos.From(d.Name), placement.Section);
     }
 
     private CStmt BuildOrderedStaticCallback(OrderedDeclaration d)
@@ -277,7 +287,7 @@ internal sealed partial class IrBuilder
 
     private CStmt BuildOrderedEmptyStatic(OrderedDeclaration d)
     {
-        Gate(2023, "empty initializer", d.Name);
+        if (_gate?.GnuExtensions != true) Gate(2023, "empty initializer", d.Name);
         var type = ResolveStaticLocalType(d.Type);
         var symbol = new Symbol { Name = Tok(d.Name), Kind = SymKind.Var, Type = type,
             Storage = Storage.Static, IsGlobal = true, IsThreadLocal = _sawThreadLocalSpec,

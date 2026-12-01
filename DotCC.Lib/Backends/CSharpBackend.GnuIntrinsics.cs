@@ -33,9 +33,30 @@ internal sealed partial class CSharpBackend
         }
         if (name is "__builtin_bswap16" or "__builtin_bswap32" or "__builtin_bswap64")
             return $"global::System.Buffers.Binary.BinaryPrimitives.ReverseEndianness(unchecked(({Cs(call.Type)})({Expr(args[0])})))";
+        if (name == "__builtin_strlen")
+            return "Libc.StrlenSize(" + Coerced(args[0], call.ParamTypes![0]) + ")";
+        if (name is "__builtin_strcmp" or "__builtin_ffs" or "__builtin_prefetch")
+        {
+            string method = name == "__builtin_strcmp" ? "strcmp" : name;
+            return "Libc." + method + "(" + string.Join(", ", args.Select((argument, index) => Coerced(argument, call.ParamTypes![index]))) + ")";
+        }
+        if (IrBuilder.GnuOverflowOperation(name) is { } overflow)
+        {
+            var types = call.ParamTypes!;
+            var output = ((CType.Pointer)types[2].Unqualified).Pointee;
+            string arguments = string.Join(", ", args.Select((argument, index) => Coerced(argument, types[index])));
+            string volatileResult = output.IsVolatile ? ", true" : "";
+            return $"((CBool)Libc.GnuIntegerOverflow<{Cs(types[0])}, {Cs(types[1])}, {Cs(output)}>({arguments}, {overflow}{volatileResult}))";
+        }
+        if (name is "__builtin_memcpy" or "__builtin_memmove" or "__builtin_memset")
+            return "Libc." + name["__builtin_".Length..] + "("
+                + string.Join(", ", args.Select((argument, index) => Coerced(argument, call.ParamTypes![index]))) + ")";
+        if (name is "__atomic_thread_fence" or "__atomic_signal_fence")
+            return $"GnuAtomic.{(name == "__atomic_thread_fence" ? "ThreadFence" : "SignalFence")}({Coerced(args[0], CType.Int)})";
         if (name == "__sync_synchronize") return "Atomic.ThreadFence()";
         if (!name.StartsWith("__sync_", StringComparison.Ordinal)
             && !name.StartsWith("__atomic_", StringComparison.Ordinal)) return null;
+        if (call.CalleeSym is not null) return null;
         var element = ((CType.Pointer)args[0].Type.Unqualified).Pointee.Unqualified;
         // Pointer types cannot be generic arguments. Preserve pointer bits in
         // native integer storage; GNU pointer RMW arithmetic is byte arithmetic.

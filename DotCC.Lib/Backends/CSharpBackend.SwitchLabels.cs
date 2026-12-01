@@ -69,7 +69,7 @@ internal sealed partial class CSharpBackend
         }
         for (var index = 0; index < statement.Sections.Count; ++index)
             foreach (var label in statement.Sections[index].Labels) Dispatch(label, sections[index]);
-        foreach (var pair in nested) Dispatch(new SwitchLabel(pair.Key.CaseExpr), pair.Value);
+        foreach (var pair in nested) Dispatch(new SwitchLabel(pair.Key.CaseExpr, pair.Key.HiExpr), pair.Value);
         if (!hasDefault) output.Append(bodyPad).Append("    default: goto ").Append(end).Append(";\n");
         output.Append(bodyPad).Append("}\n");
 

@@ -66,18 +66,14 @@ def build_cell(ctx, form, mode, project, name):
 
 
 def command(output, name, mode):
-    # Resolve the lock utility before relocation poisons PATH. The child still
-    # runs with an empty executable search path and cannot find ambient Python.
-    flock = shutil.which('flock')
-    if not flock:
-        raise RuntimeError('flock required by the Linux-x64 shared-build contract')
-    prefix = [str(Path(flock).resolve()), '-n', '--close', LOCK]
+    # Builds take the shared lock in managed(). These processes consume their
+    # own completed build. Resolve the host before the relocation test clears PATH.
     if mode == 'jit':
         dotnet = shutil.which('dotnet')
         if not dotnet:
             raise RuntimeError('dotnet host required for JIT; Python is never a runtime prerequisite')
-        return [*prefix, str(Path(dotnet).resolve()), Path(output)/(name+'.dll')]
-    return [*prefix, Path(output)/name]
+        return [str(Path(dotnet).resolve()), Path(output)/(name+'.dll')]
+    return [Path(output)/name]
 
 
 def record(ctx, label, row):
@@ -198,13 +194,18 @@ def inspect(ctx, tools, assembly, label):
 
 
 def generated_data(ctx, form, chosen, document, *, label=None):
+    identity = ctx.__dict__['_cpython_selected_products'][form]
+    result = inspect_generated_data(ctx, identity, document, label or 'audit-'+form)
+    product(ctx, form)
+    return result
+
+
+def inspect_generated_data(ctx, identity, document, label):
     from campaigns.recipes import helper
     audit = audit_module(ctx)
     evidence = helper(ctx.root/'scripts/generated_code_evidence.py')
-    identity = ctx.__dict__['_cpython_selected_products'][form]
-    label = label or 'audit-'+form
     inventory = ctx.artifacts/(label+'-generated-code-inventory.json')
-    evidence.prepare_typed(Path(chosen).parent, Path(identity['receipt']), inventory,
+    evidence.prepare_typed(Path(identity['project']).parent, Path(identity['receipt']), inventory,
         holder='Managed.Interpreters.CPython.CPythonLiterals', owner='Managed.Interpreters.CPython')
     if '_cpython_generated_data_tools' not in ctx.__dict__:
         output = ctx.work/'generated-data-tools/app'
@@ -215,7 +216,6 @@ def generated_data(ctx, form, chosen, document, *, label=None):
     report = ctx.artifacts/(label+'-generated-code-il-rva.json')
     ctx.run([*command(ctx.__dict__['_cpython_generated_data_tools'], 'GeneratedDataAudit', 'jit'),
              document['path'], inventory, report], label+'-generated-code-il-rva', timeout=300)
-    product(ctx, form)
     return audit.d10_compiled(identity, inventory, report, document)
 
 
@@ -269,12 +269,16 @@ def run_audit(ctx, suite):
             # neither syntax nor a reduced substitute program qualifies it.
             index = os.environ.get('DOTCC_CPYTHON_GENERATED_EVIDENCE')
             bundle = json.loads(Path(index).read_text(encoding='utf-8')) if index else {}
-            actual_bundle = actual_data_evidence(ctx, row['d10']['compiled'], bundle.get(form))
+            from campaigns.recipes import helper
+            fresh = helper(ctx.root/'tests/Audit/current_evidence.py')
+            form_evidence = bundle[form] if index else fresh.build(ctx, row['d10']['compiled'], product_document,
+                jit['build_products'], 'audit-'+form+'-jit')
+            actual_bundle = actual_data_evidence(ctx, row['d10']['compiled'], form_evidence)
             row['d10']['allocation_and_semantics'] = audit.d10_allocations(row['d10']['compiled'], actual_bundle)
             row['d10']['address_reuse'] = {'status': 'unqualified', 'review': bundle.get(form, {}).get('address_review')}
             from campaigns.recipes import helper
             actual_evidence = helper(ctx.root/'tests/Audit/consumer_evidence.py')
-            row['d10']['address_reuse'] = actual_evidence.address_review(ctx, row['d10']['compiled'], bundle.get(form),
+            row['d10']['address_reuse'] = actual_evidence.address_review(ctx, row['d10']['compiled'], form_evidence,
                 product_document, ctx.artifacts/('audit-'+form+'-TranslatedCPython.metadata.json'))
             # Qualify each actual compilation input. The JIT copy and the ILC
             # input can have different PE/MVIDs despite identical C# sources.
@@ -295,10 +299,12 @@ def run_audit(ctx, suite):
                     delivery['exports'] = audit.exports(document, ctx.root)
                     delivery['static_modules'] = audit.builtins(config, ctx.root, document)
                     compiled = generated_data(ctx, form, chosen, document, label=label)
+                    aot_evidence = bundle[form] if index else fresh.build(ctx, compiled, document,
+                        cell['build_products'], label)
                     proof = {'compiled':compiled,
                              'allocation_and_semantics':audit.d10_allocations(compiled,
-                                 actual_data_evidence(ctx, compiled, bundle.get(form))),
-                             'address_reuse':actual_evidence.address_review(ctx, compiled, bundle.get(form), document,
+                                 actual_data_evidence(ctx, compiled, aot_evidence)),
+                             'address_reuse':actual_evidence.address_review(ctx, compiled, aot_evidence, document,
                                  ctx.artifacts/(label+'-TranslatedCPython.metadata.json'), label=label+'-actual-consumer')}
                     audit.require(binding['sha256'] == compiled['assembly_sha256'],
                                   'AOT delivery differs from audited ILC input')

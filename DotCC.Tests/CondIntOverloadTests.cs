@@ -59,13 +59,12 @@ public sealed class CondIntOverloadTests
         // The controlling expressions wrap in Cond.B(...); with the overloads
         // present this resolves (no CS0121). We just assert the wrap is emitted.
         var src = WriteTemp("""
-            int main(void) {
-                unsigned long ul = 5;
-                unsigned char b = 1;
+            int probe(unsigned long ul, unsigned char b) {
                 if (ul) return 1;
                 if (b)  return 2;
                 return 0;
             }
+            int main(int argc, char **argv) { return probe(argc, argc); }
             """);
         try
         {

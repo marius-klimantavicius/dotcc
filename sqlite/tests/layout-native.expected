@@ -58,9 +58,9 @@ required HiddenIndexInfo aRhs 32 8 32 32
 required IdList a 8 8 8 8
 required KeyInfo aColl 32 8 32 32
 required Mem db 56 8 24 24
-required Parse aTempReg 432 8 168 168
-required Parse sLastToken 432 8 280 280
-required Parse zErrMsg 432 8 8 8
+required Parse aTempReg 440 8 176 176
+required Parse sLastToken 440 8 288 288
+required Parse zErrMsg 440 8 8 8
 required PgHdr pDirty 80 8 32 32
 required SrcList a 8 8 8 8
 required Vdbe aOp 312 8 136 136

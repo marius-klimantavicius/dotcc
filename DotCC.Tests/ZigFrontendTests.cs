@@ -3385,11 +3385,10 @@ public sealed class ZigFrontendTests
         // expression statement (here a call), with Zig's no-fall-through `break` appended.
         var cs = EmitZig(
             "extern fn putchar(c: c_int) c_int;\n" +
-            "pub fn main() u8 {\n" +
-            "    const n: u8 = 1;\n" +
+            "fn probe(n: u8) void {\n" +
             "    switch (n) { 1 => putchar(42), else => {} }\n" +
-            "    return 0;\n" +
-            "}\n");
+            "}\n" +
+            "pub fn main() u8 { probe(1); return 0; }\n");
         cs.ShouldContain("case 1:");
         cs.ShouldContain("putchar(");
     }

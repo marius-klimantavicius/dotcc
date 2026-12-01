@@ -6,6 +6,9 @@ internal static partial class AllocationProbe {
     private sealed record NativeTable(string Name, int Length, string Address, string Sha256);
     private static readonly List<NativeTable> NativeTables = new();
     private static unsafe void CheckNativeTables(string path) {
+        // The global address cache targets fields inside this static value. Bind
+        // the unmanaged constraint against the actual referenced product type.
+        RequireUnmanagedStorage(ref VM.Globals);
         var rows = File.ReadAllLines(path).Select(line => line.Split(' ')).ToDictionary(row => row[0]);
         if (rows.Count != 5 || rows.Values.Any(row => row.Length != 3)) throw new Exception("incomplete independent native table oracle");
         var addresses = new HashSet<nuint>();
@@ -38,4 +41,6 @@ internal static partial class AllocationProbe {
             } else if (tableAddresses[name] != (nuint)pointer) throw new Exception(name + " moved after compacting collection");
         }
     }
+
+    private static void RequireUnmanagedStorage<T>(ref T storage) where T : unmanaged { }
 }

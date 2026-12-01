@@ -29,13 +29,18 @@ internal sealed record CSharpBackendResult(
     IReadOnlyList<CSharpFunctionSource>? FunctionSources = null,
     IReadOnlyDictionary<string, ObjectAggregateMetadata>? AggregateMetadata = null,
     IReadOnlyDictionary<string, InlineFunctionMetadata>? InlineMetadata = null,
-    IReadOnlySet<string>? UsedFunctionAddresses = null);
+    IReadOnlySet<string>? UsedFunctionAddresses = null,
+    IReadOnlyDictionary<string, CSharpSectionStorage>? ExternalSectionStorage = null);
 
-internal sealed record CSharpGlobalSource(string Name, string Field, string Initializer, string ThreadField, string StaticMembers);
+internal sealed record CSharpSectionStorage(string Type, bool Array);
+internal sealed record CSharpGlobalSource(string Name, string Field, string Initializer, string ThreadField, string StaticMembers,
+    CSharpSectionStorage? SectionStorage = null, bool InSectionImage = false);
 
 internal sealed record CSharpGlobalOutput(string Fields, string Initializers, string ThreadFields, string StaticMembers,
     string GlobalName, string ThreadName, string ThreadBackingName,
-    string? ContextMembers = null, bool InstanceMethods = false, string AddressMembers = "");
+    string? ContextMembers = null, bool InstanceMethods = false, string AddressMembers = "",
+    ulong? SectionImageEnd = null, int SectionImageAlignment = 1, string SectionLiteralInit = "",
+    string SectionStorageTypes = "", string? SectionStorageBase = null);
 
 /// <summary>
 /// Lowers the typed IR to low-level unsafe C# text. Deliberately DUMB: every
@@ -68,6 +73,8 @@ internal sealed partial class CSharpBackend
     private readonly HashSet<string> _offsetRequests = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _aggregateFactories = new(StringComparer.Ordinal);
     private readonly Dictionary<string, StructTypeDef> _aggregateDefinitions = new(StringComparer.Ordinal);
+    private bool _deferCallErrors;
+    private bool _ramData;
 
     /// <summary>Project a neutral <see cref="CType"/> onto the target's type
     /// spelling — replaces the type model's old baked-in <c>CsType</c> property.</summary>
@@ -80,15 +87,18 @@ internal sealed partial class CSharpBackend
         }
     }
 
-    public static CSharpBackendResult Run(IrBuilder unit, DotCC.ConversionGate? convGate = null, bool publicTypes = false, bool relocatable = false, string pointerClass = "DotCcProgramFunctionPointers", bool inlineMetadata = false, bool instanceMethods = false, IReadOnlyList<string>? stableFunctionPointers = null, bool aggregateTokens = false, bool aggregateData = false)
+    public static CSharpBackendResult Run(IrBuilder unit, DotCC.ConversionGate? convGate = null, bool publicTypes = false, bool relocatable = false, string pointerClass = "DotCcProgramFunctionPointers", bool inlineMetadata = false, bool instanceMethods = false, IReadOnlyList<string>? stableFunctionPointers = null, bool aggregateTokens = false, bool aggregateData = false, bool ramData = false)
     {
         VaListLifetimeValidator.Validate(unit);
         var cg = new CSharpBackend { _convGate = convGate, _publicTypes = publicTypes, _relocatable = relocatable, _pointerClass = pointerClass, _inlineMetadata = inlineMetadata, _instanceMethods = instanceMethods, _aggregateData = aggregateData, _target = new CSharpTarget(instanceMethods,
             aggregateTokens ? unit.Types.Select(t => t.Name).Concat(unit.Enums.Select(e => e.Name))
                 .ToDictionary(name => name, AggregateIdentities.Token, StringComparer.Ordinal) : null) };
+        cg._deferCallErrors = ramData && relocatable;
+        cg._ramData = ramData;
         foreach (var enumeration in unit.Enums)
             foreach (var member in enumeration.Members)
                 if (member.TargetName is { } target) cg._enumMemberTargets.Add((enumeration.Name, member.Name), target);
+        unit.PrepareCSharpConstantEvaluation();
         cg._foldConstant = unit.FoldMacroConstant;
         cg._foldFloatingPayloadBits = unit.FoldFloatingPayloadBits;
         cg._definedFunctionNames.UnionWith(unit.Functions.Select(function => function.Sym.TargetName));
@@ -198,29 +208,38 @@ internal sealed partial class CSharpBackend
             var initializer = new StringBuilder();
             var threadField = new StringBuilder();
             var staticMembers = new StringBuilder();
+            CSharpGlobalSource Source(bool mapped = true)
+            {
+                var section = mapped && (ramData || g.Sym.LinkSection is not null)
+                    ? new CSharpSectionStorage(NintStorage(g.Sym) ? "nint" : cg.Cs(g.Sym.Type),
+                        g.Sym.Type.Unqualified is CType.Array)
+                    : null;
+                return new(g.Sym.TargetName, field.ToString(), initializer.ToString(),
+                    threadField.ToString(), staticMembers.ToString(), section);
+            }
 
             if (g.Sym.IsThreadLocal && g.Init is PinnedArray threadArray)
             {
                 threadField.Append($"    public {cg.Cs(g.Sym.Type)} {g.Sym.TargetName};\n");
                 cg.EmitThreadLocalArray(staticMembers, g, threadArray);
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source(mapped: false));
                 continue;
             }
             if (g.Sym.IsThreadLocal && g.Init is StructInit threadAggregate)
             {
                 threadField.Append($"    public {cg.Cs(g.Sym.Type)}* {g.Sym.TargetName};\n");
                 cg.EmitThreadLocalAggregate(staticMembers, g, threadAggregate);
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source(mapped: false));
                 continue;
             }
             if (cg.EmitFlexibleGlobal(staticMembers, initializer, g))
             {
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source());
                 continue;
             }
             if (cg.EmitAlignedGlobal(staticMembers, initializer, g))
             {
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source());
                 continue;
             }
             // A constructor on the lazily allocated thread storage applies the
@@ -233,7 +252,7 @@ internal sealed partial class CSharpBackend
                 threadField.Append($"    public {type} {g.Sym.TargetName}");
                 if (value is not null) threadField.Append($" = {value}");
                 threadField.Append(";\n");
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source(mapped: false));
                 continue;
             }
             // A pointer/fn-ptr global whose address is taken is stored as `nint` so
@@ -245,24 +264,24 @@ internal sealed partial class CSharpBackend
                 field.Append($"    public nint {g.Sym.TargetName};\n");
                 if (g.Init is { } i0)
                     initializer.Append($"        {GlobalStorageReferences.Emit(g.Sym.TargetName)} = (nint)({cg.Coerced(i0, g.Sym.Type)});\n");
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source());
                 continue;
             }
             field.Append($"    public {cg.Cs(g.Sym.Type)} {g.Sym.TargetName};\n");
             if (g.Init is PinnedArray arrayInit)
             {
                 cg.EmitGlobalArrayInitializer(initializer, g, arrayInit);
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source());
                 continue;
             }
             if (cg.EmitLargeStaticAggregateInitializer(initializer, g))
             {
-                globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+                globals.Add(Source());
                 continue;
             }
             var init = g.Init is { } i ? cg.Coerced(i, g.Sym.Type) : null;
             if (init != null) initializer.Append($"        {GlobalStorageReferences.Emit(g.Sym.TargetName)} = {init};\n");
-            globals.Add(new(g.Sym.TargetName, field.ToString(), initializer.ToString(), threadField.ToString(), staticMembers.ToString()));
+            globals.Add(Source());
         }
 
         cg._renderingStaticStorage = false;
@@ -325,7 +344,8 @@ internal sealed partial class CSharpBackend
 
         return new CSharpBackendResult(fns.ToString(), structs.ToString(), Aliases: string.Concat(cg._enumAliases.Order(StringComparer.Ordinal).Select(name => Compiler.EnumAliasMarker + name + "\n")), globals, mainArity, exports, mainReturnsVoid, mainReturnsErrUnion, mainErrPayloadIsVoid, tests, typeDeclarations, functionSources, unit.IdentityMetadata(),
             inlineMetadata ? unit.Functions.Where(f => f.Sym.IsInline || f.Sym.Storage == Storage.Static).ToDictionary(f => f.Sym.TargetName,
-                f => InlineFunctionMetadata.From(f, unit, cg._usedFunctionAddresses.Contains(f.Sym.TargetName))) : null, cg._usedFunctionAddresses);
+                f => InlineFunctionMetadata.From(f, unit, cg._usedFunctionAddresses.Contains(f.Sym.TargetName))) : null,
+            cg._usedFunctionAddresses, cg._externalSectionStorage);
     }
 
     // ---- type declarations -----------------------------------------------
@@ -365,8 +385,10 @@ internal sealed partial class CSharpBackend
         else if (bitFieldLayout is not null || alignedLayout is not null || hasZeroSizedMember)
         {
             headerLayout = bitFieldLayout ?? alignedLayout ?? _offsetModel.Aggregate(t.Name);
+            // CLR Pack is bounded. Explicit offsets and the aligned storage
+            // paths still use the full C layout and alignment.
             sb.Append("[global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit, Size = ")
-                .Append(headerLayout.Size).Append(", Pack = ").Append(headerLayout.Alignment).Append(")]\n");
+                .Append(headerLayout.Size).Append(", Pack = ").Append(Math.Min(headerLayout.Alignment, 128)).Append(")]\n");
         }
         else if (t.IsUnion)
         {
@@ -436,13 +458,11 @@ internal sealed partial class CSharpBackend
             }
             if (IsZeroSizedAggregate(f.Type))
             {
-                // The CLR gives every value type at least one storage byte.
-                // GNU zero-array unions instead overlay the following C byte:
-                // expose that address without introducing a backing field.
-                var offset = Expr(new OffsetOf(new CType.Named(t.Name), new[] { f.Name }, f.Type) { Type = CType.SizeT });
-                sb.Append("    public ref ").Append(Cs(f.Type)).Append(' ').Append(FieldTarget(f)).Append("\n    {\n        get\n        {\n            fixed (")
-                    .Append(Cs(new CType.Named(t.Name))).Append("* __self = &this)\n            {\n                return ref *(").Append(Cs(f.Type)).Append("*)((byte*)__self + ")
-                    .Append(offset).Append(");\n            }\n        }\n    }\n");
+                // The CLR's minimum value-type extent is one byte. Reading or
+                // writing this field must leave its C neighbor intact. Address
+                // expressions use the actual member offset in ZeroSizedMemberAddress.
+                sb.Append("    public ").Append(Cs(f.Type)).Append(' ').Append(FieldTarget(f))
+                    .Append(" { get => default; set { } }\n");
                 fi++;
                 continue;
             }
@@ -776,6 +796,7 @@ internal sealed partial class CSharpBackend
     // ---- functions -------------------------------------------------------
 
     private HashSet<Symbol> _scopedVaListLocals = new(ReferenceEqualityComparer.Instance);
+    private string? _nativeVaListPointer;
 
     private string LocalType(Symbol symbol)
         => (VaListLifetimeValidator.IsCursorReference(symbol.Type) || _scopedVaListLocals.Contains(symbol)
@@ -786,17 +807,32 @@ internal sealed partial class CSharpBackend
         _globalAddressBases.Clear();
         _addressReuseAllowed = true;
         _addressLocalNames = new(fn.Params.Select(parameter => parameter.TargetName), StringComparer.Ordinal);
+        var startsNativeVaList = false;
         WalkAddressStatements(fn.Body, statement =>
         {
             if (statement is DeclStmt declaration)
                 foreach (var local in declaration.Decls) _addressLocalNames.Add(local.Sym.TargetName);
-        }, expression => { if (expression is VarRef variable) _addressLocalNames.Add(variable.Sym.TargetName); });
+        }, expression =>
+        {
+            if (expression is VarRef variable) _addressLocalNames.Add(variable.Sym.TargetName);
+            if (expression is Call { Callee: "va_start", Args.Count: > 0 } call)
+                startsNativeVaList |= IsNativeVaList(call.Args[0].Type);
+        });
+        _nativeVaListPointer = null;
+        if (startsNativeVaList)
+        {
+            if (!fn.Variadic) throw new CompileException("va_start requires a variadic function");
+            var index = 0;
+            do { _nativeVaListPointer = "__dotcc_va_" + index++; }
+            while (!_addressLocalNames.Add(_nativeVaListPointer));
+        }
         _zigPlaceHelpers.Clear();
         _zigFunctionActive = true;
         _alignedArraySymbols.Clear();
         _scopedVaListLocals = VaListLifetimeValidator.ScopedLocals(fn);
         var retTy = fn.Sym.Type is CType.Func f ? f.Return : CType.Int;
         _currentRet = retTy;
+        _hasInlineArgumentDomains = fn.Params.Any(parameter => parameter.GnuInlineArgumentValues is { Length: > 1 });
         var ps = string.Join(", ", fn.Params.Where(p => p.Type.Unqualified is not CType.VoidType).Select(p => $"{LocalType(p)} {p.TargetName}"));
         // A variadic C function gets a trailing `params ReadOnlySpan<VaArg> _va`; C# converts
         // each variadic actual to a VaArg at the call site (carries pointers too).
@@ -825,6 +861,9 @@ internal sealed partial class CSharpBackend
         var body = GotoScopeNormalizer.Normalize(ExternalSwitchEntryNormalizer.Normalize(fn.Body));
         body = GotoDeclarationNormalizer.Normalize(body);
         body = PrepareFunctionSwitchEntries(body);
+        _functionBody = body;
+        _functionJumps = null;
+        _hasExpressionJump = false;
         PrepareRepeatedArrayStorage(body);
         PrepareStableAddressScope(visit => WalkStableAddressStatements(body, visit));
         _stableAddressDeclarations = RepeatedArrayDeclarations();
@@ -848,11 +887,13 @@ internal sealed partial class CSharpBackend
             sb.Append("}\n");
             return FinishZigStorageFunction(sb.ToString());
         }
-        if (fn.Params.Any(RequiresAlignedObject))
+        if (fn.Params.Any(RequiresAlignedObject) || _nativeVaListPointer is not null)
         {
             sb.Append("{\n");
             foreach (var parameter in fn.Params.Where(RequiresAlignedObject))
                 EmitAlignedLocal(sb, Pad(1), parameter, parameter.TargetName);
+            if (_nativeVaListPointer is { } pointer)
+                sb.Append(Pad(1)).Append("fixed (VaArg* ").Append(pointer).Append(" = _va)\n");
             Stmt(sb, body, 1);
             sb.Append("}\n");
         }
@@ -943,6 +984,8 @@ internal sealed partial class CSharpBackend
 
     private void Stmt(StringBuilder sb, CStmt s, int ind)
     {
+        if (s.ScopeCleanup is not null)
+            throw new IrUnsupportedException("GNU cleanup outside a supported lexical declaration scope");
         SourceAbiValidation.Statement(s);
         if (s is ArrayDecl zigArray) ValidateZigType(new CType.Array(zigArray.Element, 1));
         if (s is DeclStmt zigDecl) foreach (var declaration in zigDecl.Decls) ValidateZigType(declaration.Sym.Type);
@@ -1049,11 +1092,11 @@ internal sealed partial class CSharpBackend
                     // so it nests/braces correctly and takes no trailing `;`.
                     Stmt(sb, new If(ct.Cond, new ExprStmt(ct.Then), new ExprStmt(ct.Else)) { Pos = es.Pos }, ind);
                 }
-                else if (inner is CommaOp co)
+                else if ((inner switch { CommaOp co => co.Items, CommaSeq cs => cs.Items, _ => null }) is { } items)
                 {
                     // The comma's value is discarded, so each operand is a statement;
                     // pure operands are dropped (no effect). All pure → an empty stmt.
-                    var effects = co.Items.Where(it => !IsPure(it)).ToList();
+                    var effects = items.Where(it => !IsPure(it)).ToList();
                     if (effects.Count == 0) { sb.Append(pad).Append(";\n"); }
                     else
                     {
@@ -1079,6 +1122,13 @@ internal sealed partial class CSharpBackend
             }
             case Return r:
                 if (r.Value is null) { sb.Append(pad).Append("return;\n"); }
+                else if (_currentRet.Unqualified is CType.VoidType && r.Value.Type.Unqualified is CType.VoidType or CType.NoReturnType)
+                {
+                    sb.Append(pad).Append("{\n");
+                    Stmt(sb, new ExprStmt(r.Value) { Pos = r.Pos }, ind + 1);
+                    if (!CFlowFacts.IsNoReturnCall(r.Value)) sb.Append(Pad(ind + 1)).Append("return;\n");
+                    sb.Append(pad).Append("}\n");
+                }
                 else
                 {
                     var rv = Hoist(sb, pad, () => Coerced(r.Value, _currentRet));
@@ -1095,8 +1145,8 @@ internal sealed partial class CSharpBackend
             case If f:
                 if (TryEmitConstantIf(sb, f, ind)) break;
                 // The condition is evaluated once, so a value comma in it can hoist.
-                var ifc = Hoist(sb, pad, () => Expr(DecayEnum(f.Cond)));
-                sb.Append(pad).Append($"if (Cond.B({ifc}))\n");
+                var ifc = Hoist(sb, pad, () => LoopCondition(f.Cond));
+                sb.Append(pad).Append($"if ({ifc})\n");
                 Nested(sb, f.Then, ind);
                 if (f.Else is { } els)
                 {
@@ -1108,9 +1158,7 @@ internal sealed partial class CSharpBackend
                 RenderWhile(sb, w, ind);
                 break;
             case DoWhile dw:
-                sb.Append(pad).Append("do\n");
-                WithNormalBreak(() => Nested(sb, dw.Body, ind));
-                sb.Append(pad).Append($"while ({LoopCondition(dw.Cond)});\n");
+                RenderDoWhile(sb, dw, ind);
                 break;
             case Goto g:
                 // A cross-section goto to a label that starts another case section
@@ -1213,10 +1261,31 @@ internal sealed partial class CSharpBackend
                     ExprStmt e => ForPost(e.Expr),
                     _ => "",
                 };
-                var cond = fr.Cond is null ? "" : LoopCondition(fr.Cond);
-                var post = fr.Post is null ? "" : ForPost(fr.Post);
-                sb.Append(pad).Append($"for ({init}; {cond}; {post})\n");
-                WithNormalBreak(() => Nested(sb, fr.Body, ind));
+                var (cond, preparation) = fr.Cond is null
+                    ? ("", Array.Empty<string>()) : PrepareLoopCondition(fr.Cond);
+                CStmt? postStatement = PostExitsLoop(fr) ? new Break()
+                    : fr.Post is { } step && HasLazyEffects(step) ? new ExprStmt(step) : null;
+                var post = fr.Post is null || postStatement is not null ? "" : ForPost(fr.Post);
+                var test = preparation.Length == 0 ? cond : "";
+                sb.Append(pad).Append($"for ({init}; {test}; {post})\n");
+                if (preparation.Length == 0 && postStatement is null)
+                {
+                    WithNormalBreak(() => Nested(sb, fr.Body, ind));
+                    break;
+                }
+                sb.Append(pad).Append("{\n");
+                var loopPad = Pad(ind + 1);
+                foreach (var statement in preparation) sb.Append(loopPad).Append(statement).Append(";\n");
+                if (preparation.Length != 0)
+                    sb.Append(loopPad).Append("if (!(").Append(cond).Append(")) break;\n");
+                var postLabel = postStatement is null ? null : "__dotcc_for_post" + _clCounter++;
+                WithNormalBreak(() => Nested(sb, fr.Body, ind + 1), postLabel);
+                if (postStatement is not null)
+                {
+                    sb.Append(loopPad).Append(postLabel).Append(":\n");
+                    Stmt(sb, postStatement, ind + 1);
+                }
+                sb.Append(pad).Append("}\n");
                 break;
             case FallthroughMarker:
                 // C23 `[[fallthrough]];` — no codegen. RenderSwitch synthesizes the
@@ -1252,12 +1321,12 @@ internal sealed partial class CSharpBackend
     /// <summary>Render with <c>break</c> bound to its normal target (loop/switch
     /// exit) — used around a loop or switch body nested inside a hoisted switch tail,
     /// where the surrounding <see cref="_breakAsGoto"/> redirection must not leak in.</summary>
-    private void WithNormalBreak(global::System.Action render)
+    private void WithNormalBreak(global::System.Action render, string? continueTarget = null)
     {
         var saved = _breakAsGoto;
         var savedContinue = _continueAsGoto;
         _breakAsGoto = null;
-        _continueAsGoto = null;
+        _continueAsGoto = continueTarget;
         render();
         _breakAsGoto = saved;
         _continueAsGoto = savedContinue;
@@ -1276,11 +1345,13 @@ internal sealed partial class CSharpBackend
     /// </list></summary>
     private void RenderSwitch(StringBuilder sb, Switch sw, int ind, string pad)
     {
-        if (sw.Sections.Any(section => section.Labels.Count == 0 || section.Body.Any(ContainsSwitchEntryLabel)))
+        if (sw.Sections.Any(section => section.Labels.Count == 0 || section.Labels.Any(label => label.HiExpr is not null)
+            || section.Body.Any(ContainsSwitchEntryLabel)))
         {
             RenderSwitchWithNestedLabels(sb, sw, ind);
             return;
         }
+        sw = FoldConstantSwitch(sw);
         // C's switch is int-semantic. An enum subject / enumerator case label decays
         // to its underlying int so the governing type is uniform — a plain int switch
         // may carry enumerator labels and vice versa (C# rejects the mixed forms).
@@ -1413,7 +1484,20 @@ internal sealed partial class CSharpBackend
             // Body indent: one deeper inside the restored braces.
             var bodyInd = wrapped ? inner + 2 : inner + 1;
             if (wrapped) { sb.Append(Pad(inner + 1)).Append("{\n"); }
-            foreach (var st in head) { Stmt(sb, st, bodyInd); }
+            bool stopped = false;
+            for (int index = 0; index < head.Count; index++)
+            {
+                var statement = head[index];
+                Stmt(sb, statement, bodyInd);
+                // Preserve labels and storage that a later case can enter.
+                // A trailing call/return after a proven exit is never bound.
+                if (cut < 0 && TerminatesAfterFolding(statement) && CanDiscardBranch(statement)
+                    && head.Skip(index + 1).All(item => item is ExprStmt or Return or Break or Continue))
+                {
+                    stopped = true;
+                    break;
+                }
+            }
             if (cut >= 0)
             {
                 var tail = eff.Skip(cut).ToList();
@@ -1427,7 +1511,7 @@ internal sealed partial class CSharpBackend
             // Synthesize C's fall-through jump when the section doesn't end control
             // flow (goto case / goto default / a trailing break C falls out of).
             // A wrapped block whose contents terminate also terminates.
-            var terminates = cut >= 0 || (head.Count > 0 && Terminates(head[^1]));
+            var terminates = stopped || cut >= 0 || (head.Count > 0 && Terminates(head[^1]));
             if (!terminates)
             {
                 string jump;
@@ -1709,17 +1793,27 @@ internal sealed partial class CSharpBackend
     // restores the ordinary-namespace reading.
     private HashSet<string> _typeShadowedGlobals = new(StringComparer.Ordinal);
     private HashSet<string> _typeShadowedFunctions = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, CSharpSectionStorage> _externalSectionStorage = new(StringComparer.Ordinal);
 
     /// <summary>Global references carry bound-symbol relocations until the final
     /// definitions and output owner are known. Locals keep their target spelling.</summary>
-    private string GlobalName(Symbol s) =>
-        !s.IsGlobal && s.Kind is SymKind.Var or SymKind.Param && !_alignedArraySymbols.Contains(s) && RequiresAlignedObject(s)
+    private string GlobalName(Symbol s)
+    {
+        if (_relocatable && s is { IsGlobal: true, Kind: SymKind.Var, Storage: Storage.Extern,
+            FromSystemHeader: false, IsThreadLocal: false } && !_externalSectionStorage.ContainsKey(s.TargetName))
+        {
+            var type = s.DeclaredArrayType ?? s.Type;
+            bool array = type.Unqualified is CType.Array;
+            _externalSectionStorage.Add(s.TargetName, new(!array && NintStorage(s) ? "nint" : Cs(type), array));
+        }
+        return !s.IsGlobal && s.Kind is SymKind.Var or SymKind.Param && !_alignedArraySymbols.Contains(s) && RequiresAlignedObject(s)
             ? "(*" + AlignedName(s) + ")"
             : s.IsGlobal && s.FromSystemHeader
             ? GlobalStorageReferences.Runtime(s.TargetName)
             : s.IsGlobal
             ? GlobalStorageReferences.Emit(s.TargetName)
             : s.TargetName;
+    }
 
     /// <summary>Render <paramref name="value"/> for storage into a
     /// <paramref name="target"/>-typed sink, inserting any cast C# needs.</summary>
@@ -1852,6 +1946,16 @@ internal sealed partial class CSharpBackend
             text = $"({Cs(tgt)})({Expr(value)})";
             return true;
         }
+        // GNU C permits the sign-only pointer conversions used at C call and
+        // assignment boundaries. C# needs the matching explicit conversion.
+        var element = src switch { CType.Pointer p => p.Pointee, CType.Array a => a.Element, _ => null };
+        if (tgt is CType.Pointer { Pointee.Unqualified: CType.Prim { Integer: true } to }
+            && element?.Unqualified is CType.Prim { Integer: true } from
+            && to.Bytes == from.Bytes && to.Signed != from.Signed && Cs(to) != Cs(from))
+        {
+            text = $"({Cs(tgt)})({Expr(value)})";
+            return true;
+        }
         // Float-involved narrowing C# won't do implicitly but C converts at any
         // store: double→float, floating→integer. Widenings (anything→double,
         // integer→float) stay implicit in C# and pass through.
@@ -1887,7 +1991,8 @@ internal sealed partial class CSharpBackend
             }
             var cast = $"({t2})({Expr(value)})";
             // An out-of-range CONSTANT cast is CS0221 unless wrapped in unchecked.
-            if (IsConstExpr(value) && !(TryConstInt(value, out var k) && ConstFitsTarget(k, t2)))
+            if (IsConstExpr(value) && (src is CType.Prim { Signed: false } && tgt is CType.Prim { Signed: true }
+                || !(TryConstInt(value, out var k) && ConstFitsTarget(k, t2))))
             {
                 cast = $"unchecked({cast})";
             }
@@ -1987,13 +2092,15 @@ internal sealed partial class CSharpBackend
     /// cast truncates to its width) and emit the literal instead.</summary>
     private string CaseValue(CExpr ce, CType subject)
     {
+        var target = CType.IntegerPromote(subject.Unqualified is CType.Enum enumeration ? enumeration.Underlying : subject);
+        if (ce is not (LitInt or EnumConstRef) && _foldConstant(new Cast(target, ce) { Type = target }) is LitInt literal)
+            return Expr(literal);
         if (ContainsPointerCast(ce) && FoldConst(ce, out var v))
         {
             var st = subject.Unqualified is CType.Prim { Integer: true } sp ? Cs(sp) : "long";
             return $"unchecked(({st})({v.ToString(global::System.Globalization.CultureInfo.InvariantCulture)}))";
         }
         var value = DecayEnum(ce);
-        var target = CType.IntegerPromote(subject.Unqualified is CType.Enum enumeration ? enumeration.Underlying : subject);
         // CBool conversions are user-defined operators, which C# constant
         // patterns cannot call. Spell a folded boolean label in the governing
         // integral type instead of emitting a CBool conversion or uint suffix.
@@ -2074,6 +2181,19 @@ internal sealed partial class CSharpBackend
     private void EmitDeclStmt(StringBuilder sb, DeclStmt d, string pad)
     {
         if (d.Decls.Count == 0) { return; }
+        if (_canHoist && d.Decls.Any(ReferencesOwnStorage))
+        {
+            // A C object's address is available from its own initializer.
+            // Establish storage before evaluating that initializer or its hoists.
+            foreach (var declaration in d.Decls)
+            {
+                EmitDeclStmt(sb, new DeclStmt([declaration with { Init = null }]), pad);
+                if (declaration.Init is not { } initializer) continue;
+                var value = Hoist(sb, pad, () => Coerced(initializer, declaration.Sym.Type));
+                sb.Append(pad).Append(GlobalName(declaration.Sym)).Append(" = ").Append(value).Append(";\n");
+            }
+            return;
+        }
         if (_canHoist && d.Decls.Count > 1)
         {
             // A later initializer may refer to earlier declarators. Hoists must
@@ -2495,7 +2615,9 @@ internal sealed partial class CSharpBackend
                     return ($"{MemberBase(m)}{(m.Arrow ? "->" : ".")}Value.ToOwnedArray()", PPostfix);
                 if (m.Field == "Value" && unionBase is CType.Optional { Inner.Unqualified: CType.Pointer } pointerOptional)
                     return ($"({Cs(pointerOptional.Inner)})({MemberBase(m)}{(m.Arrow ? "->" : ".")}Value)", PUnary);
-                if (IsZeroSizedAggregate(m.Type)) return ($"*{ZeroSizedMemberAddress(m)}", PUnary);
+                if (_ramData && m.Type.Unqualified is CType.Array && TryPointerMemberAddress(m, Cs(m.Type), out var arrayAddress))
+                    return (arrayAddress, PPrimary);
+                if (IsZeroSizedAggregate(m.Type)) return ($"Libc.GnuEmptyRead<{Cs(m.Type)}>({ZeroSizedMemberAddress(m)})", PPrimary);
                 string dot;
                 if (!m.Arrow && m.Type.Unqualified is CType.Array && !m.Base.IsLValue)
                 {
@@ -2580,10 +2702,19 @@ internal sealed partial class CSharpBackend
             case VaArgGet va:
                 // va_arg(ap, T): a scalar reads via (T)ap.Next(); a pointer via
                 // (T)ap.NextPtr() (NextPtr returns void*, then a standard cast to T*).
+                if (va.Target.Unqualified is CType.Named { IsExternal: false })
+                    return ($"{Sub(va.Ap, PPostfix)}.Next().AsAggregate<{Cs(va.Target)}>()", PPostfix);
                 return va.Target.Unqualified is CType.Pointer or CType.Func or CType.Array
                     ? ($"({Cs(va.Target)})({Sub(va.Ap, PPostfix)}.NextPtr())", PUnary)
                     : ($"({Cs(va.Target)})({Sub(va.Ap, PPostfix)}.Next())", PUnary);
             case Call c: return (CallText(c), PPostfix);
+            case CondExpr t when t.Type.Unqualified is not CType.VoidType && KnownCondition(t.Cond) is { } takeThen:
+                // Keep the conditional's common type even when the selected
+                // operand is narrower or has a different pointer type.
+                var chosen = takeThen ? t.Then : t.Else;
+                return t.Type.IsArithmetic || IsPointerType(t.Type)
+                    ? ($"(({Cs(t.Type)})({Coerced(chosen, t.Type)}))", PPrimary)
+                    : Render(chosen);
             case CondExpr t when _canHoist && (HasLazyEffects(t.Then) || HasLazyEffects(t.Else)):
                 return (RenderLazyConditional(t), PPrimary);
             case CondExpr t:
@@ -2683,8 +2814,18 @@ internal sealed partial class CSharpBackend
                     return Render(co.Items[^1]);
                 }
                 return (CommaValue(co), PPrimary);
-            case Assign { CompoundOp: BinOp.Add or BinOp.Sub } a when PointerArrayStride(a.Target.Type) != 1:
-                return ($"{PointerArrayLValue(a.Target)} {BinSym(a.CompoundOp.Value)}= {Sub(a.Value, PMul)} * {PointerArrayStride(a.Target.Type)}", PAssign);
+            case Assign { CompoundOp: null } assignment when IsZeroSizedAggregate(assignment.Target.Type):
+                {
+                    // Evaluating a zero-byte C store still evaluates both
+                    // operands, including a pointer-producing function call.
+                    var target = assignment.Target;
+                    var address = IsDirectObjectPlace(target) ? "null" : Expr(new Unary(UnOp.AddrOf, target)
+                        { Type = new CType.Pointer(target.Type) });
+                    return ($"Libc.GnuEmptyAssignment<{Cs(target.Type)}>({address}, {Expr(assignment.Value)})", PPrimary);
+                }
+            case Assign { CompoundOp: BinOp.Add or BinOp.Sub } a
+                when PointerArrayStride(a.Target.Type) != 1 || IsVoidPointer(a.Target.Type):
+                return ($"{PointerArrayLValue(a.Target)} {BinSym(a.CompoundOp.Value)}= {Sub(DecayEnum(a.Value), PMul)} * {PointerArrayStride(a.Target.Type)}", PAssign);
             case Assign { ZigWrappingBits: not null } a:
                 return ZigWrappingAssignment(a);
             case Assign a when a.Target.Type.IsAtomic:
@@ -2706,6 +2847,17 @@ internal sealed partial class CSharpBackend
                 return PointerSlotAssignment(a);
             case Assign { CompoundOp: { } cop } a:
                 {
+                    // C# defines enum addition/subtraction with the underlying
+                    // integer, and bitwise operations with another enum value.
+                    // Compound assignment keeps side-effecting targets single-use.
+                    if (a.Target.Type.Unqualified is CType.Enum enumeration &&
+                        cop is BinOp.Add or BinOp.Sub or BinOp.BitAnd or BinOp.BitOr or BinOp.BitXor)
+                    {
+                        var operandType = cop is BinOp.Add or BinOp.Sub ? enumeration.Underlying : enumeration;
+                        return ($"{Sub(a.Target, PUnary)} {BinSym(cop)}= {Coerced(a.Value, operandType)}", PAssign);
+                    }
+                    if (a.Target.Type.Unqualified is CType.Pointer && a.Value.Type.Unqualified is CType.Enum)
+                        return ($"{Sub(a.Target, PUnary)} {BinSym(cop)}= {Sub(DecayEnum(a.Value), PAssign)}", PAssign);
                     // C's `x op= y` evaluates `x op y` under the usual arithmetic
                     // conversions, then stores back into x. C# applies the store-back
                     // narrowing implicitly, but rejects the *operation* when the operand
@@ -2807,6 +2959,8 @@ internal sealed partial class CSharpBackend
             // global pointer must not become Unsafe.AsPointer<T*>'s argument.
             // Keep the IR pointer-to-array type for element-stride semantics.
             case UnOp.AddrOf when IsArrayObject(u.Operand): return Render(u.Operand);
+            case UnOp.AddrOf when _ramData && u.Operand is Member field && TryPointerMemberAddress(field, Cs(u.Type), out var fieldAddress):
+                return (fieldAddress, PPrimary);
             case UnOp.AddrOf when u.Operand is Member zero && IsZeroSizedAggregate(zero.Type):
                 return (ZeroSizedMemberAddress(zero), PPrimary);
             // &global — a file-scope global / static local lowers to a field of the
@@ -2854,6 +3008,8 @@ internal sealed partial class CSharpBackend
             case UnOp.Deref when u.Type.Unqualified is CType.Array: return (Sub(u.Operand, PUnary), PUnary);
             // C function-pointer dereference yields the same callable designator.
             case UnOp.Deref when u.Operand.Type.Unqualified is CType.Func: return Render(u.Operand);
+            case UnOp.Deref when IsZeroSizedAggregate(u.Type):
+                return ($"Libc.GnuEmptyRead<{Cs(u.Type)}>({Expr(u.Operand)})", PPrimary);
             case UnOp.Deref: return QualifiedRead(u, DereferenceStorage(u.Operand), PUnary);
             case UnOp.PreInc: return ($"++{Sub(u.Operand, PUnary)}", PUnary);
             case UnOp.PreDec: return ($"--{Sub(u.Operand, PUnary)}", PUnary);
@@ -2879,6 +3035,9 @@ internal sealed partial class CSharpBackend
     // All three forms render fully wrapped, so they're atomic to a parent.
     private (string, int) RenderBinary(Binary b)
     {
+        if (b.Op is BinOp.LogAnd or BinOp.LogOr && KnownCondition(b.Left) is { } leftTruth
+            && leftTruth == (b.Op == BinOp.LogOr))
+            return (leftTruth ? "((CBool)1)" : "((CBool)0)", PPrimary);
         if (_canHoist && b.Op is BinOp.LogAnd or BinOp.LogOr && HasLazyEffects(b.Right))
             return RenderLazyLogical(b);
         if (b.Op is BinOp.Eq or BinOp.Ne &&
@@ -2892,7 +3051,9 @@ internal sealed partial class CSharpBackend
         // context; C# allows few enum operators, so decay each operand first.
         b = b with { Left = DecayEnum(b.Left), Right = DecayEnum(b.Right) };
         if (b.Op is BinOp.Add or BinOp.Sub
-            && (PointerArrayStride(b.Left.Type) != 1 || PointerArrayStride(b.Right.Type) != 1))
+            && (PointerArrayStride(b.Left.Type) != 1 || PointerArrayStride(b.Right.Type) != 1
+                || IsVoidPointer(b.Left.Type) || IsVoidPointer(b.Right.Type)
+                || IsFnPtrType(b.Left.Type) || IsFnPtrType(b.Right.Type)))
             return PointerArrayBinary(b);
         switch (b.Op)
         {
@@ -3020,7 +3181,8 @@ internal sealed partial class CSharpBackend
     private string CoercionCast(CExpr e, string to)
     {
         var text = $"({to})({TypedNumericCastOperand(e, to)})";
-        return IsIntegerCs(to) && IsConstExpr(e) && !(TryConstInt(e, out var v) && ConstFitsTarget(v, to))
+        return IsIntegerCs(to) && IsConstExpr(e)
+            && !(TryConstInt(e, out var v) && ConstFitsTarget(v, to))
             ? $"unchecked({text})"
             : text;
     }
@@ -3085,7 +3247,7 @@ internal sealed partial class CSharpBackend
     /// literals, enum constants, <c>sizeof</c>, and operators over constant
     /// operands; no variable reads or calls. Gates the <c>unchecked</c> wrapper
     /// above for constants the folder can't reduce to a value.</summary>
-    private static bool IsConstExpr(CExpr e) => e switch
+    private bool IsConstExpr(CExpr e) => e switch
     {
         LitInt or LitFloat or SizeOfExpr or EnumConstRef => true,
         Paren p => IsConstExpr(p.Inner),
@@ -3093,6 +3255,9 @@ internal sealed partial class CSharpBackend
         Cast c => IsConstExpr(c.Operand),
         Unary u => u.Op is UnOp.Plus or UnOp.Neg or UnOp.BitNot or UnOp.LogNot && IsConstExpr(u.Operand),
         Binary { Op: not (BinOp.LogAnd or BinOp.LogOr) } b => IsConstExpr(b.Left) && IsConstExpr(b.Right),
+        // The conditional renderer omits unselected arms. Their calls cannot
+        // prevent a surviving integer expression from being a C# constant.
+        CondExpr t when KnownCondition(t.Cond) is { } chooseThen => IsConstExpr(chooseThen ? t.Then : t.Else),
         CondExpr t => IsConstExpr(t.Cond) && IsConstExpr(t.Then) && IsConstExpr(t.Else),
         _ => false,
     };
@@ -3177,6 +3342,7 @@ internal sealed partial class CSharpBackend
         // when the comma's value is void (`api_check` = `((void)l, lua_assert(...))`,
         // `lua_lock` = `((void)0)`), where a Func<void>/tuple element is illegal C#.
         if (e is CommaOp co) { return string.Join("; ", co.Items.Select(RenderStmtExpr)); }
+        if (e is CommaSeq cs) { return string.Join("; ", cs.Items.Select(RenderStmtExpr)); }
         // A void-typed conditional (`c ? voidA() : voidB()`) has no C# value form
         // (CS0173) — in statement/discard position it IS an if/else. Arms recurse
         // (a nested void `?:`); each arm renders in statement position too.
@@ -3255,12 +3421,12 @@ internal sealed partial class CSharpBackend
     /// operand can be dropped without changing observable behavior. Conservative:
     /// reads (literals, variables, member/index/deref), pure operators, sizeof and
     /// address-of are pure; calls, assignments, and ++/-- are not.</summary>
-    private static bool IsPure(CExpr e) => e switch
+    internal static bool IsPure(CExpr e) => e switch
     {
         // A volatile/atomic read is itself an observable access — never drop it.
         _ when e.Type.IsVolatile || e.Type.IsAtomic => false,
         Cast cast when cast.Target.IsZigZeroInteger => false,
-        LitInt or LitFloat or LitStr or NullPtr or NameRef or DefaultLit or VarRef or SizeOfExpr or OffsetOf or RuntimeIntrinsic => true,
+        LitInt or LitBool or LitFloat or LitStr or EnumConstRef or NullPtr or NameRef or DefaultLit or VarRef or SizeOfExpr or OffsetOf or RuntimeIntrinsic => true,
         Paren p => IsPure(p.Inner),
         Cast c => IsPure(c.Operand),
         BitCast bc => IsPure(bc.Operand),
@@ -3273,6 +3439,7 @@ internal sealed partial class CSharpBackend
         CondExpr t => IsPure(t.Cond) && IsPure(t.Then) && IsPure(t.Else),
         SwitchExpr sw => IsPure(sw.Subject) && sw.Arms.All(a => IsPure(a.Value)),
         CommaOp co => co.Items.All(IsPure),
+        CommaSeq cs => cs.Items.All(IsPure),
         _ => false,   // Call / IndirectCall / Assign / StructInit / VaArgGet / …
     };
 
@@ -3327,7 +3494,8 @@ internal sealed partial class CSharpBackend
     /// normal call path runs).</summary>
     private string? LowerAtomicCall(Call c)
     {
-        if (!c.Callee.StartsWith("atomic_", StringComparison.Ordinal)) { return null; }
+        if (!c.Callee.StartsWith("atomic_", StringComparison.Ordinal)
+            || c.CalleeSym is { FromSystemHeader: false }) return null;
         var args = c.Args;
         var name = c.Callee.EndsWith("_explicit", StringComparison.Ordinal)
             ? c.Callee[..^"_explicit".Length] : c.Callee;
@@ -3385,8 +3553,13 @@ internal sealed partial class CSharpBackend
     /// (the synthesized params span; <c>last</c> is ignored), <c>va_end(ap)</c> →
     /// <c>ap.End()</c>, <c>va_copy(d, s)</c> → <c>d = s</c>. <c>va_arg</c> is a
     /// dedicated node (its 2nd operand is a type). Null when not a va_* call.</summary>
+    private static bool IsNativeVaList(CType type) =>
+        type.Unqualified is CType.Named { Name: "NativeVaList", IsExternal: true };
+
     private string? LowerVaCall(Call c) => c.Callee switch
     {
+        "va_start" when IsNativeVaList(c.Args[0].Type) =>
+            $"{Expr(c.Args[0])} = new NativeVaList({_nativeVaListPointer}, _va.Length)",
         "va_start" => $"{Expr(c.Args[0])} = new VaList(_va)",
         "va_end" => $"{Sub(c.Args[0], PPostfix)}.End()",
         "va_copy" => $"{Expr(c.Args[0])} = {Sub(c.Args[1], PAssign)}",
@@ -3453,6 +3626,15 @@ internal sealed partial class CSharpBackend
 
     private string CallText(Call c)
     {
+        var diagnostic = c.CalleeSym?.CallDiagnostic;
+        if (diagnostic is { Error: true } && _deferCallErrors)
+            return Compiler.DeferredGnuError(diagnostic.Format(c)) + CallTextCore(c);
+        diagnostic?.Report(c);
+        return CallTextCore(c);
+    }
+
+    private string CallTextCore(Call c)
+    {
         if ((c.SemanticTarget ?? c.CalleeSym?.IntrinsicOverride) is { } replacement)
         {
             if (replacement.Kind == "zigHostExtern") return ZigHostExternCall(c, replacement.Value);
@@ -3493,10 +3675,14 @@ internal sealed partial class CSharpBackend
                 // existing callback pointer uses the same representation.
                 : c.ParamTypes is not null && c.Args[i].Type.Unqualified is CType.Func
                     ? $"(void*)(({Cs(c.Args[i].Type)})({Expr(c.Args[i])}))"
+                : c.ParamTypes is not null && c.Args[i].Type.Unqualified is CType.Named { IsExternal: false }
+                    ? $"VaArg.FromAggregate({Expr(c.Args[i])})"
                 : c.ParamTypes is not null ? DefaultPromotedArgument(c.Args[i])
                 : Sub(DecayEnum(c.Args[i]), PAssign)));
         }
-        if (IsPrintfFamily(c.Callee) || IsScanfFamily(c.Callee))
+        bool runtimeFormatCall = c.CalleeSym is null or { FromSystemHeader: true }
+            || !_ramData && !_definedFunctionNames.Contains(c.CalleeSym.TargetName);
+        if (runtimeFormatCall && (IsPrintfFamily(c.Callee) || IsScanfFamily(c.Callee)))
         {
             // Format-family fluent lowering — matches the runtime contract:
             // printf(fmt).Arg(x).Arg(y).Done()  /  fprintf(stream, fmt)…  /
@@ -3621,8 +3807,44 @@ internal sealed partial class CSharpBackend
         return IsZeroSizedAggregate(t) ? "0" : $"sizeof({Cs(t)})";
     }
 
+    // Naming a local, global or one of its direct fields has no address
+    // computation to evaluate. Pointer-based places may read volatile pointers.
+    private static bool IsDirectObjectPlace(CExpr place) => place switch
+    {
+        VarRef => true,
+        Member { Arrow: false } member => IsDirectObjectPlace(member.Base),
+        Paren parenthesized => IsDirectObjectPlace(parenthesized.Inner),
+        _ => false,
+    };
+
     private bool IsZeroSizedAggregate(CType type) => type.Unqualified is CType.Named named
         && _offsetDocument.Aggregates.ContainsKey(named.Name) && _offsetModel.Aggregate(named.Name).Size == 0;
+
+    // A source-RAM pointer may be a guest virtual address. Computing a C
+    // subobject address must not issue the CLR's implicit ldflda null probe.
+    private bool TryPointerMemberAddress(Member member, string resultType, out string address)
+    {
+        address = "";
+        long offset = 0;
+        while (true)
+        {
+            var aggregate = member.Arrow && member.Base.Type.Unqualified is CType.Pointer pointer
+                ? pointer.Pointee.Unqualified : member.Base.Type.Unqualified;
+            if (aggregate is not CType.Named named || !_offsetDocument.Aggregates.ContainsKey(named.Name)
+                || !_offsetModel.Aggregate(named.Name).Offsets.TryGetValue(member.Field, out int fieldOffset))
+                return false;
+            offset += fieldOffset;
+            if (member.Arrow)
+            {
+                address = $"(({resultType})((byte*)({Expr(member.Base)}) + {offset}))";
+                return true;
+            }
+            CExpr root = member.Base;
+            while (root is Paren paren) root = paren.Inner;
+            if (root is not Member parent) return false;
+            member = parent;
+        }
+    }
 
     private string ZeroSizedMemberAddress(Member member)
     {

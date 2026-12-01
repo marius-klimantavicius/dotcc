@@ -16,12 +16,11 @@ internal sealed record InlineFunctionMetadata(string OriginalName, bool IsStatic
     internal const string Version = "//!!dotcc-obj inline-metadata:4";
     internal const string LegacyVersion = "//!!dotcc-obj inline-metadata:3";
     internal const string Prefix = "//!!dotcc-obj inline:";
-    internal static void ValidateVersion(string text)
+    internal static void ValidateVersion(string[] lines)
     {
-        var lines = text.Split('\n');
         if (lines.Contains(Version, StringComparer.Ordinal)
             && lines.Any(line => line.StartsWith(Prefix, StringComparison.Ordinal)
-                && line[Prefix.Length..].Split(' ').Length != 7))
+                && line.AsSpan(Prefix.Length).Count(' ') != 6))
             throw new CompileException("invalid static metadata; regenerate objects");
     }
     internal string Serialize(string name) => Prefix + string.Join(" ", name, OriginalName,

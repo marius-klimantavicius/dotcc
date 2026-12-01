@@ -11,6 +11,10 @@ public static partial class Compiler
     {
         if (options is null) return;
         if (!Enum.IsDefined(options.Runtime)) throw new CompileException("unknown runtime profile");
+        if (options.EmitRamData && emit != EmitMode.Object)
+            throw new CompileException("--ram-data requires relocatable C object emission");
+        if (options.SectionLayout is not null && (emit != EmitMode.ManagedLib || options.StateContext || options.InstanceMethods))
+            throw new CompileException("--section-layout requires a static managed-library object link");
         if (options.ExportEnum != null) _ = new MacroExportSelector(options.ExportEnum, "--export-enum");
         if (options.ExportInline != null)
             foreach (var pattern in options.ExportInline) _ = new InlineExportSelector(pattern);
@@ -49,13 +53,15 @@ public static partial class Compiler
         NamespacePrefix(namespaceName) + (nested ? owner + "." : "");
 
     private static Backends.CSharpGlobalOutput RenderGlobals(
-        IReadOnlyList<Backends.CSharpGlobalSource> globals, LiteralPool.Output literals, GlobalStorageReferences storage) => new(
+        IReadOnlyList<Backends.CSharpGlobalSource> globals, LiteralPool.Output literals, GlobalStorageReferences storage,
+        bool partitionSectionStorage = false) => new(
         string.Concat(globals.Select(global => storage.Rewrite(literals.Rewrite(global.Field)))),
         StaticStorageInitializers.Order(globals.Select(global => storage.Rewrite(literals.Rewrite(global.Initializer)))),
         string.Concat(globals.Select(global => storage.Rewrite(literals.Rewrite(global.ThreadField)))),
         // Special storage can initialize while eager pointers are still being
         // bound. Its allocation recipes must acquire addresses directly.
-        string.Concat(globals.Select(global => storage.Rewrite(literals.Rewrite(global.StaticMembers), eagerAddresses: false))),
+        string.Concat(globals.Where(global => !partitionSectionStorage || !global.InSectionImage)
+            .Select(global => storage.Rewrite(literals.Rewrite(global.StaticMembers), eagerAddresses: false))),
         storage.GlobalName, storage.ThreadName, storage.ThreadBackingName);
 
     // The object contract stores one independently keyed cache property per function.

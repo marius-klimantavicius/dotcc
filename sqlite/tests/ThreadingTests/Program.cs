@@ -19,7 +19,7 @@ internal static unsafe class Program
 
     private static byte[] Utf8(string text) => Encoding.UTF8.GetBytes(text + "\0");
 
-    private static void ParallelWorkers(Action<int> action)
+    private static void ParallelWorkers(Action<int> action, Func<bool>? makingProgress = null)
     {
         using var start = new Barrier(Workers);
         var errors = new ConcurrentQueue<Exception>();
@@ -33,7 +33,12 @@ internal static unsafe class Program
             catch (Exception exception) { errors.Enqueue(exception); }
         }) { IsBackground = true }).ToArray();
         foreach (var thread in threads) thread.Start();
-        foreach (var thread in threads) Require(thread.Join(TimeSpan.FromSeconds(45)), "worker did not finish");
+        foreach (var thread in threads)
+        {
+            var interval = TimeSpan.FromSeconds(makingProgress is null ? 45 : 1);
+            while (!thread.Join(interval))
+                Require(makingProgress?.Invoke() == true, "worker did not finish");
+        }
         if (!errors.IsEmpty) throw new AggregateException(errors);
     }
 
@@ -212,6 +217,8 @@ internal static unsafe class Program
         {
             ExecuteOk(setup, wal ? "PRAGMA journal_mode=WAL" : "PRAGMA journal_mode=DELETE");
             ExecuteOk(setup, "CREATE TABLE totals(value INTEGER); INSERT INTO totals VALUES(0)");
+            long lastCommit = Stopwatch.GetTimestamp();
+            bool MakingProgress() => Stopwatch.GetElapsedTime(Volatile.Read(ref lastCommit)) < TimeSpan.FromSeconds(10);
             ParallelWorkers(_ =>
             {
                 var db = Open(path, NoMutex, vfs);
@@ -221,11 +228,10 @@ internal static unsafe class Program
                     for (var iteration = 0; iteration < Iterations; iteration++)
                     {
                         int rc = 5;
-                        // Bound retries under writer contention and allow other
-                        // workers a scheduling opportunity between attempts.
-                        var started = Stopwatch.GetTimestamp();
+                        // SQLite may let one writer reacquire the lock for several
+                        // commits. Bound the time without a commit across all writers.
                         var retry = new SpinWait();
-                        while ((rc & 255) == 5 && Stopwatch.GetElapsedTime(started) < TimeSpan.FromSeconds(10))
+                        while ((rc & 255) == 5 && MakingProgress())
                         {
                             rc = Execute(db, "UPDATE totals SET value=value+1");
                             if ((rc & 255) == 5)
@@ -235,10 +241,11 @@ internal static unsafe class Program
                             }
                         }
                         Require(rc == 0, "separate writer rc " + rc);
+                        Interlocked.Exchange(ref lastCommit, Stopwatch.GetTimestamp());
                     }
                 }
                 finally { Require(sqlite3_close(db) == 0, "worker close"); }
-            });
+            }, MakingProgress);
             Require(Scalar(setup, "SELECT value FROM totals") == Workers * Iterations, "separate updates retained");
             if (wal) Require(sqlite3_wal_checkpoint_v2(setup, null, 3, null, null) == 0, "quiescent truncate checkpoint");
         }

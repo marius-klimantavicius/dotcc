@@ -1,5 +1,4 @@
 """Exact runtime import bindings using tiny files, without managed builds."""
-import copy
 import importlib.util
 import json
 from pathlib import Path
@@ -34,16 +33,16 @@ class RuntimeImportTests(unittest.TestCase):
 
     def test_metadata_loads_from_an_unrelated_working_directory(self):
         command = ('import runpy; module = runpy.run_path(sys.argv[1]); '
-                   'print(json.dumps([module["RUNTIME_RESOURCE_PROOF"], module["RUNTIME_IMPORTS"]]))')
+                   'print(json.dumps(module["RUNTIME_IMPORTS"]))')
         with tempfile.TemporaryDirectory() as directory:
             result = subprocess.run([sys.executable, '-B', '-c',
                 'import sys, json; sys.path.insert(0, sys.argv[2]); ' + command,
                 str(HERE / 'audit-product.py'), str(HERE)], cwd=directory,
                 capture_output=True, text=True, check=True)
-        self.assertEqual(json.loads(result.stdout), [audit.RUNTIME_RESOURCE_PROOF, audit.RUNTIME_IMPORTS])
+        self.assertEqual(json.loads(result.stdout), audit.RUNTIME_IMPORTS)
 
-    def test_all_33_exact_declarations_keep_their_member_scope(self):
-        self.assertEqual(len(audit.RUNTIME_IMPORTS), 33)
+    def test_all_exact_declarations_keep_their_member_scope(self):
+        self.assertEqual(len(audit.RUNTIME_IMPORTS), 97)
         for method, rule in audit.RUNTIME_IMPORTS.items():
             with self.subTest(method=method):
                 self.assertEqual(self.match(method), rule)
@@ -67,6 +66,13 @@ class RuntimeImportTests(unittest.TestCase):
     def test_ordinary_member_cannot_be_moved_into_a_local_scope(self):
         self.assertIsNone(self.match('PosixErf', local=True))
 
+    def test_fixed_locale_spawn_exception_does_not_cover_other_process_imports(self):
+        self.assertIsNone(self.match('LocaleSpawn', module='LibSmb2.cs'))
+        self.assertIsNone(self.match('LocaleSpawn', owner='Transport'))
+        declaration = audit.RUNTIME_IMPORTS['LocaleSpawn']['declaration']
+        self.assertIsNone(self.match('LocaleSpawn', declaration=declaration.replace('LocaleSpawn(int*', 'Spawn(int*')))
+        self.assertIsNone(self.match('LocaleSpawn', declaration=declaration.replace('"posix_spawn"', '"posix_spawnp"')))
+
     def test_resize_local_import_requires_the_exact_containing_method(self):
         declaration = audit.RUNTIME_IMPORTS['ResizeFile']['declaration']
         source = 'namespace Managed.Smb; class LibSmb2 { class Libc { ' + declaration + ' } }'
@@ -77,73 +83,41 @@ class RuntimeImportTests(unittest.TestCase):
 
 class RuntimeProofTests(unittest.TestCase):
     def setUp(self):
-        temporary = tempfile.TemporaryDirectory()
-        self.addCleanup(temporary.cleanup)
-        self.root = Path(temporary.name) / 'libsmb2'
-        self.root.mkdir()
-        self.rules = copy.deepcopy(audit.RUNTIME_IMPORTS)
-        sources = {}
-        for rule in self.rules.values():
-            path = self.root.parent / 'DotCC.Libc' / rule['runtimeModule']
-            path.parent.mkdir(exist_ok=True)
-            path.write_text('fixture source for ' + rule['runtimeModule'])
-            rule['sourceSha256'] = audit.sha(path)
-            sources[rule['resourceName']] = dict(resourceName=rule['resourceName'], source=str(path),
-                                                sha256=rule['sourceSha256'])
-        self.compiler = audit.RUNTIME_RESOURCE_PROOF['compilerLibrarySha256']
-        self.resources = dict(compilerLibrarySha256=self.compiler, runtimeResourceCount=84,
-                              headerResourceCount=68, sources=list(sources.values()))
-        self.proof_path = self.root / 'resources.json'
-        self.proof = copy.deepcopy(audit.RUNTIME_RESOURCE_PROOF)
-        self.proof['path'] = str(self.proof_path)
-        self.seal()
-        for name, value in (('ROOT', self.root), ('RUNTIME_IMPORTS', self.rules),
-                            ('RUNTIME_RESOURCE_PROOF', self.proof)):
-            guard = patch.object(audit, name, value)
-            guard.start()
-            self.addCleanup(guard.stop)
-        for name, value in (('selected_tool', Path('fixture-dotcc.dll')),
-                            ('validate_tool_closure', {'DotCC.Lib.dll': self.compiler})):
-            guard = patch.object(production_support, name, return_value=value)
-            guard.start()
-            self.addCleanup(guard.stop)
+        self.root = Path('/fixture/libsmb2')
+        sources = {
+            str(self.root.parent / 'DotCC.Libc' / rule['runtimeModule']):
+                dict(sha256=rule['sourceSha256'], rawSectionSha256='embedded-section')
+            for rule in audit.RUNTIME_IMPORTS.values()
+        }
+        self.binding = dict(receipt='/fixture/libsmb2/artifacts/receipt.json',
+                            receiptSha256='campaign-receipt',
+                            runtime=dict(compilerLibrarySha256='current-compiler', sources=sources))
+        self.select = patch.object(production_support, 'existing_product_binding', return_value=self.binding)
+        self.binding_mock = self.select.start()
+        self.addCleanup(self.select.stop)
+        root = patch.object(audit, 'ROOT', self.root)
+        root.start()
+        self.addCleanup(root.stop)
 
-    def seal(self):
-        self.proof_path.write_text(json.dumps(self.resources))
-        self.proof['sha256'] = audit.sha(self.proof_path)
+    def test_selected_async_product_and_runtime_are_bound(self):
+        self.assertEqual(audit.runtime_source_binding(), dict(
+            receipt=self.binding['receipt'], receiptSha256=self.binding['receiptSha256'],
+            **self.binding['runtime']))
+        self.binding_mock.assert_called_once_with(self.root, 'TranslatedLibsmb2', 'async')
 
-    def test_exact_proof_and_sources_pass(self):
-        self.assertEqual(audit.runtime_source_binding(), self.proof)
-
-    def test_changed_proof_bytes_are_rejected(self):
-        self.proof_path.write_text('{}')
-        with self.assertRaisesRegex(RuntimeError, 'resource proof changed'):
+    def test_mismatched_product_proof_is_rejected(self):
+        self.binding_mock.side_effect = RuntimeError('selected recursive tool closure differs')
+        with self.assertRaisesRegex(RuntimeError, 'selected recursive tool closure differs'):
             audit.runtime_source_binding()
 
-    def test_other_compiler_cannot_reuse_the_resource_proof(self):
-        with patch.object(production_support, 'validate_tool_closure', return_value={'DotCC.Lib.dll': 'other'}):
-            with self.assertRaisesRegex(RuntimeError, 'Selected compiler differs'):
-                audit.runtime_source_binding()
-
-    def test_compiler_identity_and_both_resource_counts_are_checked(self):
-        for key, value in (('compilerLibrarySha256', 'other'), ('runtimeResourceCount', 83),
-                           ('headerResourceCount', 67)):
-            with self.subTest(field=key), patch.dict(self.resources, {key: value}):
-                self.seal()
-                with self.assertRaisesRegex(RuntimeError, 'Selected compiler differs'):
-                    audit.runtime_source_binding()
-
-    def test_changed_live_source_is_rejected(self):
-        Path(self.resources['sources'][0]['source']).write_text('changed source')
-        with self.assertRaisesRegex(RuntimeError, 'Exact shared runtime source changed'):
-            audit.runtime_source_binding()
-
-    def test_missing_relocated_or_rehashed_source_record_is_rejected(self):
-        for field, value in (('resourceName', 'Other.Resource'), ('source', '/other/source.cs'),
-                             ('sha256', 'other')):
-            with self.subTest(field=field), patch.dict(self.resources['sources'][0], {field: value}):
-                self.seal()
-                with self.assertRaisesRegex(RuntimeError, 'Exact shared runtime source changed'):
+    def test_missing_relocated_or_rehashed_source_is_rejected(self):
+        sources = self.binding['runtime']['sources']
+        path, record = next(iter(sources.items()))
+        for bad_sources in ({}, {**sources, path: dict(record, sha256='other')},
+                            {**sources, path: dict(record, rawSectionSha256=None)}):
+            with self.subTest(sources=bad_sources), patch.dict(
+                    self.binding['runtime'], sources=bad_sources):
+                with self.assertRaisesRegex(RuntimeError, 'Approved shared runtime source or raw binding differs'):
                     audit.runtime_source_binding()
 
 

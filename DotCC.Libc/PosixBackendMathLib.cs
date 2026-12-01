@@ -6,6 +6,7 @@ namespace DotCC.Libc;
 
 public static unsafe partial class Libc
 {
+#if !DOTCC_EXCLUDE_POSIX_GAMMA
     // These are scalar C math services, not PostgreSQL numeric/SQL algorithms.
     // lgamma_r avoids changing libm's process-global signgam in the host.
     public static double lgamma(double value)
@@ -41,4 +42,5 @@ public static unsafe partial class Libc
     private static extern double BackendNativeLgamma(double value, int* sign);
     [DllImport("libm.so.6", EntryPoint = "tgamma", SetLastError = true)]
     private static extern double BackendNativeTgamma(double value);
+#endif
 }

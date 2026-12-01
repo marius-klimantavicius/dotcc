@@ -70,13 +70,15 @@ internal sealed class GlobalStorageReferences
     private readonly HashSet<string> _stableAddresses = new(StringComparer.Ordinal);
     private readonly HashSet<string> _ordinaryAddresses = new(StringComparer.Ordinal);
     private readonly HashSet<string> _reservedNames;
+    private readonly IReadOnlySet<string>? _discarded;
     private readonly Dictionary<string, (string Type, string Name)> _addressMembers = new(StringComparer.Ordinal);
     private static readonly IReadOnlyDictionary<string, string> NoRenames = new Dictionary<string, string>();
 
     internal GlobalStorageReferences(IReadOnlyList<CSharpGlobalSource> globals,
         IEnumerable<string> memberNames, string owner, string scope, string namespacePrefix, bool instanceMethods = false,
-        bool stateContext = false)
+        bool stateContext = false, IReadOnlySet<string>? discarded = null)
     {
+        _discarded = discarded;
         var reserved = _reservedNames = new HashSet<string>(memberNames.Concat(globals.Select(g => g.Name)).Select(n =>
             (n.StartsWith(Compiler.MacroConstantPrefix, StringComparison.Ordinal)
                 ? n[Compiler.MacroConstantPrefix.Length..] : n).TrimStart('@')), StringComparer.Ordinal);
@@ -171,8 +173,16 @@ internal sealed class GlobalStorageReferences
             return _stableAddresses.Contains(fields[0]) ? "" : fields[1];
         }, ContextAddressMarker);
         source = BoundSymbolReferences.Rewrite(source, NoRenames, OwnerMemberMarker, _ownerPath);
+        source = _discarded is { Count: > 0 }
+            ? BoundSymbolReferences.Rewrite(source, name =>
+            {
+                if (_discarded.Contains(name.TrimStart('@')))
+                    throw new CompileException($"Retained code references discarded data '{name}'");
+                return _references.GetValueOrDefault(name, name);
+            }, Marker)
+            : BoundSymbolReferences.Rewrite(source, _references, Marker);
         return BoundSymbolReferences.Rewrite(
-            BoundSymbolReferences.Rewrite(BoundSymbolReferences.Rewrite(source, _references, Marker),
+            BoundSymbolReferences.Rewrite(source,
                 _threadSlots, ThreadMarker), NoRenames, RuntimeMarker, _runtimePath);
     }
 }

@@ -35,13 +35,21 @@ public sealed class GnuIntrinsicTests
     }
 
     [Theory]
-    [InlineData("int condition = 0; if (condition && __builtin_alloca(8)) return 1;")]
-    [InlineData("void *p = 0 ? __builtin_alloca(8) : (void*)0;")]
+    [InlineData("volatile int condition = 0; if (condition && __builtin_alloca(8)) return 1;")]
+    [InlineData("volatile int condition = 0; void *p = condition ? __builtin_alloca(8) : (void*)0;")]
     [InlineData("while (__builtin_alloca(8)) break;")]
     public void Alloca_rejects_contexts_that_cannot_preserve_conditional_execution(string statement)
     {
         var exception = Should.Throw<CompileException>(() => Emit("int main(void) { " + statement + " return 0; }"));
         exception.Message.ShouldContain("alloca requires a hoistable function statement context");
+    }
+
+    [Theory]
+    [InlineData("int condition = 0; if (condition && __builtin_alloca(8)) return 1;")]
+    [InlineData("void *p = 0 ? __builtin_alloca(8) : (void*)0;")]
+    public void Alloca_in_a_proven_unevaluated_operand_allocates_no_stack_storage(string statement)
+    {
+        Emit("int main(void) { " + statement + " return 0; }").ShouldNotContain("stackalloc byte[checked((int)");
     }
 
     [Fact]

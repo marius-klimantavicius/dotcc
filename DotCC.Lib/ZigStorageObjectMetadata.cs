@@ -177,10 +177,9 @@ internal static class ZigStorageObjectMetadata
             Prefix + p.Key + " " + p.Value.Signature + " " + Encode(p.Value.ZigStorageContract!) + " " + Encode(p.Value.ZigStorageBaseShape!) + "\n"));
     }
 
-    internal static IReadOnlyList<AggregateIdentity>? Attach(string source, IReadOnlyList<AggregateIdentity>? graph)
+    internal static IReadOnlyList<AggregateIdentity>? Attach(string source, string[] lines, IReadOnlyList<AggregateIdentity>? graph)
     {
         var proofs = new Dictionary<string, string>(StringComparer.Ordinal);
-        var lines = source.Split('\n');
         if (lines.Any(l => l.StartsWith("//!!dotcc-obj zig-storage-version:", StringComparison.Ordinal) && l != Version)
             || lines.Count(l => l == Version) > 1)
             throw new CompileException("unsupported/malformed Zig storage metadata version");

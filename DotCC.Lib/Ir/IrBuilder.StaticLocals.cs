@@ -11,6 +11,7 @@ internal sealed partial class IrBuilder
     {
         if (symbol.IsThreadLocal && initializer is not null && initializer is not PinnedArray && ConstEval(initializer) is null)
             throw new IrUnsupportedException("_Thread_local requires a supported constant integer initializer");
+        BindSection(symbol);
         Globals.Add(new GlobalVar(symbol, initializer));
         StaticLocals.Add(symbol);
         _symbols.DeclareAlias(symbol);

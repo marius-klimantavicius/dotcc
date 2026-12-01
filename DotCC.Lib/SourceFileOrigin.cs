@@ -6,8 +6,16 @@ namespace DotCC;
 
 /// <summary>A physical source file, shared by all of its tokens. Positions stay
 /// in the parser's ordinary line/column/byte coordinates.</summary>
-internal sealed record SourceFileOrigin(string Name, string Identity, string? PhysicalPath = null)
+internal sealed record SourceFileOrigin(string Name, string Identity, string? PhysicalPath = null, bool IsPreprocessed = false)
 {
+    internal static string PositionKey(Item item)
+    {
+        var position = SourceMappedItem.Physical(item);
+        return Of(item)?.IsPreprocessed == true
+            ? FormattableString.Invariant($"{position.Line}:{position.Column}")
+            : position.ByteOffset.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
     // Parser reductions create fresh base Items and carry only Position forward.
     // Associate each action's AST object with its first child's file, so trimmed
     // reductions retain provenance too. Weak keys keep this compilation-local in

@@ -170,12 +170,14 @@ internal sealed class SourceMappingLexer : ISyncIterator<Item>
     public void Dispose() => _inner.Dispose();
 }
 
-internal sealed class PhysicalPositionRewriter(ISyncIterator<Item> inner) : RewritingTokenStream(inner)
+internal sealed class PhysicalPositionRewriter(ISyncIterator<Item> inner, PreprocessedSource? preprocessed = null)
+    : RewritingTokenStream(inner)
 {
     protected override void ProcessToken(Item token)
     {
         var position = SourceMappedItem.Physical(token);
-        Emit(FunctionMacroOrigin.Copy(token, SourceMappedItem.FileOf(token) is { } source
+        var source = preprocessed?.Locate(ref position) ?? SourceMappedItem.FileOf(token);
+        Emit(FunctionMacroOrigin.Copy(token, source is not null
             ? new SourceLocatedItem(token.ID, token.Content, position, source, SourcePacking.Of(token))
             : token is SourceMappedItem
                 ? new SourcePackingItem(new Item(token.ID, token.Content, position), SourcePacking.Of(token)) : token));

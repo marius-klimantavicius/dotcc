@@ -3,6 +3,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using DotCC.Backends;
 
 namespace DotCC.Ir;
 
@@ -440,36 +441,38 @@ internal sealed partial class IrBuilder
         CExpr? normalized = expression switch
         {
             LitStr or LitInt or LitFloat or LitBool or EnumConstRef or SizeOfExpr or OffsetOf => expression,
-            VarRef { Sym.IsConstexpr: true } => expression,
+            VarRef { Sym.GnuFoldedLocal: 0, Type.Unqualified: CType.Pointer } => new NullPtr { Type = expression.Type },
+            VarRef { Sym.IsConstexpr: true } or VarRef { Sym.GnuFoldedLocal: not null } => expression,
+            NullPtr => expression,
+            VarRef variable when _foldedNullPointers.Contains(variable.Sym) => new NullPtr { Type = expression.Type },
+            StatementExpression statement => FoldIntegerStatementExpression(statement),
+            Call { Callee: "__builtin_expect", CalleeSym: null, Args: [var tested, var hint] }
+                when CSharpBackend.IsPure(hint) => FoldMacroConstant(new Cast(CType.Long, tested) { Type = CType.Long }),
+            Call call => FoldConstantInlineReturn(call),
+            ComptimeFold { Resolved: { } resolved } => FoldMacroConstant(resolved),
             Paren p => FoldMacroConstant(p.Inner),
             Cast c when FoldMacroConstant(c.Operand) is { } operand => c with { Operand = operand },
             Unary u when FoldMacroConstant(u.Operand) is { } operand => u with { Operand = operand },
-            Binary { Op: BinOp.LogAnd or BinOp.LogOr } b
-                when FoldMacroConstant(b.Left) is { } left && TryEvalTop(left, allowCalls: false) is { } leftValue
-                    && (b.Op == BinOp.LogAnd ? !Truthy(leftValue) : Truthy(leftValue))
-                => new LitInt(b.Op == BinOp.LogAnd ? "0" : "1", b.Op == BinOp.LogAnd ? 0 : 1) { Type = CType.Int },
-            Binary b when FoldMacroConstant(b.Left) is { } left && FoldMacroConstant(b.Right) is { } right
-                => b with { Left = left, Right = right },
+            Binary b => NormalizeMacroBinary(b),
             CondExpr c when FoldMacroConstant(c.Cond) is { } foldedCondition && TryEvalTop(foldedCondition, allowCalls: false) is { } condition
                 => FoldMacroConstant(Truthy(condition) ? c.Then : c.Else) is { } chosen
                     ? new Cast(expression.Type, chosen) { Type = expression.Type } : null,
             _ => null,
         };
-        if (normalized is LitStr) return normalized;
+        if (normalized is LitStr or NullPtr) return normalized;
+        if (normalized is Cast { Target.Unqualified: CType.Pointer, Operand: { } possibleNull } nullCast
+            && IsFoldedNull(possibleNull))
+            return nullCast with { Operand = new LitInt("0", 0) { Type = CType.Int } };
         if (normalized == null) return null;
-        if (normalized is Binary binary && binary.Op is not (BinOp.LogAnd or BinOp.LogOr or BinOp.Shl or BinOp.Shr))
-        {
-            var common = CType.UsualArithmetic(binary.Left.Type, binary.Right.Type);
-            var left = FoldMacroConstant(new Cast(common, binary.Left) { Type = common });
-            var right = FoldMacroConstant(new Cast(common, binary.Right) { Type = common });
-            if (left == null || right == null) return null;
-            normalized = binary with { Left = left, Right = right };
-        }
         // C pointer sentinels are constant addresses, but C# requires readonly
         // fields for pointer types. Keep the typed cast over a folded integer.
         if (normalized is Cast { Target.Unqualified: CType.Pointer or CType.Func, Operand: var address } pointer
             && address.Type.Unqualified is CType.Prim { Integer: true })
             return pointer;
+        if (normalized is Cast { Target.Unqualified: CType.Prim { Integer: true },
+                Operand: Cast { Target.Unqualified: CType.Pointer, Operand: var pointerBits } } pointerInteger
+            && pointerBits.Type.Unqualified is CType.Prim { Integer: true })
+            return FoldMacroConstant(pointerInteger with { Operand = new Cast(CType.SizeT, pointerBits) { Type = CType.SizeT } });
         if (normalized is Cast { Target.Unqualified: CType.Prim { Name: "_Bool" } } booleanCast
             && TryEvalTop(booleanCast.Operand, allowCalls: false) is { } booleanValue)
             return new LitInt(Truthy(booleanValue) ? "1" : "0", Truthy(booleanValue) ? 1 : 0) { Type = CType.Bool };
@@ -495,6 +498,43 @@ internal sealed partial class IrBuilder
             return new LitFloat(FormatComptimeFloat(number) + (type.Bytes == 4 ? "f" : "")) { Type = expression.Type };
         }
         return null;
+    }
+
+    private CExpr? NormalizeMacroBinary(Binary binary)
+    {
+        var left = FoldMacroConstant(binary.Left);
+        // An integer masked with zero has no set bits. A volatile read,
+        // increment or call on the other side must still be evaluated.
+        if (binary.Op == BinOp.BitAnd && binary.Type.IsInteger)
+        {
+            if (left is LitInt { Value: 0 } && CSharpBackend.IsPure(binary.Right)
+                || CSharpBackend.IsPure(binary.Left) && FoldMacroConstant(binary.Right) is LitInt { Value: 0 })
+                return new LitInt("0", 0) { Type = binary.Type };
+        }
+        if (left is null)
+        {
+            if (binary.Op is BinOp.LogAnd or BinOp.LogOr && CSharpBackend.IsPure(binary.Left)
+                && FoldMacroConstant(binary.Right) is { } foldedRight
+                && TryEvalTop(foldedRight, allowCalls: false) is { } rightValue
+                && Truthy(rightValue) == (binary.Op == BinOp.LogOr))
+                return BooleanInteger(binary.Op == BinOp.LogOr);
+            return null;
+        }
+        if (binary.Op is BinOp.LogAnd or BinOp.LogOr
+            && TryEvalTop(left, allowCalls: false) is { } truth
+            && (binary.Op == BinOp.LogAnd ? !Truthy(truth) : Truthy(truth)))
+            return BooleanInteger(binary.Op == BinOp.LogOr);
+
+        var right = FoldMacroConstant(binary.Right);
+        if (right is null) return null;
+        if (binary.Op is not (BinOp.LogAnd or BinOp.LogOr or BinOp.Shl or BinOp.Shr))
+        {
+            var common = CType.UsualArithmetic(left.Type, right.Type);
+            left = FoldMacroConstant(new Cast(common, left) { Type = common });
+            right = FoldMacroConstant(new Cast(common, right) { Type = common });
+            if (left is null || right is null) return null;
+        }
+        return binary with { Left = left, Right = right };
     }
 
     /// <summary>Resolve a deferred <c>comptime EXPR</c> to a spliced literal <see cref="CExpr"/>, or
@@ -953,7 +993,8 @@ internal sealed partial class IrBuilder
                     : null;
 
             case EnumConstRef ec:
-                return new CtInt(ec.Sym.ConstValue, ec.Type.Unqualified is CType.Prim or CType.Enum ? ec.Type : CType.Int);
+                return new CtInt(EnumConstantValue(ec.Sym, ec.Type),
+                    ec.Type.Unqualified is CType.Prim or CType.Enum ? ec.Type : CType.Int);
 
             case SizeOfExpr s:
                 return SizeOfConst(s.Of) is { } sz ? new CtInt(sz, CType.SizeT) : null;
@@ -1092,6 +1133,7 @@ internal sealed partial class IrBuilder
                     return new CtInt(v.Sym.ConstValue, ct is CType.Prim or CType.Enum ? ct : CType.Int);
                 }
                 if (_comptimeFrame is { } fr && fr.TryGetValue(v.Sym, out var bound)) { return bound; }
+                if (v.Sym.GnuFoldedLocal is { } constant) return new CtInt(constant, v.Sym.Type);
                 if (ComptimeGlobals.TryGetValue(v.Sym, out var global)) { return global; }
                 return ConstGlobalInits.TryGetValue(v.Sym, out var constInit) ? EvalConstGlobal(v.Sym, constInit) : null;
 

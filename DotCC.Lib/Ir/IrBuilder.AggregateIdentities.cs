@@ -14,6 +14,48 @@ internal sealed partial class IrBuilder
     // declaration type separately for cross-TU C compatibility, without changing
     // that lowering or confusing an explicit GNU [0] with an omitted bound.
     private readonly Dictionary<Symbol, CType> _externalArrayLinkageTypes = new();
+    private readonly Stack<Dictionary<string, string>> _aggregateScopes = new();
+    private int _scopedAggregateSequence;
+
+    private void EnterCScope()
+    {
+        _symbols.EnterScope();
+        _aggregateScopes.Push(new(StringComparer.Ordinal));
+    }
+
+    private void ExitCScope()
+    {
+        _aggregateScopes.Pop();
+        _symbols.ExitScope();
+    }
+
+    private string DeclareAggregateTag(string tag)
+    {
+        if (!_aggregateScopes.TryPeek(out var local)) return AggregateName(tag);
+        if (local.TryGetValue(tag, out var name)) return name;
+        name = $"__dotcc_tag_{_scopedAggregateSequence++}_{tag}";
+        local.Add(tag, name);
+        return name;
+    }
+
+    private string FindAggregateTag(string tag)
+    {
+        foreach (var local in _aggregateScopes)
+            if (local.TryGetValue(tag, out var name)) return name;
+        return AggregateName(tag);
+    }
+
+    private readonly HashSet<string> _forwardEnumTags = new(StringComparer.Ordinal);
+
+    private CType ResolveEnumTag(string tag, bool declaresTag = false)
+    {
+        var name = declaresTag ? DeclareAggregateTag(tag) : FindAggregateTag(tag);
+        if (_enumTypes.TryGetValue(name, out var type)) return type;
+        _forwardEnumTags.Add(name);
+        _taggedAggregates.Add(name);
+        return new CType.Enum(name, CType.Int);
+    }
+
     private string AggregateName(string name)
     {
         string relocated = AggregateNames?.GetValueOrDefault(name, name) ?? name;
@@ -26,7 +68,8 @@ internal sealed partial class IrBuilder
         .Concat(Enums.Select(e => (e.Name, Shape: AggregateIdentities.EnumShape(e))))
         .ToDictionary(p => p.Name, p => p.Shape, StringComparer.Ordinal);
 
-    internal IReadOnlyList<AggregateIdentity> AggregateIdentityGraph(IReadOnlySet<string>? usedFunctionAddresses = null)
+    internal IReadOnlyList<AggregateIdentity> AggregateIdentityGraph(IReadOnlySet<string>? usedFunctionAddresses = null,
+        bool compactDeclarations = false)
     {
         var definitions = Types.ToDictionary(t => t.Name, StringComparer.Ordinal);
         var enums = Enums.ToDictionary(e => e.Name, StringComparer.Ordinal);
@@ -58,8 +101,11 @@ internal sealed partial class IrBuilder
         // Keep declaration evidence for each referenced tag instead: matching
         // symbol/tag pairs constrain that tag and its position in the signature,
         // while distinct private/public tags remain independent for typeof.
-        IEnumerable<string> ReferencedDeclarations(CType type)
+        var reachableByRoots = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        string[] ReferencedDeclarations(string[] roots)
         {
+            var key = string.Join(",", roots);
+            if (reachableByRoots.TryGetValue(key, out var reachable)) return reachable;
             var visited = new HashSet<string>(StringComparer.Ordinal);
             void Visit(string name)
             {
@@ -67,12 +113,36 @@ internal sealed partial class IrBuilder
                 foreach (var field in definition.Fields)
                     foreach (var dependency in AggregateIdentities.References(field.Type)) Visit(dependency);
             }
-            foreach (var name in AggregateIdentities.References(type)) Visit(name);
-            return visited.Order(StringComparer.Ordinal);
+            foreach (var name in roots) Visit(name);
+            var result = visited.Order(StringComparer.Ordinal).ToArray();
+            reachableByRoots.Add(key, result);
+            return result;
         }
-        var declarations = functions.SelectMany(s => ReferencedDeclarations(s.Type).Select(name =>
-            AggregateIdentities.DeclarationContract(s.TargetName, s.Type, name, enums.GetValueOrDefault(name)?.Underlying)))
-            .DistinctBy(c => (c.Symbol, c.References.Single())).ToArray();
+        IEnumerable<AggregateLinkageContract> Declarations(Symbol symbol)
+        {
+            var roots = AggregateIdentities.References(symbol.Type).Where(Defined).Distinct(StringComparer.Ordinal)
+                .Order(StringComparer.Ordinal).ToArray();
+            var reachable = ReferencedDeclarations(roots);
+            // Large public headers reach hundreds of tags per prototype. Use
+            // the existing grouped representation to avoid repeating the same
+            // projected signature once for every transitively reachable tag.
+            if (!compactDeclarations && reachable.Length < 64)
+            {
+                foreach (var name in reachable)
+                    yield return AggregateIdentities.DeclarationContract(symbol.TargetName, symbol.Type, name, enums.GetValueOrDefault(name)?.Underlying);
+                yield break;
+            }
+            foreach (var name in roots)
+                yield return AggregateIdentities.DeclarationContract(symbol.TargetName, symbol.Type, name, enums.GetValueOrDefault(name)?.Underlying);
+            // A tag absent from the signature has the same erased type
+            // projection as other reachable tags with this enum backing type.
+            foreach (var group in reachable.Except(roots, StringComparer.Ordinal).GroupBy(name => enums.GetValueOrDefault(name)?.Underlying))
+            {
+                var contract = AggregateIdentities.DeclarationContract(symbol.TargetName, symbol.Type, "", group.Key);
+                yield return contract with { References = group.ToArray() };
+            }
+        }
+        var declarations = functions.DistinctBy(s => s.TargetName).SelectMany(Declarations).ToArray();
         foreach (var declaration in declarations)
             foreach (var name in declaration.References) Expose(name);
         var nodes = Types.Select(t => new AggregateIdentity(t.Name, GeneratedAggregateOrigins.GetValueOrDefault(t.Name, t.Name), _taggedAggregates.Contains(t.Name),

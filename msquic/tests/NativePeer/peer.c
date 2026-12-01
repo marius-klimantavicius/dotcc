@@ -244,14 +244,15 @@ static void snapshot_connection(Peer *peer) {
     // private fields concurrently when a timed-out drain has not reached it.
     if (!atomic_load(&peer->closed)) return;
     const QUIC_CONNECTION *connection = (const QUIC_CONNECTION *)peer->connection;
-    if (connection->PathsCount > QUIC_MAX_PATH_COUNT) {
+    const QUIC_PATH_SET *paths = &connection->Paths;
+    if (paths->Count > QUIC_MAX_PATH_COUNT) {
         atomic_store(&failure, 1);
         return;
     }
     size_t used = 0;
     peer->paths_json[used++] = '[';
-    for (uint8_t i = 0; i < connection->PathsCount; i++) {
-        const QUIC_PATH *path = &connection->Paths[i];
+    for (uint8_t i = 0; i < paths->Count; i++) {
+        const QUIC_PATH *path = &paths->Paths[i];
         int written = snprintf(peer->paths_json + used, sizeof(peer->paths_json) - used,
             "%s{\"id\":%u,\"in_use\":%u,\"active\":%u,\"peer_validated\":%u,\"send_challenge\":%u,\"send_response\":%u,\"allowance\":%u,\"validation_start_us\":%llu,\"remote_port\":%u}",
             i ? "," : "", (unsigned)path->ID, (unsigned)path->InUse, (unsigned)path->IsActive,

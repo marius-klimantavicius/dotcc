@@ -21,6 +21,29 @@ def validate_options(options):
         raise ValueError("CPython embedded-gil currently selects linux-x64 only")
 
 
+def bind_verified_translation(ctx, suite):
+    """Keep the completed translation's identity stable while verify appends suite results."""
+    if ctx.options.action != 'verify':
+        return
+    from campaigns.identity import write_json
+    pointer_path = ctx.root/'artifacts/campaign'/('current-'+ctx.profile+'.json')
+    pointer = json_file(pointer_path)
+    live = ctx.artifacts/'receipt.json'
+    if pointer['receipt'] != str(live):
+        return
+    tasks = [row for row in ctx.receipt['tasks'] if not row['name'].startswith('test:')]
+    if not any(row == {'name':'translation', 'status':'passed'} for row in tasks) or any(
+            row['status'] != 'passed' for row in tasks) or pointer['outputs'] != ctx.receipt['outputs']:
+        raise RuntimeError('Cannot bind an incomplete CPython publication')
+    snapshot = ctx.artifacts/'translation.json'
+    recorded = {**ctx.receipt, 'action':'translate', 'status':'passed',
+                'tasks':tasks, 'planned_tasks':tasks, 'finished':max(row['finished'] for row in ctx.receipt['commands']),
+                'parent_verify_receipt':str(live)}
+    recorded.pop('suites', None)
+    write_json(snapshot, recorded)
+    write_json(pointer_path, {**pointer, 'receipt':str(snapshot)})
+
+
 def abi(ctx, suite):
     return helper(ctx.root / 'tests/Abi/campaign_hooks.py').run_suite(ctx, suite)
 
@@ -77,5 +100,5 @@ recipe = Recipe(
                     scope="required actual-product behavior/delivery/audit; no native fallback")
               for name in ("behavior", "threads", "lifecycle", "delivery", "audit", "boundary"))),
     default_suites=("consumer",), verify_suites=("native", "abi", "consumer", "behavior", "threads", "lifecycle", "helper-profile", "upstream", "delivery", "audit", "boundary"),
-    validate_options=validate_options,
+    validate_options=validate_options, before_suite=bind_verified_translation,
 )

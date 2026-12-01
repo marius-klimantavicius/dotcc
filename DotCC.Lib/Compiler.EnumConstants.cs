@@ -34,7 +34,7 @@ public static partial class Compiler
         }
         var reserved = new HashSet<string>(definitions.Concat(result.Keys).Concat(PredefinedTypeNames)
             .Append(owner).Select(name => name.TrimStart('@')), StringComparer.Ordinal);
-        reserved.UnionWith(new[] { "Libc", "Cond", "CBool", "VaArg", "VaList", "System",
+        reserved.UnionWith(new[] { "Libc", "Cond", "CBool", "VaArg", "VaList", "NativeVaList", "System",
             "DotCcEntryPoint", "DotCcPointers", "DotCcLiterals", "DotCcExports", "DotCcImports", "DotCcStaticImports",
             "__DotCcTags", HelperClass(owner, "Globals"), HelperClass(owner, "ThreadGlobals"),
             HelperClass(owner, "GlobalsSpecial"), HelperClass(owner, "FunctionPointers"), HelperClass(owner, "Literals") });

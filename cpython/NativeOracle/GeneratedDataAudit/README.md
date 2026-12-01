@@ -54,14 +54,17 @@ array or object reject; an unrelated indirect helper also rejects. A static
 data subgate pass still requires the existing complete address/lifetime gate
 bound to the same actual PE/source before a campaign audit cell can pass.
 
-Each form's `DOTCC_CPYTHON_GENERATED_EVIDENCE` entry supplies `typed_data` as a
+The campaign audit builds the allocation probes, native table oracle and address
+review for each selected consumer library. It checks generated static pointer
+fields against their single initializer stores, actual loads and source owners.
+To replay a saved review, each form's `DOTCC_CPYTHON_GENERATED_EVIDENCE` entry supplies `typed_data` as a
 path/hash pair, or `typed_data_by_pe` keyed by actual library SHA256. Its proof has
 `schemaVersion: 2`, `product`, `inventory`, `probeInputs`, `nativeOracle`, `jit`
 and `aot`. Each execution binds the actual product and probe PE/PDB/project,
 Compile inputs and PathMap. AOT additionally binds the actual response, every
 selected reference (bytes/MVID), entry, object, roots and executable. A canonical
 or source-equivalent PE cannot substitute for the selected consumer library.
-Missing evidence remains a required failure; the gate runs no replacement probe.
+An explicitly supplied evidence index must provide complete evidence for the selected PE.
 
 `tests/Audit/prepare_typed_controls.py <private-output>` prepares small real-IL
 positive/negative controls without building or locking. They cover hidden

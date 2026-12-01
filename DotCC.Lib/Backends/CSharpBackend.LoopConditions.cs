@@ -1,11 +1,23 @@
 using System.Text;
+using System.Linq;
 using DotCC.Ir;
 
 namespace DotCC.Backends;
 
 internal sealed partial class CSharpBackend
 {
-    private void RenderWhile(StringBuilder output, While loop, int indent)
+    // GNU C can jump from the loop step into an if-body at its terminal
+    // break. This is also the pattern used by Linux's scoped cleanup guards.
+    // Jumping directly to the loop exit has the same effects and avoids
+    // entering the nested C# block.
+    private static bool PostExitsLoop(For loop) =>
+        loop.Post is { } post
+        && CFlowFacts.StatementValue(post) is StatementExpression { Value: null, Body.Stmts: [Goto jump] }
+        && loop.Body is If { Then: Block branch }
+        && branch.Stmts.LastOrDefault() is Labeled { Body: Break } label
+        && jump.Label == label.Name;
+
+    private (string Condition, string[] Preparation) PrepareLoopCondition(CExpr expression)
     {
         var outer = _pending.ToArray();
         _pending.Clear();
@@ -13,13 +25,20 @@ internal sealed partial class CSharpBackend
         // Statement storage is safe in the per-test block. Enable the existing
         // lazy branch lowering when it is needed, without changing ordinary
         // comma conditions that already have an inline representation.
-        _canHoist = HasLazyEffects(loop.Cond);
-        string condition;
-        string[] preparation;
+        _canHoist = HasLazyEffects(expression);
         try
         {
-            condition = LoopCondition(loop.Cond);
-            preparation = _pending.ToArray();
+            if (ConditionOutcome(expression, out var evaluate) is { } known)
+            {
+                if (evaluate is not null)
+                {
+                    _canHoist = true;
+                    _pending.Add(RenderStmtExpr(evaluate));
+                }
+                return (known ? "true" : "false", _pending.ToArray());
+            }
+            var condition = LoopCondition(expression);
+            return (condition, _pending.ToArray());
         }
         finally
         {
@@ -27,6 +46,11 @@ internal sealed partial class CSharpBackend
             _pending.AddRange(outer);
             _canHoist = canHoist;
         }
+    }
+
+    private void RenderWhile(StringBuilder output, While loop, int indent)
+    {
+        var (condition, preparation) = PrepareLoopCondition(loop.Cond);
         var pad = Pad(indent);
         if (preparation.Length == 0)
         {
@@ -44,17 +68,33 @@ internal sealed partial class CSharpBackend
         output.Append(pad).Append("}\n");
     }
 
-    // C# reachability must see that a literal nonzero loop cannot exit through
-    // its condition. A call to Cond.B(1) has the right runtime result but is not
-    // a constant expression for definite-return analysis. Keep other numeric
-    // expressions and all side effects on the existing runtime truth path.
-    private string LoopCondition(CExpr condition) => condition switch
+    private void RenderDoWhile(StringBuilder output, DoWhile loop, int indent)
     {
-        LitInt { Value: { } value } => value == 0 ? "false" : "true",
-        LitBool literal => literal.Value ? "true" : "false",
-        EnumConstRef enumeration => enumeration.Sym.ConstValue == 0 ? "false" : "true",
-        Paren parenthesized => LoopCondition(parenthesized.Inner),
-        ComptimeFold { Resolved: { } resolved } => LoopCondition(resolved),
+        var (condition, preparation) = PrepareLoopCondition(loop.Cond);
+        var pad = Pad(indent);
+        if (preparation.Length == 0)
+        {
+            output.Append(pad).Append("do\n");
+            WithNormalBreak(() => Nested(output, loop.Body, indent));
+            output.Append(pad).Append("while (").Append(condition).Append(");\n");
+            return;
+        }
+        var test = "__dotcc_do_test" + _clCounter++;
+        var inner = Pad(indent + 1);
+        output.Append(pad).Append("while (true)\n").Append(pad).Append("{\n");
+        WithNormalBreak(() => Nested(output, loop.Body, indent + 1), test);
+        output.Append(inner).Append(test).Append(":\n");
+        foreach (var statement in preparation) output.Append(inner).Append(statement).Append(";\n");
+        output.Append(inner).Append("if (!(").Append(condition).Append(")) break;\n");
+        output.Append(pad).Append("}\n");
+    }
+
+    // Expose proven constant conditions to C# reachability and omit references
+    // in unevaluated operands of constant short-circuit expressions.
+    private string LoopCondition(CExpr condition) => KnownCondition(condition) switch
+    {
+        false => "false",
+        true => "true",
         _ => $"Cond.B({Expr(DecayEnum(condition))})",
     };
 }

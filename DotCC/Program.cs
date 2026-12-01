@@ -48,6 +48,7 @@ internal static class Program
         };
         var nestTypesOpt = new Option<bool>("--nest-types") { Description = "Nest translated types and embedded runtime in the library wrapper; set at link time." };
         var deduplicateInlineOpt = new Option<bool>("--deduplicate-inline") { Description = "Merge provably equivalent static inline functions; set at link time for objects." };
+        var pruneUnusedStaticOpt = new Option<bool>("--prune-unused-static") { Description = "Remove unreferenced file-local functions, including non-inline helpers. Preserve function addresses and exports." };
         var pruneUnusedInlineOpt = new Option<bool>("--prune-unused-inline") { Description = "Remove unreferenced static inline helper bodies; preserve exports and function addresses. Set at link time for objects." };
         var deduplicateStaticOpt = new Option<bool>("--deduplicate-static") { Description = "Merge provably equivalent static functions, including inline functions; set at link time for objects." };
         var exportInlineOpt = new Option<string[]>("--export-inline")
@@ -70,6 +71,12 @@ internal static class Program
         var stateContextOpt = new Option<bool>("--state-context") { Description = "Emit explicitly bound, disposable C program state for independent managed-library instances (--runtime=c). Link-time option." };
         var literalPoolOpt = new Option<bool>("--literal-pool") { Description = "Copy translated literals into rooted pinned storage with short names and usage comments (default: Libc.L). Set at link time for objects." };
         var aggregateDataOpt = new Option<bool>("--aggregate-data") { Description = "Copy fully constant aggregates of at least 1024 bytes from immutable byte data (LP64 little-endian). Set during source/object emission; link objects without this option." };
+        var sectionLayoutOpt = new Option<string?>("--section-layout")
+        { Description = "Place GNU data sections in a caller-provided mapping using a JSON symbol-to-offset map. Managed-library object linking only." };
+        var ramDataOpt = new Option<bool>("--ram-data")
+        { Description = "Record ordinary C global extents for a RAM section layout. Object emission only." };
+        var runtimeGnuGuardsOpt = new Option<bool>("--runtime-gnu-guards")
+        { Description = "Keep standalone GNU error guards as runtime traps in a managed section image." };
         var runtimeOpt = new Option<RuntimeProfile>("--runtime") { Description = "Embedded runtime: all (default), c, or auto (source/object languages).", DefaultValueFactory = _ => RuntimeProfile.All };
         var splitOpt = new Option<SourceSplit>("--split")
         {
@@ -186,7 +193,7 @@ internal static class Program
         };
         var root = new RootCommand("dotcc — a C compiler frontend that transpiles to .NET 10 / C# 14.")
         {
-            inputArg, outOpt, emitOpt, managedReferenceOpt, exportManagedSymbolsOpt, emitDefineOpt, typeNameOpt, overrideOpt, overridesFileOpt, zigModulesOpt, overrideReportOpt, classNameOpt, namespaceOpt, sourceRootOpt, nestTypesOpt, literalPoolOpt, aggregateDataOpt, stateContextOpt, instanceMethodsOpt, runtimeOpt, deduplicateInlineOpt, pruneUnusedInlineOpt, deduplicateStaticOpt, exportInlineOpt, exportEnumOpt, splitOpt, splitSizeOpt, targetOpt, preprocessOpt, includeOpt, defineOpt, undefineOpt, compileOpt, sharedOpt, stdOpt,
+            inputArg, outOpt, emitOpt, managedReferenceOpt, exportManagedSymbolsOpt, emitDefineOpt, typeNameOpt, overrideOpt, overridesFileOpt, zigModulesOpt, overrideReportOpt, classNameOpt, namespaceOpt, sourceRootOpt, nestTypesOpt, literalPoolOpt, aggregateDataOpt, sectionLayoutOpt, ramDataOpt, runtimeGnuGuardsOpt, stateContextOpt, instanceMethodsOpt, runtimeOpt, deduplicateInlineOpt, pruneUnusedInlineOpt, pruneUnusedStaticOpt, deduplicateStaticOpt, exportInlineOpt, exportEnumOpt, splitOpt, splitSizeOpt, targetOpt, preprocessOpt, includeOpt, defineOpt, undefineOpt, compileOpt, sharedOpt, stdOpt,
             pedanticOpt, pedanticErrorsOpt, wconversionOpt, wnoDiscardedQualifiersOpt, wimplicitFallthroughOpt, sanitizeOpt, mdOpt, mmdOpt, mfOpt, mtOpt, linkOpt, libDirOpt,
         };
         // Accept-and-ignore unknown flags (-Wall, -O2, -g, -f*, -m*, …) instead
@@ -322,7 +329,7 @@ internal static class Program
             return Run(inputs, output, emit, target, preprocessOnly, includes, defines.ToArray(), sharedFlag, dialect,
                        mdFlag, mmdFlag, depFile, depTargets, debugHeapFlag, imports, warnings,
                        buildManaged: compileFlag && emit == EmitKind.ManagedLib, className: parse.GetValue(classNameOpt), zigOptions: zigOptions,
-                       split: parse.GetValue(splitOpt), splitSize: parse.GetValue(splitSizeOpt), namespaceName: parse.GetValue(namespaceOpt), sourceRoot: parse.GetValue(sourceRootOpt), preprocessing: preprocessing, outputOptions: new CSharpOutputOptions(NestTypes: parse.GetValue(nestTypesOpt), Runtime: parse.GetValue(runtimeOpt), DeduplicateInline: parse.GetValue(deduplicateInlineOpt), PruneUnusedInline: parse.GetValue(pruneUnusedInlineOpt), DeduplicateStatic: parse.GetValue(deduplicateStaticOpt), ExportInline: parse.GetValue(exportInlineOpt), ExportEnum: parse.GetValue(exportEnumOpt), LiteralPool: parse.GetValue(literalPoolOpt), AggregateData: parse.GetValue(aggregateDataOpt), ExportManagedSymbols: parse.GetValue(exportManagedSymbolsOpt), ManagedReferences: parse.GetValue(managedReferenceOpt), StateContext: parse.GetValue(stateContextOpt), InstanceMethods: parse.GetValue(instanceMethodsOpt)));
+                       split: parse.GetValue(splitOpt), splitSize: parse.GetValue(splitSizeOpt), namespaceName: parse.GetValue(namespaceOpt), sourceRoot: parse.GetValue(sourceRootOpt), preprocessing: preprocessing, outputOptions: new CSharpOutputOptions(NestTypes: parse.GetValue(nestTypesOpt), Runtime: parse.GetValue(runtimeOpt), DeduplicateInline: parse.GetValue(deduplicateInlineOpt), PruneUnusedInline: parse.GetValue(pruneUnusedInlineOpt), PruneUnusedStatic: parse.GetValue(pruneUnusedStaticOpt), DeduplicateStatic: parse.GetValue(deduplicateStaticOpt), ExportInline: parse.GetValue(exportInlineOpt), ExportEnum: parse.GetValue(exportEnumOpt), LiteralPool: parse.GetValue(literalPoolOpt), AggregateData: parse.GetValue(aggregateDataOpt), ExportManagedSymbols: parse.GetValue(exportManagedSymbolsOpt), ManagedReferences: parse.GetValue(managedReferenceOpt), StateContext: parse.GetValue(stateContextOpt), InstanceMethods: parse.GetValue(instanceMethodsOpt), SectionLayout: parse.GetValue(sectionLayoutOpt), EmitRamData: parse.GetValue(ramDataOpt), RuntimeGnuGuards: parse.GetValue(runtimeGnuGuardsOpt)));
             }
             catch (Exception ex) when (ex is CompileException or IOException or UnauthorizedAccessException)
             {
@@ -385,7 +392,7 @@ internal static class Program
         if (zigOptions is not null && (preprocessOnly || target is not null && !target.Equals("cs", StringComparison.OrdinalIgnoreCase)
             || !inputPaths.Any(p => p.EndsWith(".zig", StringComparison.OrdinalIgnoreCase))))
             throw new CompileException("--zig-modules-file requires Zig source emission to C#; already emitted objects retain their module choices");
-        if ((preprocessOnly || string.Equals(target, "wat", StringComparison.OrdinalIgnoreCase)) && outputOptions is { } layout && (layout.NestTypes || layout.Runtime != RuntimeProfile.All || layout.DeduplicateInline || layout.PruneUnusedInline || layout.DeduplicateStatic || layout.ExportInline is { Count: > 0 } || layout.ExportEnum is { Count: > 0 } || layout.LiteralPool || layout.AggregateData || layout.StateContext || layout.InstanceMethods))
+        if ((preprocessOnly || string.Equals(target, "wat", StringComparison.OrdinalIgnoreCase)) && outputOptions is { } layout && (layout.NestTypes || layout.Runtime != RuntimeProfile.All || layout.DeduplicateInline || layout.PruneUnusedInline || layout.PruneUnusedStatic || layout.DeduplicateStatic || layout.ExportInline is { Count: > 0 } || layout.ExportEnum is { Count: > 0 } || layout.LiteralPool || layout.AggregateData || layout.StateContext || layout.InstanceMethods))
             throw new CompileException("--nest-types, --runtime, --deduplicate-inline, --deduplicate-static, --export-inline, --export-enum, --literal-pool and --aggregate-data require C# output");
         if ((splitSize.HasValue && (split != SourceSplit.Size || splitSize <= 0))
             || (split != SourceSplit.None && (preprocessOnly || emit is EmitKind.File or EmitKind.Obj
@@ -439,7 +446,7 @@ internal static class Program
         // merges objects. This is what a CMake/make toolchain calls per file.
         if (emit == EmitKind.Obj)
         {
-            if (outputOptions is { } objectLayout && (objectLayout.NestTypes || objectLayout.Runtime != RuntimeProfile.All || objectLayout.DeduplicateInline || objectLayout.PruneUnusedInline || objectLayout.DeduplicateStatic || objectLayout.ExportInline is { Count: > 0 } || objectLayout.ExportEnum is { Count: > 0 } || objectLayout.LiteralPool || objectLayout.StateContext))
+            if (outputOptions is { } objectLayout && (objectLayout.NestTypes || objectLayout.Runtime != RuntimeProfile.All || objectLayout.DeduplicateInline || objectLayout.PruneUnusedInline || objectLayout.PruneUnusedStatic || objectLayout.DeduplicateStatic || objectLayout.ExportInline is { Count: > 0 } || objectLayout.ExportEnum is { Count: > 0 } || objectLayout.LiteralPool || objectLayout.StateContext))
                 throw new CompileException("--nest-types, --runtime, --deduplicate-inline, --deduplicate-static, --export-inline, --export-enum and --literal-pool must be set at link time for objects");
             if (inputPaths.Length != 1)
             {

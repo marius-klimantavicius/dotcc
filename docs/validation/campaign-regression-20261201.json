@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-01",
+  "base_commit": "7d8a1a85a9f80c968f08b60ab51b4d1466e5d996",
+  "platform": "linux-x64",
+  "dotnet_sdk": "10.0.114",
+  "scope": "Working tree including untracked sources. Selected profiles and suites are listed per campaign.",
+  "compiler_source_digest": {
+    "sha256": "ab9caaf3fdc35e973d8bebdc6752a4f547ee1ebf4ea26081ad89662e7cfd5738",
+    "files": 537,
+    "algorithm": "Sorted Git tracked and nonignored untracked paths in DotCC, DotCC.Lib, DotCC.Libc, DotCC.PostProcess, DotCC.PostProcess.Analyzers, DotCC.PostProcess.CodeFixes, Directory.Build.props and Directory.Packages.props. SHA-256 over each UTF-8 path, NUL and binary SHA-256 of its contents."
+  },
+  "tools": {
+    "DotCC/bin/Release/net10.0/dotcc.dll": "52619c117a7ae71527f90cea72a11fa929d8d1684a76d2fc3850e70357f04779",
+    "DotCC/bin/Release/net10.0/DotCC.Lib.dll": "e345054c15ca2c20359a0e9c41f259599b63049406026c3c3b308c11df370e13",
+    "DotCC.PostProcess/bin/Release/net10.0/dotcc-postprocess.dll": "fd29c499c60be1191ae0a6e3b30d4e899a3ccc2280f6e41245ce574e0b1807bd"
+  },
+  "campaigns": {
+    "blink": {
+      "fresh_builds": [],
+      "passed_recipe_suites": [],
+      "outcome": "confirmed pending-tree product build regression",
+      "scope": "Threaded strict fresh-object translation after adding the missing generated project entry to the consumer solution in the disposable copy with the repository layout helper. The unchanged native oracle passed all 25 cases. The campaign emitted and linked all 108 objects.",
+      "finding": "The raw C# build stopped at five VarargLib references resolved against BlinkCore.System, with CS0426 and CS0117. The managed runtime gate could not start. A private copy of the exact generated project built with zero errors after prefixing only those five references with global::."
+    },
+    "cpython": {
+      "fresh_builds": [],
+      "passed_recipe_suites": [],
+      "outcome": "blocked",
+      "units_emitted": 193,
+      "finding": "The Host object has one definition each for Py_INCREF and Py_DECREF with seven inline metadata fields. The campaign parser requires six. Reproduced on HEAD with the identical staged source and flags. No new CPython product was published.",
+      "supplemental": "Binding the two unique seven-field exports in a diagnostic link exposed external type-contract conflicts. Both pending and HEAD subset links stop at PyArg_ParseTupleAndKeywords, and separate pair controls reproduce _Py_InitCleanup on both. The pending compiler also lists PyArg_VaParseTupleAndKeywords. HEAD stops on its first diagnostic.",
+      "historical": {
+        "record": "cpython/docs/validation.md",
+        "qualification": "V22, October 18. 16 actual rows. Each of four upstream matrix rows recorded 4862 passes, two skips and three expected failures.",
+        "control": "The preserved raw V22 library SHA-256 matches the historical publication. Rebuilt its copied source with the current SDK. Its real JIT consumer passed two complete JSON/callback/traceback/finalization cycles. All 188 runtime assets matched their hashes.",
+        "raw_library_sha256": "b1c67a95c6dab942a945f234ae02cab0dac394615644e5d1167feaf2abf2e678",
+        "first_gate_history": "Rebuilt the compiler at 42c0f0300, which emits six fields for both Host exports. Commit d49d25946 on October 20 added the seventh field while the campaign validator continued to require six."
+      }
+    },
+    "cui": {
+      "fresh_builds": [
+        "desktop/processed",
+        "desktop/raw"
+      ],
+      "passed_recipe_suites": [
+        "consumer"
+      ],
+      "outcome": "selected gates passed",
+      "scope": "63 core and two gallery translation units. Four raw/processed JIT/NativeAOT GL consumer runs under Xvfb passed lifecycle and four-frame readback. The image was byte-identical across the four runs.",
+      "framebuffer_sha256": "7507d356db22f0bc33490ca36224dde236d63a92131205801dfb7b807f796879"
+    },
+    "libghostty": {
+      "fresh_builds": [
+        "direct/processed",
+        "direct/raw"
+      ],
+      "passed_recipe_suites": [
+        "consumer"
+      ],
+      "outcome": "default verification passed",
+      "scope": "Direct Zig libghostty-vt 1.0.0, checksum-verified Zig 0.17.0 and dependency bundle. Fresh Zig and C objects, link, semantic postprocessing, final builds and owning consumer in all four raw/processed JIT/NativeAOT cells."
+    },
+    "libsmb2": {
+      "fresh_builds": [
+        "async/processed",
+        "async/raw",
+        "legacy/processed",
+        "legacy/raw"
+      ],
+      "passed_recipe_suites": [],
+      "outcome": "runtime gates passed; qualification audit blocked",
+      "scope": "Fresh async and legacy profiles, both forms. DFS passed in all four cells, all seven host-service fixtures passed native/JIT/AOT, both forms passed Kerberos, async host and 45 crypto ABI comparisons. Independent JIT Samba lifecycle passed 11/11 for each raw/processed product using the existing Samba 4.19.5 image.",
+      "finding": "Audit requires absent historical CPython V23 actual-resources.json and its sealed compiler hash d7caacb16813ab9b1a39ff7745f9404e2f3d2863b674bfbedceab16b5fe17022. Qualification stopped before its later suites."
+    },
+    "msquic": {
+      "fresh_builds": [
+        "default/processed",
+        "default/raw"
+      ],
+      "passed_recipe_suites": [
+        "managed-api",
+        "public-consumer"
+      ],
+      "outcome": "selected matrix passed on retry; intermittent flags failure also reproduced on HEAD",
+      "scope": "Normal translation including host contract, public ABI, product boundary and frozen closure. The selected managed API matrix passed all 17 modes in raw/processed JIT/NativeAOT. The public consumer also passed in both forms and modes. Additional recovery and independent-peer suites were outside this run.",
+      "finding": "The initial raw NativeAOT flags gate failed with “rejected open flags published a native callback root”. Immediate standalone repetitions of the same pending binary passed twice and failed once. A freshly built HEAD binary failed once and passed nine times across ten standalone repetitions."
+    },
+    "pglite": {
+      "fresh_builds": [
+        "embedding-native/raw"
+      ],
+      "passed_recipe_suites": [
+        "consumer"
+      ],
+      "scope": "Embedding-native raw backend and initdb companion. Fresh translation covered 928 backend and 73 initdb units. Selected raw JIT and NativeAOT owning consumers. Processed products and other suites were outside this run.",
+      "consumer": {
+        "jit": {
+          "passed": true,
+          "sql_and_ownership_assertions": 36,
+          "real_engine_api_assertions": 391,
+          "same_process_lifetimes": 3,
+          "persistence_reopens": 2
+        },
+        "aot": {
+          "passed": true,
+          "sql_and_ownership_assertions": 36,
+          "real_engine_api_assertions": 391,
+          "same_process_lifetimes": 3,
+          "persistence_reopens": 2
+        }
+      },
+      "outcome": "selected raw JIT and NativeAOT consumer gates passed"
+    },
+    "picotls": {
+      "fresh_builds": [
+        "default/processed",
+        "default/raw"
+      ],
+      "passed_recipe_suites": [
+        "audit",
+        "oracle",
+        "qualification"
+      ],
+      "outcome": "declared verification suites passed",
+      "scope": "Fresh raw/processed products, native oracle, specialist qualification including peers and JIT/NativeAOT, and dependency audit.",
+      "peer_executions": 224
+    },
+    "quickjs": {
+      "fresh_builds": [
+        "embedded/processed",
+        "embedded/raw"
+      ],
+      "passed_recipe_suites": [
+        "abi",
+        "audit",
+        "behavior",
+        "consumer",
+        "lifecycle",
+        "native",
+        "upstream"
+      ],
+      "outcome": "declared verification suites passed",
+      "scope": "Five product units. Native controls, ABI, consumer, behavior, lifecycle, upstream and audit passed across their declared raw/processed JIT/NativeAOT configurations."
+    },
+    "sqlite": {
+      "fresh_builds": [
+        "default/processed",
+        "default/raw"
+      ],
+      "passed_recipe_suites": [
+        "consumer",
+        "copied-translations",
+        "corpora",
+        "endian",
+        "function-identity",
+        "host-vfs",
+        "image-exchange",
+        "layout",
+        "source-preparation",
+        "threading",
+        "varargs-span"
+      ],
+      "outcome": "behavior passed; checked-in native layout expectation stale",
+      "scope": "Fresh SQLite 3.54.1. Raw/processed JIT/NativeAOT consumers, seven native/translated corpora, source-preparation and remaining specialist gates passed.",
+      "finding": "The native-layout gate fails on Parse. The recorded size is 432 and its aTempReg and sLastToken offsets are 168 and 280. Same-pin fresh GCC, the pending compiler and HEAD all give size 440 and offsets 176 and 288, each with alignment 8. All 39 metadata comparisons and the pending storage probe JIT transcript matched fresh GCC. The tracked reference was preserved."
+    },
+    "valkey": {
+      "fresh_builds": [
+        "managed/processed",
+        "managed/raw"
+      ],
+      "passed_recipe_suites": [
+        "consumer"
+      ],
+      "outcome": "runtime gates passed; pipeline unit gate failed on both builds",
+      "scope": "164 translation units. Native smoke 20/20 and Tcl 35/35. Each raw/processed JIT/NativeAOT cell passed 21 managed cases, four RDB/AOF exchanges and 29 upstream Tcl cases. Used a shorter physical scratch directory for the native Unix socket.",
+      "finding": "Six mock pipeline tests failed because their synthetic compiler lacks dotcc.deps.json. The same six failed on pristine HEAD. The other 24 passed."
+    },
+    "zstd": {
+      "fresh_builds": [
+        "portable/processed",
+        "portable/raw"
+      ],
+      "passed_recipe_suites": [
+        "abi",
+        "behavior",
+        "consumer",
+        "interop",
+        "lifecycle",
+        "native",
+        "primitives",
+        "upstream"
+      ],
+      "outcome": "behavior passed; metadata audit failed on both builds",
+      "scope": "Native, primitive, ABI, consumer, behavior, lifecycle, interoperability and upstream suites passed. Exercised raw/processed JIT/NativeAOT.",
+      "finding": "The raw JIT assembly metadata audit rejects TranslatedZstd importing libm.so.6!lgamma_r. Rebuilt the raw product on pristine HEAD, ran its consumer, then reproduced the same audit failure using the same inspector."
+    }
+  },
+  "verification_method": [
+    "Built Release tools from an isolated copy of tracked and nonignored untracked working files, used the local pinned source inputs, and ran the Linux x64 products. Existing published output was used only for the separately identified CPython historical control and preliminary libghostty control.",
+    "Retried legacy specialist subprocesses that hit nonblocking shared build locks. The temporary flock wrapper waited on the same lock files. Some campaigns combine a fresh translation receipt with separate succeeding suite receipts.",
+    "Compared failing compiler tests with builds from pristine HEAD. Functional totals include tests skipped for unavailable or disabled optional gates."
+  ],
+  "excluded": [
+    "zydis",
+    "sandbox-xed",
+    "s2n-tls",
+    "pinta",
+    "lwip",
+    "libuv",
+    "duckdb"
+  ],
+  "repository_tests": {
+    "unit": {
+      "total": 4498,
+      "passed": 4412,
+      "failed": 85,
+      "skipped": 1,
+      "failed_also_on_head": 85,
+      "scope": "Union of full suite excluding the two socket-roundtrip theory rows and a separate passing execution of both rows. An earlier full invocation aborted under its 300-second inactivity guard."
+    },
+    "functional": {
+      "total": 3706,
+      "passed": 1758,
+      "failed": 71,
+      "skipped": 1877,
+      "failed_also_on_head": 51,
+      "additional_failures": 20
+    },
+    "introduced_compiler_regressions": [
+      {
+        "cases": 11,
+        "area": "C thread-local aggregate alignment",
+        "failure": "The emitter uses an 8-byte allocation alignment for a tagged thread-local aggregate declared with _Alignas(128). The HEAD emitter preserves the 128-byte alignment. Ten storage tests and the aggregate-byte-data-storage executable fixture fail.",
+        "source": "DotCC.Lib/Ir/IrBuilder.cs",
+        "symbol": "RequestedDeclarationAlignment",
+        "tests": [
+          "AggregateDataStorageTests",
+          "FixtureTests (aggregate-byte-data-storage)"
+        ]
+      },
+      {
+        "cases": 4,
+        "area": "Nested managed library with a C record called System",
+        "failure": "The runtime fragment refers to System.Buffer, System.NotSupportedException and System.IndexOutOfRangeException without global qualification. In a nested library these bind to the generated record. Four previously passing C-runtime build cases fail and two already-failing full-runtime cases acquire extra diagnostics.",
+        "source": "DotCC.Libc/VarargLib.cs",
+        "tests": [
+          "ManagedLibraryTests.Nested_System_record_preserves_public_name_and_framework_bindings",
+          "ManagedLibraryTests.Nested_instance_C_runtime_compiles_with_framework_named_records"
+        ]
+      },
+      {
+        "cases": 2,
+        "area": "Zig unsigned enum comptime arguments",
+        "failure": "High-bit enum(u64) values are evaluated as positive Int128 values and rejected by the signed-long comptime seed check. Direct and object emission fail where HEAD passes.",
+        "source": "DotCC.Lib/Frontends/ZigLowering.Generics.cs",
+        "test": "ZigTypedEnumConstantExecutionTests.Comptime_enum_seeds_keep_nominal_types_at_runtime_boundaries"
+      }
+    ],
+    "other_additional_failures": [
+      "The old alignment rejection assertion expects 256-byte alignment to fail. The new aligned-global fixture runs and passes with 256-byte alignment.",
+      "An older test requires weak object declarations to be rejected, while the pending compiler intentionally implements weak data definitions and precedence.",
+      "The new gnu-constant-expressions fixture uses bare typeof and has no std.txt. The default C17 run fails. Explicit GNU17 builds and prints the expected 7 9 0 4."
+    ]
+  },
+  "cleanup": {
+    "historical_root_transients_removed_bytes": 4702101504,
+    "historical_root_transient_directories_removed": 201,
+    "root_cleanup_scope": "Ignored SQLite harness mkdtemp trees and aged ignored MSBuild obj directories from included campaigns.",
+    "scratch": "Verification clones, builds, caches and temporary controls were placed on /mnt/storage and removed after verification."
+  },
+  "root_changes": {
+    "removed_campaign": "duckdb",
+    "tracked_files_removed": 36,
+    "verification_report": "docs/validation/campaign-regression-20261201.json",
+    "compiler_and_campaign_source_edits": false
+  }
+}

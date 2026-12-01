@@ -12,8 +12,9 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +24,21 @@ def load(name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+class CampaignReferenceTests(unittest.TestCase):
+    def test_only_peer_suites_prepare_and_reuse_test_references(self):
+        sys.path.insert(0, str(ROOT.parent / 'Scripts'))
+        self.addCleanup(sys.path.remove, str(ROOT.parent / 'Scripts'))
+        campaign = load('campaign')
+        ctx = SimpleNamespace(session=set(), script=Mock(), options=SimpleNamespace(jobs=2))
+        for name in ('consumer', 'platform-host', 'packet-crypto', 'managed-peer',
+                     'managed-independent', 'cid-rotation'):
+            campaign.before_suite(ctx, SimpleNamespace(name=name))
+        self.assertEqual(ctx.script.call_args_list, [
+            call('native-oracle.py', '--jobs', '2', label='native-oracle', timeout=7200),
+            call('independent-peer.py', label='independent-peer-setup', timeout=1800),
+        ])
 
 
 class SourceSelectionTests(unittest.TestCase):

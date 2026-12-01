@@ -252,10 +252,15 @@ internal static class TypedAudit
                             || call.Owner.StartsWith("System.Collections.Generic.List`1<", StringComparison.Ordinal) && call.Name == "Add"
                             || call.Owner == "System.String" && call.Name is "CopyTo" or "get_Length"
                             || call.Owner == "System.Threading.Monitor" && call.Name is "Enter" or "Exit");
-                    Require(span || helper || literalLifetime, "unreviewed external payload-closure call: " + method.Key + " -> " + target);
+                    bool storageExtent = method.Owner == productOwner + "+" + productOwner.Split('.').Last() + "GlobalsSpecial"
+                        && method.Name == ".cctor" && call.Owner == "System.Math" && call.Name == "Max"
+                        && MetadataTokens.EntityHandle(instruction.Token) is { Kind: HandleKind.MemberReference } extentHandle
+                        && metadata.GetMemberReference((MemberReferenceHandle)extentHandle).DecodeMethodSignature(types, (object?)null)
+                            is { ReturnType: "long", ParameterTypes: ["long", "long"] };
+                    Require(span || helper || literalLifetime || storageExtent, "unreviewed external payload-closure call: " + method.Key + " -> " + target);
                     external.Add(target);
                     externalSites.Add(new { caller = method.Key, callerToken = token, offset = instruction.Offset, target,
-                        classification = literalLifetime ? "required literal pointer-pool storage/root lifetime" : "span/value/bit-copy intrinsic" });
+                        classification = storageExtent ? "size of independently writable flexible array storage" : literalLifetime ? "required literal pointer-pool storage/root lifetime" : "span/value/bit-copy intrinsic" });
                 }
             }
         }

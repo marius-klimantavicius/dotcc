@@ -15,7 +15,9 @@ def generator_lock(ctx):
     path = (ctx.root / "build/native-generator.lock"
             if ctx.env.get("DOTCC_CAMPAIGN_COMMAND_LOCKS") == "production"
             else Path("/tmp/dotcc-cpython-native-build.lock"))
-    return lock(path)
+    # Other campaigns share the native build lane. Inventory and the ABI
+    # controls can arrive just after another compiler has acquired it.
+    return lock(path, wait=True)
 
 
 def read_stamp(path):

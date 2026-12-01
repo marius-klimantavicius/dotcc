@@ -2,6 +2,7 @@
 """Fetch and install the hash-pinned, test-only Linux x64 aioquic oracle."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,6 +19,8 @@ receipt = dict(passed=False, product_dependency=False, commands=[], inputs=pin)
 
 def fetch(path, url, digest):
     if not path.exists():
+        if os.environ.get('DOTCC_CAMPAIGN_FETCH') == 'never':
+            raise RuntimeError('Missing pinned independent-peer input with fetching disabled: ' + str(path))
         path.parent.mkdir(parents=True, exist_ok=True)
         with urllib.request.urlopen(url, timeout=60) as response:
             contents = response.read()

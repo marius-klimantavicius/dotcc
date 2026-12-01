@@ -18,7 +18,7 @@ internal sealed partial class IrBuilder
     private string AnonymousTypedefName(Item members, string alias)
     {
         var source = SourceFileOrigin.Of(members)?.Identity ?? FunctionUnitIdentity;
-        var location = source + "\n" + SourceMappedItem.Physical(members).ByteOffset.ToString(CultureInfo.InvariantCulture)
+        var location = source + "\n" + SourceFileOrigin.PositionKey(members)
             + "\nanonymous-typedef";
         var occurrence = _anonymousTypedefOccurrences.GetValueOrDefault(location);
         _anonymousTypedefOccurrences[location] = occurrence + 1;

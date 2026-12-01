@@ -8,12 +8,11 @@ namespace DotCC;
 /// <summary>
 /// C language dialect selected via <c>-std=&lt;name&gt;</c> on the dotcc CLI.
 /// Accepts <c>c90</c>/<c>c99</c>/<c>c11</c>/<c>c17</c>/<c>c18</c>/<c>c23</c>
+/// and the corresponding GNU modes
 /// — the year drives <c>__STDC_VERSION__</c>. <c>c89</c> is omitted on
 /// purpose: ISO renamed the original C89 standard to C90 with no semantic
 /// change, so the single canonical spelling is enough. <c>gnu*</c>
-/// variants are also omitted: dotcc accepts selected GNU annotations, __thread,
-/// __typeof__, and straight-line statement expressions, but has no general GNU
-/// dialect (nested functions and case ranges remain unsupported).
+/// variants also select the GNU keyword spellings <c>typeof</c> and <c>asm</c>.
 /// </summary>
 /// <remarks>
 /// v1 scope is intentionally narrow: <c>-std=</c> changes which
@@ -30,7 +29,8 @@ namespace DotCC;
 /// <c>90/99/11/17/23</c> suffix, which sorts <c>c11</c> below <c>c99</c> and
 /// quietly broke such comparisons; the user-facing <c>cNN</c> spelling now
 /// lives only in <see cref="Name"/>, decoupled from the ordering value.)</param>
-public readonly record struct CDialect(int Version)
+/// <param name="GnuExtensions">Whether to recognize unreserved GNU keywords.</param>
+public readonly record struct CDialect(int Version, bool GnuExtensions = false)
 {
     /// <summary>
     /// Default dialect when <c>-std=</c> is not specified. <c>c17</c>
@@ -42,7 +42,7 @@ public readonly record struct CDialect(int Version)
     /// <summary>
     /// Display name in clang shape (e.g. <c>"c90"</c>, <c>"c17"</c>).
     /// </summary>
-    public string Name => "c" + Version switch
+    public string Name => (GnuExtensions ? "gnu" : "c") + (Version switch
     {
         1990 => "90",
         1999 => "99",
@@ -50,7 +50,7 @@ public readonly record struct CDialect(int Version)
         2017 => "17",
         2023 => "23",
         _ => Version.ToString(System.Globalization.CultureInfo.InvariantCulture),
-    };
+    });
 
     /// <summary>
     /// <c>__STDC_VERSION__</c> value for this dialect, or <c>null</c>
@@ -75,6 +75,12 @@ public readonly record struct CDialect(int Version)
         ["c17"] = new(2017),
         ["c18"] = new(2017), // clang alias — same content as c17
         ["c23"] = new(2023),
+        ["gnu90"] = new(1990, GnuExtensions: true),
+        ["gnu99"] = new(1999, GnuExtensions: true),
+        ["gnu11"] = new(2011, GnuExtensions: true),
+        ["gnu17"] = new(2017, GnuExtensions: true),
+        ["gnu18"] = new(2017, GnuExtensions: true),
+        ["gnu23"] = new(2023, GnuExtensions: true),
     };
 
     /// <summary>
