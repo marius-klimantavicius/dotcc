@@ -31,6 +31,17 @@ The complete converted-site inventory is below; `reviewed.json` additionally
 records hashes of 216 definitions and the public header, so a different native
 revision cannot pass the optional native-evidence check silently.
 
+### CUI 1.6.0
+
+The staged source at `29d34e4ba6194511325eec8626993536b2118cc8` changes
+36 of the 216 reviewed definitions. The node editor now keeps the view in
+`b->v.view`. The wrapper still supplies the owned `BindNodeView` lease.
+Table and grid sort handlers update the caller's sort state during the call.
+Graph paint records copy edge attributes and duplicate labels into frame
+storage. The wrapper zero-initializes the new optional fields, including
+edge labels and tab badges. None of these changes requires a longer lifetime
+for an existing local option or scalar argument.
+
 ### CUI 1.5.0
 
 The evidence binds the staged CUI 1.5.0 source at revision

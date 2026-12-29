@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "profile": "managed-linux-x64-quic-v1",
-  "revision": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "revision": "26aef1155cc92466bd1d9e462343737dc1dcb36a",
   "status": "selection contract only; no managed API implementation or runtime qualification claimed",
-  "inventory_sha256": "412574352c823354902a92c78aafca0b4fb36f8c4c14dfb6c2a0dd07909fb006",
+  "inventory_sha256": "d3cbad086999fb6b5899b3dd6d54bec27936d23f50997fd078430c994e44fe2c",
   "counts": {
     "api_slots": 39,
     "parameter_identifiers": 72,

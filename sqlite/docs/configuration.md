@@ -54,7 +54,7 @@ storage; LP64 scalar widths alone do not establish bit-field compatibility.
 The old `-mms-bitfields` flag was an explicit workaround for the compiler's earlier
 whole-unit packing. Its measured transcript is preserved unchanged in
 `tests/layout-native-ms.reference`. It is no longer the product oracle. Fresh GNU
-measurements, including all 39 active FTS5-profile offsetof requests and actual
+measurements, including all 40 active FTS5-profile offsetof requests and actual
 storage, now supply `tests/layout-native.expected`. The older
 `layout-native-sysv.reference` is historical comparison data from an earlier
 feature profile; it must not replace a current measurement. Set
@@ -63,7 +63,7 @@ MS packing comparison; the default and explicit `0` use the current GNU profile.
 
 The measured GNU profile has `ExprList_item` size24/union offset20,
 `VdbeCursor` size112/seekHit offset6/aType offset112, `WhereInfo` size856 and
-`WhereLoop` size104. The current FTS5 feature configuration has `Parse` size424;
+`WhereLoop` size104. The current FTS5 feature configuration has `Parse` size448;
 earlier non-FTS comparison values must not be mixed with this oracle.
 `scripts/test-product-layout.sh` independently checks the threaded product using
 the same configured native flags. No SQLite feature definitions or upstream

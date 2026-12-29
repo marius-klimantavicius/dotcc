@@ -23,9 +23,9 @@ int dotcc_ptls_send_quic_ticket(ptls_t *tls, ptls_buffer_t *output)
     ptls_buffer_init(&session, session_small, sizeof(session_small));
     tls->ctx->random_bytes(nonce, sizeof(nonce));
     tls->ctx->random_bytes(&age_add, sizeof(age_add));
-    if ((ret = encode_session_identifier(tls->ctx, &session, age_add,
+    if ((ret = encode_session_identifier(tls, &session, age_add,
                                         ptls_iovec_init(nonce, sizeof(nonce)),
-                                        tls->key_schedule, tls->server_name, tls->key_share->id,
+                                        tls->server_name, tls->key_share->id,
                                         tls->cipher_suite->id, tls->negotiated_protocol)) != 0)
         goto Exit;
     ptls_buffer_push_message_body(output, NULL, PTLS_HANDSHAKE_TYPE_NEW_SESSION_TICKET, {

@@ -1,7 +1,7 @@
 # FTS5 coverage
 
 The shared profile statically enables `SQLITE_ENABLE_FTS5` in unchanged SQLite
-3.54.1. Core and JSON/JSONB remain enabled. FTS3/FTS4 remain deferred and are
+3.55.0. Core and JSON/JSONB remain enabled. FTS3/FTS4 remain deferred and are
 explicitly checked as unavailable. `SQLITE_OMIT_LOAD_EXTENSION` remains enabled;
 there is no native SQLite interop or dynamic extension loading.
 
@@ -44,10 +44,9 @@ indexes and Unicode documents through native→managed, managed→native and
 managed→managed processes, verifying MATCH results and content/index integrity.
 See `validation.md` for the final snapshot and logs.
 
-The active native layout inventory grows from 30 to 39 offsetof requests. Nine
-new FTS5 aggregates are included: Fts5DlidxIter, Fts5ExprNearset, Fts5ExprNode,
-Fts5ExprPhrase, Fts5Iter, Fts5Sorter, Fts5Structure, Fts5TokenDataIter and
-Fts5TombstoneArray. Every previous core layout row remains unchanged. The
-profile-specific native transcript is `tests/layout-native.expected`; translated
-JIT and NativeAOT checks pass all 39 offsets, 42 aggregate sizes/alignments and
-eight pointer-array layouts in this profile.
+The native layout inventory includes nine FTS5 aggregates (`Fts5DlidxIter`,
+`Fts5ExprNearset`, `Fts5ExprNode`, `Fts5ExprPhrase`, `Fts5Iter`, `Fts5Sorter`,
+`Fts5Structure`, `Fts5TokenDataIter` and `Fts5TombstoneArray`). SQLite 3.55.0
+adds a core offset request for `PgHdr1.page`. The native transcript in
+`tests/layout-native.expected` now covers 40 offsets, 43 aggregate sizes and
+alignments, and eight pointer-array layouts.

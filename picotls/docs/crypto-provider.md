@@ -1,14 +1,15 @@
 # BCL provider contract
 
 The product is the unchanged pinned picotls core at revision
-`e999a3d9980843905b6c3b0f519c8a59fa45efdb`, translated to C# and referenced by
+`599baf2fed416f9d2acad15eb99b5489c96492ce`, translated to C# and referenced by
 `src/BclProvider/BclProvider.csproj`. The provider and owning TLS facade live in
 `Managed.Security`. Protocol state machines, HMAC and HKDF remain translated core
 code; application cryptographic operations use .NET 10 BCL APIs.
 
-## Current execution evidence
+## Historical execution evidence
 
-The complete Linux x64 raw/optimized × JIT/NativeAOT matrix passes. Receipt:
+The complete Linux x64 raw/optimized × JIT/NativeAOT matrix passed on the
+revision recorded by the original receipt,
 `artifacts/tests/PASS.json`, run `artifacts/tests/run-lqwhjcso`.
 
 | Evidence in each variant | Result |
@@ -125,8 +126,8 @@ allows overlapping input/output. Supplementary encryption reads its input after
 AEAD ciphertext has been written, as required by the pinned core.
 
 Hash clone failure has one special ownership rule. The pinned
-`send_session_ticket` stores an unchecked clone result as its transcript, and
-later cleanup dereferences that pointer. A failed clone therefore returns an
+`send_session_ticket` now checks for a null transcript clone. The provider
+preserves its existing failure contract. A failed clone returns an
 immutable process-lifetime poison hash after recording the original exception.
 It owns no handle, produces no digest, clones only itself and permits cleanup
 without freeing table memory. Any attempt to use it in a fresh or unscoped call

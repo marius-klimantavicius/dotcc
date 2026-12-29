@@ -21,26 +21,28 @@ using DotCcFunctions = global::Managed.Forms.Cui;
 using __DotCcEnum_6375695F646972 = global::Managed.Forms.Cui.cui_dir;
 using __DotCcEnum_6375695F6D6F7573655F627574746F6E = global::Managed.Forms.Cui.cui_mouse_button;
 using __DotCcEnum_6375695F73697A655F6B696E64 = global::Managed.Forms.Cui.cui_size_kind;
+using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
 using __DotCcEnum_6375695F637572736F72 = global::Managed.Forms.Cui.cui_cursor;
 using __DotCcEnum_6375695F616363656E74 = global::Managed.Forms.Cui.cui_accent;
 using __DotCcEnum_6375695F746F6B656E = global::Managed.Forms.Cui.cui_token;
+using __DotCcEnum_6375695F7469746C655F6261725F686974 = global::Managed.Forms.Cui.cui_title_bar_hit;
 using __DotCcEnum_6375695F6B6579 = global::Managed.Forms.Cui.cui_key;
 using __DotCcEnum_6375695F6D6F64 = global::Managed.Forms.Cui.cui_mod;
 using __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64 = global::Managed.Forms.Cui.cui_input_event_kind;
-using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
 using __DotCcEnum_6375695F746F6E65 = global::Managed.Forms.Cui.cui_tone;
-using __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F656C65766174696F6E = global::Managed.Forms.Cui.cui_elevation;
+using __DotCcEnum_5F5F446F744363547970656465665F42374433343135343932413937433741373243393531433844464641344441383938394544344644383636433437454543464637423830334331423941314536 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F746578747572655F666F726D6174 = global::Managed.Forms.Cui.cui_texture_format;
 using __DotCcEnum_6375695F646972656374696F6E = global::Managed.Forms.Cui.cui_direction;
 using __DotCcEnum_6375695F6A757374696679 = global::Managed.Forms.Cui.cui_justify;
 using __DotCcEnum_6375695F706C6163656D656E74 = global::Managed.Forms.Cui.cui_placement;
 using __DotCcEnum_6375695F616C69676E = global::Managed.Forms.Cui.cui_align;
 using __DotCcEnum_6375695F746578745F616C69676E = global::Managed.Forms.Cui.cui_text_align;
+using __DotCcEnum_5F5F446F744363547970656465665F31433837443541393742344634454131313931413946434239373932314443334436373333394644313241394237393743373437354143364345343841353235 = global::Managed.Forms.Cui.cui__chart_action;
 using __DotCcEnum_6375695F627574746F6E5F76617269616E74 = global::Managed.Forms.Cui.cui_button_variant;
 using __DotCcEnum_6375695F636F6E74726F6C5F73697A65 = global::Managed.Forms.Cui.cui_control_size;
 using __DotCcEnum_6375695F746162735F76617269616E74 = global::Managed.Forms.Cui.cui_tabs_variant;
-using __DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333 = global::Managed.Forms.Cui.cui__field_style;
+using __DotCcEnum_5F5F446F744363547970656465665F34394245423144453146343630423834314136414442314445334337463233304534413131303846323042414436324135363041314646393645433339464139 = global::Managed.Forms.Cui.cui__field_style;
 using __DotCcEnum_6375695F73696465 = global::Managed.Forms.Cui.cui_side;
 using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
 using __DotCcEnum_6375695F7370696E6E65725F7374796C65 = global::Managed.Forms.Cui.cui_spinner_style;
@@ -49,16 +51,21 @@ using __DotCcEnum_6375695F646966665F6D6F6465 = global::Managed.Forms.Cui.cui_dif
 using __DotCcEnum_6375695F6C6F675F6C6576656C = global::Managed.Forms.Cui.cui_log_level;
 using __DotCcEnum_6375695F67616E74745F7374617465 = global::Managed.Forms.Cui.cui_gantt_state;
 using __DotCcEnum_6375695F746F6F6C6261725F7374796C65 = global::Managed.Forms.Cui.cui_toolbar_style;
+using __DotCcEnum_6375695F77696E646F775F627574746F6E = global::Managed.Forms.Cui.cui_window_button;
 using __DotCcEnum_6375695F67617567655F7374796C65 = global::Managed.Forms.Cui.cui_gauge_style;
 using __DotCcEnum_6375695F6C6F616465725F7374796C65 = global::Managed.Forms.Cui.cui_loader_style;
 using __DotCcEnum_6375695F766F6963655F7374617465 = global::Managed.Forms.Cui.cui_voice_state;
 using __DotCcEnum_6375695F7461736B5F737461747573 = global::Managed.Forms.Cui.cui_task_status;
 using __DotCcEnum_6375695F766F6963655F6F776E6572 = global::Managed.Forms.Cui.cui_voice_owner;
+using __DotCcEnum_6375695F626F6172645F64617368 = global::Managed.Forms.Cui.cui_board_dash;
+using __DotCcEnum_6375695F626F6172645F70617468 = global::Managed.Forms.Cui.cui_board_path;
+using __DotCcEnum_6375695F626F6172645F636170 = global::Managed.Forms.Cui.cui_board_cap;
 using __DotCcEnum_6375695F63757276655F6D6F6465 = global::Managed.Forms.Cui.cui_curve_mode;
 using __DotCcEnum_6375695F74696D656C696E655F72756C6572 = global::Managed.Forms.Cui.cui_timeline_ruler;
 using __DotCcEnum_6375695F71756572795F74797065 = global::Managed.Forms.Cui.cui_query_type;
 using __DotCcEnum_6375695F6A6F625F737461747573 = global::Managed.Forms.Cui.cui_job_status;
 using __DotCcEnum_6375695F7365766572697479 = global::Managed.Forms.Cui.cui_severity;
+using __DotCcEnum_6375695F67726170685F656467655F7374796C65 = global::Managed.Forms.Cui.cui_graph_edge_style;
 using __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64 = global::Managed.Forms.Cui.cui_annotation_kind;
 using __DotCcEnum_6375695F617869735F756E697473 = global::Managed.Forms.Cui.cui_axis_units;
 using __DotCcEnum_6375695F666F726D61745F6C697374 = global::Managed.Forms.Cui.cui_format_list;
@@ -67,18 +74,706 @@ using __DotCcEnum_6375695F6772616469656E745F747261636B = global::Managed.Forms.C
 using __DotCcEnum_6375695F7461675F737461747573 = global::Managed.Forms.Cui.cui_tag_status;
 using __DotCcEnum_6375695F73775F666F726D6174 = global::Managed.Forms.Cui.cui_sw_format;
 using __DotCcEnum_6375695F72656E64657265725F6B696E64 = global::Managed.Forms.Cui.cui_renderer_kind;
+using __DotCcEnum_6375695F77696E646F775F6261636B64726F70 = global::Managed.Forms.Cui.cui_window_backdrop;
 using __DotCcEnum_6375695F77696E646F775F7374617465 = global::Managed.Forms.Cui.cui_window_state;
 using DotCcLiterals = global::Managed.Forms.Cui.CuiLiterals;
 using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe float cui__chart_pan_delta(cui_ctx* ui)
+    {
+        return ((float)(((fabsf(ui->scroll_dx) >= fabsf(ui->scroll_dy))) ? ui->scroll_dx : ui->scroll_dy));
+    }
+
+
+
+    public static unsafe void cui_wheel_region(cui_ctx* ui, uint id, cui_rect rect)
+    {
+        if ((!(((unchecked((int)(cui_is_disabled(ui)))) != 0) )     ))
+            cui__paint_wheel_hit(ui, id, rect);
+    }
+
+
+
+    public static unsafe void cui__paint(cui_ctx* ui)
+    {
+        if (((ui->node_count == 0)))
+            return;
+        cui_rect full = new cui_rect { x = 0, y = 0, w = ui->vw, h = ui->vh };
+        ui->current_layer = 0;
+        cui__paint_node__unit_F790924781B8D788E8D90E387C9AAA5EF1C16C2910087095F2C3DE90F2ED5041(ui, 0, full);
+        int n = ui->float_count;
+        int* order = (int*)(cui__frame_alloc(ui, 4UL * (ulong)((int)(((n > 0)) ? n : 1))));
+        for (int k = 0; ((k < n)); k++)
+            order[k] = ui->float_roots[k];
+        for (int a = 1; ((a < n)); a++)
+        {
+            int v = order[a], b = a - 1;
+            while (((((b >= 0)) && ((ui->nodes[order[b]].z > ui->nodes[v].z)))))
+            {
+                order[b + 1] = order[b];
+                b--;
+            }
+            order[b + 1] = v;
+        }
+        for (int k__1 = 0; ((k__1 < n)); k__1++)
+        {
+            ui->current_layer = ui->nodes[order[k__1]].id;
+            cui__paint_node__unit_F790924781B8D788E8D90E387C9AAA5EF1C16C2910087095F2C3DE90F2ED5041(ui, order[k__1], full);
+        }
+        ui->current_layer = 0;
+    }
+
+
+
+    public static unsafe float cui__control_height(cui_ctx* ui, cui_control_size s)
+    {
+        cui_theme* t = &ui->theme;
+        return ((float)((((int)s == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? t->control_sm : ((float)((((int)s == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? t->control_lg : t->control_md))));
+    }
+
+
+
+    public static unsafe void cui__label_text(cui_ctx* ui, byte* label, int font, float size, cui_color color)
+    {
+        int len = cui__display_len(label);
+        int i = cui__text_node(ui, label, len, font, size, color, 0);
+        ui->nodes[i].line_height = 1.3f;
+    }
+
+
+
+    public static unsafe void cui__icon_node(cui_ctx* ui, byte* icon, float size, cui_color color)
+    {
+        if ((!((((void*)(icon)) != null) )     ))
+            return;
+        int i = cui__text_node(ui, icon, -1, 4, size, color, 0);
+        cui_node* n = &ui->nodes[i];
+        n->line_height = 1.0f;
+        n->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+    }
+
+
+
+    public static unsafe void cui__field_label(cui_ctx* ui, byte* label)
+    {
+        if ((((!((((void*)(label)) != null) )     ) || (!(((*label) != 0) )     ))))
+            return;
+        int i = cui__text_node(ui, label, cui__display_len(label), 1, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
+        ui->nodes[i].line_height = 1.35f;
+    }
+
+
+
+    public static unsafe void cui__field_message(cui_ctx* ui, byte* hint, byte* error)
+    {
+        byte* msg = ((byte*)((((((void*)(error)) != null) && ((*error) != 0))) ? error : hint));
+        if ((((!((((void*)(msg)) != null) )     ) || (!(((*msg) != 0) )     ))))
+            return;
+        cui_color c = ((((((void*)(error)) != null) && ((*error) != 0))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
+        int i = cui__text_node(ui, msg, -1, 0, cui__fs(ui, ui->theme.text_sm), c, 1);
+        ui->nodes[i].line_height = 1.4f;
+    }
+
+
+
+    public static unsafe void cui__paint_focus_after__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A(cui_ctx* ui, cui_node* n, void* data)
+    {
+        float a = *(float*)data;
+        cui__draw_focus_ring(ui, n->rect, n->radius, a);
+    }
+
+
+
+    public static unsafe void cui__focus_ring(cui_ctx* ui, int i, float alpha)
+    {
+        if (((alpha <= 0.01f)))
+            return;
+        cui_node* n = &ui->nodes[i];
+        float* d = (float*)(cui__frame_alloc(ui, 4UL));
+        *d = alpha;
+        n->paint = DotCcPointers.cui__paint_focus_after__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A;
+        n->paint_data = d;
+        n->flags |= (uint)(4096);
+    }
+
+
+
+    public static unsafe void cui_text_ex(cui_ctx* ui, byte* text, cui_text_opts* o)
+    {
+        cui_text_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_text_opts))));
+        if ((!((((void*)(o)) != null) )     ))
+            o = &d;
+        float size = ((float)(((o->size > 0)) ? o->size : ui->theme.text_body));
+        cui_color c = (((unchecked((int)(cui__color_set(o->color)))) != 0) ? cui_color_of(ui, o->color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
+        int i = cui__text_node(ui, text, -1, o->font, cui__fs(ui, size), c, (((unchecked((int)(o->nowrap))) != 0) ? 0 : 1));
+        cui_node* n = &ui->nodes[i];
+        n->text_align = (byte)o->align;
+        n->direction = (byte)o->direction;
+        if (((unchecked((int)(o->tabular))) != 0))
+            n->flags |= (uint)(256);
+        if (((o->line_height > 0)))
+            n->line_height = o->line_height;
+        if ((((int)o->width.kind != (int)__DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT)))
+            n->w = o->width;
+        if ((((((((int)o->align != (int)__DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_LEFT)) && (((int)o->align != (int)__DotCcEnum_6375695F746578745F616C69676E.CUI_TEXT_START)))) && (((int)o->width.kind == (int)__DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT)))))
+            n->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
+        if (((((((unchecked((int)(o->nowrap))) != 0) && (((void*)(text)) != null))) && ((text[0]) != 0))))
+        {
+            uint tid = cui_make_id(ui, text) ^ (uint)ui->node_count * 2654435761u;
+            n->id = tid;
+            cui_rect pr = cui__prev_rect(ui, tid);
+            if (((((((pr.w > 0)) && (!(((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0) )     ))) && ((unchecked((int)(cui__rect_contains(pr, ui->mx, ui->my)))) != 0))))
+            {
+                float tw = cui__text_width(ui, n->font, n->font_size, text, -1, o->tabular);
+                if (((tw > pr.w + 0.5f)))
+                    cui__tooltip_passive(ui, tid, text);
+            }
+        }
+    }
+
+
+
+    public static unsafe void cui_textf(cui_ctx* ui, byte* fmt, params ReadOnlySpan<VaArg> _va)
+    {
+        scoped VaList ap = default;
+        ap = new VaList(_va);
+        byte* s = cui__frame_vprintf(ui, fmt, ap);
+        ap.End();
+        cui_text_ex(ui, s, null);
+    }
+
+
+
+    public static unsafe void cui_heading(cui_ctx* ui, byte* text, int level)
+    {
+        if (((level < 1)))
+            level = 1;
+        if (((level > 4)))
+            level = 4;
+        float size = ui->theme.heading[level - 1];
+        int f = ((int)(((size >= 26)) ? 2 : 1));
+        int i = cui__text_node(ui, text, -1, f, cui__fs(ui, size), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 1);
+        ui->nodes[i].line_height = ((float)(((size >= 26)) ? 1.15f : 1.3f));
+    }
+
+
+
+    public static unsafe void cui_label(cui_ctx* ui, byte* text)
+    {
+        int i = cui__text_node(ui, text, cui__display_len(text), 1, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 1);
+        ui->nodes[i].line_height = 1.35f;
+    }
+
+
+
+    public static unsafe void cui_secondary(cui_ctx* ui, byte* text)
+    {
+        cui__text_node(ui, text, -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 1);
+    }
+
+
+
+    public static unsafe void cui_muted(cui_ctx* ui, byte* text)
+    {
+        cui__text_node(ui, text, -1, 0, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 1);
+    }
+
+
+
+    public static unsafe void cui_code(cui_ctx* ui, byte* text)
+    {
+        cui_box b = default;
+        memset(&b, 0, ((ulong)(sizeof(cui_box))));
+        b.pad_x = 6;
+        b.pad_y = 2;
+        b.radius = 6;
+        b.bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE];
+        int i = cui__node_new(ui, 0);
+        cui__apply_box(ui, &ui->nodes[i], &b);
+        ui->nodes[i].self_align = 7;
+        cui__open(ui, i);
+        int t = cui__text_node(ui, text, -1, 3, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
+        ui->nodes[t].line_height = 1.4f;
+        cui__close(ui);
+    }
+
+
+
+    public static unsafe void cui_kbd(cui_ctx* ui, byte* keys)
+    {
+        int first = ui->node_count;
+        cui__kbd_body(ui, keys);
+        do
+        {
+            int f_ = first;
+            if (((((f_ < ui->node_count)) && (!(((ui->nodes[f_].direction) != 0) )     ))))
+                ui->nodes[f_].direction = (byte)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_LTR);
+        }
+        while (false);
+    }
+
+
+
+    public static unsafe void cui__kbd_body(cui_ctx* ui, byte* keys)
+    {
+        int row = cui__node_new(ui, 0);
+        cui_node* r = &ui->nodes[row];
+        r->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        r->gap = 3;
+        r->self_align = 7;
+        cui__open(ui, row);
+        byte* p = keys;
+        while ((((((void*)(p)) != null) && ((*p) != 0))))
+        {
+            while (((*p == 32)))
+                p++;
+            byte* e = p;
+            while (((((*e) != 0) && ((*e != 32)))))
+                e++;
+            if (((e > p)))
+            {
+                int cap = cui__node_new(ui, 0);
+                cui_node* c = &ui->nodes[cap];
+                c->min_w = 20;
+                c->pad[1] = c->pad[3] = 5;
+                c->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)20 };
+                c->radius = new cui_corners { tl = 5, tr = 5, br = 5, bl = 5 };
+                c->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
+                c->border = 1;
+                c->border_color = cui__quiet_edge(ui, 0.35f);
+                c->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+                c->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
+                c->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+                cui__open(ui, cap);
+                int t = cui__text_node(ui, p, (int)(e - p), 1, cui__fs(ui, ui->theme.text_xs), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
+                ui->nodes[t].line_height = 1.2f;
+                cui__close(ui);
+            }
+            p = e;
+        }
+        cui__close(ui);
+    }
+
+
+
+    public static unsafe void cui__paint_underline__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui__underline_data* u = (cui__underline_data*)(data);
+        if (((u->hover <= 0.01f)))
+            return;
+        cui_rect r = new cui_rect { x = n->rect.x + n->pad[3], y = n->rect.y + n->rect.h * 0.5f + n->rect.h * 0.32f, w = (n->rect.w - n->pad[1] - n->pad[3]) * u->hover, h = 1 };
+        cui_draw_rect(ui, r, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, u->color);
+    }
+
+
+
+    public static unsafe CBool cui_link(cui_ctx* ui, byte* text)
+    {
+        uint id = cui_make_id(ui, text) ^ 0x11AC0009u;
+        cui_interact r = cui__interact(ui, id, 1);
+        cui__btn_state rest = default;
+        memset(&rest, 0, ((ulong)(sizeof(cui__btn_state))));
+        cui__btn_state* st = (cui__btn_state*)(cui__state_lazy(ui, id, ((ulong)(sizeof(cui__btn_state))), ((CBool)(((unchecked((int)(r.hovered))) != 0) || ((unchecked((int)(r.focus_visible))) != 0)))));
+        if ((!((((void*)(st)) != null) )     ))
+            st = &rest;
+        cui__tween(ui, &st->hover, ((float)(((unchecked((int)(r.hovered))) != 0) ? 1.0f : 0.0f)), 0.14f);
+        cui__tween(ui, &st->focus, ((float)(((unchecked((int)(r.focus_visible))) != 0) ? 1.0f : 0.0f)), 0.14f);
+        int i = cui__text_node(ui, text, cui__display_len(text), 1, cui__fs(ui, ui->theme.text_body), cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_STRONG], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((float)((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)) ? 1.0f : 0.0f))), 0);
+        cui_node* n = &ui->nodes[i];
+        n->id = id;
+        n->self_align = 7;
+        n->radius = new cui_corners { tl = 4, tr = 4, br = 4, bl = 4 };
+        cui__mark_interactive(ui, i, 1);
+        {
+            cui__underline_data* u = (cui__underline_data*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__underline_data)))));
+            u->hover = st->hover;
+            u->color = n->text_color;
+            n->paint = DotCcPointers.cui__paint_underline__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A;
+            n->paint_data = u;
+            n->flags |= (uint)(4096);
+        }
+        if (((unchecked((int)(r.hovered))) != 0))
+            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
+        ui->last_id = id;
+        ;
+        return r.clicked;
+    }
+
+
+
+    public static unsafe void cui_icon(cui_ctx* ui, byte* icon, float size, cui_color color)
+    {
+        cui__icon_node(ui, icon, ((float)(((size > 0)) ? size : (float)(16))), (((unchecked((int)(cui__color_set(color)))) != 0) ? cui_color_of(ui, color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]));
+    }
+
+
+
+    public static unsafe void cui__paint_sheen(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui__draw_sheen(ui, n->rect, n->radius, ((float)(((data) != null) ? *(float*)data : 1.0f)));
+    }
+
+
+
+    public static unsafe cui_color cui__quiet_edge(cui_ctx* ui, float hover)
+    {
+        return cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG], 0.35f + 0.65f * cui__clampf(hover, 0, 1));
+    }
+
+
+
+    public static unsafe cui_color cui__control_edge(cui_ctx* ui, float hover)
+    {
+        return cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0.5f * cui__clampf(hover, 0, 1));
+    }
+
+
+
+    public static unsafe cui_color cui__edge_on(cui_ctx* ui)
+    {
+        return ((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT]);
+    }
+
+
+
+    public static unsafe cui__btn_colors cui__button_colors(cui_ctx* ui, cui_button_variant v, CBool selected)
+    {
+        cui__btn_colors c = default;
+        cui_color clear = cui__rgba(0, 0, 0, 0);
+        cui_color fg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND];
+        c.border = c.border_hover = clear;
+        switch ((int)v)
+        {
+            case (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_PRIMARY:
+                {
+                    cui_color a = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT];
+                    if ((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)))
+                        a = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_ON];
+                    c.bg = a;
+                    c.bg_hover = cui_mix(a, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], 0.14f);
+                    c.bg_press = cui_mix(a, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], 0.06f);
+                    c.fg = ((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_CONTROL_GLYPH] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_FOREGROUND]);
+                    break;
+                }
+            case (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_DANGER:
+                {
+                    cui_color d = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER];
+                    c.bg = d;
+                    c.bg_hover = cui_mix(d, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], 0.12f);
+                    c.bg_press = cui_mix(d, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], 0.05f);
+                    c.fg = cui__on_danger(ui);
+                    break;
+                }
+            case (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE:
+                c.bg = clear;
+                c.bg_hover = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_HOVER];
+                c.bg_press = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE];
+                c.fg = fg;
+                c.border = cui__quiet_edge(ui, 0);
+                c.border_hover = cui__quiet_edge(ui, 1);
+                break;
+            case (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_GHOST:
+                c.bg = (((unchecked((int)(selected))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE] : clear);
+                c.bg_hover = (((unchecked((int)(selected))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_HOVER]);
+                c.bg_press = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE];
+                c.fg = fg;
+                break;
+            case (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_LINK:
+                c.bg = c.bg_hover = c.bg_press = clear;
+                c.fg = ((((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL)) ? fg : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_STRONG]);
+                break;
+            default:
+                {
+                    cui_color @base = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE];
+                    c.bg = (((unchecked((int)(selected))) != 0) ? cui_mix(@base, fg, 0.10f) : cui_alpha(fg, 0.065f));
+                    c.bg_hover = cui_alpha(fg, 0.10f);
+                    c.bg_press = cui_alpha(fg, 0.13f);
+                    c.fg = fg;
+                    break;
+                }
+        }
+        return c;
+    }
+
+
+
+    public static unsafe void cui__paint_spinner__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A(cui_ctx* ui, cui_node* n, void* data)
+    {
+        cui_color c = *(cui_color*)data;
+        float r = ((float)(((n->rect.w < n->rect.h)) ? n->rect.w : n->rect.h)) * 0.5f;
+        cui_vec2 ctr = new cui_vec2 { x = n->rect.x + n->rect.w * 0.5f, y = n->rect.y + n->rect.h * 0.5f };
+        cui__draw_spinner(ui, ctr, r - 1.0f, ((float)(((1.5f > r * 0.22f)) ? 1.5f : r * 0.22f)), c);
+    }
+
+
+
+    public static unsafe void cui__spinner_node(cui_ctx* ui, float size, cui_color c)
+    {
+        int i = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size });
+        cui_color* d = (cui_color*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_color)))));
+        *d = c;
+        ui->nodes[i].paint = DotCcPointers.cui__paint_spinner__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A;
+        ui->nodes[i].paint_data = d;
+        ui->nodes[i].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+    }
+
+
+
+    public static unsafe void cui__icon_swap(cui_ctx* ui, uint sid, byte* icon, float size, cui_color c)
+    {
+        cui__swap_state* st = (cui__swap_state*)(cui_state(ui, sid, ((ulong)(sizeof(cui__swap_state)))));
+        if (((strncmp(st->cur, icon, unchecked(((ulong)((8 * sizeof(byte)))) - (ulong)(1))) != 0)))
+        {
+            if (((st->cur[0]) != 0))
+            {
+                memcpy(st->prev, st->cur, ((ulong)((8 * sizeof(byte)))));
+                st->t = 0;
+            }
+            else
+                st->t = 1;
+            snprintf(st->cur, unchecked((int)(((ulong)((8 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S316 /*"%s"*/)).Arg(icon).Done();
+        }
+        cui__tween(ui, &st->t, 1.0f, 0.2f);
+        if (((((st->t >= 1.0f)) || (!(((st->prev[0]) != 0) )     ))))
+        {
+            cui__icon_node(ui, icon, size, c);
+            return;
+        }
+        int box = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)size });
+        cui_node* b = &ui->nodes[box];
+        b->dir = (byte)(__DotCcEnum_6375695F646972.CUI_STACK);
+        b->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        b->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
+        b->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        float t = st->t;
+        cui__open(ui, box);
+        cui__icon_node(ui, cui__frame_strdup(ui, st->prev, -1), size, c);
+        ui->nodes[ui->node_count - 1].opacity = ((float)(((0.001f > 1.0f - t * 1.6f)) ? 0.001f : 1.0f - t * 1.6f));
+        ui->nodes[ui->node_count - 1].scale = 1.0f - 0.45f * t;
+        cui__icon_node(ui, icon, size, c);
+        ui->nodes[ui->node_count - 1].opacity = ((float)(((0.001f > t)) ? 0.001f : t));
+        ui->nodes[ui->node_count - 1].scale = 0.55f + 0.45f * t;
+        cui__close(ui);
+    }
+
+
+
+    public static unsafe uint cui__position_id(cui_ctx* ui, uint salt)
+    {
+        int par = cui__current(ui);
+        uint* key = stackalloc uint[]{ ((uint)(((par >= 0)) ? ui->nodes[par].id : (uint)(0))), ((uint)(((par >= 0)) ? (uint)ui->nodes[par].child_count : (uint)(0))) };
+        return cui__hash(key, ((ulong)((2 * sizeof(uint)))), salt);
+    }
+
+
+
+    public static unsafe CBool cui__button_impl(cui_ctx* ui, uint id, byte* label, byte* icon_only, cui_button_opts* o)
+    {
+        cui_button_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_button_opts))));
+        if ((!((((void*)(o)) != null) )     ))
+            o = &d;
+        CBool disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((unchecked((int)(cui_is_disabled(ui)))) != 0)));
+        cui_push_disabled(ui, disabled);
+        cui_interact r = cui__interact(ui, id, 1);
+        cui_pop_disabled(ui);
+        cui__btn_state rest = default;
+        memset(&rest, 0, ((ulong)(sizeof(cui__btn_state))));
+        cui__btn_state* st = (cui__btn_state*)(cui__state_lazy(ui, id, ((ulong)(sizeof(cui__btn_state))), ((CBool)(((((((unchecked((int)(r.hovered))) != 0) || ((unchecked((int)(r.pressed))) != 0))) || ((unchecked((int)(r.focused))) != 0))) || ((unchecked((int)(r.focus_visible))) != 0)))));
+        if ((!((((void*)(st)) != null) )     ))
+            st = &rest;
+        if (((st->press.x == 0)))
+            st->press.x = 1;
+        cui_button_variant v = o->variant;
+        if ((((int)v == (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_DEFAULT)))
+            v = (cui_button_variant)(((int)((((((void*)(icon_only)) != null) || ((ui->button_group_depth > 0)))) ? (int)(__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_GHOST) : (int)(__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_SECONDARY))));
+        cui__btn_colors col = cui__button_colors(ui, v, o->selected);
+        if (((o->color.r | o->color.g | o->color.b | o->color.a) != 0))
+            col.fg = cui_color_of(ui, o->color);
+        cui__tween(ui, &st->hover, ((float)(((unchecked((int)(r.hovered))) != 0) ? 1.0f : 0.0f)), 0.14f);
+        cui__tween(ui, &st->focus, ((float)(((unchecked((int)(r.focus_visible))) != 0) ? 1.0f : 0.0f)), 0.14f);
+        cui__spring(ui, &st->press, ((float)(((unchecked((int)(r.pressed))) != 0) ? 0.97f : 1.0f)), 0.26f, 0.12f);
+        float h = cui__control_height(ui, o->size);
+        float fs = ((float)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? ui->theme.text_sm : ((float)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? ui->theme.text_lg - 1 : ui->theme.text_body))));
+        float icon_size = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 14 : ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? 18 : 16))));
+        float pad = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 11 : ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? 18 : 14))));
+        if ((((int)v == (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_LINK)))
+            pad = 2;
+        int i = cui__node_new(ui, id);
+        cui_node* n = &ui->nodes[i];
+        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        n->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
+        n->gap = 6;
+        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h };
+        if ((((void*)(icon_only)) != null))
+            n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h };
+        else
+        {
+            n->pad[1] = n->pad[3] = pad;
+        }
+        if (((unchecked((int)(o->full_width))) != 0))
+        {
+            n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+            n->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
+        }
+        else
+            if ((((int)o->width.kind != (int)__DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT)))
+                n->w = o->width;
+            else
+                n->self_align = 7;
+        float rad = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f));
+        n->radius = new cui_corners { tl = rad, tr = rad, br = rad, bl = rad };
+        cui_color bg = cui_mix(col.bg, col.bg_hover, st->hover);
+        if (((unchecked((int)(r.pressed))) != 0))
+            bg = col.bg_press;
+        n->bg = bg;
+        if (((col.border.a) != 0))
+        {
+            n->border = 1;
+            n->border_color = cui_mix(col.border, col.border_hover, st->hover);
+        }
+        n->scale = st->press.x;
+        n->opacity = ((float)(((unchecked((int)(disabled))) != 0) ? 0.45f : 1.0f));
+        if (((unchecked((int)(disabled))) != 0))
+        {
+        }
+        else
+            if ((((((int)v == (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_PRIMARY)) || (((int)v == (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_DANGER)))))
+            {
+                float* k = (float*)(cui__frame_alloc(ui, ((ulong)(sizeof(float)))));
+                *k = ((float)(((unchecked((int)(r.pressed))) != 0) ? 0.2f : 0.55f));
+                n->paint = DotCcPointers.cui__paint_sheen;
+                n->paint_data = k;
+            }
+        cui__mark_interactive(ui, i, 1);
+        if (((unchecked((int)(r.hovered))) != 0))
+            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
+        if (((((unchecked((int)(disabled))) != 0) && ((ui->hot == id)))))
+            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_NOT_ALLOWED);
+        cui__open(ui, i);
+        if (((unchecked((int)(o->loading))) != 0))
+            cui__spinner_node(ui, icon_size - 2, col.fg);
+        else
+            if ((((void*)(icon_only)) != null))
+                cui__icon_node(ui, icon_only, icon_size, col.fg);
+            else
+                if ((((void*)(o->icon)) != null))
+                    cui__icon_swap(ui, id ^ 0x1C05A9u, o->icon, icon_size, col.fg);
+        if ((((((!((((void*)(icon_only)) != null) )     ) && (((void*)(label)) != null))) && ((cui__display_len(label) > 0)))))
+        {
+            cui__label_text(ui, label, 1, cui__fs(ui, fs), col.fg);
+        }
+        if ((((!((((void*)(icon_only)) != null) )     ) && (((void*)(o->icon_right)) != null))))
+            cui__icon_node(ui, o->icon_right, icon_size, col.fg);
+        cui__close(ui);
+        if ((((int)v == (int)__DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_LINK)))
+        {
+            cui__underline_data* u = (cui__underline_data*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__underline_data)))));
+            u->hover = st->hover;
+            u->color = col.fg;
+            ui->nodes[i].paint = DotCcPointers.cui__paint_underline__unit_99F8319894EB767519F03B93917D7AC6A8B0062142B4B79383FABFDE8E1E826A;
+            ui->nodes[i].paint_data = u;
+            ui->nodes[i].flags |= (uint)(4096);
+        }
+        else
+        {
+            cui__focus_ring(ui, i, st->focus);
+        }
+        ui->last_id = id;
+        ui->last_node = i;
+        if ((((void*)(o->tooltip)) != null))
+        {
+            if ((((void*)(o->shortcut)) != null))
+                cui_tooltip(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S9 /*"%s  ·  %s"*/), o->tooltip, o->shortcut));
+            else
+                cui_tooltip(ui, o->tooltip);
+        }
+        return ((CBool)(((((unchecked((int)(r.clicked))) != 0) && (!(((unchecked((int)(o->loading))) != 0) )     ))) && (!(((unchecked((int)(disabled))) != 0) )     )));
+    }
+
+
+
+    public static unsafe CBool cui_button_ex(cui_ctx* ui, byte* label, cui_button_opts* o)
+    {
+        return cui__button_impl(ui, cui_make_id(ui, label), label, null, o);
+    }
+
+
+
+    public static unsafe CBool cui__icon_button_id(cui_ctx* ui, uint id, byte* icon, cui_button_opts* o)
+    {
+        return cui__button_impl(ui, id, null, icon, o);
+    }
+
+
+
+    public static unsafe CBool cui_icon_button_ex(cui_ctx* ui, byte* icon, cui_button_opts* o)
+    {
+        byte* tooltip = ((byte*)((((((void*)(icon)) != null) && (((void*)(o)) != null))) ? o->tooltip : null));
+        uint id = cui_make_id(ui, ((byte*)((((void*)(tooltip)) != null) ? tooltip : icon)));
+        if ((((void*)(tooltip)) != null))
+            id = cui__hash_str(icon, id);
+        return cui__icon_button_id(ui, id, icon, o);
+    }
+
+
+
+    public static unsafe void cui_badge_ex(cui_ctx* ui, byte* text, cui_badge_opts* o)
+    {
+        cui_badge_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_badge_opts))));
+        if ((!((((void*)(o)) != null) )     ))
+            o = &d;
+        cui_color tone = cui__tone_color(ui, o->tone);
+        CBool neutral = ((CBool)((int)o->tone == (int)__DotCcEnum_6375695F746F6E65.CUI_TONE_NEUTRAL));
+        float h = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 20 : ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? 26 : 22))));
+        int i = cui__node_new(ui, 0);
+        cui_node* n = &ui->nodes[i];
+        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        n->gap = 5;
+        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h };
+        n->pad[1] = n->pad[3] = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 7 : 8));
+        n->radius = new cui_corners { tl = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 5 : 6)), tr = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 5 : 6)), br = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 5 : 6)), bl = ((int)((((int)o->size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 5 : 6)) };
+        n->self_align = 7;
+        cui_color fg = default;
+        if (((unchecked((int)(o->solid))) != 0))
+        {
+            n->bg = (((unchecked((int)(neutral))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : tone);
+            fg = (((unchecked((int)(neutral))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND] : ((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? cui__rgba(20, 20, 22, 255) : cui__rgba(255, 255, 255, 255)));
+        }
+        else
+        {
+            cui_color surf = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
+            n->bg = (((unchecked((int)(neutral))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE] : cui_mix(surf, tone, ((float)((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? 0.18f : 0.12f))));
+            fg = (((unchecked((int)(neutral))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY] : cui__legible(cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], tone, ((float)((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? 0.80f : 0.88f))), n->bg, 4.5f));
+        }
+        cui__open(ui, i);
+        if (((unchecked((int)(o->dot))) != 0))
+        {
+            int dot = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)6 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)6 });
+            ui->nodes[dot].bg = (((unchecked((int)(o->solid))) != 0) ? fg : (((unchecked((int)(neutral))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED] : tone));
+            ui->nodes[dot].radius = new cui_corners { tl = 3, tr = 3, br = 3, bl = 3 };
+        }
+        if ((((void*)(o->icon)) != null))
+            cui__icon_node(ui, o->icon, 12, fg);
+        int t = cui__text_node(ui, text, -1, 1, cui__fs(ui, ui->theme.text_sm), fg, 0);
+        ui->nodes[t].line_height = 1.2f;
+        cui__close(ui);
+    }
+
+
+
     public static unsafe cui_color cui__name_tone(cui_ctx* ui, byte* name)
     {
         cui_theme* t = &ui->theme;
         cui_color fourth = ((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? cui_mix(t->tone_sky, t->tone_violet, 0.5f) : t->tone_amber);
         cui_color* tones = stackalloc cui_color[]{ t->tone_sky, t->tone_violet, t->tone_teal, fourth, t->tone_rose, t->tone_green, t->tone_orchid };
-        uint h = cui__hash_str(((byte*)((((void*)(name)) != null) ? name : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), 7);
+        uint h = cui__hash_str(((byte*)((((void*)(name)) != null) ? name : (DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/))), 7);
         return tones[h % (uint)(7)];
     }
 
@@ -166,7 +861,7 @@ public static unsafe partial class Cui
         }
         if ((((void*)(o->status)) != null))
         {
-            cui_color sc = (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S454 /*"online"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SUCCESS] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S618 /*"busy"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S893 /*"away"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_WARNING] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED])));
+            cui_color sc = (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S462 /*"online"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SUCCESS] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S626 /*"busy"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER] : (((strcmp(o->status, (DotCcLiterals.Pointer + DotCcLiterals.S899 /*"away"*/)) == 0)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_WARNING] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED])));
             float ds = ((float)(((8 > size * 0.28f)) ? (float)(8) : size * 0.28f));
             int dot = cui__absolute(ui, 0, size - ds + 1, size - ds + 1, ds, ds);
             cui_node* dn = &ui->nodes[dot];
@@ -235,7 +930,7 @@ public static unsafe partial class Cui
                 }
                 byte* buf = (byte*)__dotcc_array_storage0;
                 new global::System.Span<byte>((void*)buf, checked(sizeof(byte) * 16)).Clear();
-                snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S314 /*"+%d"*/)).Arg(extra).Done();
+                snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S320 /*"+%d"*/)).Arg(extra).Done();
                 int t = cui__text_node(ui, buf, -1, 1, size * 0.36f, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
                 ui->nodes[t].line_height = 1.0f;
                 cui__close(ui);
@@ -262,7 +957,7 @@ public static unsafe partial class Cui
         if (((unchecked((int)(o->hoverable))) != 0))
         {
             if ((!(((id) != 0) )     ))
-                id = cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S1004 /*"card"*/), (uint)ui->node_count * 2654435761u);
+                id = cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S1009 /*"card"*/), (uint)ui->node_count * 2654435761u);
             r = cui__interact(ui, id, 1);
             st = (cui__card_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__card_state)))));
             cui__tween(ui, &st->hover, ((float)(((unchecked((int)(r.hovered))) != 0) ? 1.0f : 0.0f)), 0.14f);
@@ -418,7 +1113,7 @@ public static unsafe partial class Cui
         memset(&d, 0, ((ulong)(sizeof(cui_progress_opts))));
         if ((!((((void*)(o)) != null) )     ))
             o = &d;
-        uint id = cui_make_id(ui, ((byte*)((((void*)(o->label)) != null) ? o->label : (DotCcLiterals.Pointer + DotCcLiterals.S611 /*"progress"*/))));
+        uint id = cui_make_id(ui, ((byte*)((((void*)(o->label)) != null) ? o->label : (DotCcLiterals.Pointer + DotCcLiterals.S619 /*"progress"*/))));
         id = cui__hash(&ui->node_count, ((ulong)(sizeof(int))), id);
         float shown = cui_animate(ui, id, cui__clampf(value, 0, 1));
         CBool col = ((CBool)((((void*)(o->label)) != null) || ((unchecked((int)(o->show_value))) != 0)));
@@ -436,7 +1131,7 @@ public static unsafe partial class Cui
             cui_spacer(ui);
             if (((((unchecked((int)(o->show_value))) != 0) && (!(((unchecked((int)(o->indeterminate))) != 0) )     ))))
             {
-                int t = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S604 /*"%d%%"*/), (int)(value * 100 + 0.5f)), -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
+                int t = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S612 /*"%d%%"*/), (int)(value * 100 + 0.5f)), -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
                 ui->nodes[t].flags |= (uint)(256);
                 ui->nodes[t].line_height = 1.3f;
             }
@@ -626,16 +1321,16 @@ public static unsafe partial class Cui
             switch ((int)o->tone)
             {
                 case (int)__DotCcEnum_6375695F746F6E65.CUI_TONE_SUCCESS:
-                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S894 /*""*/);
+                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S900 /*""*/);
                     break;
                 case (int)__DotCcEnum_6375695F746F6E65.CUI_TONE_WARNING:
-                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S609 /*""*/);
+                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S617 /*""*/);
                     break;
                 case (int)__DotCcEnum_6375695F746F6E65.CUI_TONE_DANGER:
-                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S822 /*""*/);
+                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S828 /*""*/);
                     break;
                 default:
-                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S527 /*""*/);
+                    icon = (DotCcLiterals.Pointer + DotCcLiterals.S535 /*""*/);
                     break;
             }
         }
@@ -676,9 +1371,9 @@ public static unsafe partial class Cui
             cui_button_opts bo = default;
             memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
             bo.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
-            bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S296 /*"Dismiss"*/);
+            bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S302 /*"Dismiss"*/);
             cui_push_id(ui, title);
-            if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1234 /*""*/), &bo)))) != 0))
+            if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1241 /*""*/), &bo)))) != 0))
             {
                 st->dismissed = 1;
                 keep = 0;
@@ -738,7 +1433,7 @@ public static unsafe partial class Cui
             cui_button_opts bo = default;
             memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
             bo.variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_PRIMARY;
-            bo.icon = (DotCcLiterals.Pointer + DotCcLiterals.S525 /*""*/);
+            bo.icon = (DotCcLiterals.Pointer + DotCcLiterals.S533 /*""*/);
             clicked = cui_button_ex(ui, o->action, &bo);
             ui->nodes[ui->last_node].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
         }
@@ -776,7 +1471,8 @@ public static unsafe partial class Cui
         ui->nodes[vr].flags |= (uint)(32768);
         ui->nodes[vr].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
         cui__open(ui, vr);
-        int vt = cui__text_node(ui, value, -1, 2, cui__fs(ui, 28), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0);
+        cui_color vc = (((unchecked((int)(cui__color_set(o->color)))) != 0) ? cui_color_of(ui, o->color) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
+        int vt = cui__text_node(ui, value, -1, 2, cui__fs(ui, 28), vc, 0);
         ui->nodes[vt].line_height = 1.1f;
         ui->nodes[vt].flags |= (uint)(256);
         if (((((o->delta != 0)) || (((void*)(o->delta_label)) != null))))
@@ -789,8 +1485,8 @@ public static unsafe partial class Cui
             ui->nodes[dr].gap = 3;
             ui->nodes[dr].pad[2] = 4;
             cui__open(ui, dr);
-            cui__icon_node(ui, ((byte*)(((unchecked((int)(up))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S311 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1697 /*""*/))), 14, tc);
-            byte* txt = ((byte*)((((void*)(o->delta_label)) != null) ? o->delta_label : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S621 /*"%+.1f%%"*/), (double)o->delta)));
+            cui__icon_node(ui, ((byte*)(((unchecked((int)(up))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S317 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S1710 /*""*/))), 14, tc);
+            byte* txt = ((byte*)((((void*)(o->delta_label)) != null) ? o->delta_label : cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S629 /*"%+.1f%%"*/), (double)o->delta)));
             int dt = cui__text_node(ui, txt, -1, 1, cui__fs(ui, ui->theme.text_sm), tc, 0);
             ui->nodes[dt].line_height = 1.2f;
             ui->nodes[dt].flags |= (uint)(256);
@@ -819,7 +1515,7 @@ public static unsafe partial class Cui
         cui__open(ui, row);
         cui__label_text(ui, label, 1, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
         cui_spacer(ui);
-        int t = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1249 /*"%g / %g %s"*/), (double)used, (double)total, ((byte*)((((void*)(unit)) != null) ? unit : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/)))), -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
+        int t = cui__text_node(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1256 /*"%g / %g %s"*/), (double)used, (double)total, ((byte*)((((void*)(unit)) != null) ? unit : (DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/)))), -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
         ui->nodes[t].flags |= (uint)(256);
         ui->nodes[t].line_height = 1.3f;
         cui__close(ui);
@@ -935,7 +1631,7 @@ public static unsafe partial class Cui
     {
         cui_canvas_result res = default;
         memset(&res, 0, ((ulong)(sizeof(cui_canvas_result))));
-        uint id = cui_make_id(ui, ((byte*)((((void*)(id_str)) != null) ? id_str : (DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"canvas"*/))));
+        uint id = cui_make_id(ui, ((byte*)((((void*)(id_str)) != null) ? id_str : (DotCcLiterals.Pointer + DotCcLiterals.S1136 /*"canvas"*/))));
         int flags = 2;
         if ((((((void*)(opts)) != null) && ((unchecked((int)(opts->focusable))) != 0))))
         {
@@ -1192,7 +1888,7 @@ public static unsafe partial class Cui
         memset(&d, 0, ((ulong)(sizeof(cui_scroll_opts))));
         if ((!((((void*)(o)) != null) )     ))
             o = &d;
-        uint id = ((uint)((((void*)(o->id)) != null) ? cui_make_id(ui, o->id) : cui_make_id(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1030 /*"#scroll%d"*/), ui->node_count))));
+        uint id = ((uint)((((void*)(o->id)) != null) ? cui_make_id(ui, o->id) : cui_make_id(ui, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1035 /*"#scroll%d"*/), ui->node_count))));
         cui_box b = default;
         memset(&b, 0, ((ulong)(sizeof(cui_box))));
         b.width = o->width;
@@ -1765,7 +2461,7 @@ public static unsafe partial class Cui
             o = &d;
         if (((max <= min)))
             max = min + 1;
-        uint id = cui_make_id(ui, ((byte*)((((void*)(label)) != null) ? label : (DotCcLiterals.Pointer + DotCcLiterals.S417 /*"slider"*/))));
+        uint id = cui_make_id(ui, ((byte*)((((void*)(label)) != null) ? label : (DotCcLiterals.Pointer + DotCcLiterals.S425 /*"slider"*/))));
         uint track_id = id ^ 0x51u;
         CBool disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((unchecked((int)(cui_is_disabled(ui)))) != 0)));
         cui_push_disabled(ui, disabled);
@@ -1837,7 +2533,7 @@ public static unsafe partial class Cui
         cn->w = ((((int)o->width.kind) != 0) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
         cn->opacity = ((float)(((unchecked((int)(disabled))) != 0) ? 0.45f : 1.0f));
         cui__open(ui, col);
-        byte* fmt = ((byte*)((((void*)(o->format)) != null) ? o->format : (DotCcLiterals.Pointer + DotCcLiterals.S1312 /*"%.0f"*/)));
+        byte* fmt = ((byte*)((((void*)(o->format)) != null) ? o->format : (DotCcLiterals.Pointer + DotCcLiterals.S1321 /*"%.0f"*/)));
         if ((((((((void*)(label)) != null) && ((cui__display_len(label)) != 0))) || ((unchecked((int)(o->show_value))) != 0))))
             cui__slider_header(ui, label, ((byte*)(((unchecked((int)(o->show_value))) != 0) ? cui__frame_printf(ui, fmt, (double)v) : null)));
         int tr = cui__leaf(ui, track_id, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)22 });
@@ -1863,7 +2559,7 @@ public static unsafe partial class Cui
     {
         if (((max <= min)))
             max = min + 1;
-        uint id = cui_make_id(ui, ((byte*)((((void*)(label)) != null) ? label : (DotCcLiterals.Pointer + DotCcLiterals.S1096 /*"range"*/))));
+        uint id = cui_make_id(ui, ((byte*)((((void*)(label)) != null) ? label : (DotCcLiterals.Pointer + DotCcLiterals.S1101 /*"range"*/))));
         uint track_id = id ^ 0x52u;
         cui_interact r = cui__interact(ui, track_id, 1 | 2);
         cui__range_state* st = (cui__range_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__range_state)))));
@@ -1912,7 +2608,7 @@ public static unsafe partial class Cui
         if (((unchecked((int)(ui->slider_no_header))) != 0))
             ui->slider_no_header = 0;
         else
-            cui__slider_header(ui, label, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S845 /*"%.0f – %.0f"*/), (double)(*lo), (double)(*hi)));
+            cui__slider_header(ui, label, cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S851 /*"%.0f – %.0f"*/), (double)(*lo), (double)(*hi)));
         int tr = cui__leaf(ui, track_id, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)22 });
         ui->nodes[tr].self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
         cui__mark_interactive(ui, tr, 1);
@@ -2072,7 +2768,7 @@ public static unsafe partial class Cui
         cui__open(ui, i);
         cui_color fg = cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_STRONG], st->sel);
         if (((unchecked((int)(sel))) != 0))
-            cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1455 /*""*/), 14, fg);
+            cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1467 /*""*/), 14, fg);
         else
             if ((((void*)(o->icon)) != null))
                 cui__icon_node(ui, o->icon, 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
@@ -2104,7 +2800,7 @@ public static unsafe partial class Cui
 
 
 
-    public static unsafe CBool cui__segments(cui_ctx* ui, byte* id_str, byte** items, byte** icons, int count, int* index, int kind, cui_control_size size, CBool full_width)
+    public static unsafe CBool cui__segments(cui_ctx* ui, byte* id_str, byte** items, byte** icons, byte** badges, int count, int* index, int kind, cui_control_size size, CBool full_width)
     {
         if (((count <= 0)))
             return 0;
@@ -2178,14 +2874,24 @@ public static unsafe partial class Cui
         }
         float h = cui__control_height(ui, size);
         float seg_pad = ((int)(((kind == 0)) ? 14 : 10)), natural = 0, lfs = cui__fs(ui, ((float)((((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? ui->theme.text_sm : ui->theme.text_body)));
+        float icon_sz = ((int)(((((kind != 0)) && (((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)))) ? 14 : ((int)(((((kind != 0)) && (((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)))) ? 18 : 16))));
+        float bfs = cui__fs(ui, ui->theme.text_xs);
+        float bh = ((int)((((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 16 : ((int)((((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_LG)) ? 20 : 18))));
+        float bpad = ((int)((((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? 5 : 6));
         CBool tight = 0;
         if ((((!(((unchecked((int)(full_width))) != 0) )     ) && ((kind != 1)))))
         {
             for (int k__2 = 0; ((k__2 < count)); k__2++)
             {
-                CBool lab = ((CBool)((((void*)(items[k__2])) != null) && ((cui__display_len(items[k__2]) > 0)))), ic = ((CBool)((((void*)(icons)) != null) && (((void*)(icons[k__2])) != null)));
-                float iw = ((float)(((unchecked((int)(ic))) != 0) ? ceilf(cui__text_width(ui, 4, 16, icons[k__2], -1, 0) * 4) / 4 + 6 : (float)(0)));
-                natural += ((float)(((unchecked((int)(lab))) != 0) ? 2 * seg_pad + iw + ceilf(cui__text_width(ui, 1, lfs, items[k__2], cui__display_len(items[k__2]), 0) * 4) / 4 : ((float)(((kind == 1)) ? h : h - ((int)(((kind == 0)) ? 6 : 4))))));
+                CBool lab = ((CBool)((((((void*)(items)) != null) && (((void*)(items[k__2])) != null))) && ((cui__display_len(items[k__2]) > 0))));
+                CBool ic = ((CBool)((((void*)(icons)) != null) && (((void*)(icons[k__2])) != null)));
+                CBool has_b = ((CBool)((((((void*)(badges)) != null) && (((void*)(badges[k__2])) != null))) && ((badges[k__2][0] != 0))));
+                float iw = ((float)(((unchecked((int)(ic))) != 0) ? ceilf(cui__text_width(ui, 4, icon_sz, icons[k__2], -1, 0) * 4) / 4 : (float)(0)));
+                float lw = ((float)(((unchecked((int)(lab))) != 0) ? ceilf(cui__text_width(ui, 1, lfs, items[k__2], cui__display_len(items[k__2]), 0) * 4) / 4 : (float)(0)));
+                float bw = ((float)(((unchecked((int)(has_b))) != 0) ? ((float)(((bh > ceilf(cui__text_width(ui, 1, bfs, badges[k__2], -1, 1) * 4) / 4 + 2 * bpad)) ? bh : ceilf(cui__text_width(ui, 1, bfs, badges[k__2], -1, 1) * 4) / 4 + 2 * bpad)) : (float)(0)));
+                int parts = ((int)(((unchecked((int)(ic))) != 0) ? 1 : 0)) + ((int)(((unchecked((int)(lab))) != 0) ? 1 : 0)) + ((int)(((unchecked((int)(has_b))) != 0) ? 1 : 0));
+                float gaps = ((float)(((parts > 1)) ? 6.0f * (float)(parts - 1) : (float)(0)));
+                natural += ((float)(((((unchecked((int)(lab))) != 0) || ((unchecked((int)(has_b))) != 0))) ? 2 * seg_pad + iw + lw + bw + gaps : ((float)(((kind == 1)) ? h : h - ((int)(((kind == 0)) ? 6 : 4))))));
             }
             natural += ((float)(((kind == 0)) ? (float)(6) : 4 * (float)(count - 1)));
             tight = ((CBool)(((cr.w > 0)) && ((cr.w < natural - 0.5f))));
@@ -2261,7 +2967,8 @@ public static unsafe partial class Cui
             @in->gap = 6;
             @in->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)((float)(((kind == 1)) ? h : inner_h)) };
             @in->pad[1] = @in->pad[3] = ((float)(((unchecked((int)(tight))) != 0) ? (float)(8) : seg_pad));
-            CBool icon_only = ((CBool)((((((void*)(icons)) != null) && (((void*)(icons[k__3])) != null))) && (((!((((void*)(items[k__3])) != null) )     ) || ((cui__display_len(items[k__3]) == 0))))));
+            CBool has_badge = ((CBool)((((((void*)(badges)) != null) && (((void*)(badges[k__3])) != null))) && ((badges[k__3][0] != 0))));
+            CBool icon_only = ((CBool)((((((((void*)(icons)) != null) && (((void*)(icons[k__3])) != null))) && (((((!((((void*)(items)) != null) )     ) || (!((((void*)(items[k__3])) != null) )     ))) || ((cui__display_len(items[k__3]) == 0)))))) && (!(((unchecked((int)(has_badge))) != 0) )     )));
             if (((unchecked((int)(icon_only))) != 0))
             {
                 @in->pad[1] = @in->pad[3] = 0;
@@ -2285,9 +2992,28 @@ public static unsafe partial class Cui
             cui__open(ui, it);
             cui_color fg = (((unchecked((int)(sel))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], st->hover[k__3] * 0.7f));
             if ((((((void*)(icons)) != null) && (((void*)(icons[k__3])) != null))))
-                cui__icon_node(ui, icons[k__3], 16, fg);
-            if ((((((void*)(items[k__3])) != null) && ((cui__display_len(items[k__3]) > 0)))))
-                cui__label_text(ui, items[k__3], 1, cui__fs(ui, ((float)((((int)size == (int)__DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM)) ? ui->theme.text_sm : ui->theme.text_body))), fg);
+                cui__icon_node(ui, icons[k__3], icon_sz, fg);
+            if ((((((((void*)(items)) != null) && (((void*)(items[k__3])) != null))) && ((cui__display_len(items[k__3]) > 0)))))
+                cui__label_text(ui, items[k__3], 1, lfs, fg);
+            if (((unchecked((int)(has_badge))) != 0))
+            {
+                int bn = cui__node_new(ui, 0);
+                cui_node* bnode = &ui->nodes[bn];
+                bnode->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+                bnode->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+                bnode->justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
+                bnode->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)bh };
+                bnode->min_w = bh;
+                bnode->flags |= (uint)(131072);
+                bnode->pad[1] = bnode->pad[3] = bpad;
+                bnode->radius = new cui_corners { tl = bh * 0.5f, tr = bh * 0.5f, br = bh * 0.5f, bl = bh * 0.5f };
+                bnode->bg = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], ((float)(((unchecked((int)(sel))) != 0) ? 0.10f : 0.07f)));
+                cui__open(ui, bn);
+                int bt = cui__text_node(ui, badges[k__3], -1, 1, bfs, (((unchecked((int)(sel))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]), 0);
+                ui->nodes[bt].flags |= (uint)(256);
+                ui->nodes[bt].line_height = 1.0f;
+                cui__close(ui);
+            }
             cui__close(ui);
             if (((unchecked((int)(ir[k__3].focus_visible))) != 0))
             {
@@ -2302,10 +3028,13 @@ public static unsafe partial class Cui
 
 
 
-    public static unsafe void cui__paint_tab_baseline__unit_65A82885EEF90A0406191A8AFC80A1EDF683A54AF02DEB651CB4FA59256849C4(cui_ctx* ui, cui_node* n, void* data)
+    public static unsafe void cui__paint_tab_strip__unit_65A82885EEF90A0406191A8AFC80A1EDF683A54AF02DEB651CB4FA59256849C4(cui_ctx* ui, cui_node* n, void* data)
     {
-        cui_color* c = (cui_color*)(data);
-        cui_draw_rect(ui, new cui_rect { x = n->rect.x, y = n->rect.y + n->rect.h - 1, w = n->rect.w, h = 1 }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, *c);
+        cui__tab_strip_paint* p = (cui__tab_strip_paint*)(data);
+        if (((unchecked((int)(p->baseline))) != 0))
+            cui_draw_rect(ui, new cui_rect { x = n->rect.x, y = n->rect.y + n->rect.h - 1, w = n->rect.w, h = 1 }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, p->border);
+        if (((((unchecked((int)(p->reveal))) != 0) && ((n->rect.w > 0)))))
+            cui_request_redraw(ui);
     }
 
 
@@ -2324,7 +3053,7 @@ public static unsafe partial class Cui
         memset(&d, 0, ((ulong)(sizeof(cui_segmented_opts))));
         if ((!((((void*)(o)) != null) )     ))
             o = &d;
-        return cui__segments(ui, id, items, o->icons, count, index, 0, o->size, o->full_width);
+        return cui__segments(ui, id, items, o->icons, null, count, index, 0, o->size, o->full_width);
     }
 
 
@@ -2337,25 +3066,29 @@ public static unsafe partial class Cui
             o = &d;
         CBool pill = ((CBool)((int)o->variant == (int)__DotCcEnum_6375695F746162735F76617269616E74.CUI_TABS_PILL));
         if (((((unchecked((int)(pill))) != 0) && ((unchecked((int)(o->full_width))) != 0))))
-            return cui__segments(ui, id, items, o->icons, count, index, 2, __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_MD, 1);
+            return cui__segments(ui, id, items, o->icons, o->badges, count, index, 2, o->size, 1);
         uint sid = cui_make_id(ui, id) ^ 0x7AB5u;
         cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, sid, ((ulong)(sizeof(cui_scroll_state)))));
-        int* last = (int*)(cui_state(ui, sid ^ 0x1u, 4UL));
-        if (((((((((*index >= 0)) && ((*index < count)))) && ((last[0] != *index + 1)))) && ((ss->content_w > ss->view_w + 0.5f)))))
+        int* shown = (int*)(cui_state(ui, sid ^ 0x1u, ((ulong)(sizeof(int)))));
+        CBool reveal = ((CBool)(((((*index >= 0)) && ((*index < count)))) && ((*shown != *index + 1))));
+        if (((unchecked((int)(reveal))) != 0))
         {
             cui_rect vr = cui__prev_rect(ui, sid), tr = cui__prev_rect(ui, cui__hash(index, ((ulong)(sizeof(int))), cui_make_id(ui, id)));
             if (((((vr.w > 0)) && ((tr.w > 0)))))
             {
-                float margin = 24;
-                if (((tr.x < vr.x)))
-                    ss->tx -= vr.x - tr.x + margin;
-                else
-                    if (((tr.x + tr.w > vr.x + vr.w)))
-                        ss->tx += tr.x + tr.w - (vr.x + vr.w) + margin;
+                if (((ss->content_w > ss->view_w + 0.5f)))
+                {
+                    float margin = 24;
+                    if (((tr.x < vr.x)))
+                        ss->tx -= vr.x - tr.x + margin;
+                    else
+                        if (((tr.x + tr.w > vr.x + vr.w)))
+                            ss->tx += tr.x + tr.w - (vr.x + vr.w) + margin;
+                }
+                *shown = *index + 1;
+                reveal = 0;
             }
         }
-        if (((*index >= 0)))
-            last[0] = *index + 1;
         cui_box sb = default;
         memset(&sb, 0, ((ulong)(sizeof(cui_box))));
         sb.width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
@@ -2365,14 +3098,16 @@ public static unsafe partial class Cui
         if (((unchecked((int)(pill))) != 0))
             ui->nodes[col].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 };
         ss->fade = cui__backdrop(ui);
-        if ((!(((unchecked((int)(pill))) != 0) )     ))
+        if ((((!(((unchecked((int)(pill))) != 0) )     ) || ((unchecked((int)(reveal))) != 0))))
         {
-            cui_color* bc = (cui_color*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_color)))));
-            *bc = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-            ui->nodes[col].paint = DotCcPointers.cui__paint_tab_baseline__unit_65A82885EEF90A0406191A8AFC80A1EDF683A54AF02DEB651CB4FA59256849C4;
-            ui->nodes[col].paint_data = bc;
+            cui__tab_strip_paint* sp = (cui__tab_strip_paint*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__tab_strip_paint)))));
+            sp->border = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
+            sp->baseline = (((unchecked((int)(pill))) != 0) ? 0 : 1);
+            sp->reveal = reveal;
+            ui->nodes[col].paint = DotCcPointers.cui__paint_tab_strip__unit_65A82885EEF90A0406191A8AFC80A1EDF683A54AF02DEB651CB4FA59256849C4;
+            ui->nodes[col].paint_data = sp;
         }
-        CBool r = cui__segments(ui, id, items, o->icons, count, index, ((int)(((unchecked((int)(pill))) != 0) ? 2 : 1)), __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_MD, o->full_width);
+        CBool r = cui__segments(ui, id, items, o->icons, o->badges, count, index, ((int)(((unchecked((int)(pill))) != 0) ? 2 : 1)), o->size, o->full_width);
         cui__scroll_end_ex(ui);
         return r;
     }
@@ -2385,7 +3120,7 @@ public static unsafe partial class Cui
         memset(&d, 0, ((ulong)(sizeof(cui_nav_opts))));
         if ((!((((void*)(o)) != null) )     ))
             o = &d;
-        uint gid = cui_make_id(ui, ((byte*)((((void*)(o->group)) != null) ? o->group : (DotCcLiterals.Pointer + DotCcLiterals.S771 /*"#nav"*/))));
+        uint gid = cui_make_id(ui, ((byte*)((((void*)(o->group)) != null) ? o->group : (DotCcLiterals.Pointer + DotCcLiterals.S779 /*"#nav"*/))));
         cui__nav_group* g = (cui__nav_group*)(cui_state(ui, gid, ((ulong)(sizeof(cui__nav_group)))));
         uint id = cui_make_id(ui, label) ^ 0x4A570005u;
         cui_interact r = cui__interact(ui, id, 1);
@@ -2543,7 +3278,7 @@ public static unsafe partial class Cui
                     cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
                 if (((unchecked((int)(r.clicked))) != 0))
                     clicked = k;
-                cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S491 /*""*/), 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
+                cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S498 /*""*/), 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
             }
         }
         cui__close(ui);
@@ -2643,7 +3378,7 @@ public static unsafe partial class Cui
         CBool compact = 0;
         if (((((page_count > 7)) && ((ui->nodes[row].parent >= 0)))))
         {
-            cui__pager_width* width = (cui__pager_width*)(cui_state(ui, cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1261 /*"#pager-width"*/)), ((ulong)(sizeof(cui__pager_width)))));
+            cui__pager_width* width = (cui__pager_width*)(cui_state(ui, cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1269 /*"#pager-width"*/)), ((ulong)(sizeof(cui__pager_width)))));
             if ((!(((unchecked((int)(width->measured))) != 0) )     ))
                 width->available = cui_viewport_size(ui).x - 32;
             compact = ((CBool)(width->available < 312));
@@ -2654,9 +3389,9 @@ public static unsafe partial class Cui
         cui_button_opts bo = default;
         memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
         bo.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_MD;
-        bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S904 /*"Previous page"*/);
+        bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S910 /*"Previous page"*/);
         bo.disabled = ((CBool)(*page <= 0));
-        if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S646 /*""*/), &bo)))) != 0))
+        if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S653 /*""*/), &bo)))) != 0))
             (*page)--;
         int* pages = stackalloc int[9];
         int n = 0;
@@ -2708,7 +3443,7 @@ public static unsafe partial class Cui
                 ui->nodes[e].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
                 ui->nodes[e].justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
                 cui__open(ui, e);
-                cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1228 /*""*/), 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
+                cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1235 /*""*/), 14, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
                 cui__close(ui);
                 continue;
             }
@@ -2719,14 +3454,14 @@ public static unsafe partial class Cui
             }
             byte* buf = (byte*)__dotcc_array_storage0;
             new global::System.Span<byte>((void*)buf, checked(sizeof(byte) * 16)).Clear();
-            snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/)).Arg(pages[k__2] + 1).Done();
-            uint pid = cui__hash(&pages[k__2], 4UL, cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S346 /*"#page"*/)));
+            snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S83 /*"%d"*/)).Arg(pages[k__2] + 1).Done();
+            uint pid = cui__hash(&pages[k__2], 4UL, cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S353 /*"#page"*/)));
             if (((unchecked((int)(cui__page_button(ui, pid, buf, ((CBool)(pages[k__2] == *page)))))) != 0))
                 *page = pages[k__2];
         }
-        bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S419 /*"Next page"*/);
+        bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S427 /*"Next page"*/);
         bo.disabled = ((CBool)(*page >= page_count - 1));
-        if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S491 /*""*/), &bo)))) != 0))
+        if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S498 /*""*/), &bo)))) != 0))
             (*page)++;
         cui__close(ui);
         cui_pop_id(ui);
@@ -2765,7 +3500,7 @@ public static unsafe partial class Cui
 
     public static unsafe uint cui__stepper_layout_id(cui_ctx* ui)
     {
-        uint id = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S152 /*"#stepper"*/));
+        uint id = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S157 /*"#stepper"*/));
         for (int depth = ui->parent_depth - 1; ((depth >= 0)); depth--)
         {
             cui_node* parent = &ui->nodes[ui->parents[depth]];
@@ -2785,7 +3520,7 @@ public static unsafe partial class Cui
         cui_rect pr = cui__prev_rect(ui, sid);
         float need = 0, fs = cui__fs(ui, ui->theme.text_body);
         for (int k = 0; ((k < count)); k++)
-            need += 32 + cui__text_width(ui, ((int)(((k == current)) ? 1 : 0)), fs, ((byte*)((((void*)(steps[k])) != null) ? steps[k] : (DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/))), -1, 0) + ((int)(((k < count - 1)) ? 36 : 0));
+            need += 32 + cui__text_width(ui, ((int)(((k == current)) ? 1 : 0)), fs, ((byte*)((((void*)(steps[k])) != null) ? steps[k] : (DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/))), -1, 0) + ((int)(((k < count - 1)) ? 36 : 0));
         CBool compact = ((CBool)(((pr.w > 0)) && ((pr.w + 0.5f < need))));
         int row = cui__node_new(ui, sid);
         ui->nodes[row].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
@@ -2820,7 +3555,7 @@ public static unsafe partial class Cui
                 }
                 byte* buf = (byte*)__dotcc_array_storage1;
                 new global::System.Span<byte>((void*)buf, checked(sizeof(byte) * 16)).Clear();
-                snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S81 /*"%d"*/)).Arg(k__1 + 1).Done();
+                snprintf(buf, unchecked((int)(((ulong)((16 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S83 /*"%d"*/)).Arg(k__1 + 1).Done();
                 int t = cui__text_node(ui, buf, -1, 1, cui__fs(ui, ui->theme.text_sm), (((k__1 == current)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), 0);
                 ui->nodes[t].line_height = 1.0f;
             }
@@ -2848,7 +3583,7 @@ public static unsafe partial class Cui
         int n = 0;
         for (int i = 0; ((((i < len_cp)) && ((n + 3 < cap)))); i++)
         {
-            memcpy(@out + n, (DotCcLiterals.Pointer + DotCcLiterals.S698 /*"•"*/), (ulong)(3));
+            memcpy(@out + n, (DotCcLiterals.Pointer + DotCcLiterals.S705 /*"•"*/), (ulong)(3));
             n += 3;
         }
         @out[n] = 0;
@@ -2873,12 +3608,244 @@ public static unsafe partial class Cui
         if (((unchecked((int)(p->password))) != 0))
         {
             byte* tmp = stackalloc byte[1024];
-            int cps = cui__cp_count(line, off);
-            int n = cui__edit_mask(tmp, unchecked((int)(((ulong)((1024 * sizeof(byte)))))), cps);
-            return cui__text_width(ui, p->font, p->size, tmp, n, 0);
+            int cps = cui__cp_count(line, off), cap = cps * 3 + 4;
+            byte* mask = (byte*)(((void*)(((cap <= unchecked((int)((ulong)((1024 * sizeof(byte))))))) ? tmp : cui__frame_alloc(ui, (ulong)cap))));
+            int n = cui__edit_mask(mask, cap, cps);
+            return cui__text_width(ui, p->font, p->size, mask, n, 0);
         }
         ;
         return cui__text_width(ui, p->font, p->size, line, off, 0);
+    }
+
+
+
+    public static unsafe int cui__edit_hit(cui_ctx* ui, cui__edit_paint* p, byte* line, int line_len, float x)
+    {
+        if ((!(((unchecked((int)(p->password))) != 0) )     ))
+            return cui__text_hit(ui, p->font, p->size, line, line_len, x);
+        int cps = cui__cp_count(line, line_len), cap = cps * 3 + 4;
+        byte* mask = (byte*)(cui__frame_alloc(ui, (ulong)cap));
+        cui__edit_mask(mask, cap, cps);
+        int lo = 0, hi = cps;
+        while (((lo < hi)))
+        {
+            int mid = lo + (hi - lo) / 2;
+            if (((cui__text_width(ui, p->font, p->size, mask, mid * 3, 0) < x)))
+                lo = mid + 1;
+            else
+                hi = mid;
+        }
+        if (((lo > 0)))
+        {
+            float before = cui__text_width(ui, p->font, p->size, mask, (lo - 1) * 3, 0);
+            float at = cui__text_width(ui, p->font, p->size, mask, lo * 3, 0);
+            if (((x - before <= at - x)))
+                lo--;
+        }
+        int pos = 0;
+        for (int k = 0; ((k < lo)); k++)
+            pos = cui__utf8_next(line, line_len, pos);
+        return pos;
+    }
+
+
+
+    public static unsafe byte* cui__edit_shown(cui_ctx* ui, cui__edit_paint* p, byte* line, int line_len, int* shown_len)
+    {
+        *shown_len = line_len;
+        if ((!(((unchecked((int)(p->password))) != 0) )     ))
+            return line;
+        byte* mask = (byte*)(cui__frame_alloc(ui, (ulong)line_len * (ulong)(3) + (ulong)(4)));
+        *shown_len = cui__edit_mask(mask, line_len * 3 + 4, cui__cp_count(line, line_len));
+        return mask;
+    }
+
+
+
+    public static unsafe int cui__el_index(cui_edit_line* L, int pos)
+    {
+        int lo = 0, hi = L->n;
+        while (((lo < hi)))
+        {
+            int m = (lo + hi) / 2;
+            if (((L->cell[m].a < pos)))
+                lo = m + 1;
+            else
+                hi = m;
+        }
+        return lo;
+    }
+
+
+
+    public static unsafe int cui__el_offset(cui_edit_line* L, int j)
+    {
+        return ((int)(((j >= L->n)) ? L->len : L->cell[j].a));
+    }
+
+
+
+    public static unsafe float cui__el_caret_x(cui_edit_line* L, int pos)
+    {
+        int j = cui__el_index(L, pos);
+        int @base = ((int)(((L->@base) != 0) ? 1 : 0));
+        float pe = default, ne = default;
+        int pl = default, nl = default;
+        if (((j == 0)))
+        {
+            pl = @base;
+            pe = ((float)(((@base) != 0) ? L->width : (float)(0)));
+        }
+        else
+        {
+            cui_edit_cell* c = &L->cell[j - 1];
+            pl = c->level;
+            pe = ((float)(((pl & 1) != 0) ? c->l : c->r));
+        }
+        if (((j >= L->n)))
+        {
+            nl = @base;
+            ne = ((float)(((@base) != 0) ? (float)(0) : L->width));
+        }
+        else
+        {
+            cui_edit_cell* c__1 = &L->cell[j];
+            nl = c__1->level;
+            ne = ((float)(((nl & 1) != 0) ? c__1->r : c__1->l));
+        }
+        return ((float)(((pl <= nl)) ? pe : ne));
+    }
+
+
+
+    public static unsafe int cui__el_hit(cui_edit_line* L, float x)
+    {
+        int best = 0;
+        float bestd = 1e30f;
+        for (int j = 0; ((j <= L->n)); j++)
+        {
+            float d = fabsf(cui__el_caret_x(L, cui__el_offset(L, j)) - x);
+            if (((d < bestd)))
+            {
+                bestd = d;
+                best = j;
+            }
+        }
+        return cui__el_offset(L, best);
+    }
+
+
+
+    public static unsafe int cui__el_step(cui_edit_line* L, int pos, int dir)
+    {
+        int j = cui__el_index(L, pos) + ((int)(((dir > 0)) ? 1 : -1));
+        return cui__el_offset(L, ((int)(((((int)(((j > 0)) ? j : 0)) < L->n)) ? ((int)(((j > 0)) ? j : 0)) : L->n)));
+    }
+
+
+
+    public static unsafe int cui__el_spans(cui_edit_line* L, int s0, int s1, cui_edit_span* @out, int cap)
+    {
+        int j0 = cui__el_index(L, s0), j1 = cui__el_index(L, s1), n = 0;
+        for (int j = j0; ((((j < j1)) && ((n < cap)))); j++)
+        {
+            cui_edit_span b = new cui_edit_span { l = L->cell[j].l, r = L->cell[j].r };
+            int k = n++;
+            while (((((k > 0)) && ((@out[k - 1].l > b.l)))))
+            {
+                @out[k] = @out[k - 1];
+                k--;
+            }
+            @out[k] = b;
+        }
+        int m = 0;
+        for (int k__1 = 0; ((k__1 < n)); k__1++)
+        {
+            if (((((m > 0)) && ((@out[k__1].l <= @out[m - 1].r + 0.01f)))))
+                @out[m - 1].r = ((float)(((@out[m - 1].r > @out[k__1].r)) ? @out[m - 1].r : @out[k__1].r));
+            else
+                @out[m++] = @out[k__1];
+        }
+        return m;
+    }
+
+
+
+    public static unsafe int cui__field_base(byte* buf, int len, CBool rtl_ctx)
+    {
+        if (((unchecked((int)(rtl_ctx))) != 0))
+            return 1;
+        for (int at = 0; ((at < len)); )
+        {
+            uint cp = default;
+            at += cui__utf8_decode(buf + at, len - at, &cp);
+            int d = cui__bidi_strong_direction(cp);
+            if (((d >= 0)))
+                return d;
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe CBool cui__field_model(cui_ctx* ui, byte* buf, int len, CBool rtl_ctx, int font, float size, cui__fieldline* m)
+    {
+        memset(m, 0, ((ulong)(sizeof(cui__fieldline))));
+        if (((((int)(((len > 0)) ? (((unchecked((int)(cui__text_has_rtl(buf, len)))) != 0) ? 0 : 1) : (((unchecked((int)(rtl_ctx))) != 0) ? 0 : 1)))) != 0))
+            return 0;
+        m->on = cui__edit_line(ui, font, size, buf, len, cui__field_base(buf, len, rtl_ctx), &m->line);
+        return m->on;
+    }
+
+
+
+    public static unsafe float cui__field_origin(cui__fieldline* m, cui_rect area, float scroll_x)
+    {
+        return ((float)(((m->line.@base) != 0) ? area.x + area.w - m->line.width + scroll_x : area.x - scroll_x));
+    }
+
+
+
+    public static unsafe CBool cui__paint_edit_shaped(cui_ctx* ui, cui_node* n, cui__edit_paint* p, int s0, int s1)
+    {
+        cui_rect r = n->rect;
+        float fh = cui__font_line_height(ui, p->font, p->size);
+        float y = r.y + (r.h - fh) * 0.5f;
+        cui__fieldline m = default;
+        if (((((unchecked((int)(p->password))) != 0) || (!(((unchecked((int)(cui__field_model(ui, p->buf, p->len, n->rtl, p->font, p->size, &m)))) != 0) )     ))))
+            return 0;
+        float x = cui__field_origin(&m, r, p->scroll_x);
+        if (((((unchecked((int)(p->focused))) != 0) && ((s1 > s0)))))
+        {
+            cui_edit_span* sp = (cui_edit_span*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_edit_span))) * (ulong)((int)(((m.line.n > 1)) ? m.line.n : 1))));
+            int count = ((int)((((void*)(sp)) != null) ? cui__el_spans(&m.line, s0, s1, sp, m.line.n) : 0));
+            for (int k = 0; ((k < count)); k++)
+            {
+                cui_rect sr = new cui_rect { x = x + sp[k].l, y = r.y + (r.h - fh) * 0.5f - 1, w = sp[k].r - sp[k].l, h = fh + 2 };
+                cui_draw_rect(ui, sr, new cui_corners { tl = 3, tr = 3, br = 3, bl = 3 }, p->selection);
+            }
+        }
+        byte* saved = ui->text_paragraph;
+        cui_direction direction = ui->text_direction;
+        ui->text_paragraph = null;
+        ui->text_direction = (cui_direction)(((int)(((m.line.@base) != 0) ? (int)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_RTL) : (int)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_LTR))));
+        ui->text_unshaped = 0;
+        cui__draw_text_line(ui, p->font, p->size, x, y, p->text, p->buf, p->len, 0);
+        ui->text_unshaped = 1;
+        ui->text_paragraph = saved;
+        ui->text_direction = direction;
+        if (((((unchecked((int)(p->focused))) != 0) && ((s1 == s0)))))
+        {
+            float blink = 0.5f + 0.5f * cosf((float)p->caret_phase * 2.0f * 3.14159265358979323846f / 1.06f);
+            float a = ((float)(((blink > 0.35f)) ? 1.0f : 0.0f));
+            if (((p->caret_phase < 0.5)))
+                a = 1;
+            float cx = x + cui__el_caret_x(&m.line, p->cursor);
+            float left = ((float)(((((float)(((roundf(cx * ui->scale) / ui->scale - 0.5f > r.x)) ? roundf(cx * ui->scale) / ui->scale - 0.5f : r.x)) < ((float)(((r.x > r.x + r.w - 1.5f)) ? r.x : r.x + r.w - 1.5f)))) ? ((float)(((roundf(cx * ui->scale) / ui->scale - 0.5f > r.x)) ? roundf(cx * ui->scale) / ui->scale - 0.5f : r.x)) : ((float)(((r.x > r.x + r.w - 1.5f)) ? r.x : r.x + r.w - 1.5f))));
+            cui_rect cr = new cui_rect { x = left, y = r.y + (r.h - fh) * 0.5f, w = 1.5f, h = fh };
+            cui_draw_rect(ui, cr, new cui_corners { tl = 0.75f, tr = 0.75f, br = 0.75f, bl = 0.75f }, cui_alpha(p->caret, a));
+        }
+        return 1;
     }
 
 
@@ -2908,38 +3875,36 @@ public static unsafe partial class Cui
         {
             float y__1 = r.y + (r.h - fh) * 0.5f;
             float x__1 = r.x - p->scroll_x;
-            byte* shown = p->buf;
-            int shown_len = p->len;
-            byte* mask = null;
-            if (((unchecked((int)(p->password))) != 0))
+            CBool shaped = 0;
+            shaped = cui__paint_edit_shaped(ui, n, p, s0, s1);
+            if ((!(((unchecked((int)(shaped))) != 0) )     ))
             {
-                mask = (byte*)(cui__frame_alloc(ui, (ulong)p->len * (ulong)(3) + (ulong)(4)));
-                shown_len = cui__edit_mask(mask, p->len * 3 + 4, cui__cp_count(p->buf, p->len));
-                shown = mask;
-            }
-            if (((((unchecked((int)(p->focused))) != 0) && ((s1 > s0)))))
-            {
-                float a = cui__x_at(ui, p, p->buf, p->len, s0), b = cui__x_at(ui, p, p->buf, p->len, s1);
-                cui_rect sr = new cui_rect { x = x__1 + a, y = r.y + (r.h - fh) * 0.5f - 1, w = b - a, h = fh + 2 };
-                cui_draw_rect(ui, sr, new cui_corners { tl = 3, tr = 3, br = 3, bl = 3 }, p->selection);
-            }
-            cui__draw_text_line(ui, p->font, p->size, x__1, y__1, p->text, shown, shown_len, 0);
-            if (((((unchecked((int)(p->focused))) != 0) && ((s1 == s0)))))
-            {
-                float blink = 0.5f + 0.5f * cosf((float)p->caret_phase * 2.0f * 3.14159265358979323846f / 1.06f);
-                float a__1 = ((float)(((blink > 0.35f)) ? 1.0f : 0.0f));
-                if (((p->caret_phase < 0.5)))
-                    a__1 = 1;
-                float cx = x__1 + cui__x_at(ui, p, p->buf, p->len, p->cursor);
-                if (((p->cursor == 0)))
-                    cx -= 1.0f;
-                cui_rect cr = new cui_rect { x = roundf(cx * ui->scale) / ui->scale - 0.5f, y = r.y + (r.h - fh) * 0.5f, w = 1.5f, h = fh };
-                CBool outside = ((CBool)(cr.x < r.x));
-                if (((unchecked((int)(outside))) != 0))
-                    cui_pop_clip(ui);
-                cui_draw_rect(ui, cr, new cui_corners { tl = 0.75f, tr = 0.75f, br = 0.75f, bl = 0.75f }, cui_alpha(p->caret, a__1));
-                if (((unchecked((int)(outside))) != 0))
-                    cui_push_clip(ui, r);
+                int shown_len = default;
+                byte* shown = cui__edit_shown(ui, p, p->buf, p->len, &shown_len);
+                if (((((unchecked((int)(p->focused))) != 0) && ((s1 > s0)))))
+                {
+                    float a = cui__x_at(ui, p, p->buf, p->len, s0), b = cui__x_at(ui, p, p->buf, p->len, s1);
+                    cui_rect sr = new cui_rect { x = x__1 + a, y = r.y + (r.h - fh) * 0.5f - 1, w = b - a, h = fh + 2 };
+                    cui_draw_rect(ui, sr, new cui_corners { tl = 3, tr = 3, br = 3, bl = 3 }, p->selection);
+                }
+                cui__draw_text_line(ui, p->font, p->size, x__1, y__1, p->text, shown, shown_len, 0);
+                if (((((unchecked((int)(p->focused))) != 0) && ((s1 == s0)))))
+                {
+                    float blink = 0.5f + 0.5f * cosf((float)p->caret_phase * 2.0f * 3.14159265358979323846f / 1.06f);
+                    float a__1 = ((float)(((blink > 0.35f)) ? 1.0f : 0.0f));
+                    if (((p->caret_phase < 0.5)))
+                        a__1 = 1;
+                    float cx = x__1 + cui__x_at(ui, p, p->buf, p->len, p->cursor);
+                    if (((p->cursor == 0)))
+                        cx -= 1.0f;
+                    cui_rect cr = new cui_rect { x = roundf(cx * ui->scale) / ui->scale - 0.5f, y = r.y + (r.h - fh) * 0.5f, w = 1.5f, h = fh };
+                    CBool outside = ((CBool)(cr.x < r.x));
+                    if (((unchecked((int)(outside))) != 0))
+                        cui_pop_clip(ui);
+                    cui_draw_rect(ui, cr, new cui_corners { tl = 0.75f, tr = 0.75f, br = 0.75f, bl = 0.75f }, cui_alpha(p->caret, a__1));
+                    if (((unchecked((int)(outside))) != 0))
+                        cui_push_clip(ui, r);
+                }
             }
         }
         else
@@ -2960,13 +3925,15 @@ public static unsafe partial class Cui
                     CBool extends = ((CBool)(((s1 > L->end)) && ((k < p->line_count - 1))));
                     if (((((a1 > a0)) || ((((((unchecked((int)(extends))) != 0) && ((a0 <= L->end)))) && ((s0 <= L->end)))))))
                     {
-                        float xa = cui__text_width(ui, p->font, p->size, line, a0 - L->start, 0);
-                        float xb = cui__text_width(ui, p->font, p->size, line, ((int)(((a1 > a0)) ? a1 : a0)) - L->start, 0) + ((int)(((unchecked((int)(extends))) != 0) ? 4 : 0));
+                        float xa = cui__x_at(ui, p, line, ll, a0 - L->start);
+                        float xb = cui__x_at(ui, p, line, ll, ((int)(((a1 > a0)) ? a1 : a0)) - L->start) + ((int)(((unchecked((int)(extends))) != 0) ? 4 : 0));
                         cui_rect sr__1 = new cui_rect { x = r.x + xa, y = ly, w = xb - xa, h = p->line_h };
                         cui_draw_rect(ui, sr__1, new cui_corners { tl = 2, tr = 2, br = 2, bl = 2 }, p->selection);
                     }
                 }
-                cui__draw_text_line(ui, p->font, p->size, r.x, ty, p->text, line, ll, 0);
+                int shown_len__1 = default;
+                byte* shown__1 = cui__edit_shown(ui, p, line, ll, &shown_len__1);
+                cui__draw_text_line(ui, p->font, p->size, r.x, ty, p->text, shown__1, shown_len__1, 0);
                 if (((((unchecked((int)(p->focused))) != 0) && ((s0 == s1)))))
                 {
                     CBool here = ((CBool)(((p->cursor >= L->start)) && ((((p->cursor < L->end)) || ((((p->cursor == L->end)) && ((((k == p->line_count - 1)) || ((p->lines[k + 1].start > L->end))))))))));
@@ -2976,7 +3943,7 @@ public static unsafe partial class Cui
                     {
                         float blink__1 = 0.5f + 0.5f * cosf((float)p->caret_phase * 2.0f * 3.14159265358979323846f / 1.06f);
                         float a__2 = ((float)(((((blink__1 > 0.35f)) || ((p->caret_phase < 0.5)))) ? 1.0f : 0.0f));
-                        float cx__1 = r.x + cui__text_width(ui, p->font, p->size, line, p->cursor - L->start, 0);
+                        float cx__1 = r.x + cui__x_at(ui, p, line, ll, p->cursor - L->start);
                         cui_rect cr__1 = new cui_rect { x = roundf(cx__1 * ui->scale) / ui->scale - 0.5f, y = ty, w = 1.5f, h = fh };
                         cui_draw_rect(ui, cr__1, new cui_corners { tl = 0.75f, tr = 0.75f, br = 0.75f, bl = 0.75f }, cui_alpha(p->caret, a__2));
                     }
@@ -3097,7 +4064,7 @@ public static unsafe partial class Cui
                 return 0;
             e->undo_pos++;
         }
-        snprintf(buf, (int)(cap), (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/)).Arg(((byte**)&e->undo)[e->undo_pos]).Done();
+        snprintf(buf, (int)(cap), (DotCcLiterals.Pointer + DotCcLiterals.S316 /*"%s"*/)).Arg(((byte**)&e->undo)[e->undo_pos]).Done();
         int len = (int)strlen(buf);
         e->cursor = e->anchor = ((int)(((e->undo_cursor[e->undo_pos] < len)) ? e->undo_cursor[e->undo_pos] : len));
         return 1;
@@ -3165,10 +4132,62 @@ public static unsafe partial class Cui
 
 
 
-    public static unsafe int cui__edit_lines(cui_ctx* ui, int f, float size, byte* buf, int len, float width, cui_text_layout_line** @out)
+    public static unsafe int cui__edit_masked_lines(cui_ctx* ui, int f, float size, byte* buf, int len, float width, cui_text_layout_line** @out)
+    {
+        float bullet = cui__text_width(ui, f, size, (DotCcLiterals.Pointer + DotCcLiterals.S705 /*"•"*/), 3, 0);
+        int per = ((int)(((bullet > 0)) ? (int)(width / bullet) : len));
+        if (((per < 1)))
+            per = 1;
+        int n = 1, cps = 0;
+        for (int i = 0; ((i < len)); i = cui__utf8_next(buf, len, i))
+        {
+            if (((buf[i] == 10)))
+            {
+                n++;
+                cps = 0;
+            }
+            else
+                if (((cps == per)))
+                {
+                    n++;
+                    cps = 1;
+                }
+                else
+                    cps++;
+        }
+        cui_text_layout_line* lines = (cui_text_layout_line*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui_text_layout_line))) * (ulong)n));
+        int k = 0, start = 0;
+        cps = 0;
+        for (int i__1 = 0; ((i__1 < len)); i__1 = cui__utf8_next(buf, len, i__1))
+        {
+            if (((buf[i__1] == 10)))
+            {
+                lines[k++] = new cui_text_layout_line { start = start, end = i__1, width = (float)cps * bullet };
+                start = i__1 + 1;
+                cps = 0;
+                continue;
+            }
+            if (((cps == per)))
+            {
+                lines[k++] = new cui_text_layout_line { start = start, end = i__1, width = (float)cps * bullet };
+                start = i__1;
+                cps = 0;
+            }
+            cps++;
+        }
+        lines[k++] = new cui_text_layout_line { start = start, end = len, width = (float)cps * bullet };
+        *@out = lines;
+        return k;
+    }
+
+
+
+    public static unsafe int cui__edit_lines(cui_ctx* ui, int f, float size, byte* buf, int len, float width, CBool password, cui_text_layout_line** @out)
     {
         if (((width <= 0)))
             width = 1;
+        if (((unchecked((int)(password))) != 0))
+            return cui__edit_masked_lines(ui, f, size, buf, len, width, @out);
         int n = cui__text_wrap(ui, f, size, buf, len, width, null, 0);
         if (((n < 1)))
             n = 1;
@@ -3241,27 +4260,10 @@ public static unsafe partial class Cui
         if ((!(((unchecked((int)(c->multiline))) != 0) )     ))
         {
             float x = ui->mx - c->area.x + e->scroll_x;
-            if (((unchecked((int)(c->password))) != 0))
-            {
-                int p = 0, best = 0;
-                float bestd = 1e9f;
-                for (; ; )
-                {
-                    float px = cui__x_at(ui, &c->measure, buf, len, p);
-                    float dd = fabsf(px - x);
-                    if (((dd < bestd)))
-                    {
-                        bestd = dd;
-                        best = p;
-                    }
-                    if (((p >= len)))
-                        break;
-                    p = cui__utf8_next(buf, len, p);
-                }
-                pos = best;
-            }
+            if (((unchecked((int)(c->fl.on))) != 0))
+                pos = cui__el_hit(&c->fl.line, ui->mx - cui__field_origin(&c->fl, c->area, e->scroll_x));
             else
-                pos = cui__text_hit(ui, c->font, c->size, buf, len, x);
+                pos = cui__edit_hit(ui, &c->measure, buf, len, x);
         }
         else
         {
@@ -3269,7 +4271,7 @@ public static unsafe partial class Cui
             int ln = (int)floorf(y / c->line_h);
             ln = ((int)(((((int)(((ln > 0)) ? ln : 0)) < c->nlines - 1)) ? ((int)(((ln > 0)) ? ln : 0)) : c->nlines - 1));
             cui_text_layout_line* L = &c->lines[ln];
-            pos = L->start + cui__text_hit(ui, c->font, c->size, buf + L->start, L->end - L->start, ui->mx - c->area.x);
+            pos = L->start + cui__edit_hit(ui, &c->measure, buf + L->start, L->end - L->start, ui->mx - c->area.x);
             if (((pos > L->end)))
                 pos = L->end;
             if (((((((((ln < c->nlines - 1)) && ((pos == L->end)))) && ((L->end == c->lines[ln + 1].start)))) && ((pos > L->start)))))
@@ -3308,34 +4310,50 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe int cui__edit_char_step(cui__edit_frame* c, CBool back)
+    {
+        if (((unchecked((int)(c->fl.on))) != 0))
+            return cui__el_step(&c->fl.line, c->e->cursor, ((int)(((unchecked((int)(back))) != 0) ? -1 : 1)));
+        return ((int)(((unchecked((int)(back))) != 0) ? cui__utf8_prev(c->buf, c->e->cursor) : cui__utf8_next(c->buf, c->len, c->e->cursor)));
+    }
+
+
+
+    public static unsafe void cui__edit_arrow(cui__edit_frame* c, CBool back, int s0, int s1)
+    {
+        cui_edit_state* e = c->e;
+        if ((((((!(((unchecked((int)(c->shift))) != 0) )     ) && ((s1 > s0)))) && (!(((unchecked((int)(c->word_mod))) != 0) )     ))))
+        {
+            e->cursor = e->anchor = ((int)(((unchecked((int)(back))) != 0) ? s0 : s1));
+            c->moved = 1;
+            return;
+        }
+        int to = default;
+        if (((unchecked((int)(c->line_mod))) != 0))
+            to = ((int)(((unchecked((int)(back))) != 0) ? 0 : c->len));
+        else
+            if (((unchecked((int)(c->word_mod))) != 0))
+                to = ((int)(((unchecked((int)(back))) != 0) ? cui__word_left(c->buf, e->cursor) : cui__word_right(c->buf, c->len, e->cursor)));
+            else
+                to = cui__edit_char_step(c, back);
+        cui__edit_move(c, to);
+    }
+
+
+
     public static unsafe void cui__edit_move_keys(cui__edit_frame* c)
     {
         cui_ctx* ui = c->ui;
         cui_edit_state* e = c->e;
         byte* buf = c->buf;
         int len = c->len;
-        CBool shift = c->shift, word_mod = c->word_mod, line_mod = c->line_mod;
         int s0 = ((int)(((e->cursor < e->anchor)) ? e->cursor : e->anchor)), s1 = ((int)(((e->cursor > e->anchor)) ? e->cursor : e->anchor));
+        CBool left_is_forward = 0;
+        left_is_forward = ((CBool)(((unchecked((int)(c->fl.on))) != 0) && ((c->fl.line.@base) != 0)));
         for (int rep = ((int)(((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)))) != 0) ? (int)(ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_LEFT]) : 0)); ((rep > 0)); rep--)
-        {
-            if ((((((!(((unchecked((int)(shift))) != 0) )     ) && ((s1 > s0)))) && (!(((unchecked((int)(word_mod))) != 0) )     ))))
-            {
-                e->cursor = e->anchor = s0;
-                c->moved = 1;
-                continue;
-            }
-            cui__edit_move(c, ((int)(((unchecked((int)(line_mod))) != 0) ? 0 : ((int)(((unchecked((int)(word_mod))) != 0) ? cui__word_left(buf, e->cursor) : cui__utf8_prev(buf, e->cursor))))));
-        }
+            cui__edit_arrow(c, (((unchecked((int)(left_is_forward))) != 0) ? 0 : 1), s0, s1);
         for (int rep__1 = ((int)(((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)))) != 0) ? (int)(ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT]) : 0)); ((rep__1 > 0)); rep__1--)
-        {
-            if ((((((!(((unchecked((int)(shift))) != 0) )     ) && ((s1 > s0)))) && (!(((unchecked((int)(word_mod))) != 0) )     ))))
-            {
-                e->cursor = e->anchor = s1;
-                c->moved = 1;
-                continue;
-            }
-            cui__edit_move(c, ((int)(((unchecked((int)(line_mod))) != 0) ? len : ((int)(((unchecked((int)(word_mod))) != 0) ? cui__word_right(buf, len, e->cursor) : cui__utf8_next(buf, len, e->cursor))))));
-        }
+            cui__edit_arrow(c, left_is_forward, s0, s1);
         c->vertical = ((CBool)(((unchecked((int)(c->multiline))) != 0) && ((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0)))));
         if (((unchecked((int)(c->vertical))) != 0))
         {
@@ -3343,7 +4361,7 @@ public static unsafe partial class Cui
             int nlines = c->nlines;
             int ln = cui__line_of(lines, nlines, e->cursor);
             cui_text_layout_line* L = &lines[ln];
-            float x = ((float)(((e->preferred_x >= 0)) ? e->preferred_x : cui__text_width(ui, c->font, c->size, buf + L->start, e->cursor - L->start, 0)));
+            float x = ((float)(((e->preferred_x >= 0)) ? e->preferred_x : cui__x_at(ui, &c->measure, buf + L->start, L->end - L->start, e->cursor - L->start)));
             int dir = ((int)(((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0) ? -1 : 1));
             int target = ln + dir;
             if (((target < 0)))
@@ -3354,7 +4372,7 @@ public static unsafe partial class Cui
                 else
                 {
                     cui_text_layout_line* T = &lines[target];
-                    int pos = T->start + cui__text_hit(ui, c->font, c->size, buf + T->start, T->end - T->start, x);
+                    int pos = T->start + cui__edit_hit(ui, &c->measure, buf + T->start, T->end - T->start, x);
                     if (((((((((target < nlines - 1)) && ((pos == T->end)))) && ((T->end == lines[target + 1].start)))) && ((pos > T->start)))))
                         pos = cui__utf8_prev(buf, pos);
                     cui__edit_move(c, pos);
@@ -3378,8 +4396,8 @@ public static unsafe partial class Cui
                 cui_text_layout_line* lines__1 = c->lines;
                 int ln__2 = cui__line_of(lines__1, c->nlines, e->cursor);
                 int end = lines__1[ln__2].end;
-                if (((((((((ln__2 < c->nlines - 1)) && ((end == lines__1[ln__2 + 1].start)))) && ((end > lines__1[ln__2].start)))) && ((buf[end - 1] == 32)))))
-                    end--;
+                if (((((((((ln__2 < c->nlines - 1)) && ((end == lines__1[ln__2 + 1].start)))) && ((end > lines__1[ln__2].start)))) && ((((unchecked((int)(c->password))) != 0) || ((buf[end - 1] == 32)))))))
+                    end = cui__utf8_prev(buf, end);
                 cui__edit_move(c, end);
             }
             else
@@ -3429,6 +4447,21 @@ public static unsafe partial class Cui
 
 
 
+    public static unsafe int cui__edit_delete_end(cui__edit_frame* c, CBool stale)
+    {
+        cui_edit_state* e = c->e;
+        if (((((unchecked((int)(c->fl.on))) != 0) && (!(((unchecked((int)(c->word_mod))) != 0) )     ))))
+        {
+            if (((unchecked((int)(stale))) != 0))
+                _ = cui__field_model(c->ui, c->buf, c->len, c->area_rtl, c->font, c->size, &c->fl);
+            if (((unchecked((int)(c->fl.on))) != 0))
+                return cui__el_step(&c->fl.line, e->cursor, 1);
+        }
+        return ((int)(((unchecked((int)(c->word_mod))) != 0) ? cui__word_right(c->buf, c->len, e->cursor) : cui__utf8_next(c->buf, c->len, e->cursor)));
+    }
+
+
+
     public static unsafe void cui__edit_typing(cui__edit_frame* c, cui__edit_result* res)
     {
         cui_ctx* ui = c->ui;
@@ -3474,7 +4507,7 @@ public static unsafe partial class Cui
             else
                 if (((e->cursor < c->len)))
                 {
-                    int to__1 = ((int)(((unchecked((int)(c->word_mod))) != 0) ? cui__word_right(buf, c->len, e->cursor) : cui__utf8_next(buf, c->len, e->cursor)));
+                    int to__1 = cui__edit_delete_end(c, ((CBool)(((unchecked((int)(c->edited))) != 0) || ((unchecked((int)(res->changed))) != 0))));
                     cui__delete_range(buf, &c->len, e->cursor, to__1);
                 }
             c->edited = 1;
@@ -3482,7 +4515,7 @@ public static unsafe partial class Cui
         if (((((((unchecked((int)(c->multiline))) != 0) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER)))) != 0))) && (!(((unchecked((int)(c->prim))) != 0) )     ))))
         {
             cui__undo_push(ui, e, buf);
-            cui__edit_replace_selection(c, (DotCcLiterals.Pointer + DotCcLiterals.S107 /*"\n"*/), 1, 1);
+            cui__edit_replace_selection(c, (DotCcLiterals.Pointer + DotCcLiterals.S109 /*"\n"*/), 1, 1);
         }
         if (((((ui->text_in_len > 0)) && (!(((((unchecked((int)(c->prim))) != 0) && (!(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_ALT) != 0) )     ))) )     ))))
         {
@@ -3505,6 +4538,15 @@ public static unsafe partial class Cui
         {
             float cx = cui__x_at(ui, &c->measure, c->buf, len, e->cursor);
             float full = cui__x_at(ui, &c->measure, c->buf, len, len);
+            if ((!(((unchecked((int)(c->password))) != 0) )     ))
+                _ = cui__field_model(ui, c->buf, len, c->area_rtl, c->font, c->size, &c->fl);
+            if (((unchecked((int)(c->fl.on))) != 0))
+            {
+                cx = cui__el_caret_x(&c->fl.line, e->cursor);
+                full = c->fl.line.width;
+                if (((c->fl.line.@base) != 0))
+                    cx = full - cx;
+            }
             if (((area.w > 0)))
             {
                 if (((cx - e->scroll_x > area.w - 2)))
@@ -3519,7 +4561,7 @@ public static unsafe partial class Cui
             if (((area.h > 0)))
             {
                 if (((unchecked((int)(res->changed))) != 0))
-                    c->nlines = cui__edit_lines(ui, c->font, c->size, c->buf, len, area.w, &c->lines);
+                    c->nlines = cui__edit_lines(ui, c->font, c->size, c->buf, len, area.w, c->password, &c->lines);
                 if (((((((unchecked((int)(res->changed))) != 0) || ((unchecked((int)(c->moved))) != 0))) || ((unchecked((int)(e->selecting))) != 0))))
                 {
                     int ln = cui__line_of(c->lines, c->nlines, e->cursor);
@@ -3537,13 +4579,17 @@ public static unsafe partial class Cui
         {
             cui_rect cr = area;
             if ((!(((unchecked((int)(c->multiline))) != 0) )     ))
+            {
                 cr.x = area.x + cui__x_at(ui, &c->measure, c->buf, len, e->cursor) - e->scroll_x;
+                if (((unchecked((int)(c->fl.on))) != 0))
+                    cr.x = cui__field_origin(&c->fl, area, e->scroll_x) + cui__el_caret_x(&c->fl.line, e->cursor);
+            }
             else
                 if (((c->nlines > 0)))
                 {
                     int ln__1 = cui__line_of(c->lines, c->nlines, e->cursor);
                     cui_text_layout_line* L = &c->lines[ln__1];
-                    cr.x = area.x + cui__text_width(ui, c->font, c->size, c->buf + L->start, e->cursor - L->start, 0);
+                    cr.x = area.x + cui__x_at(ui, &c->measure, c->buf + L->start, L->end - L->start, e->cursor - L->start);
                     cr.y = area.y + (float)ln__1 * c->line_h - e->scroll_y;
                     cr.h = c->line_h;
                 }
@@ -3554,7 +4600,7 @@ public static unsafe partial class Cui
 
 
 
-    public static unsafe cui__edit_result cui__edit_logic(cui_ctx* ui, uint id, cui_edit_state* e, byte* buf, ulong cap, CBool multiline, CBool password, CBool read_only, cui_rect area, int font, float size, float line_h, cui_interact r)
+    public static unsafe cui__edit_result cui__edit_logic(cui_ctx* ui, uint id, cui_edit_state* e, byte* buf, ulong cap, CBool multiline, CBool password, CBool read_only, cui_rect area, int font, float size, float line_h, cui_interact r, CBool area_rtl)
     {
         cui__edit_result res = default;
         memset(&res, 0, ((ulong)(sizeof(cui__edit_result))));
@@ -3563,6 +4609,7 @@ public static unsafe partial class Cui
             e->cursor = len;
         if (((e->anchor > len)))
             e->anchor = len;
+        ;
         CBool focused = ((CBool)(ui->focus == id));
         if (((((unchecked((int)(focused))) != 0) && (!(((unchecked((int)(e->had_focus))) != 0) )     ))))
             res.gained = 1;
@@ -3594,7 +4641,10 @@ public static unsafe partial class Cui
         c.measure.size = size;
         c.measure.password = password;
         if (((unchecked((int)(multiline))) != 0))
-            c.nlines = cui__edit_lines(ui, font, size, buf, len, area.w, &c.lines);
+            c.nlines = cui__edit_lines(ui, font, size, buf, len, area.w, password, &c.lines);
+        c.area_rtl = area_rtl;
+        if ((((!(((unchecked((int)(multiline))) != 0) )     ) && (!(((unchecked((int)(password))) != 0) )     ))))
+            _ = cui__field_model(ui, buf, len, area_rtl, font, size, &c.fl);
         cui__edit_pointer(&c, r);
         if ((!(((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0) )     ))
             e->selecting = 0;
@@ -3691,12 +4741,13 @@ public static unsafe partial class Cui
         float line_h = size * ((float)(((size > 18)) ? 1.3f : 1.5f));
         cui_rect area = cui__prev_rect(ui, area_id);
         CBool password = ((CBool)(((unchecked((int)(o->password))) != 0) && (!(((unchecked((int)(e->show_password))) != 0) )     )));
-        cui__edit_result er = cui__edit_logic(ui, id, e, buf, cap, multiline, password, ((CBool)(((unchecked((int)(o->read_only))) != 0) || ((unchecked((int)(disabled))) != 0))), area, font, size, line_h, rf);
+        CBool area_rtl = cui__prev_rtl(ui, area_id);
+        cui__edit_result er = cui__edit_logic(ui, id, e, buf, cap, multiline, password, ((CBool)(((unchecked((int)(o->read_only))) != 0) || ((unchecked((int)(disabled))) != 0))), area, font, size, line_h, rf, area_rtl);
         float wheel = ((float)(((((((unchecked((int)(multiline))) != 0) && (!(((unchecked((int)(disabled))) != 0) )     ))) && ((area.h > 0)))) ? cui__take_vertical_wheel(ui, area_id) : (float)(0)));
         if (((wheel != 0)))
         {
             cui_text_layout_line* wl = null;
-            int wn = cui__edit_lines(ui, font, size, buf, (int)strlen(buf), area.w, &wl);
+            int wn = cui__edit_lines(ui, font, size, buf, (int)strlen(buf), area.w, password, &wl);
             float total = wn * line_h;
             e->scroll_y = cui__clampf(e->scroll_y - wheel * 40, 0, ((float)(((0 > total - area.h)) ? (float)(0) : total - area.h)));
         }
@@ -3716,7 +4767,7 @@ public static unsafe partial class Cui
         CBool has_error = ((CBool)((((void*)(o->error)) != null) && ((*o->error) != 0)));
         float h = ((float)(((unchecked((int)(multiline))) != 0) ? ((float)(((o->height > 0)) ? o->height : (float)(96))) : cui__control_height(ui, o->size)));
         int outer = -1;
-        if (((((style == (int)__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED)) && (((((((void*)(o->label)) != null) || (((void*)(o->hint)) != null))) || (((void*)(o->error)) != null))))))
+        if (((((style == (int)__DotCcEnum_5F5F446F744363547970656465665F34394245423144453146343630423834314136414442314445334337463233304534413131303846323042414436324135363041314646393645433339464139.CUI__FIELD_BOXED)) && (((((((void*)(o->label)) != null) || (((void*)(o->hint)) != null))) || (((void*)(o->error)) != null))))))
         {
             outer = cui__node_new(ui, 0);
             ui->nodes[outer].gap = 6;
@@ -3737,7 +4788,7 @@ public static unsafe partial class Cui
             bn->min_h = 80;
         bn->w = (((outer >= 0)) ? new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } : ((((int)o->width.kind) != 0) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }));
         bn->min_w = 80;
-        if (((style == (int)__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED)))
+        if (((style == (int)__DotCcEnum_5F5F446F744363547970656465665F34394245423144453146343630423834314136414442314445334337463233304534413131303846323042414436324135363041314646393645433339464139.CUI__FIELD_BOXED)))
         {
             float rad = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f));
             bn->radius = new cui_corners { tl = rad, tr = rad, br = rad, bl = rad };
@@ -3806,7 +4857,7 @@ public static unsafe partial class Cui
         if (((unchecked((int)(multiline))) != 0))
         {
             cui_rect a = area;
-            p->line_count = cui__edit_lines(ui, font, size, p->buf, len, ((float)(((a.w > 0)) ? a.w : (float)(200))), &p->lines);
+            p->line_count = cui__edit_lines(ui, font, size, p->buf, len, ((float)(((a.w > 0)) ? a.w : (float)(200))), password, &p->lines);
         }
         an_->paint = ((delegate*<cui_ctx*, cui_node*, void*, void>)(((((unchecked((int)(multiline))) != 0) && (!(((unchecked((int)(disabled))) != 0) )     ))) ? (delegate*<cui_ctx*, cui_node*, void*, void>)(DotCcPointers.cui__paint_scrollable_edit__unit_45BB154C14C87AB5226282A0343476AF393CC5F6B36B8A13E8299B31FECC823C) : (delegate*<cui_ctx*, cui_node*, void*, void>)(DotCcPointers.cui__paint_edit__unit_45BB154C14C87AB5226282A0343476AF393CC5F6B36B8A13E8299B31FECC823C)));
         an_->paint_data = p;
@@ -3824,7 +4875,7 @@ public static unsafe partial class Cui
             memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
             bo.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
             cui_push_id_int(ui, (int)id);
-            if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1234 /*""*/), &bo)))) != 0))
+            if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1241 /*""*/), &bo)))) != 0))
             {
                 cui__undo_push(ui, e, buf);
                 e->last_edit = 0;
@@ -3847,10 +4898,10 @@ public static unsafe partial class Cui
             memset(&bo__1, 0, ((ulong)(sizeof(cui_button_opts))));
             bo__1.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
             bo__1.color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED, g = 0xC5, b = 0x1D, a = 0 };
-            bo__1.tooltip = ((byte*)(((unchecked((int)(e->show_password))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S1227 /*"Hide password"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S811 /*"Show password"*/)));
+            bo__1.tooltip = ((byte*)(((unchecked((int)(e->show_password))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S1234 /*"Hide password"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S817 /*"Show password"*/)));
             bo__1.disabled = disabled;
             cui_push_id_int(ui, (int)id);
-            if (((unchecked((int)(cui_icon_button_ex(ui, ((byte*)(((unchecked((int)(e->show_password))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S636 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S733 /*""*/))), &bo__1)))) != 0))
+            if (((unchecked((int)(cui_icon_button_ex(ui, ((byte*)(((unchecked((int)(e->show_password))) != 0) ? (DotCcLiterals.Pointer + DotCcLiterals.S643 /*""*/) : (DotCcLiterals.Pointer + DotCcLiterals.S740 /*""*/))), &bo__1)))) != 0))
                 e->show_password = (((unchecked((int)(e->show_password))) != 0) ? 0 : 1);
             cui_pop_id(ui);
             cui_node* cb__1 = &ui->nodes[ui->last_node];
@@ -3859,7 +4910,7 @@ public static unsafe partial class Cui
             ui->nodes[box].pad[1] = 6;
         }
         cui__close(ui);
-        if (((((((style == (int)__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED)) && ((e->focus > 0.01f)))) && ((unchecked((int)(ui->focus_visible))) != 0))))
+        if (((((((style == (int)__DotCcEnum_5F5F446F744363547970656465665F34394245423144453146343630423834314136414442314445334337463233304534413131303846323042414436324135363041314646393645433339464139.CUI__FIELD_BOXED)) && ((e->focus > 0.01f)))) && ((unchecked((int)(ui->focus_visible))) != 0))))
         {
             float* fa = (float*)(cui__frame_alloc(ui, 4UL));
             *fa = e->focus;
@@ -3875,885 +4926,6 @@ public static unsafe partial class Cui
         ui->last_id = id;
         ui->text_unshaped = unshaped;
         return flags;
-    }
-
-
-
-    public static unsafe int cui_input_ex(cui_ctx* ui, byte* id, byte* buf, ulong cap, cui_input_opts* o)
-    {
-        return cui__text_field(ui, cui_make_id(ui, id), buf, cap, o, 0, (int)(__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED), null);
-    }
-
-
-
-    public static unsafe int cui_textarea_ex(cui_ctx* ui, byte* id, byte* buf, ulong cap, cui_input_opts* o)
-    {
-        return cui__text_field(ui, cui_make_id(ui, id), buf, cap, o, 1, (int)(__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED), null);
-    }
-
-
-
-    public static unsafe int cui_search_ex(cui_ctx* ui, byte* id, byte* buf, ulong cap, cui_input_opts* o)
-    {
-        cui_input_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_input_opts))));
-        if ((((void*)(o)) != null))
-            d = *o;
-        d.clearable = 1;
-        if ((!((((void*)(d.placeholder)) != null) )     ))
-            d.placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S75 /*"Search"*/);
-        return cui__text_field(ui, cui_make_id(ui, id), buf, cap, &d, 0, (int)(__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED), (DotCcLiterals.Pointer + DotCcLiterals.S655 /*""*/));
-    }
-
-
-
-    public static unsafe CBool cui_number_ex(cui_ctx* ui, byte* id_str, double* value, double min, double max, cui_number_opts* o)
-    {
-        cui_number_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_number_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        uint id = cui_make_id(ui, id_str);
-        cui__number_state* st = (cui__number_state*)(cui_state(ui, id ^ 0x4E554Du, ((ulong)(sizeof(cui__number_state)))));
-        double step = ((double)(((o->step > 0)) ? o->step : (double)(1)));
-        double old = *value;
-        CBool focused = ((CBool)(ui->focus == id));
-        if ((((!(((unchecked((int)(st->init))) != 0) )     ) || (((!(((unchecked((int)(focused))) != 0) )     ) && ((st->last != *value)))))))
-        {
-            snprintf(st->text, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S869 /*"%.*f"*/)).Arg(o->decimals).Arg(*value).Done();
-            st->last = *value;
-            st->init = 1;
-        }
-        int col = -1;
-        if ((((void*)(o->label)) != null))
-        {
-            col = cui__node_new(ui, 0);
-            ui->nodes[col].gap = 6;
-            cui__soft_width(&ui->nodes[col], o->width, 160);
-            cui__open(ui, col);
-            cui__field_label(ui, o->label);
-        }
-        int row = cui__node_new(ui, 0);
-        cui_node* rn = &ui->nodes[row];
-        rn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        rn->gap = 0;
-        rn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        if (((col >= 0)))
-            rn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        else
-            cui__soft_width(rn, o->width, 160);
-        cui__open(ui, row);
-        cui_input_opts io = default;
-        memset(&io, 0, ((ulong)(sizeof(cui_input_opts))));
-        io.disabled = o->disabled;
-        int f = cui__text_field(ui, id, st->text, ((ulong)((64 * sizeof(byte)))), &io, 0, (int)(__DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333.CUI__FIELD_BOXED), null);
-        if (((f & 1) != 0))
-        {
-            byte* end = null;
-            double v = strtod(st->text, &end);
-            if (((((((end != st->text)) && ((*end == 0)))) && ((isfinite(v)) != 0))))
-                *value = v;
-        }
-        if (((ui->focus == id)))
-        {
-            if (((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0))
-                *value += step * ((int)(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0) ? 10 : 1));
-            if (((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0))
-                *value -= step * ((int)(((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) != 0) ? 10 : 1));
-        }
-        cui__close(ui);
-        {
-            cui_node* rown = &ui->nodes[row];
-            int field = rown->first;
-            if (((field >= 0)))
-            {
-                cui_node* fn = &ui->nodes[field];
-                fn->pad[1] = 4;
-                cui__open(ui, field);
-                if ((((void*)(o->suffix)) != null))
-                {
-                    int t = cui__text_node(ui, o->suffix, -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-                    ui->nodes[t].line_height = 1.3f;
-                }
-                cui_button_opts bo = default;
-                memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
-                bo.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
-                bo.disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((*value <= min))));
-                bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S476 /*"Decrease"*/);
-                cui_push_id(ui, id_str);
-                if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1184 /*""*/), &bo)))) != 0))
-                {
-                    *value -= step;
-                }
-                ui->nodes[ui->last_node].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)26 };
-                ui->nodes[ui->last_node].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)26 };
-                bo.disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((*value >= max))));
-                bo.tooltip = (DotCcLiterals.Pointer + DotCcLiterals.S1067 /*"Increase"*/);
-                if (((unchecked((int)(cui_icon_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S525 /*""*/), &bo)))) != 0))
-                {
-                    *value += step;
-                }
-                ui->nodes[ui->last_node].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)26 };
-                ui->nodes[ui->last_node].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)26 };
-                cui_pop_id(ui);
-                cui__close(ui);
-            }
-        }
-        if (((col >= 0)))
-            cui__close(ui);
-        if (((*value < min)))
-            *value = min;
-        if (((*value > max)))
-            *value = max;
-        if (((((f & (2 | 8)) != 0) || ((((*value != old)) && (!(((f & 1) != 0) )     ))))))
-        {
-            byte* canonical = stackalloc byte[64];
-            snprintf(canonical, unchecked((int)(((ulong)((64 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S869 /*"%.*f"*/)).Arg(o->decimals).Arg(*value).Done();
-            if (((strcmp(st->text, canonical) != 0)))
-            {
-                int len = (int)strlen(canonical);
-                memcpy(st->text, canonical, (ulong)len + (ulong)(1));
-                cui_edit_state* edit = (cui_edit_state*)(cui_state(ui, id, ((ulong)(sizeof(cui_edit_state)))));
-                edit->cursor = edit->anchor = len;
-                edit->scroll_x = 0;
-                cui_request_redraw(ui);
-            }
-        }
-        st->last = *value;
-        ui->last_id = id;
-        return ((CBool)(*value != old));
-    }
-
-
-
-    public static unsafe void cui__edit_attach(cui_ctx* ui, uint id, cui_edit_state* e)
-    {
-        if (((unchecked((int)(e->init))) != 0))
-            return;
-        e->init = 1;
-        e->preferred_x = -1;
-        cui__state_set_dtor(ui, id, DotCcPointers.cui__edit_dtor__unit_45BB154C14C87AB5226282A0343476AF393CC5F6B36B8A13E8299B31FECC823C);
-    }
-
-
-
-    public static unsafe void cui__edit_undo_push(cui_ctx* ui, cui_edit_state* e, byte* buf, int kind)
-    {
-        cui__undo_push_kind(ui, e, buf, kind);
-    }
-
-
-
-    public static unsafe int cui__edit_insert(byte* buf, int* len, ulong cap, int pos, byte* s, int n)
-    {
-        return cui__insert(buf, len, cap, pos, s, n, 1);
-    }
-
-
-
-    public static unsafe void cui__edit_delete(byte* buf, int* len, int a, int b)
-    {
-        cui__delete_range(buf, len, a, b);
-    }
-
-
-
-    public static unsafe CBool cui__edit_is_word(byte c)
-    {
-        return cui__is_word(c);
-    }
-
-
-
-    public static unsafe int cui__edit_word_left(byte* s, int pos)
-    {
-        return cui__word_left(s, pos);
-    }
-
-
-
-    public static unsafe int cui__edit_word_right(byte* s, int len, int pos)
-    {
-        return cui__word_right(s, len, pos);
-    }
-
-
-
-    public static unsafe cui_popup* cui__popup_get(cui_ctx* ui, uint id, CBool create)
-    {
-        for (int i = 0; ((i < ui->popup_count)); i++)
-            if (((((cui_popup*)&ui->popups)[i].id == id)))
-                return &((cui_popup*)&ui->popups)[i];
-        if ((!(((unchecked((int)(create))) != 0) )     ))
-            return null;
-        for (int i__1 = 0; ((i__1 < ui->popup_count)); i__1++)
-        {
-            cui_popup* p = &((cui_popup*)&ui->popups)[i__1];
-            if ((((((!(((unchecked((int)(p->open))) != 0) )     ) && ((p->s.x <= 0.001f)))) && ((ui->frame - p->last_frame > (ulong)(2))))))
-            {
-                memset(p, 0, ((ulong)(sizeof(cui_popup))));
-                p->id = id;
-                return p;
-            }
-        }
-        if (((ui->popup_count >= 32)))
-            return null;
-        cui_popup* p__1 = &((cui_popup*)&ui->popups)[ui->popup_count++];
-        memset(p__1, 0, ((ulong)(sizeof(cui_popup))));
-        p__1->id = id;
-        return p__1;
-    }
-
-
-
-    public static unsafe void cui__popup_set(cui_ctx* ui, uint id, CBool open)
-    {
-        cui_popup* p = cui__popup_get(ui, id, 1);
-        if ((!((((void*)(p)) != null) )     ))
-            return;
-        if (((((unchecked((int)(open))) != 0) && (!(((unchecked((int)(p->open))) != 0) )     ))))
-        {
-            p->opened_frame = ui->frame;
-            p->z = 1000 + ++ui->layer_seq;
-            cui__menu_nav* nav = (cui__menu_nav*)(cui_state(ui, id ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))));
-            nav->highlight = -1;
-            nav->keyboard = 0;
-        }
-        p->open = open;
-    }
-
-
-
-    public static unsafe void cui__close_all_popups(cui_ctx* ui)
-    {
-        for (int i = 0; ((i < ui->popup_count)); i++)
-            ((cui_popup*)&ui->popups)[i].open = 0;
-    }
-
-
-
-    public static unsafe CBool cui__popup_is_topmost(cui_ctx* ui, cui_popup* me)
-    {
-        for (int i = 0; ((i < ui->popup_count)); i++)
-        {
-            cui_popup* p = &((cui_popup*)&ui->popups)[i];
-            if (((((((p != me)) && ((unchecked((int)(p->open))) != 0))) && ((p->opened_frame > me->opened_frame)))))
-                return 0;
-        }
-        return ((CBool)(((ui->dialog_depth == 0)) || ((1) != 0)));
-    }
-
-
-
-    public static unsafe CBool cui__layer_is_open_popup_after(cui_ctx* ui, uint layer, cui_popup* me)
-    {
-        for (int i = 0; ((i < ui->popup_count)); i++)
-        {
-            cui_popup* p = &((cui_popup*)&ui->popups)[i];
-            if (((((((p->id == layer)) && ((unchecked((int)(p->open))) != 0))) && ((p->opened_frame >= me->opened_frame)))))
-                return 1;
-        }
-        return 0;
-    }
-
-
-
-    public static unsafe void cui_popover_open(cui_ctx* ui, byte* id)
-    {
-        cui__popup_set(ui, cui_make_id(ui, id), 1);
-    }
-
-
-
-    public static unsafe void cui_popover_close(cui_ctx* ui, byte* id)
-    {
-        cui__popup_set(ui, cui_make_id(ui, id), 0);
-    }
-
-
-
-    public static unsafe void cui_popover_toggle(cui_ctx* ui, byte* id)
-    {
-        uint pid = cui_make_id(ui, id);
-        cui_popup* p = cui__popup_get(ui, pid, 1);
-        if ((((void*)(p)) != null))
-            cui__popup_set(ui, pid, (((unchecked((int)(p->open))) != 0) ? 0 : 1));
-    }
-
-
-
-    public static unsafe CBool cui_popover_is_open(cui_ctx* ui, byte* id)
-    {
-        cui_popup* p = cui__popup_get(ui, cui_make_id(ui, id), 0);
-        return ((CBool)((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0)));
-    }
-
-
-
-    public static unsafe void cui__panel_style(cui_ctx* ui, cui_node* n, float pad)
-    {
-        n->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED];
-        n->border = 1;
-        n->border_color = ((((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK)) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER] : cui_alpha(cui__rgba(0, 0, 0, 255), 0.07f));
-        n->radius = new cui_corners { tl = ui->theme.radius_panel, tr = ui->theme.radius_panel, br = ui->theme.radius_panel, bl = ui->theme.radius_panel };
-        n->elevation = __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING;
-        n->elevation_alpha = 1;
-        n->pad[0] = n->pad[1] = n->pad[2] = n->pad[3] = pad;
-    }
-
-
-
-    public static unsafe CBool cui__popup_begin(cui_ctx* ui, uint id, uint anchor, int placement, float width, float pad, float gap, CBool menu)
-    {
-        cui_popup* p = cui__popup_get(ui, id, 0);
-        if ((!((((void*)(p)) != null) )     ))
-            return 0;
-        p->last_frame = ui->frame;
-        p->parent_layer = ui->current_layer;
-        if (((unchecked((int)(p->open))) != 0))
-        {
-            CBool top = cui__popup_is_topmost(ui, p);
-            if (((((unchecked((int)(top))) != 0) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE)))) != 0))))
-            {
-                p->open = 0;
-                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE] = 0;
-            }
-            if (((((unchecked((int)(((CBool*)&ui->mpressed)[0]))) != 0) || ((unchecked((int)(((CBool*)&ui->mpressed)[1]))) != 0))))
-            {
-                CBool inside = ((CBool)(((ui->hot_layer == id)) || ((unchecked((int)(cui__layer_is_open_popup_after(ui, ui->hot_layer, p)))) != 0)));
-                CBool on_anchor = ((CBool)(((anchor) != 0) && ((ui->hot == anchor))));
-                if ((((((!(((unchecked((int)(inside))) != 0) )     ) && (!(((unchecked((int)(on_anchor))) != 0) )     ))) && ((ui->frame > p->opened_frame)))))
-                    p->open = 0;
-            }
-        }
-        float target = ((float)(((unchecked((int)(p->open))) != 0) ? 1.0f : 0.0f));
-        if (((unchecked((int)(p->open))) != 0))
-            cui__spring(ui, &p->s, target, 0.28f, 0.0f);
-        else
-            cui__spring(ui, &p->s, target, 0.16f, 0.0f);
-        if ((((!(((unchecked((int)(p->open))) != 0) )     ) && ((p->s.x <= 0.01f)))))
-        {
-            p->s.x = 0;
-            p->s.v = 0;
-            return 0;
-        }
-        float t = cui__clampf(p->s.x, 0, 1);
-        p->anchor = anchor;
-        int z = ((int)(((p->z) != 0) ? p->z : 1000 + ++ui->layer_seq));
-        p->z = z;
-        int root = default;
-        if (((unchecked((int)(p->at_mouse))) != 0))
-        {
-            root = cui__float_begin(ui, id, z, 0, 102, 0);
-            ui->nodes[root].fx = p->mouse.x;
-            ui->nodes[root].fy = p->mouse.y;
-        }
-        else
-        {
-            root = cui__float_begin(ui, id, z, anchor, placement, 6);
-        }
-        cui_node* n = &ui->nodes[root];
-        cui__panel_style(ui, n, pad);
-        n->gap = gap;
-        n->flags |= (uint)(2048);
-        if (((width > 0)))
-            n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)width };
-        else
-            if (((((anchor) != 0) && ((unchecked((int)(cui__has_prev_rect(ui, anchor)))) != 0))))
-                n->min_w = cui__prev_rect(ui, anchor).w;
-        n->min_w = ((float)(((n->min_w > ((float)(((unchecked((int)(menu))) != 0) ? 180.0f : 0.0f)))) ? n->min_w : ((float)(((unchecked((int)(menu))) != 0) ? 180.0f : 0.0f))));
-        n->max_h = 420;
-        n->opacity = t;
-        n->scale = 0.96f + (1.0f - 0.96f) * t;
-        CBool up = ((CBool)(((placement >= (int)__DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_TOP_START)) && ((placement <= (int)__DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_TOP_END))));
-        n->ty = (1.0f - t) * ((float)(((unchecked((int)(up))) != 0) ? 6.0f : -6.0f));
-        cui__popup_build* b = &((cui__popup_build*)&ui->pb_stack)[((int)(((ui->pb_depth < 16)) ? ui->pb_depth : 15))];
-        if (((ui->pb_depth < 16)))
-            ui->pb_depth++;
-        b->id = id;
-        b->menu = menu;
-        b->item_index = 0;
-        b->disabled_pushed = (((unchecked((int)(p->open))) != 0) ? 0 : 1);
-        if ((!(((unchecked((int)(p->open))) != 0) )     ))
-            cui_push_disabled(ui, 1);
-        cui_push_id_int(ui, (int)id);
-        if (((unchecked((int)(menu))) != 0))
-        {
-            cui__menu_nav* nav = (cui__menu_nav*)(cui_state(ui, id ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))));
-            nav->prev_item_count = nav->item_count;
-            nav->item_count = 0;
-            if (((((((unchecked((int)(p->open))) != 0) && ((unchecked((int)(cui__popup_is_topmost(ui, p)))) != 0))) && ((nav->prev_item_count > 0)))))
-            {
-                if (((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0))
-                {
-                    nav->highlight = (nav->highlight + 1) % nav->prev_item_count;
-                    nav->keyboard = 1;
-                }
-                if (((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0))
-                {
-                    nav->highlight = ((int)(((nav->highlight <= 0)) ? nav->prev_item_count - 1 : nav->highlight - 1));
-                    nav->keyboard = 1;
-                }
-            }
-        }
-        return 1;
-    }
-
-
-
-    public static unsafe void cui__popup_end(cui_ctx* ui)
-    {
-        if (((ui->pb_depth <= 0)))
-            return;
-        cui__popup_build* b = &((cui__popup_build*)&ui->pb_stack)[--ui->pb_depth];
-        cui_pop_id(ui);
-        if (((unchecked((int)(b->disabled_pushed))) != 0))
-            cui_pop_disabled(ui);
-        cui__float_end(ui);
-    }
-
-
-
-    public static unsafe CBool cui_popover_begin(cui_ctx* ui, byte* id, cui_popover_opts* o)
-    {
-        cui_popover_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_popover_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        uint pid = cui_make_id(ui, id);
-        if ((!((((void*)(cui__popup_get(ui, pid, 0))) != null) )     ))
-            return 0;
-        cui_popup* p = cui__popup_get(ui, pid, 0);
-        uint anchor = ((uint)(((p->anchor) != 0) ? p->anchor : ui->last_id));
-        if (((((unchecked((int)(p->open))) != 0) && ((p->opened_frame == ui->frame)))))
-            anchor = ui->last_id;
-        if ((((!(((p->anchor) != 0) )     ) || ((p->opened_frame + (ulong)(1) >= ui->frame)))))
-            p->anchor = ui->last_id;
-        anchor = p->anchor;
-        return cui__popup_begin(ui, pid, anchor, (int)(o->placement), o->width, ((float)(((o->pad > 0)) ? o->pad : (float)(16))), ((float)(((o->gap > 0)) ? o->gap : (float)(10))), 0);
-    }
-
-
-
-    public static unsafe void cui_popover_end(cui_ctx* ui)
-    {
-        cui__popup_end(ui);
-    }
-
-
-
-    public static unsafe CBool cui_menu_begin(cui_ctx* ui, byte* label, cui_menu_opts* o)
-    {
-        cui_menu_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_menu_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        uint pid = cui_make_id(ui, label) ^ 0x3E40u;
-        cui_popup* p = cui__popup_get(ui, pid, 1);
-        CBool open = ((CBool)((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0)));
-        cui_button_opts bo = default;
-        memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
-        bo.variant = o->variant;
-        bo.icon = o->icon;
-        bo.selected = open;
-        CBool clicked = default;
-        if (((unchecked((int)(o->icon_only))) != 0))
-        {
-            bo.tooltip = label;
-            clicked = cui_icon_button_ex(ui, ((byte*)((((void*)(o->icon)) != null) ? o->icon : (DotCcLiterals.Pointer + DotCcLiterals.S1228 /*""*/))), &bo);
-        }
-        else
-        {
-            bo.icon_right = (DotCcLiterals.Pointer + DotCcLiterals.S582 /*""*/);
-            clicked = cui_button_ex(ui, label, &bo);
-        }
-        ui->nodes[ui->last_node].scale = 1.0f;
-        uint anchor = ui->last_id;
-        CBool key_activate = ((CBool)(((((ui->focus == anchor)) && ((unchecked((int)(ui->focus_visible))) != 0))) && ((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER)))) != 0) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_SPACE)))) != 0)))));
-        if (((((((unchecked((int)(clicked))) != 0) && (((void*)(p)) != null))) && (!(((((unchecked((int)(p->open))) != 0) && ((unchecked((int)(key_activate))) != 0))) )     ))))
-        {
-            cui__popup_set(ui, pid, (((unchecked((int)(p->open))) != 0) ? 0 : 1));
-            p->at_mouse = 0;
-        }
-        if ((((((((((((void*)(p)) != null) && (!(((unchecked((int)(p->open))) != 0) )     ))) && ((ui->focus == anchor)))) && ((unchecked((int)(ui->focus_visible))) != 0))) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0))))
-            cui__popup_set(ui, pid, 1);
-        return cui__popup_begin(ui, pid, anchor, (int)(o->placement), o->width, 6, 0, 1);
-    }
-
-
-
-    public static unsafe void cui_menu_end(cui_ctx* ui)
-    {
-        cui__popup_end(ui);
-    }
-
-
-
-    public static unsafe CBool cui_context_menu_begin(cui_ctx* ui, byte* id)
-    {
-        uint pid = cui_make_id(ui, id) ^ 0xC7Cu;
-        uint anchor = ui->last_id;
-        if (((((((anchor) != 0) && ((ui->hot == anchor)))) && ((unchecked((int)(((CBool*)&ui->mpressed)[(int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_RIGHT]))) != 0))))
-        {
-            cui__close_all_popups(ui);
-            cui__popup_set(ui, pid, 1);
-            cui_popup* p = cui__popup_get(ui, pid, 0);
-            if ((((void*)(p)) != null))
-            {
-                p->at_mouse = 1;
-                p->mouse.x = ui->mx;
-                p->mouse.y = ui->my;
-            }
-        }
-        if ((!((((void*)(cui__popup_get(ui, pid, 0))) != null) )     ))
-            return 0;
-        return cui__popup_begin(ui, pid, anchor, (int)(__DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_BOTTOM_START), 0, 6, 0, 1);
-    }
-
-
-
-    public static unsafe void cui_context_menu_end(cui_ctx* ui)
-    {
-        cui__popup_end(ui);
-    }
-
-
-
-    public static unsafe CBool cui_menu_item_ex(cui_ctx* ui, byte* label, cui_menu_item_opts* o)
-    {
-        cui_menu_item_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_menu_item_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        cui__popup_build* b = ((cui__popup_build*)(((ui->pb_depth > 0)) ? &((cui__popup_build*)&ui->pb_stack)[ui->pb_depth - 1] : null));
-        int index = ((int)((((void*)(b)) != null) ? b->item_index++ : 0));
-        cui__menu_nav* nav = (cui__menu_nav*)(((void*)((((void*)(b)) != null) ? cui_state(ui, b->id ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))) : null)));
-        if ((((void*)(nav)) != null))
-            nav->item_count++;
-        uint id = cui_make_id(ui, label);
-        CBool disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((unchecked((int)(cui_is_disabled(ui)))) != 0)));
-        cui_push_disabled(ui, o->disabled);
-        cui_interact r = cui__interact(ui, id, 0);
-        cui_pop_disabled(ui);
-        if (((((((unchecked((int)(r.hovered))) != 0) && (((void*)(nav)) != null))) && ((((((ui->mx != ui->pmx)) || ((ui->my != ui->pmy)))) || (!(((unchecked((int)(nav->keyboard))) != 0) )     ))))))
-        {
-            nav->highlight = index;
-            nav->keyboard = 0;
-        }
-        CBool hl = ((CBool)((((((void*)(nav)) != null) && ((nav->highlight == index)))) && (!(((unchecked((int)(disabled))) != 0) )     )));
-        cui__item_state* st = (cui__item_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__item_state)))));
-        cui__tween(ui, &st->hover, ((float)(((unchecked((int)(hl))) != 0) ? 1.0f : 0.0f)), 0.10f);
-        int i = cui__node_new(ui, id);
-        cui_node* n = &ui->nodes[i];
-        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        n->gap = 10;
-        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)32 };
-        n->pad[1] = 10;
-        n->pad[3] = 10;
-        n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        n->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_STRETCH);
-        n->radius = new cui_corners { tl = ((float)(((6.0f > ui->theme.radius_panel - 6.0f)) ? 6.0f : ui->theme.radius_panel - 6.0f)), tr = ((float)(((6.0f > ui->theme.radius_panel - 6.0f)) ? 6.0f : ui->theme.radius_panel - 6.0f)), br = ((float)(((6.0f > ui->theme.radius_panel - 6.0f)) ? 6.0f : ui->theme.radius_panel - 6.0f)), bl = ((float)(((6.0f > ui->theme.radius_panel - 6.0f)) ? 6.0f : ui->theme.radius_panel - 6.0f)) };
-        cui_color hover_bg = (((unchecked((int)(o->danger))) != 0) ? cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER], 0.1f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACTIVE]);
-        n->bg = cui_alpha(hover_bg, st->hover);
-        n->opacity = ((float)(((unchecked((int)(disabled))) != 0) ? 0.45f : 1.0f));
-        cui__mark_interactive(ui, i, 0);
-        if (((((unchecked((int)(r.hovered))) != 0) && (!(((unchecked((int)(disabled))) != 0) )     ))))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        cui__open(ui, i);
-        cui_color fg = (((unchecked((int)(o->danger))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
-        if ((((void*)(o->icon)) != null))
-            cui__icon_node(ui, o->icon, 16, (((unchecked((int)(o->danger))) != 0) ? fg : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]));
-        float ts = ((float)(((o->text_size > 0)) ? o->text_size : ui->theme.text_body));
-        if (((o->text_size > 0)))
-            ui->nodes[i].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)((float)(((32.0f > roundf(cui__fs(ui, ts)) + 20)) ? 32.0f : roundf(cui__fs(ui, ts)) + 20)) };
-        int t = cui__text_node(ui, label, cui__display_len(label), o->font, cui__fs(ui, ts), fg, 0);
-        ui->nodes[t].line_height = 1.3f;
-        ui->nodes[t].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        if ((((void*)(o->shortcut)) != null))
-        {
-            int s = cui__text_node(ui, o->shortcut, -1, 0, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-            ui->nodes[s].line_height = 1.3f;
-        }
-        if (((unchecked((int)(o->@checked))) != 0))
-            cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1455 /*""*/), 16, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND]);
-        cui__close(ui);
-        CBool chosen = ((CBool)((!(((unchecked((int)(disabled))) != 0) )     ) && ((((unchecked((int)(r.clicked))) != 0) || ((((unchecked((int)(hl))) != 0) && ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ENTER)))) != 0)))))));
-        if (((unchecked((int)(chosen))) != 0))
-        {
-            cui__close_all_popups(ui);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ENTER] = 0;
-        }
-        return chosen;
-    }
-
-
-
-    public static unsafe void cui_menu_separator(cui_ctx* ui)
-    {
-        int box = cui__node_new(ui, 0);
-        ui->nodes[box].pad[0] = ui->nodes[box].pad[2] = 4;
-        ui->nodes[box].pad[1] = ui->nodes[box].pad[3] = 4;
-        cui__open(ui, box);
-        int l = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)1 });
-        ui->nodes[l].bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        cui__close(ui);
-    }
-
-
-
-    public static unsafe void cui_menu_label(cui_ctx* ui, byte* text)
-    {
-        int box = cui__node_new(ui, 0);
-        ui->nodes[box].pad[0] = 8;
-        ui->nodes[box].pad[2] = 4;
-        ui->nodes[box].pad[3] = 10;
-        cui__open(ui, box);
-        int t = cui__text_node(ui, text, -1, 1, cui__fs(ui, ui->theme.text_sm), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-        ui->nodes[t].line_height = 1.3f;
-        cui__close(ui);
-    }
-
-
-
-    public static unsafe void cui__select_refocus(cui_ctx* ui, uint trigger, uint search, CBool search_open, CBool disabled)
-    {
-        if (((((ui->focus != search)) || ((unchecked((int)(search_open))) != 0))))
-            return;
-        ui->focus = ((uint)(((unchecked((int)(disabled))) != 0) ? (uint)(0) : trigger));
-        ui->edit = null;
-    }
-
-
-
-    public static unsafe CBool cui_select_ex(cui_ctx* ui, byte* id_str, byte** items, int count, int* index, cui_select_opts* o)
-    {
-        cui_select_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_select_opts))));
-        if ((!((((void*)(o)) != null) )     ))
-            o = &d;
-        uint id = cui_make_id(ui, id_str);
-        uint pid = id ^ 0x5E1Eu;
-        cui__select_state* st = (cui__select_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__select_state)))));
-        cui_popup* p = cui__popup_get(ui, pid, 1);
-        CBool disabled = ((CBool)(((unchecked((int)(o->disabled))) != 0) || ((unchecked((int)(cui_is_disabled(ui)))) != 0)));
-        cui_push_disabled(ui, disabled);
-        cui_interact r = cui__interact(ui, id, 1);
-        cui_pop_disabled(ui);
-        CBool open = ((CBool)((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0)));
-        if (((((((unchecked((int)(r.clicked))) != 0) && (((void*)(p)) != null))) && (!(((((unchecked((int)(open))) != 0) && ((unchecked((int)(r.keyboard_activate))) != 0))) )     ))))
-        {
-            cui__popup_set(ui, pid, (((unchecked((int)(open))) != 0) ? 0 : 1));
-            p->at_mouse = 0;
-            st->query[0] = 0;
-            if ((!(((unchecked((int)(open))) != 0) )     ))
-            {
-                cui__menu_nav* nav = (cui__menu_nav*)(cui_state(ui, pid ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))));
-                nav->highlight = *index;
-                if (((unchecked((int)(r.keyboard_activate))) != 0))
-                    ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ENTER] = 0;
-            }
-        }
-        if ((((((((((void*)(p)) != null) && (!(((unchecked((int)(p->open))) != 0) )     ))) && ((unchecked((int)(r.focus_visible))) != 0))) && ((((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))) != 0) || ((unchecked((int)(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))) != 0))))))
-        {
-            cui__popup_set(ui, pid, 1);
-            cui__menu_nav* nav__1 = (cui__menu_nav*)(cui_state(ui, pid ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))));
-            nav__1->highlight = *index;
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_DOWN] = ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_UP] = 0;
-        }
-        open = ((CBool)((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0)));
-        cui__tween(ui, &st->hover, ((float)(((unchecked((int)(r.hovered))) != 0) ? 1.0f : 0.0f)), 0.14f);
-        cui__tween(ui, &st->focus, ((float)(((((unchecked((int)(r.focus_visible))) != 0) || ((unchecked((int)(open))) != 0))) ? 1.0f : 0.0f)), 0.14f);
-        int old = *index;
-        int col = -1;
-        if ((((void*)(o->label)) != null))
-        {
-            col = cui__node_new(ui, 0);
-            ui->nodes[col].gap = 6;
-            ui->nodes[col].w = ((((int)o->width.kind) != 0) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
-            cui__open(ui, col);
-            cui__field_label(ui, o->label);
-        }
-        float h = cui__control_height(ui, __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_MD);
-        int i = cui__node_new(ui, id);
-        cui_node* n = &ui->nodes[i];
-        n->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
-        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
-        n->gap = 8;
-        n->h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)h };
-        if (((col >= 0)))
-            n->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        else
-            cui__soft_width(n, o->width, 220);
-        n->pad[1] = 10.0f;
-        n->pad[3] = 12.0f;
-        n->radius = new cui_corners { tl = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f)), tr = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f)), br = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f)), bl = ((float)(((ui->theme.radius_control < h * 0.5f)) ? ui->theme.radius_control : h * 0.5f)) };
-        n->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE];
-        n->border = 1;
-        cui_color border = cui__control_edge(ui, st->hover);
-        n->border_color = cui_mix(border, cui__edge_on(ui), ((float)(((unchecked((int)(open))) != 0) ? 1.0f : 0.0f)));
-        n->opacity = ((float)(((unchecked((int)(disabled))) != 0) ? 0.45f : 1.0f));
-        cui__mark_interactive(ui, i, 1);
-        if (((unchecked((int)(r.hovered))) != 0))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_HAND);
-        cui__open(ui, i);
-        CBool has = ((CBool)(((*index >= 0)) && ((*index < count))));
-        if (((((((unchecked((int)(has))) != 0) && (((void*)(o->icons)) != null))) && (((void*)(o->icons[*index])) != null))))
-            cui__icon_node(ui, o->icons[*index], 16, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
-        byte* shown = ((byte*)(((unchecked((int)(has))) != 0) ? items[*index] : ((byte*)((((void*)(o->placeholder)) != null) ? o->placeholder : (DotCcLiterals.Pointer + DotCcLiterals.S595 /*"Select"*/)))));
-        int t = cui__text_node(ui, shown, -1, 0, cui__fs(ui, ui->theme.text_body), (((unchecked((int)(has))) != 0) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]), 0);
-        ui->nodes[t].line_height = 1.3f;
-        ui->nodes[t].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
-        cui__icon_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S775 /*""*/), 16, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED]);
-        cui__close(ui);
-        if (((unchecked((int)(r.focus_visible))) != 0))
-        {
-            float* fa = (float*)(cui__frame_alloc(ui, 4UL));
-            *fa = 1;
-            ui->nodes[i].paint_data = fa;
-            ui->nodes[i].paint = DotCcPointers.cui__paint_focus_ring_node;
-            ui->nodes[i].flags |= (uint)(4096);
-        }
-        if (((col >= 0)))
-            cui__close(ui);
-        ui->last_id = id;
-        cui_push_id_int(ui, (int)pid);
-        uint sid = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1652 /*"#q"*/));
-        cui_pop_id(ui);
-        CBool building = cui__popup_begin(ui, pid, id, (int)(__DotCcEnum_6375695F706C6163656D656E74.CUI_PLACE_BOTTOM_START), 0, 6, 0, 1);
-        cui__select_refocus(ui, id, sid, ((CBool)((((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0))) && ((unchecked((int)(o->searchable))) != 0))), disabled);
-        if (((unchecked((int)(building))) != 0))
-        {
-            if (((unchecked((int)(o->searchable))) != 0))
-            {
-                cui_input_opts io = default;
-                memset(&io, 0, ((ulong)(sizeof(cui_input_opts))));
-                io.placeholder = (DotCcLiterals.Pointer + DotCcLiterals.S75 /*"Search"*/);
-                io.size = __DotCcEnum_6375695F636F6E74726F6C5F73697A65.CUI_SIZE_SM;
-                io.autofocus = p->open;
-                if (((((unchecked((int)(p->open))) != 0) && ((p->opened_frame == ui->frame - (ulong)(1))))))
-                    ui->focus = sid;
-                int box = cui__node_new(ui, 0);
-                ui->nodes[box].pad[0] = 2;
-                ui->nodes[box].pad[2] = 4;
-                cui__open(ui, box);
-                cui__text_field(ui, sid, st->query, ((ulong)((96 * sizeof(byte)))), &io, 0, 0, (DotCcLiterals.Pointer + DotCcLiterals.S655 /*""*/));
-                cui__close(ui);
-            }
-            cui__menu_nav* nav__2 = (cui__menu_nav*)(cui_state(ui, pid ^ 0x4E4156u, ((ulong)(sizeof(cui__menu_nav)))));
-            int shown_count = 0;
-            cui_box sb = default;
-            memset(&sb, 0, ((ulong)(sizeof(cui_box))));
-            sb.height = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 };
-            sb.max_height = 300;
-            uint scid = cui_make_id(ui, (DotCcLiterals.Pointer + DotCcLiterals.S465 /*"#list"*/));
-            cui__scroll_begin_ex(ui, scid, &sb, 0);
-            ui->nodes[cui__current(ui)].h = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT, value = 0 };
-            ui->nodes[cui__current(ui)].min_h = 0;
-            for (int k = 0; ((k < count)); k++)
-            {
-                if (((((unchecked((int)(o->searchable))) != 0) && (!(((unchecked((int)(cui__contains_ci(items[k], st->query)))) != 0) )     ))))
-                    continue;
-                cui_menu_item_opts mo = default;
-                memset(&mo, 0, ((ulong)(sizeof(cui_menu_item_opts))));
-                mo.@checked = ((CBool)(k == *index));
-                mo.icon = ((byte*)((((void*)(o->icons)) != null) ? o->icons[k] : null));
-                cui_push_id_int(ui, k);
-                if (((unchecked((int)(cui_menu_item_ex(ui, items[k], &mo)))) != 0))
-                    *index = k;
-                cui_pop_id(ui);
-                shown_count++;
-            }
-            if (((shown_count == 0)))
-            {
-                int e = cui__node_new(ui, 0);
-                ui->nodes[e].pad[0] = ui->nodes[e].pad[2] = 10;
-                ui->nodes[e].pad[3] = 10;
-                cui__open(ui, e);
-                cui__text_node(ui, (DotCcLiterals.Pointer + DotCcLiterals.S166 /*"No results"*/), -1, 0, cui__fs(ui, ui->theme.text_body), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
-                cui__close(ui);
-            }
-            ;
-            cui__scroll_end_ex(ui);
-            cui__popup_end(ui);
-        }
-        cui__select_refocus(ui, id, sid, ((CBool)((((((void*)(p)) != null) && ((unchecked((int)(p->open))) != 0))) && ((unchecked((int)(o->searchable))) != 0))), disabled);
-        return ((CBool)(*index != old));
-    }
-
-
-
-    public static unsafe cui__tooltip_state* cui__tooltip_get(cui_ctx* ui)
-    {
-        return (cui__tooltip_state*)(cui_state(ui, 0x7001717u, ((ulong)(sizeof(cui__tooltip_state)))));
-    }
-
-
-
-    public static unsafe void cui_tooltip(cui_ctx* ui, byte* text)
-    {
-        uint anchor = ui->last_id;
-        if ((((!(((anchor) != 0) )     ) || (!((((void*)(text)) != null) )     ))))
-            return;
-        cui__tooltip_state* tt = cui__tooltip_get(ui);
-        CBool hovered = ((CBool)(((((ui->hot == anchor)) && ((ui->active == (uint)(0))))) && (!(((unchecked((int)(((CBool*)&ui->mdown)[0]))) != 0) )     )));
-        if (((unchecked((int)(hovered))) != 0))
-        {
-            if (((ui->tooltip_id != anchor)))
-            {
-                ui->tooltip_id = anchor;
-                ui->hover_start = ui->time;
-            }
-            CBool warm = ((CBool)(((tt->last_shown > 0)) && ((ui->time - tt->last_shown < 0.4))));
-            float delay = ((float)(((unchecked((int)(warm))) != 0) ? 0.0f : 0.55f));
-            if (((ui->time - ui->hover_start >= delay)))
-            {
-                snprintf(tt->text, unchecked((int)(((ulong)((256 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/)).Arg(text).Done();
-                tt->anchor = anchor;
-                tt->visible = 1;
-                tt->passive = 0;
-            }
-            else
-            {
-                cui__wakeup_after(ui, (float)(delay - (ui->time - ui->hover_start)) + 0.01f);
-            }
-        }
-        else
-            if (((ui->tooltip_id == anchor)))
-            {
-                ui->tooltip_id = 0;
-            }
-    }
-
-
-
-    public static unsafe void cui__tooltip_passive(cui_ctx* ui, uint anchor, byte* text)
-    {
-        cui__tooltip_state* tt = cui__tooltip_get(ui);
-        if (((((unchecked((int)(tt->visible))) != 0) && (!(((unchecked((int)(tt->passive))) != 0) )     ))))
-            return;
-        if (((ui->active != (uint)(0))))
-            return;
-        if (((ui->hot_layer != ui->current_layer)))
-            return;
-        if (((ui->tooltip_id != anchor)))
-        {
-            ui->tooltip_id = anchor;
-            ui->hover_start = ui->time;
-        }
-        CBool warm = ((CBool)(((tt->last_shown > 0)) && ((ui->time - tt->last_shown < 0.4))));
-        float delay = ((float)(((unchecked((int)(warm))) != 0) ? 0.0f : 0.7f));
-        if (((ui->time - ui->hover_start >= delay)))
-        {
-            snprintf(tt->text, unchecked((int)(((ulong)((256 * sizeof(byte)))))), (DotCcLiterals.Pointer + DotCcLiterals.S310 /*"%s"*/)).Arg(text).Done();
-            tt->anchor = anchor;
-            tt->visible = 1;
-            tt->passive = 1;
-        }
-        else
-        {
-            cui__wakeup_after(ui, (float)(delay - (ui->time - ui->hover_start)) + 0.01f);
-        }
     }
 
 

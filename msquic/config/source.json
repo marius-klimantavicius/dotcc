@@ -1,12 +1,12 @@
 {
   "repository": "https://github.com/microsoft/msquic",
   "ref": "main",
-  "commit": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
-  "commit_date": "2026-11-25T17:37:10Z",
-  "subject": "Fix dead LibFuzzer link in fuzzing README (#6502)",
-  "downloaded_at": "2026-11-26T16:57:11.168687+00:00",
-  "url": "https://codeload.github.com/microsoft/msquic/tar.gz/aa31c3f8641934653a8acfe5f4d22b2465b7d509",
-  "archive": "msquic-aa31c3f8641934653a8acfe5f4d22b2465b7d509.tar.gz",
-  "sha256": "848b806195e52a8fc4afd102db869e0666e8e4ce93eebe426c85213dac59cddd",
-  "directory": "msquic-aa31c3f8641934653a8acfe5f4d22b2465b7d509"
+  "commit": "26aef1155cc92466bd1d9e462343737dc1dcb36a",
+  "commit_date": "2026-12-17T20:10:50Z",
+  "subject": "Install pkg-config in the Ubuntu 22.04 cross-build image (#6620)",
+  "downloaded_at": "2026-12-26T08:29:34.781069+00:00",
+  "url": "https://codeload.github.com/microsoft/msquic/tar.gz/26aef1155cc92466bd1d9e462343737dc1dcb36a",
+  "archive": "msquic-26aef1155cc92466bd1d9e462343737dc1dcb36a.tar.gz",
+  "sha256": "b3533113759d033b6fc3e281cb8e25d97a312f35803dc534851e52d0a747c6aa",
+  "directory": "msquic-26aef1155cc92466bd1d9e462343737dc1dcb36a"
 }

@@ -201,7 +201,7 @@ public partial struct KeyCombo
 
 public static class ManagedCuiInfo
 {
-    public const string UpstreamVersion = "1.5.0";
+    public const string UpstreamVersion = global::Managed.Forms.Cui.CUI_VERSION_STRING;
     public const int FeatureFlagEnvironments = 8;
     public const int ReorderCapacity = 256;
     public const int Changed = 1, Submitted = 2, Focused = 4, Blurred = 8;

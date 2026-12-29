@@ -6,8 +6,8 @@ source copied into `src/Glfw`. The same library selects Windows x64 or Linux
 x64/X11 at runtime. Native CUI and native GLFW are not product dependencies.
 The pinned source and feature profile are in `config/`.
 
-The current pin is [CUI **1.5.0**](https://github.com/yappologistic/CUI/releases/tag/v1.5.0)
-at revision `f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3`. The campaign uses opt-in root-relative
+The current pin is [CUI **1.6.0**](https://github.com/yappologistic/CUI/releases/tag/v1.6.0)
+at revision `29d34e4ba6194511325eec8626993536b2118cc8`. The campaign uses opt-in root-relative
 compiler identities, first qualified in the [tagged 1.4.0 refresh](docs/UPSTREAM-1.4.md).
 The [shared grid repair](docs/GRID-VALIDATION.md) adds persistent resize markers
 and a draggable horizontal scrollbar, with focused native/product comparisons.

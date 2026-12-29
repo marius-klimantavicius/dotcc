@@ -1,21 +1,23 @@
 # picotls source snapshot
 
 The campaign tracks the official repository's `master` branch. The snapshot
-below was selected on 2026-11-26.
+below was selected on 2026-12-26.
 
 | Item | Recorded value |
 | --- | --- |
 | Repository | https://github.com/h2o/picotls |
-| Commit | `e999a3d9980843905b6c3b0f519c8a59fa45efdb` |
-| Commit time | `2026-11-17T23:09:17Z` |
-| Commit subject | Merge pull request #698 from Rockyrok77/inner-plaintext-overflow |
-| Archive | https://codeload.github.com/h2o/picotls/tar.gz/e999a3d9980843905b6c3b0f519c8a59fa45efdb |
-| Archive SHA-256 | `c32fee80bc4bd7b742d8e5bc016793e73f97064b63c6c2f187b2af0e6de9d193` |
-| Local extraction | `picotls/ref/picotls-e999a3d9980843905b6c3b0f519c8a59fa45efdb/` |
+| Commit | `599baf2fed416f9d2acad15eb99b5489c96492ce` |
+| Commit time | `2026-12-09T08:59:19Z` |
+| Commit subject | Merge pull request #711 from Rockyrok77/bcrypt-aead-static-iv |
+| Archive | https://codeload.github.com/h2o/picotls/tar.gz/599baf2fed416f9d2acad15eb99b5489c96492ce |
+| Archive SHA-256 | `9123b3d6e0a058f96c9f7fd9aa19a2429429c4246ddc44843cc8dd1c6472eec4` |
+| Local extraction | `picotls/ref/picotls-599baf2fed416f9d2acad15eb99b5489c96492ce/` |
 
-The [recursive parent tree](https://api.github.com/repos/h2o/picotls/git/trees/e999a3d9980843905b6c3b0f519c8a59fa45efdb?recursive=1)
-contains one gitlink, `deps/picotest`, from
-[`h2o/picotest`](https://github.com/h2o/picotest):
+The [recursive parent tree](https://api.github.com/repos/h2o/picotls/git/trees/599baf2fed416f9d2acad15eb99b5489c96492ce?recursive=1)
+contains two gitlinks. The campaign fetches [picotest](https://github.com/h2o/picotest)
+for the native tests. It leaves the optional `deps/mlkem-native` gitlink
+(`4d69d6b0358e678e3a694ea1bb8404a41770f68e`) empty to preserve the existing
+minicrypto test profile. Neither submodule is a product dependency.
 
 | Item | Recorded value |
 | --- | --- |
@@ -61,12 +63,12 @@ it does not establish translated TLS or the BCL provider's correctness.
 
 ## Source findings
 
-The pinned [CMake source list](https://github.com/h2o/picotls/blob/e999a3d9980843905b6c3b0f519c8a59fa45efdb/CMakeLists.txt)
+The pinned [CMake source list](https://github.com/h2o/picotls/blob/599baf2fed416f9d2acad15eb99b5489c96492ce/CMakeLists.txt)
 builds the core from `lib/picotls.c`, `lib/hpke.c`, and `lib/pembase64.c`.
 `lib/certificate_compression.c` is added when Brotli support is selected.
 The core test list includes `t/picotls.c`, `t/hpke.c`, and `t/quiclb.c`.
 
-The [public header](https://github.com/h2o/picotls/blob/e999a3d9980843905b6c3b0f519c8a59fa45efdb/include/picotls.h)
+The [public header](https://github.com/h2o/picotls/blob/599baf2fed416f9d2acad15eb99b5489c96492ce/include/picotls.h)
 defines provider tables for hashes, ciphers, AEAD, key exchange, randomness,
 signing, verification, time, and tickets. Its AEAD one-shot, vector-encryption,
 and decryption callbacks are mandatory; the older init/update/final callbacks
@@ -74,7 +76,7 @@ are deprecated. Hashes require independent cloning and three finalization modes.
 Certificate verification returns another callback and state; an empty-data/signature
 invocation is its documented cleanup path after an aborted handshake.
 
-The [upstream overview](https://github.com/h2o/picotls/blob/e999a3d9980843905b6c3b0f519c8a59fa45efdb/README.md)
+The [upstream overview](https://github.com/h2o/picotls/blob/599baf2fed416f9d2acad15eb99b5489c96492ce/README.md)
 describes OpenSSL, minicrypto, fusion, and libaegis crypto integrations. Those are
 reference implementations for callback behavior, not planned product dependencies.
 The core includes OS headers and optional logging code, so replacing crypto alone

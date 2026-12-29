@@ -1,13 +1,13 @@
 {
-  "revision": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "revision": "26aef1155cc92466bd1d9e462343737dc1dcb36a",
   "role": "compiler survey candidates",
   "product_closure_frozen": false,
   "data_model": "LP64, little-endian, Linux x64 first; host ABI not yet validated",
   "units": [
     {
       "path": "src/core/ack_tracker.c",
-      "sha256": "6e68aef1fc1767aedcab4fa8f6cee2be6cc7c492faf105d55e6f067f55e74977",
-      "lines": 374,
+      "sha256": "c850a56cb2a3931cd3c2c10e005a1d346f245e718d212a7fee35575266db430b",
+      "lines": 378,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -18,8 +18,8 @@
     },
     {
       "path": "src/core/binding.c",
-      "sha256": "5154b1a8fa77c38b4747b023b2eb211b9c344a26c7d975f09fa1a46d928a112c",
-      "lines": 1891,
+      "sha256": "01ecf75afd8a8ad68a303f8a2faa39029ce2349e2a3fe17941055dcadcabbc21",
+      "lines": 1892,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -36,8 +36,8 @@
     },
     {
       "path": "src/core/connection.c",
-      "sha256": "87f9c53fcd9e5b5146b81edc0b40273043703bb3daf207109327734ca145a80b",
-      "lines": 8331,
+      "sha256": "0c40a60353ee14f8c34b8a0e00fcb733a06cec3858f70421a5c420a126cf99db",
+      "lines": 8345,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -48,8 +48,8 @@
     },
     {
       "path": "src/core/crypto.c",
-      "sha256": "67f3b07cb94130958b7cfdd80f54aff74fa6fd1bb70a02bcb72d525981a7a167",
-      "lines": 3224,
+      "sha256": "da6190e9083fb2024a74bfde774871ae8cbb6e11d2a9f003add682567f9656d2",
+      "lines": 3226,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "path": "src/core/bbr.c",
-      "sha256": "ab92f8b3eef3f451d4d5eacb969d278f8dc22a9bb2e97d3898b03139c76dc566",
+      "sha256": "0c8c6222f011202e45c9ee4a56c7a1090a29c73c85bd2f3510dfbdee93593829",
       "lines": 1162,
       "selection": "candidate; host/feature closure review pending"
     },
@@ -78,7 +78,7 @@
     },
     {
       "path": "src/core/frame.c",
-      "sha256": "203856933414a24f15deb36ff8d4c9d533cc5965090fbe9b03ca61140ef13833",
+      "sha256": "6c4d681b783ded7d47a675564b7a65447e9da12b645cce066c682cf594c0e192",
       "lines": 2113,
       "selection": "candidate; host/feature closure review pending"
     },
@@ -126,7 +126,7 @@
     },
     {
       "path": "src/core/packet.c",
-      "sha256": "0b80b81fff3f63265817293346073ca6dc288d1fdfc5b6643c0b09ca44adf682",
+      "sha256": "80a07bf13263886eb2af62fcbf79651425bba528f06f56bbb228374a4c65b221",
       "lines": 870,
       "selection": "candidate; host/feature closure review pending"
     },
@@ -149,15 +149,27 @@
       "selection": "candidate; host/feature closure review pending"
     },
     {
+      "path": "src/core/range_array.c",
+      "sha256": "01450a808225ccb1832055562cb049bccf4c7232fe96f2726960d481aaa31933",
+      "lines": 265,
+      "selection": "candidate; host/feature closure review pending"
+    },
+    {
       "path": "src/core/range.c",
-      "sha256": "5a36ac713c24aa99bce0350080e99205f54c358813b0f7bd8cb214ab64f30f4f",
-      "lines": 465,
+      "sha256": "466c4efb8f1710093725fcaf254295ff70ce20781fd0609bef6d6a06b4e04a0d",
+      "lines": 451,
+      "selection": "candidate; host/feature closure review pending"
+    },
+    {
+      "path": "src/core/range_tiered.c",
+      "sha256": "314532eae080ea11861d06101a2d558c410b8ae7c3abd99869c4ba0c9b7723c0",
+      "lines": 585,
       "selection": "candidate; host/feature closure review pending"
     },
     {
       "path": "src/core/recv_buffer.c",
-      "sha256": "e4e20d27493246e7d831af9528234df77a1b76ce919d5a7b9992fd46708f8ae3",
-      "lines": 1157,
+      "sha256": "1c344dc5767681fb0cdcae15856b311bfe9017eabbaa74c72736b2b5c4a5ba5e",
+      "lines": 1161,
       "selection": "candidate; host/feature closure review pending"
     },
     {
@@ -192,8 +204,8 @@
     },
     {
       "path": "src/core/stream.c",
-      "sha256": "8d6f7a09884e68d5ca5bac1e15d3f5ca949f5f2dfa3538858d1202397df09181",
-      "lines": 1060,
+      "sha256": "6a758cc3b9d489f2482dd073f0e44efef177f73e7878b424bacc46ac39ca92ca",
+      "lines": 1062,
       "selection": "candidate; host/feature closure review pending"
     },
     {

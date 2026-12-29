@@ -1,9 +1,9 @@
 {
-  "source_commit": "aa31c3f8641934653a8acfe5f4d22b2465b7d509",
+  "source_commit": "26aef1155cc92466bd1d9e462343737dc1dcb36a",
   "source_sha256": {
-    "src/core/unittest/FrameTest.cpp": "3491118da3c8c47148a72699bf08f342b6bc3a964044eb536b023ec9b2e46c25",
+    "src/core/unittest/FrameTest.cpp": "8081cb47c8f71b3ebfdd0591c85e5ceb44f57718c3aedd808744ad813625997c",
     "src/core/unittest/TransportParamTest.cpp": "2f6af4a4ffb05a99b0db531695fea951516b99db5e1affc3da80b6d52d6b1371",
-    "src/core/frame.c": "203856933414a24f15deb36ff8d4c9d533cc5965090fbe9b03ca61140ef13833",
+    "src/core/frame.c": "6c4d681b783ded7d47a675564b7a65447e9da12b645cce066c682cf594c0e192",
     "src/core/crypto_tls.c": "fe8da55534bf33cec61d6a8cd0ae97ba05fd67600294d8b39969719881072a40"
   },
   "scope": "Selected upstream decoder vectors and explicitly labeled mutations; not the full upstream unit suite or endpoint fuzzing. TP decoder exposes no consumed-offset output.",
@@ -17,7 +17,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "upstream values encoded as QUIC wire bytes"
       }
     },
@@ -30,7 +30,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -43,7 +43,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -56,7 +56,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -69,7 +69,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -82,7 +82,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -95,7 +95,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -108,7 +108,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -121,7 +121,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -134,7 +134,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -147,7 +147,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -160,7 +160,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -173,7 +173,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -186,7 +186,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -199,7 +199,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 209,
+        "line": 221,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -212,7 +212,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 355,
+        "line": 367,
         "derivation": "upstream values encoded as QUIC wire bytes"
       }
     },
@@ -225,7 +225,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 355,
+        "line": 367,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -238,7 +238,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 355,
+        "line": 367,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -251,7 +251,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 355,
+        "line": 367,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -264,7 +264,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 695,
+        "line": 707,
         "derivation": "upstream values encoded as QUIC wire bytes"
       }
     },
@@ -277,7 +277,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 695,
+        "line": 707,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -290,7 +290,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 695,
+        "line": 707,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -303,7 +303,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 695,
+        "line": 707,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -316,7 +316,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 695,
+        "line": 707,
         "derivation": "derived: every proper prefix of upstream valid values"
       }
     },
@@ -329,7 +329,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -342,7 +342,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -355,7 +355,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -368,7 +368,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -381,7 +381,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -394,7 +394,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -407,7 +407,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -420,7 +420,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -433,7 +433,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -446,7 +446,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -459,7 +459,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -472,7 +472,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -485,7 +485,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -498,7 +498,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 302,
+        "line": 314,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -511,7 +511,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -524,7 +524,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -537,7 +537,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -550,7 +550,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -563,7 +563,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -576,7 +576,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 373,
+        "line": 385,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -589,7 +589,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -602,7 +602,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -615,7 +615,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -628,7 +628,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -641,7 +641,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -654,7 +654,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 440,
+        "line": 452,
         "derivation": "exact upstream GenerateDecodeFailParams mask/value combination"
       }
     },
@@ -667,7 +667,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "upstream values encoded as QUIC wire bytes"
       }
     },
@@ -680,7 +680,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "derived: every proper prefix of upstream valid vector"
       }
     },
@@ -693,7 +693,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "derived: every proper prefix of upstream valid vector"
       }
     },
@@ -706,7 +706,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "derived: every proper prefix of upstream valid vector"
       }
     },
@@ -719,7 +719,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "derived: every proper prefix of upstream valid vector"
       }
     },
@@ -732,7 +732,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 414,
+        "line": 426,
         "derivation": "derived: every proper prefix of upstream valid vector"
       }
     },
@@ -745,7 +745,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 711,
+        "line": 723,
         "derivation": "exact upstream GenerateDecodeFailParams value"
       }
     },
@@ -758,7 +758,7 @@
       "repeat": 1,
       "origin": {
         "source": "src/core/unittest/FrameTest.cpp",
-        "line": 711,
+        "line": 723,
         "derivation": "exact upstream GenerateDecodeFailParams value"
       }
     },

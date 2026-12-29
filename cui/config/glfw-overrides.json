@@ -122,6 +122,22 @@
       "requireMatch": true
     },
     {
+      "name": "glfwGetMonitorPos",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWmonitor*",
+          "int*",
+          "int*"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwGetMonitorPos"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwGetMonitorWorkarea",
       "signature": {
         "returnType": "void",
@@ -375,6 +391,18 @@
       "requireMatch": true
     },
     {
+      "name": "glfwPostEmptyEvent",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": []
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwPostEmptyEvent"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwRestoreWindow",
       "signature": {
         "returnType": "void",
@@ -524,6 +552,22 @@
       "requireMatch": true
     },
     {
+      "name": "glfwSetWindowAttrib",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow*",
+          "int",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowAttrib"
+      },
+      "requireMatch": true
+    },
+    {
       "name": "glfwSetWindowCloseCallback",
       "signature": {
         "returnType": "GLFWwindowclosefun",
@@ -550,6 +594,26 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwSetWindowFocusCallback"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwSetWindowMonitor",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow*",
+          "GLFWmonitor*",
+          "int",
+          "int",
+          "int",
+          "int",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowMonitor"
       },
       "requireMatch": true
     },
@@ -596,6 +660,21 @@
       "target": {
         "kind": "managedMethod",
         "method": "global::Managed.Forms.GlfwHost.glfwSetWindowRefreshCallback"
+      },
+      "requireMatch": true
+    },
+    {
+      "name": "glfwSetWindowShouldClose",
+      "signature": {
+        "returnType": "void",
+        "parameterTypes": [
+          "GLFWwindow*",
+          "int"
+        ]
+      },
+      "target": {
+        "kind": "managedMethod",
+        "method": "global::Managed.Forms.GlfwHost.glfwSetWindowShouldClose"
       },
       "requireMatch": true
     },

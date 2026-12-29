@@ -1,11 +1,11 @@
 {
   "upstream": "https://github.com/yappologistic/CUI",
-  "version": "1.5.0",
-  "revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
-  "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
-  "archive": "cui-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3.tar.gz",
-  "sha256": "c03f673f9ab6e01ad8f8a7c5e0877775a96c514beb95653934ddf1a2502cc221",
-  "directory": "CUI-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+  "version": "1.6.0",
+  "revision": "29d34e4ba6194511325eec8626993536b2118cc8",
+  "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/29d34e4ba6194511325eec8626993536b2118cc8",
+  "archive": "cui-29d34e4ba6194511325eec8626993536b2118cc8.tar.gz",
+  "sha256": "f75c382b4aab59711530836c40476d387d67f91bf74c262b3d1239131f9f080b",
+  "directory": "CUI-29d34e4ba6194511325eec8626993536b2118cc8",
   "required": [
     "CMakeLists.txt",
     "include/cui/cui.h",

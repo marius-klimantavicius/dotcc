@@ -1,5 +1,5 @@
 {
-  "native_revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+  "native_revision": "29d34e4ba6194511325eec8626993536b2118cc8",
   "policy": "Audited scalar text arguments use scoped UTF-8 except the explicitly retained paths below. Collections and option pointees retain stable storage.",
   "entries": [
     {
@@ -60,7 +60,7 @@
       ],
       "file": "cui_viz.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "4b1e6372c673ea4166dd7ee55e4d67c89026f7d4930a185c687321fdf8daabdc"
+      "sha256": "77516fbd1671c076450bfafcd51f48869c9949772e0be7e19b459a9504a9ee3f"
     },
     {
       "method": "Candlestick",
@@ -70,7 +70,7 @@
       ],
       "file": "cui_viz.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "ffee745f1439ecb0d49d4fc538a4b16e7925b217740fb6e1a789daaca842a4a6"
+      "sha256": "8230f2553420fc43565c2b6688de8f292740846d0227950598a93c3b25f10385"
     },
     {
       "method": "CardStackBegin",
@@ -90,7 +90,7 @@
       ],
       "file": "cui_media.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "bf4779795daad19b720aa0d80126b0ff57ca9c5561c1f2cadd485a525a84677d"
+      "sha256": "d66320c81b05d982b7305c3981f153ab6422a02ebb02a472f7e30a036c8ffdfa"
     },
     {
       "method": "ColorPicker",
@@ -140,7 +140,7 @@
       ],
       "file": "cui_overlay.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "47bde6b8f96f0a4a0ae1ef52033d2e671020270be40e1ae0dcfe1d7d95d3db7f"
+      "sha256": "f6d9d6e7ea0463c976492ca4b5b9e6bd0537392c70881ad6a0b68937db0bc756"
     },
     {
       "method": "DateRangePicker",
@@ -160,7 +160,7 @@
       ],
       "file": "cui_charts.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "28e74fb37e5572aabd34a78da441268646b4fcefec1ddb75f1cc6c6429bd2b21"
+      "sha256": "c8e7db311f9ae12e19cc2b20c42cdf96437c7c2433fb526f39a6f2605e2245e8"
     },
     {
       "method": "DotChart",
@@ -250,7 +250,7 @@
       ],
       "file": "cui_graph.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "2163b47a3b1fa9efc23ff155de5db5906ae1a4a3490353095cbd100a37626a2f"
+      "sha256": "b25d7cba1acacecc7d000b3d6ba25f7bc46cd9c20cf5cc1f67847b3596879c1e"
     },
     {
       "method": "Heading",
@@ -280,7 +280,7 @@
       ],
       "file": "cui_disclosure.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "219cc1f43f6a93f650a4f3854ae9b5f8f7caaea09b80bdead1a23af5abb0087e"
+      "sha256": "c183a50890fa0986712c047262d759e37fd616e9a7f726ca9443aba7c01c1865"
     },
     {
       "method": "IconButton",
@@ -350,7 +350,7 @@
       ],
       "file": "cui_core.c",
       "reason": "Synchronous consumption or native-owned text copy; see UTF8-STORAGE-AUDIT.md.",
-      "sha256": "fddcbe0c4707cbc02e1cd23d027fad509eb8ceca1ccc646d7f7bc384222bf142"
+      "sha256": "528ffd6742e6da1ee4108101acf1aa8357a5e4035995b240ad495a52e2c2d472"
     },
     {
       "method": "MoneyInput",
@@ -400,7 +400,7 @@
       ],
       "file": "cui_overlay.c",
       "reason": "Native id is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "40c0fafd98c157e08589bd19964a3fbe80439d9dfea01a84168e09612c3168fe"
+      "sha256": "cba395e4d2977a9c98213ecefe9885801bb66bf7f3e879eb0b88c857aec00fa0"
     },
     {
       "method": "PopoverIsOpen",
@@ -410,7 +410,7 @@
       ],
       "file": "cui_overlay.c",
       "reason": "Native id is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "d18ab97f02ed9a8e38f7e58aaa7bf50c2fefaebc6c40f51c35ce8429edb00e9a"
+      "sha256": "8949f9f9f11e734006e9bc2a329cb238b3b45a4ce20b0386b355dec94b2a6fa5"
     },
     {
       "method": "PopoverOpen",
@@ -430,7 +430,7 @@
       ],
       "file": "cui_overlay.c",
       "reason": "Native id is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "f88625d167e83acd3271a1def53f9b43d83654bca2c396b5db7beecfd29dd23b"
+      "sha256": "d0c0507e97f8bd381d7ed3596e7ed4b8ed883c2da2837f579770213fe8965366"
     },
     {
       "method": "Presence",
@@ -460,7 +460,7 @@
       ],
       "file": "cui_core.c",
       "reason": "Synchronous consumption or native-owned text copy; see UTF8-STORAGE-AUDIT.md.",
-      "sha256": "5c450a1ba1b5018c690c1b5ee01ab7811ac7a851c3cb5c409d3c32c3daa7e84c"
+      "sha256": "a282aab57df7e31dc1385586a9ec5b7e549507aed397036df31d072cb9a1d1c4"
     },
     {
       "method": "RadarChart",
@@ -570,7 +570,7 @@
       ],
       "file": "cui_overlay.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "9e843793e94ffcff210fb2771ce2645b341b778af0c8446830d405fce70c6e01"
+      "sha256": "a1b4f95d1f8d0bc7ace6cd2ba1a2b086e2587820b597939ec24669c6437d4a52"
     },
     {
       "method": "SourceList",
@@ -690,7 +690,7 @@
       ],
       "file": "cui_flame.c",
       "reason": "Native id_str is read only inside cui_make_id; no caller text pointer is retained.",
-      "sha256": "5721ef9bbe283bdc570720402d779528d3f9372d04d7f791b7443418ef1e716a"
+      "sha256": "a64473f2a2fde733c5aa13b0c1749348e78fa7aad1ea44aebd7820ca755242ed"
     },
     {
       "method": "Treemap",
@@ -800,7 +800,7 @@
       ],
       "file": "cui_ai.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "b1f1ec1815efa89dbbd1c909a7fffd2425d685bb068adeca7cd18946899c540f"
+      "sha256": "b1dec111ded301aff06cbff21b30c7990f62e644893f75f3c6f2e04caa96385c"
     },
     {
       "method": "ApiExplorer",
@@ -851,7 +851,7 @@
       ],
       "file": "cui_ai.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "febda35022ae3c1025a84a4f910fd7a139579a176b68f6f6cc1fa7b597c19702"
+      "sha256": "20664c315971f4632105492d426aee5f84730b3a733abf9d0f31d624b8583810"
     },
     {
       "method": "Checklist",
@@ -955,7 +955,7 @@
       ],
       "file": "cui_devviews.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "038130853849c8ffc2b7ff7dd9d87cecfc0b4fd796a5e6a7de7838e78d25c4ea"
+      "sha256": "27090f28dab0b2f0b11af163c14bb8b90d8e90f891198cddfac8185de002e3ec"
     },
     {
       "method": "DataGridBegin",
@@ -965,7 +965,7 @@
       ],
       "file": "cui_grid.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "22527f55d60de08cdde6115cc9fe2ca9a3c20b5942580bf33c14d9bb3d052b70"
+      "sha256": "d3a542b453e2d6d44852008860b4f908a7f5e317cd74669f9b4dea58a3bd8785"
     },
     {
       "method": "DockBegin",
@@ -1137,7 +1137,7 @@
       ],
       "file": "cui_month.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "5b67614d2025f710b22914ca1db0ffcadbe09d74f47358121bdbefafc44553a5"
+      "sha256": "3c12079becbdd52876f5812f3b3c5c924332e764edb68750b377c1e3710216b9"
     },
     {
       "method": "MultiSelect",
@@ -1147,7 +1147,7 @@
       ],
       "file": "cui_pickers.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "a3a27675697656f13c698860d366872840b4978d15938fbc2aa1428a123a5180"
+      "sha256": "4bd392511ef700f75a6eb21838561ba4d6b2c6890f1074bcc9fbf9338233c421"
     },
     {
       "method": "NodeEditorBegin",
@@ -1157,7 +1157,7 @@
       ],
       "file": "cui_nodes.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "fc6f45917ae5082f80989e60f51bedc4eca94112ba1c0e340b31a02c3e23d406"
+      "sha256": "1184e57f83f65dce1d74253c93fa21b6e8feef115a9bc6b90162eea5b2a4ba21"
     },
     {
       "method": "NowPlaying",
@@ -1297,7 +1297,7 @@
       ],
       "file": "cui_controls.c",
       "reason": "Followed through cui__segments: caller ID is consumed synchronously by hashing/ID-stack operations; no caller ID pointer retained.",
-      "sha256": "b0464c7e27f6ee10a80d82abfb9330ca02dbfea00b8fbc1ca9267f83319df965"
+      "sha256": "22cf3548c6b5e1081a4303180682e4bcef93c0966a66b0a1f9d028305f76a354"
     },
     {
       "method": "ShortcutRecorder",
@@ -1347,7 +1347,7 @@
       ],
       "file": "cui_motion.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "302fdc45fa129affb0ec1fd8b421c8fff3ca6119f8f8623bceebcaa891ead06d"
+      "sha256": "2159c937ec72683158356e266e65f88f0a87bb19c50b2593cbbf205cde20408d"
     },
     {
       "method": "TableBegin",
@@ -1357,7 +1357,7 @@
       ],
       "file": "cui_data.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "b24fabe39dcc34cb6674b75343d9695cd5af6bbe27a1ca737d6d8880835d57e5"
+      "sha256": "8bb7fdbe2920d4937d4e68d5a83e21280dd1cae8391c53ecd838b2c40f6acc2c"
     },
     {
       "method": "Tabs",
@@ -1367,7 +1367,7 @@
       ],
       "file": "cui_controls.c",
       "reason": "Followed through cui__segments: caller ID is consumed synchronously by hashing/ID-stack operations; no caller ID pointer retained.",
-      "sha256": "c47e55e88432aecd1723d306ebc7f560aaa3b7440d5fe8e4155f34c295f9a611"
+      "sha256": "6d378e7489b4eb3bc51b0b4208ccd92802c29a4039045f193e659026aee2c760"
     },
     {
       "method": "TagInput",
@@ -1377,7 +1377,7 @@
       ],
       "file": "cui_extras.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "4c85a27dce80e6c0a803697fff70c5a09ba843dc97e4a9368f1c187ec5fc1e3e"
+      "sha256": "47c22611f73211c59a50c8901a4f1c53c9b5af0d4f37bdcab1949196a7f0861e"
     },
     {
       "method": "TestExplorer",
@@ -1470,7 +1470,7 @@
       ],
       "file": "cui_devviews.c",
       "reason": "All ID uses traced to synchronous cui_make_id/cui_push_id hashing; cui_push_id stores only the numeric hash.",
-      "sha256": "c3506caf99568d6d5a377c1fd1b6fe25fda6627bf7e424b94e1ef62f1f8ca9d3"
+      "sha256": "c6df6e72bb092bc54da54af9e29308f449f01f4bbfc89552b50448cde2d87303"
     },
     {
       "method": "Waterfall",
@@ -1729,7 +1729,7 @@
       "params": [
         "utf8"
       ],
-      "sha256": "ec29b8d83d4e049e68b2b694f28d02713ae10b9cadffeb51840840cd28cb82c6",
+      "sha256": "790e78727bf1be98f22f1c988d701b50c7043df01267e2658b20cf34c7a1e3cc",
       "reason": "Listed arguments are consumed synchronously or copied into CUI-owned storage before returning; see UTF8-STORAGE-AUDIT.md."
     },
     {
@@ -1811,7 +1811,7 @@
         "label",
         "value"
       ],
-      "sha256": "eb0e92f97ebac0dc2bd7b0a43533ed6f51a60c12e7d09342b7a999b98c3b0300",
+      "sha256": "0746f0933b717e2d59afdf1c52a53ff7a17f072d4c16e90968d19987fa813444",
       "reason": "Listed arguments are consumed synchronously or copied into CUI-owned storage before returning; see UTF8-STORAGE-AUDIT.md."
     },
     {
@@ -1992,7 +1992,7 @@
       "params": [
         "text"
       ],
-      "sha256": "9999f77f37ae7f11d4969b14e4f5253f382dda8749ec126d6922c8cb83747fe8",
+      "sha256": "d39581f90ebb4d3b84b302e4b2a84f07a386b8913de9d98d0999ef51cd09892f",
       "reason": "Listed arguments are consumed synchronously or copied into CUI-owned storage before returning; see UTF8-STORAGE-AUDIT.md."
     },
     {
@@ -2363,7 +2363,7 @@
     {
       "symbol": "cui_make_id",
       "file": "cui_core.c",
-      "sha256": "fddcbe0c4707cbc02e1cd23d027fad509eb8ceca1ccc646d7f7bc384222bf142"
+      "sha256": "528ffd6742e6da1ee4108101acf1aa8357a5e4035995b240ad495a52e2c2d472"
     },
     {
       "symbol": "cui__frame_strdup",
@@ -2378,7 +2378,7 @@
     {
       "symbol": "cui_begin_frame",
       "file": "cui_core.c",
-      "sha256": "31db562b4dcc3b6aad435396e8582681a492dc2e65efb7c91914e49a16537866"
+      "sha256": "649162cbce179e1e3a014cbce2bbce10d3c2f43b4af9348b7da4349e8d24f963"
     },
     {
       "symbol": "cui__text_node",
@@ -2418,7 +2418,7 @@
     {
       "symbol": "cui__tooltip_passive",
       "file": "cui_overlay.c",
-      "sha256": "590983157b47dd45ad81def872f6326b4952ae0f6cfdf0bff22bbade302f9fe9"
+      "sha256": "432e96f8c1c2d6ee19efb4191659dff71db5a489fa3a6c530738b651e72e9a41"
     },
     {
       "symbol": "cui__draw_text_line",
@@ -2428,7 +2428,7 @@
     {
       "symbol": "cui__draw_run",
       "file": "cui_text.c",
-      "sha256": "d6aa40caf1b866ec5766f7fbd7076a6cacf0840f42e809d2f55eb0651009a490"
+      "sha256": "2febaa376554e6d8cbbe5656b0035ea2a07a984ba98dbb8160ce0a4e736e057e"
     },
     {
       "symbol": "cui__text_width",
@@ -2448,7 +2448,7 @@
     {
       "symbol": "cui__shape_run",
       "file": "cui_text.c",
-      "sha256": "3eff35c067be187fd83c8e97b0ec45eb2db53c34b64dad56a22e4348e7a0f148"
+      "sha256": "53890e5b8074683788ff464ee3b660edfc9adb951db3fbc64ceeeaf2caa21885"
     },
     {
       "symbol": "cui__paragraph",
@@ -2488,12 +2488,12 @@
     {
       "symbol": "cui__gantt_ex_body",
       "file": "cui_planning.c",
-      "sha256": "ff338655f92b8e6fe8446e2fb9094647665220bb686b0a97c5e95ad5dd164c35"
+      "sha256": "a7705dd4cb8df5f3b01b5375e53a4f6d5bd08ef9add4f0fc738a8a363b66d47f"
     },
     {
       "symbol": "cui__json_view_ex_body",
       "file": "cui_code.c",
-      "sha256": "a82b0ee5d9f308fbfee0eb6f5e7703681f0b841c75b0dbdde67da6d6cb46a464"
+      "sha256": "f6f614e6366c2ba4dec7e23fa6a4ad5860a85053046d65258e3d61441dd2d01b"
     },
     {
       "symbol": "cui__otp_input_body",
@@ -2503,7 +2503,7 @@
     {
       "symbol": "cui__segments",
       "file": "cui_controls.c",
-      "sha256": "3fffd011f7459e1a463931046e7505d1b196c545d9bd601ae228be210f5edef8"
+      "sha256": "b57e9becbc1abfb85ee29254d5afb0c2c12265e23fff70f951c7de81c8a0e8c6"
     },
     {
       "symbol": "cui__shortcut_recorder_ex_body",
@@ -2523,7 +2523,7 @@
     {
       "symbol": "cui__week_calendar_ex_body",
       "file": "cui_planning.c",
-      "sha256": "376e59b825f091269619815f32344aa90eb300d3ef4be97e36dd77d2dd09522f"
+      "sha256": "ccbaffff81aeb32d5887baf3870770c77315805e08f04c1b1eaa846a57fb01b5"
     },
     {
       "symbol": "cui__xy_chart",
@@ -2533,7 +2533,7 @@
     {
       "symbol": "cui_hover_card_begin",
       "file": "cui_disclosure.c",
-      "sha256": "219cc1f43f6a93f650a4f3854ae9b5f8f7caaea09b80bdead1a23af5abb0087e"
+      "sha256": "c183a50890fa0986712c047262d759e37fd616e9a7f726ca9443aba7c01c1865"
     },
     {
       "symbol": "cui_popover_begin",
@@ -2548,7 +2548,7 @@
     {
       "symbol": "cui_push_id",
       "file": "cui_core.c",
-      "sha256": "5c450a1ba1b5018c690c1b5ee01ab7811ac7a851c3cb5c409d3c32c3daa7e84c"
+      "sha256": "a282aab57df7e31dc1385586a9ec5b7e549507aed397036df31d072cb9a1d1c4"
     },
     {
       "symbol": "cui_scroll_to",
@@ -2578,12 +2578,12 @@
     {
       "symbol": "cui__json_rows",
       "file": "cui_code.c",
-      "sha256": "996c0cde3034f9785265ae48f786f50e3e65b2a83ba01321eb44ba30589ea619"
+      "sha256": "df9ec752e2ccc443de2143f0783b4d40cbf1d0e07cc977555f0f60eb4febd098"
     },
     {
       "symbol": "cui__modal_begin",
       "file": "cui_overlay.c",
-      "sha256": "8f218a1b60d28cd9510fafd68573d9569ed02376f08322549338b68337c9ca71"
+      "sha256": "74d1a9f305989f628134680786620852346c0a900533b5be84645c7fac93c2c7"
     },
     {
       "symbol": "cui__morph_button",
@@ -2608,7 +2608,7 @@
     {
       "symbol": "cui_node_begin_ex",
       "file": "cui_nodes.c",
-      "sha256": "38d4814c8101a1ff542a806c8c9262104e6ba3333c1ceab3fb45dcda10a453e2"
+      "sha256": "d25a022d28830d78824239450cd9080546b3456b7558a6d6ef819ee4fc68bde8"
     },
     {
       "symbol": "md_heading",
@@ -2682,7 +2682,7 @@
       "symbol": "cui__ne_pin_row",
       "file": "cui_nodes.c",
       "reason": "Stores the label in the deferred node card row.",
-      "sha256": "297b469dd945fdd007b6d1e4bf63ef4df14582bf3cc39090b6116667fe664c26"
+      "sha256": "9dcf574c00b5c869c1e617e5da82856e18f9f26779f8f3d18f2ac4c5ee1f7e74"
     },
     {
       "symbol": "cui_ratio_slider_ex",
@@ -2695,6 +2695,31 @@
       "file": "cui_chrome.c",
       "reason": "Forwards the icon to the overflow builder.",
       "sha256": "c49dcbfb5c69cfda2e272c6aaeec8107802483059cceff513e5ca07a0b8bcf0c"
+    },
+    {
+      "symbol": "cui__make_id_at",
+      "file": "cui_core.c",
+      "sha256": "fccf6fa31fd74d26dbd137a94c25c7257976176589f5716cfabbddc83a627f53"
+    },
+    {
+      "symbol": "cui__popover_name_id",
+      "file": "cui_overlay.c",
+      "sha256": "e0bf88e884beb9df60270e315548980f9316feaa1abf133966a22f5ab5642d37"
+    },
+    {
+      "symbol": "cui__tooltip_set_text",
+      "file": "cui_overlay.c",
+      "sha256": "4647aa89254e1664237af505a4f5cfaaf6d4eed406ed870eec6424e961c1c9f5"
+    },
+    {
+      "symbol": "cui__shape_line",
+      "file": "cui_text.c",
+      "sha256": "23ba99bb0c7b151b67000b0cb9f6f26abf71ecdb6303101b91bf52dbf0804ecd"
+    },
+    {
+      "symbol": "cui__json_keep",
+      "file": "cui_code.c",
+      "sha256": "ca1c2e9f23a4ab3571771c7d7aff163b5fc0f3e9f141cf8f1ae96d947273df40"
     }
   ],
   "native_source_form": "Pinned upstream with the CUI translation profile adaptations",
@@ -2748,7 +2773,7 @@
     },
     {
       "file": "cui/src/Host/GlfwHost.cs",
-      "sha256": "08e8f4133fffb963fb2dd69e5d110b82c0f944939939567b2e676365fde9d9d4"
+      "sha256": "add8d664fab3d6a6a2624b6f13d94e5bbfea46c3c410242be19a692a1eb6a7a5"
     }
   ]
 }

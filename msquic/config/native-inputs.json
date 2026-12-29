@@ -7,12 +7,12 @@
     },
     {
       "path": "submodules/googletest",
-      "revision": "a46a6012a133c7c0929fdae55b321c2fe65f3c5f",
+      "revision": "fe2dedddad3dc24e144ad83f39dcc9f393136be0",
       "product": false
     },
     {
       "path": "submodules/openssl",
-      "revision": "e110612e5fa0451e9d70746bc28ba873070bcf81",
+      "revision": "502db2fc0ddae090c3a166d8234a327e3899ff93",
       "product": false
     },
     {

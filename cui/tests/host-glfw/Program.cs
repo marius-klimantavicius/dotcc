@@ -321,6 +321,10 @@ internal static unsafe class Program
                 C.glfwGetCursorPos(window, &x, &y);
                 Assert(double.IsFinite(x) && double.IsFinite(y), "cursor double output pointers");
                 var monitor = C.glfwGetPrimaryMonitor();
+                int monitorX, monitorY;
+                C.glfwGetMonitorPos(monitor, &monitorX, &monitorY);
+                G.glfwGetMonitorPos(G.glfwGetPrimaryMonitor()!, out int mx, out int my);
+                Assert(monitorX == mx && monitorY == my, "monitor position output pointers");
                 var mode = C.glfwGetVideoMode(monitor);
                 Assert(sizeof(GLFWvidmode) == 24 && Marshal.OffsetOf<GLFWvidmode>(nameof(GLFWvidmode.refreshRate)) == 20, "emitted video mode ABI");
                 Assert(mode != null && mode->width > 0 && mode->height > 0 && mode == C.glfwGetVideoMode(monitor), "video mode pointer lifetime");
@@ -332,6 +336,15 @@ internal static unsafe class Program
                 C.glfwMakeContextCurrent(window);
                 var managed = G.glfwGetCurrentContext()!;
                 Assert(managed != null, "copied managed GLFW context is current");
+                C.glfwSetWindowAttrib(window, K.GLFW_AUTO_ICONIFY, K.GLFW_FALSE);
+                Assert(G.glfwGetWindowAttrib(managed!, K.GLFW_AUTO_ICONIFY) == K.GLFW_FALSE, "disable auto-iconify");
+                C.glfwSetWindowMonitor(window, null, mx, my, 32, 32, K.GLFW_DONT_CARE);
+                Assert(C.glfwGetWindowMonitor(window) == null, "windowed mode accepts a null monitor");
+                G.glfwSetWindowShouldClose(managed!, K.GLFW_TRUE);
+                C.glfwSetWindowShouldClose(window, K.GLFW_FALSE);
+                Assert(G.glfwWindowShouldClose(managed!) == K.GLFW_FALSE, "cancel a close request");
+                Task.Run(C.glfwPostEmptyEvent).GetAwaiter().GetResult();
+                C.glfwPollEvents();
                 WindowClass(managed!, cycle == 0 ? AppId : null);
                 nint ownerClear = Proc("glClear");
                 Task.Run(() => Reject(() => ((delegate*<uint, void>)ownerClear)(0x4000), "wrong-thread GL thunk call")).GetAwaiter().GetResult();

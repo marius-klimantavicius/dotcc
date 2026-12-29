@@ -8,6 +8,7 @@ void cui_host_probe_declarations(void) {
     (void)glfwGetClipboardString(0);
     (void)glfwGetCursorPos(0, 0, 0);
     (void)glfwGetFramebufferSize(0, 0, 0);
+    (void)glfwGetMonitorPos(0, 0, 0);
     (void)glfwGetPrimaryMonitor();
     (void)glfwGetProcAddress(0);
     (void)glfwGetTime();
@@ -18,6 +19,7 @@ void cui_host_probe_declarations(void) {
     (void)glfwInit();
     (void)glfwMakeContextCurrent(0);
     (void)glfwPollEvents();
+    (void)glfwPostEmptyEvent();
     (void)glfwSetCharCallback(0, 0);
     (void)glfwSetClipboardString(0, 0);
     (void)glfwSetCursor(0, 0);
@@ -27,9 +29,12 @@ void cui_host_probe_declarations(void) {
     (void)glfwSetKeyCallback(0, 0);
     (void)glfwSetMouseButtonCallback(0, 0);
     (void)glfwSetScrollCallback(0, 0);
+    (void)glfwSetWindowAttrib(0, 0, 0);
     (void)glfwSetWindowCloseCallback(0, 0);
     (void)glfwSetWindowFocusCallback(0, 0);
+    (void)glfwSetWindowMonitor(0, 0, 0, 0, 0, 0, 0);
     (void)glfwSetWindowRefreshCallback(0, 0);
+    (void)glfwSetWindowShouldClose(0, 0);
     (void)glfwSetWindowSize(0, 0, 0);
     (void)glfwSetWindowSizeLimits(0, 0, 0, 0, 0);
     (void)glfwSetWindowTitle(0, 0);

@@ -15,6 +15,23 @@ public sealed unsafe class CPythonR5HostServicesTests
     private static string Text(byte* p) => Marshal.PtrToStringUTF8((nint)p)!;
 
     [Fact]
+    public void Nextafterf_steps_in_single_precision_and_preserves_zero_sign()
+    {
+        errno = EIO;
+        nextafterf(1, 2).ShouldBe(MathF.BitIncrement(1));
+        nextafterf(1, 0).ShouldBe(MathF.BitDecrement(1));
+        float.IsNegative(nextafterf(0, -0.0f)).ShouldBeTrue();
+        float.IsNaN(nextafterf(1, float.NaN)).ShouldBeTrue();
+        nextafterf(float.PositiveInfinity, 0).ShouldBe(float.MaxValue);
+        errno.ShouldBe(EIO);
+        nextafterf(0, -1).ShouldBe(-float.Epsilon);
+        errno.ShouldBe(ERANGE);
+        errno = 0;
+        nextafterf(float.MaxValue, float.PositiveInfinity).ShouldBe(float.PositiveInfinity);
+        errno.ShouldBe(ERANGE);
+    }
+
+    [Fact]
     public void Ieee_values_preserve_signed_zero_nan_and_fused_rounding()
     {
         signbit(copysign(0.0, -1)).ShouldBe(1);

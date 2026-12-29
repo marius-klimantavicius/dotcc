@@ -1,6 +1,12 @@
 # Implementation ledger
 
-CUI 1.5.0 is the current source pin and the managed gallery covers its 30 pages.
+CUI 1.6.0 is the current source pin. On 2026-12-26 the raw and processed
+core and upstream gallery builds passed on Linux x64. Both JIT variants passed
+the desktop consumer, GLFW host, grid, managed surface, lifetime and UTF-8
+checks. The 1.6.0 refresh added GLFW calls for fullscreen mode, close
+cancellation and cross-thread wakeup. The authored managed gallery still
+targets the 1.5.0 examples. This refresh did not qualify its visual parity.
+
 The [1.4.0 refresh](UPSTREAM-1.4.md) added safe AppId support, source-inventoried
 test groups and common-root qualification staging. The earlier
 [1.4.0 receipt](UPSTREAM-1.4-VALIDATION.json) and the receipts below apply to their

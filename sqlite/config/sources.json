@@ -1,19 +1,19 @@
 {
   "product": {
-    "url": "https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip",
-    "archive": "sqlite-amalgamation-3540100.zip",
-    "directory": "sqlite-amalgamation-3540100",
-    "sha256": "0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9",
+    "url": "https://www.sqlite.org/2026/sqlite-amalgamation-3550000.zip",
+    "archive": "sqlite-amalgamation-3550000.zip",
+    "directory": "sqlite-amalgamation-3550000",
+    "sha256": "c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782",
     "required": [
       "sqlite3.c",
       "sqlite3.h"
     ]
   },
   "tests": {
-    "url": "https://www.sqlite.org/2026/sqlite-src-3540100.zip",
-    "archive": "upstream-tests/sqlite-src-3540100.zip",
-    "directory": "upstream-tests/sqlite-src-3540100",
-    "sha256": "387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b",
+    "url": "https://www.sqlite.org/2026/sqlite-src-3550000.zip",
+    "archive": "upstream-tests/sqlite-src-3550000.zip",
+    "directory": "upstream-tests/sqlite-src-3550000",
+    "sha256": "253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f",
     "required": [
       "test/jsonb01.test"
     ]

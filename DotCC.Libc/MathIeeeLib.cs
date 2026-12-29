@@ -21,6 +21,16 @@ public static unsafe partial class Libc
         return result;
     }
 
+    public static float nextafterf(float value, float target)
+    {
+        if (float.IsNaN(value) || float.IsNaN(target)) return value + target;
+        if (value == target) return target;
+        float result = target > value ? MathF.BitIncrement(value) : MathF.BitDecrement(value);
+        if (float.IsFinite(value) && (float.IsInfinity(result) || float.IsSubnormal(result)
+            || result == 0)) errno = ERANGE;
+        return result;
+    }
+
     /// <summary>One correctly rounded fused operation under nearest/ties-even.
     /// Does not lower to a separately rounded multiplication and addition.</summary>
     public static double fma(double x, double y, double z)

@@ -1,12 +1,12 @@
 {
   "source": {
     "upstream": "https://github.com/yappologistic/CUI",
-    "version": "1.5.0",
-    "revision": "f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
-    "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
-    "archive": "cui-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3.tar.gz",
-    "sha256": "c03f673f9ab6e01ad8f8a7c5e0877775a96c514beb95653934ddf1a2502cc221",
-    "directory": "CUI-f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3",
+    "version": "1.6.0",
+    "revision": "29d34e4ba6194511325eec8626993536b2118cc8",
+    "url": "https://codeload.github.com/yappologistic/CUI/tar.gz/29d34e4ba6194511325eec8626993536b2118cc8",
+    "archive": "cui-29d34e4ba6194511325eec8626993536b2118cc8.tar.gz",
+    "sha256": "f75c382b4aab59711530836c40476d387d67f91bf74c262b3d1239131f9f080b",
+    "directory": "CUI-29d34e4ba6194511325eec8626993536b2118cc8",
     "required": [
       "CMakeLists.txt",
       "include/cui/cui.h",
@@ -47,13 +47,13 @@
     }
   ],
   "sha256": {
-    "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
-    "examples/gallery_more.c": "a711b144919200a76386c8067f381452f4b557a9b6b3ea0f74c05ce144d15795",
+    "examples/gallery_ui.c": "afaab8bd0d29fc68a7a58593d22c24db6259893c0fcab2e19ca2c6065d6a249f",
+    "examples/gallery_more.c": "9e639e240cd54fa37a9f7c8244b7aff786e5548f343411de75d0433556af51e8",
     "examples/gallery_ui.h": "82b030ab36290bad74e68e5d9e34147298a580de2911cf691554c1be1d309bf7",
     "examples/gallery_more.h": "04225c16a2712518b6bf517a0880b0caffc337b7b16f23b8a647c9c32792de0c"
   },
   "translation_sha256": {
-    "examples/gallery_ui.c": "1a4ecfc132600278a696d6e6015ebc42a2c12e452cd1ef7c6d66c202f70497b6",
-    "examples/gallery_more.c": "bc97e746ecc29097084ec38c25c3f77cdb49368d156f8534458b64d8db66ad68"
+    "examples/gallery_ui.c": "afaab8bd0d29fc68a7a58593d22c24db6259893c0fcab2e19ca2c6065d6a249f",
+    "examples/gallery_more.c": "922e2546be509ca6948721a18b700e9e306f31f28fb1971b98950b6c58ff22b7"
   }
 }

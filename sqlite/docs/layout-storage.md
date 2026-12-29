@@ -33,7 +33,7 @@ source/configuration give 8 + 80 = 88 bytes with MS bit-field packing and
 the resulting offsets also remove padding before `colUsed`. This size change
 comes from the GNU ABI migration, not from narrowing or aligning backing fields.
 
-`tests/layout_probe.c` includes the unchanged amalgamation and tests all 39 active
+`tests/layout_probe.c` includes the unchanged amalgamation and tests all 40 active
 `offsetof` requests extracted from its preprocessed source. It compares native
 and translated aggregate sizes, alignment constants, generated offsets, and
 actual member address differences. Eight additional pointer-array probes cover
@@ -51,7 +51,7 @@ constructs a `{ byte Prefix; T Value; }` wrapper and compares the actual address
 difference to native alignment. It also checks actual `sizeof(T)` and the sizes
 of all eight emitted pointer-element inline-array wrapper types. These startup
 checks run before any probe writes, under both JIT and AOT, and fail by exception
-on a mismatch. There are currently 42 aggregate checks and eight array checks.
+on a mismatch. There are currently 43 aggregate checks and eight array checks.
 
 The sidecar contains no reflection or generic pointer arguments. It does not
 edit `DotCcProgram.cs`, implement missing storage, or change the engine. Expected

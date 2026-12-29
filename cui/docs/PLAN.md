@@ -4,7 +4,7 @@ Status: Linux implementation and qualification passed; overall acceptance remain
 open for required actual Windows x64 execution.
 Campaign: `cui/`. Updated: 2026-11-11.
 
-CUI 1.5.0 is the current source pin. The [1.4.0 refresh](UPSTREAM-1.4.md)
+CUI 1.6.0 is the current source pin. The [1.4.0 refresh](UPSTREAM-1.4.md)
 introduced explicit common-root logical source identities for core, gallery and
 qualification emissions. Milestone receipts below apply to their recorded
 source, tools and products.

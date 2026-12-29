@@ -2,7 +2,7 @@
 
 Namespace `Cui.Managed`, project `src/ManagedCui/ManagedCui.csproj`. The wrapper references only the matching generated `Managed.Forms.Cui` core; it never references the translated gallery. Select raw with `-p:CuiVariant=Raw`, or override `CuiProject` with an ordinary project path.
 
-The current source pin is CUI 1.5.0. `ApplicationOptions.AppId` forwards the Linux
+The current source pin is CUI 1.6.0. `ApplicationOptions.AppId` forwards the Linux
 desktop-file ID during creation. The GLFW bridge copies the encoded text.
 Null and empty values use the default. Embedded NUL is rejected.
 

@@ -119,8 +119,8 @@ def adapt_grid(destination):
             '    if ((n->flags & CUI_NF_SCROLL_X) && !(n->flags & CUI_NF_EXTERNAL_SCROLL_X) && max_x > 0.5f && st->bar_t > 0.01f) {',
             "Suppress only the grid's duplicate decorative horizontal thumb, retaining shared wheel and vertical bars")
     replace("src/cui_widgets.c",
-            '        cui_rect zone = { r.x + r.w - CUI__BAR_ZONE, r.y, CUI__BAR_ZONE, r.h };\n',
-            '        cui_rect zone = { r.x + r.w - CUI__BAR_ZONE, r.y, CUI__BAR_ZONE, r.h };\n'
+            '        cui_rect zone = { r.x + r.w - CUI__SCROLLBAR_ZONE, r.y, CUI__SCROLLBAR_ZONE, r.h };\n',
+            '        cui_rect zone = { r.x + r.w - CUI__SCROLLBAR_ZONE, r.y, CUI__SCROLLBAR_ZONE, r.h };\n'
             '        /* The grid header owns its rightmost resize marker. */\n'
             '        if (n->flags & CUI_NF_EXTERNAL_SCROLL_X) { float head = CUI_MIN(40, zone.h); zone.y += head; zone.h -= head; }\n',
             "Keep the vertical scrollbar hit zone below the grid's sticky header so its edge handle remains clickable")
@@ -368,9 +368,9 @@ def stage(source, destination):
             "GLFW cannot display software pixels; reject an unsupported window request")
     replace("src/platform/cui_app.c",
             '        if (d->renderer == CUI_RENDERER_OPENGL) fprintf(stderr, "cui: OpenGL unavailable, using the software renderer\\n");\n'
-            "        cui__app_make_software(app);\n    }\n    cui_platform_iface pi;",
+            "        cui__app_make_software(app);\n    }",
             '        fprintf(stderr, "cui: OpenGL unavailable for a GLFW window\\n");\n'
-            "        cui_app_destroy(app);\n        return NULL;\n    }\n    cui_platform_iface pi;",
+            "        cui_app_destroy(app);\n        return NULL;\n    }",
             "Clean up and fail if OpenGL is unavailable, instead of returning an invisible window")
     replace("src/platform/cui_app_glfw.c", "    cui__glfw *g = calloc(1, sizeof *g);\n    if (!g) return false;",
             "    cui__glfw *g = calloc(1, sizeof *g);\n    if (!g) { glfwTerminate(); return false; }",

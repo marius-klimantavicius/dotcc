@@ -1,16 +1,16 @@
 # Pinned upstream SQLite
 
-SQLite **3.54.1**, released 2026-10-16, is the campaign baseline. It supersedes
-3.54.0 and uses the official amalgamation and matching source/test archive.
+SQLite **3.55.0**, released 2026-12-07, is the campaign baseline. It supersedes
+3.54.1 and uses the official amalgamation and matching source/test archive.
 Downloaded reference sources remain unchanged.
 
-- Official release: https://www.sqlite.org/releaselog/3_54_1.html
-- Archive: https://www.sqlite.org/2026/sqlite-amalgamation-3540100.zip
-- Archive SHA-256: `0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9`
+- Official release: https://www.sqlite.org/releaselog/3_55_0.html
+- Archive: https://www.sqlite.org/2026/sqlite-amalgamation-3550000.zip
+- Archive SHA-256: `c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782`
 - Archive SHA3-256 (verified against the official download page):
-  `92281c86e2957f9b9305890f9ac04204caa7b677cc868dc326d942689df28e30`
-- `SQLITE_SOURCE_ID`: `2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76`
-- sqlite3.c SHA3-256: `e2b869d3003b33c942b7dd7063604fbc53553e1b66609570df39b9b7b558ee81`
+  `d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214`
+- `SQLITE_SOURCE_ID`: `2026-12-07 14:18:39 c63252be05c68d554991a6c822b67595ea358916c16f2c27d1c611000e56a985`
+- sqlite3.c SHA3-256: `0ec0baba5c3f7d2a1b50193495f90d4336bf218d7d10ee29af0c7dedf16d3156`
 
 Run `python3 scripts/fetch.py` from `sqlite/` to acquire missing sources.
 The shared campaign runner supports `--hashes strict` to enforce the pinned
@@ -20,11 +20,11 @@ replacement in generated input, with identities in `config/host-source.json`.
 
 ## Matching public test source
 
-- Archive: https://www.sqlite.org/2026/sqlite-src-3540100.zip
-- Archive SHA-256: `387e7f6cad4797b17848c07d453dc6606917bb356a6cfe5a3abafd38c240c71b`
+- Archive: https://www.sqlite.org/2026/sqlite-src-3550000.zip
+- Archive SHA-256: `253298b330bb5c78035db3334610b7aad3f03f92f6079a667ab22d58e3c91a8f`
 - Archive SHA3-256 (verified against the official download page):
-  `877c6f4996ce7adb368686bce21638de9e3d91534832ad3d9d119037d1bc22ad`
-- Extracted unchanged under `ref/upstream-tests/sqlite-src-3540100/`.
+  `1f452f4ec87773effe57e6cb21a437383b90837d4ad68873de3cecca3c193f0f`
+- Extracted unchanged under `ref/upstream-tests/sqlite-src-3550000/`.
 - Selected `test/jsonb01.test` SHA-256:
   `0c2cb44a953cca9c301df314670d565c276eaf0e48b96919417def2ab7274bc8`.
 - The public test source disclaims copyright; its original notice remains in

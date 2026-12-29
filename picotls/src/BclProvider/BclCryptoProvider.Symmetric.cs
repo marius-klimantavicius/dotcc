@@ -422,9 +422,8 @@ public static unsafe partial class BclCryptoProvider
             CallbackScope.Capture(ex);
         }
 
-        // The pinned core's send_session_ticket restores an unchecked clone
-        // result as its owned transcript, and key_schedule_free dereferences it.
-        // A failed clone therefore needs a non-null, safely disposable poison
+        // send_session_ticket now checks for null. Preserve the provider's
+        // existing failure contract with a non-null, safely disposable poison
         // context. It owns no key/state/handle, never produces a digest, and
         // cannot be used successfully even if a raw caller opens a fresh scope.
         return &_symmetric->FailedClone;

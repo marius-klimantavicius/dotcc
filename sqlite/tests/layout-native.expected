@@ -27,10 +27,10 @@ field VdbeCursor seekHit 6 6
 field VdbeCursor ub 8 8
 field VdbeCursor uc 40 40
 field VdbeCursor aType 112 112
-header JsonParse 72 8
+header JsonParse 80 8
 field JsonParse nBlob 8 8
 field JsonParse delta 52 52
-field JsonParse aIns 64 64
+field JsonParse aIns 72 72
 array FuncDefHash a 184 8 184 8 23 0 176 1 1
 array JsonCache a 48 8 32 8 4 16 40 1 1
 array FKey apTrigger 64 8 16 8 2 48 56 1 1
@@ -58,10 +58,11 @@ required HiddenIndexInfo aRhs 32 8 32 32
 required IdList a 8 8 8 8
 required KeyInfo aColl 32 8 32 32
 required Mem db 56 8 24 24
-required Parse aTempReg 440 8 176 176
-required Parse sLastToken 440 8 288 288
-required Parse zErrMsg 440 8 8 8
+required Parse aTempReg 448 8 184 184
+required Parse sLastToken 448 8 280 280
+required Parse zErrMsg 448 8 8 8
 required PgHdr pDirty 80 8 32 32
+required PgHdr1 page 56 8 8 8
 required SrcList a 8 8 8 8
 required Vdbe aOp 312 8 136 136
 required VdbeCursor aType 112 8 112 112

@@ -1,8 +1,8 @@
 {
-  "version": "3.54.1",
+  "version": "3.55.0",
   "source_sha256": {
-    "sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
-    "sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c"
+    "sqlite3.c": "d16663a4682aed21b2e595c68d94758b94c1efba655636093cf18f12b4c1df5a",
+    "sqlite3.h": "40f64c4288bb9ec835d5f8926bfcbb610e715af625d4041a4d82beaaa3945ed6"
   },
-  "adapted_sha256": "7a231fdc24adbbe563cd58e1e01de815a8766eb0af4d72b050f219c99ff67184"
+  "adapted_sha256": "24917099667ddef21ab51568a5357e526d255418e51eef94b53850169e9818b5"
 }

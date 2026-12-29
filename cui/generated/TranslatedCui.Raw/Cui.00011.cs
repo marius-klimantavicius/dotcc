@@ -21,26 +21,28 @@ using DotCcFunctions = global::Managed.Forms.Cui;
 using __DotCcEnum_6375695F646972 = global::Managed.Forms.Cui.cui_dir;
 using __DotCcEnum_6375695F6D6F7573655F627574746F6E = global::Managed.Forms.Cui.cui_mouse_button;
 using __DotCcEnum_6375695F73697A655F6B696E64 = global::Managed.Forms.Cui.cui_size_kind;
+using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
 using __DotCcEnum_6375695F637572736F72 = global::Managed.Forms.Cui.cui_cursor;
 using __DotCcEnum_6375695F616363656E74 = global::Managed.Forms.Cui.cui_accent;
 using __DotCcEnum_6375695F746F6B656E = global::Managed.Forms.Cui.cui_token;
+using __DotCcEnum_6375695F7469746C655F6261725F686974 = global::Managed.Forms.Cui.cui_title_bar_hit;
 using __DotCcEnum_6375695F6B6579 = global::Managed.Forms.Cui.cui_key;
 using __DotCcEnum_6375695F6D6F64 = global::Managed.Forms.Cui.cui_mod;
 using __DotCcEnum_6375695F696E7075745F6576656E745F6B696E64 = global::Managed.Forms.Cui.cui_input_event_kind;
-using __DotCcEnum_6375695F7468656D655F6D6F6465 = global::Managed.Forms.Cui.cui_theme_mode;
 using __DotCcEnum_6375695F746F6E65 = global::Managed.Forms.Cui.cui_tone;
-using __DotCcEnum_5F5F446F744363547970656465665F36463630413232314332433733363646303446394443334530414644423939454330353346314330353739323735374435453631383837434241303046383544 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F656C65766174696F6E = global::Managed.Forms.Cui.cui_elevation;
+using __DotCcEnum_5F5F446F744363547970656465665F42374433343135343932413937433741373243393531433844464641344441383938394544344644383636433437454543464637423830334331423941314536 = global::Managed.Forms.Cui.cui__text_anchor;
 using __DotCcEnum_6375695F746578747572655F666F726D6174 = global::Managed.Forms.Cui.cui_texture_format;
 using __DotCcEnum_6375695F646972656374696F6E = global::Managed.Forms.Cui.cui_direction;
 using __DotCcEnum_6375695F6A757374696679 = global::Managed.Forms.Cui.cui_justify;
 using __DotCcEnum_6375695F706C6163656D656E74 = global::Managed.Forms.Cui.cui_placement;
 using __DotCcEnum_6375695F616C69676E = global::Managed.Forms.Cui.cui_align;
 using __DotCcEnum_6375695F746578745F616C69676E = global::Managed.Forms.Cui.cui_text_align;
+using __DotCcEnum_5F5F446F744363547970656465665F31433837443541393742344634454131313931413946434239373932314443334436373333394644313241394237393743373437354143364345343841353235 = global::Managed.Forms.Cui.cui__chart_action;
 using __DotCcEnum_6375695F627574746F6E5F76617269616E74 = global::Managed.Forms.Cui.cui_button_variant;
 using __DotCcEnum_6375695F636F6E74726F6C5F73697A65 = global::Managed.Forms.Cui.cui_control_size;
 using __DotCcEnum_6375695F746162735F76617269616E74 = global::Managed.Forms.Cui.cui_tabs_variant;
-using __DotCcEnum_5F5F446F744363547970656465665F37313933363533443830313045433030453644383445363244354444313239413845363530413434383531333541454431433335414233353938434231464333 = global::Managed.Forms.Cui.cui__field_style;
+using __DotCcEnum_5F5F446F744363547970656465665F34394245423144453146343630423834314136414442314445334337463233304534413131303846323042414436324135363041314646393645433339464139 = global::Managed.Forms.Cui.cui__field_style;
 using __DotCcEnum_6375695F73696465 = global::Managed.Forms.Cui.cui_side;
 using __DotCcEnum_6375695F737461747573 = global::Managed.Forms.Cui.cui_status;
 using __DotCcEnum_6375695F7370696E6E65725F7374796C65 = global::Managed.Forms.Cui.cui_spinner_style;
@@ -49,16 +51,21 @@ using __DotCcEnum_6375695F646966665F6D6F6465 = global::Managed.Forms.Cui.cui_dif
 using __DotCcEnum_6375695F6C6F675F6C6576656C = global::Managed.Forms.Cui.cui_log_level;
 using __DotCcEnum_6375695F67616E74745F7374617465 = global::Managed.Forms.Cui.cui_gantt_state;
 using __DotCcEnum_6375695F746F6F6C6261725F7374796C65 = global::Managed.Forms.Cui.cui_toolbar_style;
+using __DotCcEnum_6375695F77696E646F775F627574746F6E = global::Managed.Forms.Cui.cui_window_button;
 using __DotCcEnum_6375695F67617567655F7374796C65 = global::Managed.Forms.Cui.cui_gauge_style;
 using __DotCcEnum_6375695F6C6F616465725F7374796C65 = global::Managed.Forms.Cui.cui_loader_style;
 using __DotCcEnum_6375695F766F6963655F7374617465 = global::Managed.Forms.Cui.cui_voice_state;
 using __DotCcEnum_6375695F7461736B5F737461747573 = global::Managed.Forms.Cui.cui_task_status;
 using __DotCcEnum_6375695F766F6963655F6F776E6572 = global::Managed.Forms.Cui.cui_voice_owner;
+using __DotCcEnum_6375695F626F6172645F64617368 = global::Managed.Forms.Cui.cui_board_dash;
+using __DotCcEnum_6375695F626F6172645F70617468 = global::Managed.Forms.Cui.cui_board_path;
+using __DotCcEnum_6375695F626F6172645F636170 = global::Managed.Forms.Cui.cui_board_cap;
 using __DotCcEnum_6375695F63757276655F6D6F6465 = global::Managed.Forms.Cui.cui_curve_mode;
 using __DotCcEnum_6375695F74696D656C696E655F72756C6572 = global::Managed.Forms.Cui.cui_timeline_ruler;
 using __DotCcEnum_6375695F71756572795F74797065 = global::Managed.Forms.Cui.cui_query_type;
 using __DotCcEnum_6375695F6A6F625F737461747573 = global::Managed.Forms.Cui.cui_job_status;
 using __DotCcEnum_6375695F7365766572697479 = global::Managed.Forms.Cui.cui_severity;
+using __DotCcEnum_6375695F67726170685F656467655F7374796C65 = global::Managed.Forms.Cui.cui_graph_edge_style;
 using __DotCcEnum_6375695F616E6E6F746174696F6E5F6B696E64 = global::Managed.Forms.Cui.cui_annotation_kind;
 using __DotCcEnum_6375695F617869735F756E697473 = global::Managed.Forms.Cui.cui_axis_units;
 using __DotCcEnum_6375695F666F726D61745F6C697374 = global::Managed.Forms.Cui.cui_format_list;
@@ -67,12 +74,1815 @@ using __DotCcEnum_6375695F6772616469656E745F747261636B = global::Managed.Forms.C
 using __DotCcEnum_6375695F7461675F737461747573 = global::Managed.Forms.Cui.cui_tag_status;
 using __DotCcEnum_6375695F73775F666F726D6174 = global::Managed.Forms.Cui.cui_sw_format;
 using __DotCcEnum_6375695F72656E64657265725F6B696E64 = global::Managed.Forms.Cui.cui_renderer_kind;
+using __DotCcEnum_6375695F77696E646F775F6261636B64726F70 = global::Managed.Forms.Cui.cui_window_backdrop;
 using __DotCcEnum_6375695F77696E646F775F7374617465 = global::Managed.Forms.Cui.cui_window_state;
 using DotCcLiterals = global::Managed.Forms.Cui.CuiLiterals;
 using DotCcPointers = global::Managed.Forms.Cui.CuiFunctionPointers;
 
 public static unsafe partial class Cui
 {
+    public static unsafe int cui_voice_note_ex(cui_ctx* ui, byte* id_str, cui_voice_note* note, cui_voice_note_opts* o)
+    {
+        cui_voice_note_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_voice_note_opts))));
+        if (Cond.B((Cond.B(o) ? 0 : 1)))
+            o = &d;
+        if (Cond.B((Cond.B(note) ? 0 : 1)))
+            return 0;
+        int result = 0;
+        uint id = cui_make_id(ui, id_str);
+        cui__vnote_state* st = (cui__vnote_state*)(cui_state(ui, id, ((ulong)(sizeof(cui__vnote_state)))));
+        float dur = ((float)(Cond.B(((CBool)(note->duration > 0))) ? note->duration : (float)(0)));
+        CBool mine = o->mine;
+        int root = cui__node_new(ui, id);
+        cui_node* rn = &ui->nodes[root];
+        rn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        rn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        rn->gap = 10;
+        rn->pad[0] = rn->pad[2] = 8;
+        rn->pad[3] = 8;
+        rn->pad[1] = 12;
+        cui__soft_width(rn, o->width, 330);
+        rn->min_w = ((float)(Cond.B(((CBool)(rn->min_w > 200))) ? rn->min_w : (float)(200)));
+        rn->radius = new cui_corners { tl = 18, tr = 18, br = 18, bl = 18 };
+        rn->border = 1;
+        if (Cond.B(mine))
+        {
+            rn->bg = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_SUBTLE];
+            rn->border_color = cui_alpha(cui__emphasis(ui), 0.25f);
+            rn->self_align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_END);
+        }
+        else
+        {
+            rn->bg = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.04f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
+            rn->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_SUBTLE];
+            rn->self_align = 7;
+        }
+        cui__open(ui, root);
+        cui_push_id(ui, id_str);
+        if (Cond.B(cui__vnote_play(ui, id ^ 0x9A1Bu, st, note->playing, mine)))
+        {
+            note->playing = (Cond.B(note->playing) ? 0 : 1);
+            result |= 1;
+        }
+        float frac = ((float)(Cond.B(((CBool)(dur > 0))) ? cui__clampf(note->position / dur, 0, 1) : (float)(0)));
+        if (Cond.B((Cond.B(((CBool)(frac >= 0))) ? 0 : 1)))
+            frac = 0;
+        cui_voice_wave_opts wo = default;
+        memset(&wo, 0, ((ulong)(sizeof(cui_voice_wave_opts))));
+        wo.clip = 1;
+        wo.progress = &frac;
+        wo.width = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        if (Cond.B(((CBool)(dur > 0))))
+            wo.step = ((float)(Cond.B(((CBool)(1.0f < 1.0f / dur))) ? 1.0f : 1.0f / dur));
+        if (Cond.B(cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S381 /*"wave"*/), note->levels, note->count, &wo)))
+        {
+            note->position = frac * dur;
+            result |= 8;
+        }
+        int meta = cui__node_new(ui, 0);
+        cui_node* mn = &ui->nodes[meta];
+        mn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_COLUMN);
+        mn->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_END);
+        mn->gap = 3;
+        mn->flags |= (uint)(131072);
+        cui__open(ui, meta);
+        byte* played = cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S479 /*"%s / %s"*/), cui__mmss(ui, ((float)(Cond.B(((CBool)(note->position < dur))) ? note->position : dur))), cui__mmss(ui, dur));
+        int t = cui__text_node(ui, played, -1, 0, cui__fs(ui, ui->theme.text_xs), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0);
+        ui->nodes[t].flags |= (uint)(256);
+        ui->nodes[t].line_height = 1.3f;
+        do
+        {
+            int f_ = t;
+            if (Cond.B(((CBool)(Cond.B(((CBool)(f_ < ui->node_count))) && Cond.B((Cond.B(ui->nodes[f_].direction) ? 0 : 1))))))
+                ui->nodes[f_].direction = (byte)(__DotCcEnum_6375695F646972656374696F6E.CUI_DIRECTION_LTR);
+        }
+        while (false);
+        float speed = cui__vnote_speed(note->speed);
+        if (Cond.B(cui__vnote_speed_chip(ui, id ^ 0x5BEEu, speed)))
+        {
+            note->speed = ((float)(Cond.B(((CBool)(speed == 1.0f))) ? 1.5f : ((float)(Cond.B(((CBool)(speed == 1.5f))) ? 2.0f : 1.0f))));
+            result |= 16;
+        }
+        cui__close(ui);
+        cui_pop_id(ui);
+        cui__close(ui);
+        ui->last_id = id;
+        return result;
+    }
+
+
+
+    public static unsafe cui_color cui__fx_voice_transcript__unit_5FB981C02992CBBAA0526C63A3E9BE2BDAC5C0EA792C2F4465B7D8CB67BADF65(cui_ctx* ui, void* data, int @byte, float x, float line_y, float* dy, cui_color c)
+    {
+        ;
+        ;
+        ;
+        ;
+        cui__vs_fx* p = (cui__vs_fx*)(data);
+        if (Cond.B(((CBool)(@byte < p->name_end))))
+            return p->name;
+        if (Cond.B(((CBool)(@byte >= p->spoken_end))))
+            return p->upcoming;
+        return c;
+    }
+
+
+
+    public static unsafe byte* cui__vs_label(cui_voice_state s)
+    {
+        switch ((int)s)
+        {
+            case (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_LISTENING:
+                return (DotCcLiterals.Pointer + DotCcLiterals.S101 /*"Listening"*/);
+            case (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_THINKING:
+                return (DotCcLiterals.Pointer + DotCcLiterals.S393 /*"Thinking…"*/);
+            case (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_SPEAKING:
+                return (DotCcLiterals.Pointer + DotCcLiterals.S258 /*"Speaking"*/);
+            case (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_MUTED:
+                return (DotCcLiterals.Pointer + DotCcLiterals.S254 /*"Muted"*/);
+            default:
+                return (DotCcLiterals.Pointer + DotCcLiterals.S1109 /*"Waiting"*/);
+        }
+    }
+
+
+
+    public static unsafe void cui__vs_header(cui_ctx* ui, cui_voice_state state, cui_voice_session_opts* o, cui_color you, cui_color reply)
+    {
+        int top = cui__node_new(ui, 0);
+        ui->nodes[top].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        ui->nodes[top].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        ui->nodes[top].gap = 8;
+        ui->nodes[top].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        cui__open(ui, top);
+        cui_color sc = (Cond.B(((CBool)((int)state == (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_SPEAKING))) ? reply : (Cond.B(((CBool)((int)state == (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_LISTENING))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : (Cond.B(((CBool)((int)state == (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_THINKING))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED])));
+        int dot = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)8 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)8 });
+        ui->nodes[dot].radius = new cui_corners { tl = 4, tr = 4, br = 4, bl = 4 };
+        ui->nodes[dot].bg = sc;
+        cui_color tc = (Cond.B(((CBool)((int)state == (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_SPEAKING))) ? reply : (Cond.B(((CBool)((int)state == (int)__DotCcEnum_6375695F766F6963655F7374617465.CUI_VOICE_LISTENING))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]));
+        int lt = cui__text_node(ui, ((byte*)(Cond.B(o->label) ? o->label : cui__vs_label(state))), -1, 1, cui__fs(ui, ui->theme.text_sm), tc, 0);
+        ui->nodes[lt].line_height = 1.3f;
+        cui_spacer(ui);
+        byte** names = stackalloc byte*[]{ ((byte*)(Cond.B(o->you) ? o->you : (DotCcLiterals.Pointer + DotCcLiterals.S152 /*"You"*/))), ((byte*)(Cond.B(o->assistant) ? o->assistant : (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Assistant"*/))) };
+        cui_color* cols = stackalloc cui_color[]{ you, reply };
+        int lg = cui__node_new(ui, 0);
+        ui->nodes[lg].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+        ui->nodes[lg].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+        ui->nodes[lg].gap = 14;
+        cui__open(ui, lg);
+        for (int k = 0; Cond.B(((CBool)(k < 2))); k++)
+        {
+            int it = cui__node_new(ui, 0);
+            ui->nodes[it].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+            ui->nodes[it].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+            ui->nodes[it].gap = 6;
+            cui__open(ui, it);
+            int sw = cui__leaf(ui, 0, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)8 }, new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)8 });
+            ui->nodes[sw].radius = new cui_corners { tl = 2.5f, tr = 2.5f, br = 2.5f, bl = 2.5f };
+            ui->nodes[sw].bg = cols[k];
+            int nt = cui__text_node(ui, names[k], -1, 0, cui__fs(ui, ui->theme.text_xs), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED], 0);
+            ui->nodes[nt].line_height = 1.3f;
+            cui__close(ui);
+        }
+        cui__close(ui);
+        cui__close(ui);
+    }
+
+
+
+    public static unsafe void cui__vs_transcript(cui_ctx* ui, cui_voice_session_opts* o)
+    {
+        byte* name = ((byte*)(Cond.B(((CBool)((int)o->speaker == (int)__DotCcEnum_6375695F766F6963655F6F776E6572.CUI_VOICE_REPLY))) ? ((byte*)(Cond.B(o->assistant) ? o->assistant : (DotCcLiterals.Pointer + DotCcLiterals.S526 /*"Assistant"*/))) : ((byte*)(Cond.B(o->you) ? o->you : (DotCcLiterals.Pointer + DotCcLiterals.S152 /*"You"*/)))));
+        byte* said = ((byte*)(Cond.B(o->transcript) ? o->transcript : (DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/))), rest = ((byte*)(Cond.B(o->upcoming) ? o->upcoming : (DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/)));
+        byte* line = cui__frame_printf(ui, (DotCcLiterals.Pointer + DotCcLiterals.S78 /*"%s · %s%s"*/), name, said, rest);
+        cui__vs_fx* fx = (cui__vs_fx*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__vs_fx)))));
+        fx->name_end = (int)strlen(name);
+        fx->spoken_end = fx->name_end + 4 + (int)strlen(said);
+        fx->name = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND];
+        fx->upcoming = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 0.45f);
+        float size = cui__fs(ui, ui->theme.text_sm + 0.5f);
+        int t = cui__text_node(ui, line, -1, 0, size, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY], 1);
+        cui_node* tn = &ui->nodes[t];
+        tn->w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+        tn->line_height = 1.5f;
+        tn->min_h = size * 1.5f * 2;
+        tn->text_fx = DotCcPointers.cui__fx_voice_transcript__unit_5FB981C02992CBBAA0526C63A3E9BE2BDAC5C0EA792C2F4465B7D8CB67BADF65;
+        tn->text_fx_data = fx;
+    }
+
+
+
+    public static unsafe int cui_voice_session_ex(cui_ctx* ui, byte* id_str, cui_voice_state state, float* levels, int count, cui_voice_session_opts* o)
+    {
+        cui_voice_session_opts d = default;
+        memset(&d, 0, ((ulong)(sizeof(cui_voice_session_opts))));
+        if (Cond.B((Cond.B(o) ? 0 : 1)))
+            o = &d;
+        int result = 0;
+        uint id = cui_make_id(ui, id_str);
+        int root = cui__node_new(ui, id);
+        cui_node* rn = &ui->nodes[root];
+        rn->dir = (byte)(__DotCcEnum_6375695F646972.CUI_COLUMN);
+        rn->gap = 12;
+        rn->w = (Cond.B((int)o->width.kind) ? o->width : new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 });
+        cui__open(ui, root);
+        cui_push_id(ui, id_str);
+        cui_color you = cui__vw_you(ui, 1), reply = cui__emphasis(ui);
+        cui__vs_header(ui, state, o, you, reply);
+        cui_voice_wave_opts wo = default;
+        memset(&wo, 0, ((ulong)(sizeof(cui_voice_wave_opts))));
+        wo.owners = o->owners;
+        if (Cond.B((Cond.B(o->owners) ? 0 : 1)))
+            wo.color = you;
+        _ = cui_voice_wave_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S381 /*"wave"*/), levels, count, &wo);
+        if (Cond.B(((CBool)(Cond.B(o->transcript) || Cond.B(o->upcoming)))))
+            cui__vs_transcript(ui, o);
+        if (Cond.B(((CBool)(Cond.B(o->muted) || Cond.B((Cond.B(o->no_end) ? 0 : 1))))))
+        {
+            int ctl = cui__node_new(ui, 0);
+            ui->nodes[ctl].dir = (byte)(__DotCcEnum_6375695F646972.CUI_ROW);
+            ui->nodes[ctl].gap = 10;
+            ui->nodes[ctl].w = new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 };
+            ui->nodes[ctl].justify = (byte)(__DotCcEnum_6375695F6A757374696679.CUI_JUSTIFY_CENTER);
+            ui->nodes[ctl].align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_CENTER);
+            cui__open(ui, ctl);
+            cui_button_opts bo = default;
+            memset(&bo, 0, ((ulong)(sizeof(cui_button_opts))));
+            bo.variant = __DotCcEnum_6375695F627574746F6E5F76617269616E74.CUI_BUTTON_OUTLINE;
+            if (Cond.B(o->muted))
+            {
+                bo.selected = *o->muted;
+                if (Cond.B(cui_button_ex(ui, ((byte*)(Cond.B(*o->muted) ? (DotCcLiterals.Pointer + DotCcLiterals.S1161 /*"Unmute###mute"*/) : (DotCcLiterals.Pointer + DotCcLiterals.S497 /*"Mute###mute"*/))), &bo)))
+                {
+                    *o->muted = (Cond.B(*o->muted) ? 0 : 1);
+                    result |= 1;
+                }
+            }
+            if (Cond.B((Cond.B(o->no_end) ? 0 : 1)))
+            {
+                bo.selected = 0;
+                bo.color = new cui_color { r = (byte)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_DANGER, g = 0xC5, b = 0x1D, a = 0 };
+                if (Cond.B(cui_button_ex(ui, (DotCcLiterals.Pointer + DotCcLiterals.S1232 /*"End###end"*/), &bo)))
+                    result |= 2;
+            }
+            cui__close(ui);
+        }
+        cui_pop_id(ui);
+        cui__close(ui);
+        ui->last_id = id;
+        return result;
+    }
+
+
+
+    public static unsafe void stbi__start_mem(stbi__context* s, byte* buffer, int len)
+    {
+        s->io.read = null;
+        s->read_from_callbacks = 0;
+        s->callback_already_read = 0;
+        s->img_buffer = s->img_buffer_original = (byte*)buffer;
+        s->img_buffer_end = s->img_buffer_original_end = (byte*)buffer + len;
+    }
+
+
+
+    public static unsafe void stbi__start_callbacks(stbi__context* s, stbi_io_callbacks* c, void* user)
+    {
+        s->io = *c;
+        s->io_user_data = user;
+        s->buflen = unchecked((int)(((ulong)((128 * sizeof(byte))))));
+        s->read_from_callbacks = 1;
+        s->callback_already_read = 0;
+        s->img_buffer = s->img_buffer_original = s->buffer_start;
+        stbi__refill_buffer(s);
+        s->img_buffer_original_end = s->img_buffer_end;
+    }
+
+
+
+    public static unsafe int stbi__stdio_read__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(void* user, byte* data, int size)
+    {
+        return (int)fread(data, 1, size, (FILE*)user);
+    }
+
+
+
+    public static unsafe void stbi__stdio_skip__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(void* user, int n)
+    {
+        int ch = default;
+        fseek((FILE*)user, (long)(n), 1);
+        ch = fgetc((FILE*)user);
+        if (Cond.B(((CBool)(ch != -1))))
+        {
+            ungetc(ch, (FILE*)user);
+        }
+    }
+
+
+
+    public static unsafe int stbi__stdio_eof__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(void* user)
+    {
+        return ((CBool)(Cond.B(feof((FILE*)user)) || Cond.B(ferror((FILE*)user))));
+    }
+
+
+
+    public static unsafe void stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__context* s, FILE* f)
+    {
+        stbi__start_callbacks(s, ((stbi_io_callbacks*)global::System.Runtime.CompilerServices.Unsafe.AsPointer(ref global::Managed.Forms.Cui.Globals.stbi__stdio_callbacks__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9)), (void*)f);
+    }
+
+
+
+    public static unsafe void stbi__rewind(stbi__context* s)
+    {
+        s->img_buffer = s->img_buffer_original;
+        s->img_buffer_end = s->img_buffer_original_end;
+    }
+
+
+
+    public static unsafe byte* stbi_failure_reason__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9()
+    {
+        return (byte*)global::Managed.Forms.Cui.Globals.stbi__g_failure_reason__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9;
+    }
+
+
+
+    public static unsafe int stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* str)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__g_failure_reason__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = (nint)(str);
+        return 0;
+    }
+
+
+
+    public static unsafe void* stbi__malloc(ulong size)
+    {
+        return malloc(size);
+    }
+
+
+
+    public static unsafe int stbi__addsizes_valid(int a, int b)
+    {
+        if (Cond.B(((CBool)(b < 0))))
+            return 0;
+        return ((CBool)(a <= 2147483647 - b));
+    }
+
+
+
+    public static unsafe int stbi__mul2sizes_valid(int a, int b)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(a < 0))) || Cond.B(((CBool)(b < 0)))))))
+            return 0;
+        if (Cond.B(((CBool)(b == 0))))
+            return 1;
+        return ((CBool)(a <= 2147483647 / b));
+    }
+
+
+
+    public static unsafe int stbi__mad2sizes_valid(int a, int b, int add)
+    {
+        return ((CBool)(Cond.B(stbi__mul2sizes_valid(a, b)) && Cond.B(stbi__addsizes_valid(a * b, add))));
+    }
+
+
+
+    public static unsafe int stbi__mad3sizes_valid(int a, int b, int c, int add)
+    {
+        return ((CBool)(Cond.B(((CBool)(Cond.B(stbi__mul2sizes_valid(a, b)) && Cond.B(stbi__mul2sizes_valid(a * b, c))))) && Cond.B(stbi__addsizes_valid(a * b * c, add))));
+    }
+
+
+
+    public static unsafe int stbi__mad4sizes_valid(int a, int b, int c, int d, int add)
+    {
+        return ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(stbi__mul2sizes_valid(a, b)) && Cond.B(stbi__mul2sizes_valid(a * b, c))))) && Cond.B(stbi__mul2sizes_valid(a * b * c, d))))) && Cond.B(stbi__addsizes_valid(a * b * c * d, add))));
+    }
+
+
+
+    public static unsafe void* stbi__malloc_mad2(int a, int b, int add)
+    {
+        if (Cond.B((Cond.B(stbi__mad2sizes_valid(a, b, add)) ? 0 : 1)))
+            return null;
+        return stbi__malloc((ulong)(a * b + add));
+    }
+
+
+
+    public static unsafe void* stbi__malloc_mad3(int a, int b, int c, int add)
+    {
+        if (Cond.B((Cond.B(stbi__mad3sizes_valid(a, b, c, add)) ? 0 : 1)))
+            return null;
+        return stbi__malloc((ulong)(a * b * c + add));
+    }
+
+
+
+    public static unsafe void* stbi__malloc_mad4(int a, int b, int c, int d, int add)
+    {
+        if (Cond.B((Cond.B(stbi__mad4sizes_valid(a, b, c, d, add)) ? 0 : 1)))
+            return null;
+        return stbi__malloc((ulong)(a * b * c * d + add));
+    }
+
+
+
+    public static unsafe int stbi__addints_valid(int a, int b)
+    {
+        if (Cond.B(((CBool)(((CBool)(a >= 0)) != ((CBool)(b >= 0))))))
+            return 1;
+        if (Cond.B(((CBool)(Cond.B(((CBool)(a < 0))) && Cond.B(((CBool)(b < 0)))))))
+            return ((CBool)(a >= -2147483647 - 1 - b));
+        return ((CBool)(a <= 2147483647 - b));
+    }
+
+
+
+    public static unsafe int stbi__mul2shorts_valid(int a, int b)
+    {
+        if (Cond.B(((CBool)(Cond.B(((CBool)(b == 0))) || Cond.B(((CBool)(b == -1)))))))
+            return 1;
+        if (Cond.B(((CBool)(((CBool)(a >= 0)) == ((CBool)(b >= 0))))))
+            return ((CBool)(a <= 32767 / b));
+        if (Cond.B(((CBool)(b < 0))))
+            return ((CBool)(a <= -32768 / b));
+        return ((CBool)(a >= -32768 / b));
+    }
+
+
+
+    public static unsafe void stbi_image_free(void* retval_from_stbi_load)
+    {
+        free(retval_from_stbi_load);
+    }
+
+
+
+    public static unsafe void stbi_set_flip_vertically_on_load__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(int flag_true_if_should_flip)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__vertically_flip_on_load_global__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = flag_true_if_should_flip;
+    }
+
+
+
+    public static unsafe void* stbi__load_main(stbi__context* s, int* x, int* y, int* comp, int req_comp, stbi__result_info* ri, int bpc)
+    {
+        memset(ri, 0, ((ulong)(sizeof(stbi__result_info))));
+        ri->bits_per_channel = 8;
+        ri->channel_order = 0;
+        ri->num_channels = 0;
+        if (Cond.B(stbi__png_test(s)))
+            return stbi__png_load(s, x, y, comp, req_comp, ri);
+        if (Cond.B(stbi__bmp_test(s)))
+            return stbi__bmp_load(s, x, y, comp, req_comp, ri);
+        if (Cond.B(stbi__gif_test(s)))
+            return stbi__gif_load(s, x, y, comp, req_comp, ri);
+        ;
+        if (Cond.B(stbi__jpeg_test(s)))
+            return stbi__jpeg_load(s, x, y, comp, req_comp, ri);
+        if (Cond.B(stbi__tga_test(s)))
+            return stbi__tga_load(s, x, y, comp, req_comp, ri);
+        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S554 /*"unknown image type"*/))) ? null : null));
+    }
+
+
+
+    public static unsafe byte* stbi__convert_16_to_8(ushort* orig, int w, int h, int channels)
+    {
+        int i = default;
+        int img_len = w * h * channels;
+        byte* reduced = default;
+        reduced = (byte*)stbi__malloc((ulong)(img_len));
+        if (Cond.B(((CBool)(reduced == (void*)0))))
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
+        for (i = 0; Cond.B(((CBool)(i < img_len))); ++i)
+            reduced[i] = (byte)(orig[i] >> 8 & 0xFF);
+        free(orig);
+        return reduced;
+    }
+
+
+
+    public static unsafe ushort* stbi__convert_8_to_16(byte* orig, int w, int h, int channels)
+    {
+        int i = default;
+        int img_len = w * h * channels;
+        ushort* enlarged = default;
+        enlarged = (ushort*)stbi__malloc((ulong)(img_len * 2));
+        if (Cond.B(((CBool)(enlarged == (void*)0))))
+            return (ushort*)(byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
+        for (i = 0; Cond.B(((CBool)(i < img_len))); ++i)
+            enlarged[i] = (ushort)((orig[i] << 8) + orig[i]);
+        free(orig);
+        return enlarged;
+    }
+
+
+
+    public static unsafe void stbi__vertical_flip(void* image, int w, int h, int bytes_per_pixel)
+    {
+        int row = default;
+        ulong bytes_per_row = (ulong)w * (ulong)(bytes_per_pixel);
+        byte* temp = stackalloc byte[2048];
+        byte* bytes = (byte*)image;
+        for (row = 0; Cond.B(((CBool)(row < h >> 1))); row++)
+        {
+            byte* row0 = bytes + (ulong)(row) * bytes_per_row;
+            byte* row1 = bytes + (ulong)((h - row - 1)) * bytes_per_row;
+            ulong bytes_left = bytes_per_row;
+            while (Cond.B(bytes_left))
+            {
+                ulong bytes_copy = ((ulong)(Cond.B(((CBool)(bytes_left < ((ulong)((2048 * sizeof(byte))))))) ? bytes_left : ((ulong)((2048 * sizeof(byte))))));
+                memcpy(temp, row0, bytes_copy);
+                memcpy(row0, row1, bytes_copy);
+                memcpy(row1, temp, bytes_copy);
+                row0 += bytes_copy;
+                row1 += bytes_copy;
+                bytes_left -= bytes_copy;
+            }
+        }
+    }
+
+
+
+    public static unsafe void stbi__vertical_flip_slices(void* image, int w, int h, int z, int bytes_per_pixel)
+    {
+        int slice = default;
+        int slice_size = w * h * bytes_per_pixel;
+        byte* bytes = (byte*)image;
+        for (slice = 0; Cond.B(((CBool)(slice < z))); ++slice)
+        {
+            stbi__vertical_flip(bytes, w, h, bytes_per_pixel);
+            bytes += slice_size;
+        }
+    }
+
+
+
+    public static unsafe byte* stbi__load_and_postprocess_8bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__context* s, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__result_info ri = default;
+        void* result = stbi__load_main(s, x, y, comp, req_comp, &ri, 8);
+        if (Cond.B(((CBool)(result == (void*)0))))
+            return null;
+        __dotcc_assert(((CBool)(Cond.B(((CBool)(ri.bits_per_channel == 8))) || Cond.B(((CBool)(ri.bits_per_channel == 16))))));
+        if (Cond.B(((CBool)(ri.bits_per_channel != 8))))
+        {
+            result = stbi__convert_16_to_8((ushort*)result, *x, *y, ((int)(Cond.B(((CBool)(req_comp == 0))) ? *comp : req_comp)));
+            ri.bits_per_channel = 8;
+        }
+        if (Cond.B(global::Managed.Forms.Cui.Globals.stbi__vertically_flip_on_load_global__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9))
+        {
+            int channels = ((int)(Cond.B(req_comp) ? req_comp : *comp));
+            stbi__vertical_flip(result, *x, *y, (int)((ulong)(channels) * ((ulong)(sizeof(byte)))));
+        }
+        return (byte*)result;
+    }
+
+
+
+    public static unsafe ushort* stbi__load_and_postprocess_16bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__context* s, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__result_info ri = default;
+        void* result = stbi__load_main(s, x, y, comp, req_comp, &ri, 16);
+        if (Cond.B(((CBool)(result == (void*)0))))
+            return null;
+        __dotcc_assert(((CBool)(Cond.B(((CBool)(ri.bits_per_channel == 8))) || Cond.B(((CBool)(ri.bits_per_channel == 16))))));
+        if (Cond.B(((CBool)(ri.bits_per_channel != 16))))
+        {
+            result = stbi__convert_8_to_16((byte*)result, *x, *y, ((int)(Cond.B(((CBool)(req_comp == 0))) ? *comp : req_comp)));
+            ri.bits_per_channel = 16;
+        }
+        if (Cond.B(global::Managed.Forms.Cui.Globals.stbi__vertically_flip_on_load_global__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9))
+        {
+            int channels = ((int)(Cond.B(req_comp) ? req_comp : *comp));
+            stbi__vertical_flip(result, *x, *y, (int)((ulong)(channels) * ((ulong)(sizeof(ushort)))));
+        }
+        return (ushort*)result;
+    }
+
+
+
+    public static unsafe FILE* stbi__fopen(byte* filename, byte* mode)
+    {
+        FILE* f = default;
+        f = ((FILE*)(fopen(filename, mode)));
+        return f;
+    }
+
+
+
+    public static unsafe byte* stbi_load(byte* filename, int* x, int* y, int* comp, int req_comp)
+    {
+        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"rb"*/));
+        byte* result = default;
+        if (Cond.B((Cond.B(f) ? 0 : 1)))
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S860 /*"can't fopen"*/))) ? null : null));
+        result = stbi_load_from_file(f, x, y, comp, req_comp);
+        fclose(f);
+        return result;
+    }
+
+
+
+    public static unsafe byte* stbi_load_from_file(FILE* f, int* x, int* y, int* comp, int req_comp)
+    {
+        byte* result = default;
+        stbi__context s = default;
+        stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, f);
+        result = stbi__load_and_postprocess_8bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, comp, req_comp);
+        if (Cond.B(result))
+        {
+            fseek(f, (long)(-(int)(s.img_buffer_end - s.img_buffer)), 1);
+        }
+        return result;
+    }
+
+
+
+    public static unsafe ushort* stbi_load_from_file_16(FILE* f, int* x, int* y, int* comp, int req_comp)
+    {
+        ushort* result = default;
+        stbi__context s = default;
+        stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, f);
+        result = stbi__load_and_postprocess_16bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, comp, req_comp);
+        if (Cond.B(result))
+        {
+            fseek(f, (long)(-(int)(s.img_buffer_end - s.img_buffer)), 1);
+        }
+        return result;
+    }
+
+
+
+    public static unsafe ushort* stbi_load_16(byte* filename, int* x, int* y, int* comp, int req_comp)
+    {
+        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"rb"*/));
+        ushort* result = default;
+        if (Cond.B((Cond.B(f) ? 0 : 1)))
+            return (ushort*)(byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S860 /*"can't fopen"*/))) ? null : null));
+        result = stbi_load_from_file_16(f, x, y, comp, req_comp);
+        fclose(f);
+        return result;
+    }
+
+
+
+    public static unsafe ushort* stbi_load_16_from_memory(byte* buffer, int len, int* x, int* y, int* channels_in_file, int desired_channels)
+    {
+        stbi__context s = default;
+        stbi__start_mem(&s, buffer, len);
+        return stbi__load_and_postprocess_16bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, channels_in_file, desired_channels);
+    }
+
+
+
+    public static unsafe ushort* stbi_load_16_from_callbacks(stbi_io_callbacks* clbk, void* user, int* x, int* y, int* channels_in_file, int desired_channels)
+    {
+        stbi__context s = default;
+        stbi__start_callbacks(&s, (stbi_io_callbacks*)clbk, user);
+        return stbi__load_and_postprocess_16bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, channels_in_file, desired_channels);
+    }
+
+
+
+    public static unsafe byte* stbi_load_from_memory(byte* buffer, int len, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__context s = default;
+        stbi__start_mem(&s, buffer, len);
+        return stbi__load_and_postprocess_8bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, comp, req_comp);
+    }
+
+
+
+    public static unsafe byte* stbi_load_from_callbacks(stbi_io_callbacks* clbk, void* user, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__context s = default;
+        stbi__start_callbacks(&s, (stbi_io_callbacks*)clbk, user);
+        return stbi__load_and_postprocess_8bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, x, y, comp, req_comp);
+    }
+
+
+
+    public static unsafe byte* stbi_load_gif_from_memory__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* buffer, int len, int** delays, int* x, int* y, int* z, int* comp, int req_comp)
+    {
+        byte* result = default;
+        stbi__context s = default;
+        stbi__start_mem(&s, buffer, len);
+        result = (byte*)stbi__load_gif_main(&s, delays, x, y, z, comp, req_comp);
+        if (Cond.B(global::Managed.Forms.Cui.Globals.stbi__vertically_flip_on_load_global__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9))
+        {
+            stbi__vertical_flip_slices(result, *x, *y, *z, *comp);
+        }
+        return result;
+    }
+
+
+
+    public static unsafe float* stbi__loadf_main(stbi__context* s, int* x, int* y, int* comp, int req_comp)
+    {
+        byte* data = default;
+        data = stbi__load_and_postprocess_8bit__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(s, x, y, comp, req_comp);
+        if (Cond.B(data))
+            return stbi__ldr_to_hdr__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(data, *x, *y, ((int)(Cond.B(req_comp) ? req_comp : *comp)));
+        return (float*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S554 /*"unknown image type"*/))) ? null : null));
+    }
+
+
+
+    public static unsafe float* stbi_loadf_from_memory(byte* buffer, int len, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__context s = default;
+        stbi__start_mem(&s, buffer, len);
+        return stbi__loadf_main(&s, x, y, comp, req_comp);
+    }
+
+
+
+    public static unsafe float* stbi_loadf_from_callbacks(stbi_io_callbacks* clbk, void* user, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__context s = default;
+        stbi__start_callbacks(&s, (stbi_io_callbacks*)clbk, user);
+        return stbi__loadf_main(&s, x, y, comp, req_comp);
+    }
+
+
+
+    public static unsafe float* stbi_loadf(byte* filename, int* x, int* y, int* comp, int req_comp)
+    {
+        float* result = default;
+        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"rb"*/));
+        if (Cond.B((Cond.B(f) ? 0 : 1)))
+            return (float*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S860 /*"can't fopen"*/))) ? null : null));
+        result = stbi_loadf_from_file(f, x, y, comp, req_comp);
+        fclose(f);
+        return result;
+    }
+
+
+
+    public static unsafe float* stbi_loadf_from_file(FILE* f, int* x, int* y, int* comp, int req_comp)
+    {
+        stbi__context s = default;
+        stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, f);
+        return stbi__loadf_main(&s, x, y, comp, req_comp);
+    }
+
+
+
+    public static unsafe int stbi_is_hdr_from_memory(byte* buffer, int len)
+    {
+        ;
+        ;
+        return 0;
+    }
+
+
+
+    public static unsafe int stbi_is_hdr(byte* filename)
+    {
+        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"rb"*/));
+        int result = 0;
+        if (Cond.B(f))
+        {
+            result = stbi_is_hdr_from_file(f);
+            fclose(f);
+        }
+        return result;
+    }
+
+
+
+    public static unsafe int stbi_is_hdr_from_file(FILE* f)
+    {
+        ;
+        return 0;
+    }
+
+
+
+    public static unsafe int stbi_is_hdr_from_callbacks(stbi_io_callbacks* clbk, void* user)
+    {
+        ;
+        ;
+        return 0;
+    }
+
+
+
+    public static unsafe void stbi_ldr_to_hdr_gamma__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(float gamma)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__l2h_gamma__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = gamma;
+    }
+
+
+
+    public static unsafe void stbi_ldr_to_hdr_scale__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(float scale)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__l2h_scale__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = scale;
+    }
+
+
+
+    public static unsafe void stbi_hdr_to_ldr_gamma__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(float gamma)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__h2l_gamma_i__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = 1 / gamma;
+    }
+
+
+
+    public static unsafe void stbi_hdr_to_ldr_scale__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(float scale)
+    {
+        global::Managed.Forms.Cui.Globals.stbi__h2l_scale_i__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = 1 / scale;
+    }
+
+
+
+    public static unsafe void stbi__refill_buffer(stbi__context* s)
+    {
+        int n = s->io.read(s->io_user_data, (byte*)s->buffer_start, s->buflen);
+        s->callback_already_read += (int)(s->img_buffer - s->img_buffer_original);
+        if (Cond.B(((CBool)(n == 0))))
+        {
+            s->read_from_callbacks = 0;
+            s->img_buffer = s->buffer_start;
+            s->img_buffer_end = s->buffer_start + 1;
+            *s->img_buffer = 0;
+        }
+        else
+        {
+            s->img_buffer = s->buffer_start;
+            s->img_buffer_end = s->buffer_start + n;
+        }
+    }
+
+
+
+    public static unsafe byte stbi__get8(stbi__context* s)
+    {
+        if (Cond.B(((CBool)(s->img_buffer < s->img_buffer_end))))
+            return *s->img_buffer++;
+        if (Cond.B(s->read_from_callbacks))
+        {
+            stbi__refill_buffer(s);
+            return *s->img_buffer++;
+        }
+        return 0;
+    }
+
+
+
+    public static unsafe int stbi__at_eof(stbi__context* s)
+    {
+        if (Cond.B(s->io.read))
+        {
+            if (Cond.B((Cond.B(s->io.eof(s->io_user_data)) ? 0 : 1)))
+                return 0;
+            if (Cond.B(((CBool)(s->read_from_callbacks == 0))))
+                return 1;
+        }
+        return ((CBool)(s->img_buffer >= s->img_buffer_end));
+    }
+
+
+
+    public static unsafe void stbi__skip(stbi__context* s, int n)
+    {
+        if (Cond.B(((CBool)(n == 0))))
+            return;
+        if (Cond.B(((CBool)(n < 0))))
+        {
+            s->img_buffer = s->img_buffer_end;
+            return;
+        }
+        if (Cond.B(s->io.read))
+        {
+            int blen = (int)(s->img_buffer_end - s->img_buffer);
+            if (Cond.B(((CBool)(blen < n))))
+            {
+                s->img_buffer = s->img_buffer_end;
+                s->io.skip(s->io_user_data, n - blen);
+                return;
+            }
+        }
+        s->img_buffer += n;
+    }
+
+
+
+    public static unsafe int stbi__getn(stbi__context* s, byte* buffer, int n)
+    {
+        if (Cond.B(s->io.read))
+        {
+            int blen = (int)(s->img_buffer_end - s->img_buffer);
+            if (Cond.B(((CBool)(blen < n))))
+            {
+                int res = default, count = default;
+                memcpy(buffer, s->img_buffer, (ulong)(blen));
+                count = s->io.read(s->io_user_data, (byte*)buffer + blen, n - blen);
+                res = ((CBool)(count == n - blen));
+                s->img_buffer = s->img_buffer_end;
+                return res;
+            }
+        }
+        if (Cond.B(((CBool)(s->img_buffer + n <= s->img_buffer_end))))
+        {
+            memcpy(buffer, s->img_buffer, (ulong)(n));
+            s->img_buffer += n;
+            return 1;
+        }
+        else
+            return 0;
+    }
+
+
+
+    public static unsafe int stbi__get16be(stbi__context* s)
+    {
+        int z = stbi__get8(s);
+        return (z << 8) + stbi__get8(s);
+    }
+
+
+
+    public static unsafe uint stbi__get32be(stbi__context* s)
+    {
+        uint z = (uint)(stbi__get16be(s));
+        return (z << 16) + (uint)(stbi__get16be(s));
+    }
+
+
+
+    public static unsafe int stbi__get16le(stbi__context* s)
+    {
+        int z = stbi__get8(s);
+        return z + (stbi__get8(s) << 8);
+    }
+
+
+
+    public static unsafe uint stbi__get32le(stbi__context* s)
+    {
+        uint z = (uint)(stbi__get16le(s));
+        z += (uint)stbi__get16le(s) << 16;
+        return z;
+    }
+
+
+
+    public static unsafe byte stbi__compute_y(int r, int g, int b)
+    {
+        return (byte)(r * 77 + g * 150 + 29 * b >> 8);
+    }
+
+
+
+    public static unsafe byte* stbi__convert_format(byte* data, int img_n, int req_comp, uint x, uint y)
+    {
+        int i = default, j = default;
+        byte* good = default;
+        if (Cond.B(((CBool)(req_comp == img_n))))
+            return data;
+        __dotcc_assert(((CBool)(Cond.B(((CBool)(req_comp >= 1))) && Cond.B(((CBool)(req_comp <= 4))))));
+        good = (byte*)stbi__malloc_mad3(req_comp, (int)(x), (int)(y), 0);
+        if (Cond.B(((CBool)(good == (void*)0))))
+        {
+            free(data);
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
+        }
+        for (j = 0; Cond.B(((CBool)(j < (int)y))); ++j)
+        {
+            byte* src = data + (uint)(j) * x * (uint)(img_n);
+            byte* dest = good + (uint)(j) * x * (uint)(req_comp);
+            switch (img_n * 8 + req_comp)
+            {
+                case 10:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 2)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = 255;
+                    }
+                    break;
+                case 11:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 3)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                    }
+                    break;
+                case 12:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 4)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                        dest[3] = 255;
+                    }
+                    break;
+                case 17:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 1)
+                    {
+                        dest[0] = src[0];
+                    }
+                    break;
+                case 19:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 3)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                    }
+                    break;
+                case 20:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 4)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                        dest[3] = src[1];
+                    }
+                    break;
+                case 28:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 4)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = src[1];
+                        dest[2] = src[2];
+                        dest[3] = 255;
+                    }
+                    break;
+                case 25:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 1)
+                    {
+                        dest[0] = stbi__compute_y(src[0], src[1], src[2]);
+                    }
+                    break;
+                case 26:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 2)
+                    {
+                        dest[0] = stbi__compute_y(src[0], src[1], src[2]);
+                        dest[1] = 255;
+                    }
+                    break;
+                case 33:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 1)
+                    {
+                        dest[0] = stbi__compute_y(src[0], src[1], src[2]);
+                    }
+                    break;
+                case 34:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 2)
+                    {
+                        dest[0] = stbi__compute_y(src[0], src[1], src[2]);
+                        dest[1] = src[3];
+                    }
+                    break;
+                case 35:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 3)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = src[1];
+                        dest[2] = src[2];
+                    }
+                    break;
+                default:
+                    __dotcc_assert(0);
+                    free(data);
+                    free(good);
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1060 /*"unsupported"*/))) ? null : null));
+            }
+        }
+        free(data);
+        return good;
+    }
+
+
+
+    public static unsafe ushort stbi__compute_y_16(int r, int g, int b)
+    {
+        return (ushort)(r * 77 + g * 150 + 29 * b >> 8);
+    }
+
+
+
+    public static unsafe ushort* stbi__convert_format16(ushort* data, int img_n, int req_comp, uint x, uint y)
+    {
+        int i = default, j = default;
+        ushort* good = default;
+        if (Cond.B(((CBool)(req_comp == img_n))))
+            return data;
+        __dotcc_assert(((CBool)(Cond.B(((CBool)(req_comp >= 1))) && Cond.B(((CBool)(req_comp <= 4))))));
+        good = (ushort*)stbi__malloc((uint)(req_comp) * x * y * (uint)(2));
+        if (Cond.B(((CBool)(good == (void*)0))))
+        {
+            free(data);
+            return (ushort*)(byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
+        }
+        for (j = 0; Cond.B(((CBool)(j < (int)y))); ++j)
+        {
+            ushort* src = data + (uint)(j) * x * (uint)(img_n);
+            ushort* dest = good + (uint)(j) * x * (uint)(req_comp);
+            switch (img_n * 8 + req_comp)
+            {
+                case 10:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 2)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = 0xffff;
+                    }
+                    break;
+                case 11:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 3)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                    }
+                    break;
+                case 12:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 1, dest += 4)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                        dest[3] = 0xffff;
+                    }
+                    break;
+                case 17:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 1)
+                    {
+                        dest[0] = src[0];
+                    }
+                    break;
+                case 19:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 3)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                    }
+                    break;
+                case 20:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 2, dest += 4)
+                    {
+                        dest[0] = dest[1] = dest[2] = src[0];
+                        dest[3] = src[1];
+                    }
+                    break;
+                case 28:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 4)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = src[1];
+                        dest[2] = src[2];
+                        dest[3] = 0xffff;
+                    }
+                    break;
+                case 25:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 1)
+                    {
+                        dest[0] = stbi__compute_y_16(src[0], src[1], src[2]);
+                    }
+                    break;
+                case 26:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 3, dest += 2)
+                    {
+                        dest[0] = stbi__compute_y_16(src[0], src[1], src[2]);
+                        dest[1] = 0xffff;
+                    }
+                    break;
+                case 33:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 1)
+                    {
+                        dest[0] = stbi__compute_y_16(src[0], src[1], src[2]);
+                    }
+                    break;
+                case 34:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 2)
+                    {
+                        dest[0] = stbi__compute_y_16(src[0], src[1], src[2]);
+                        dest[1] = src[3];
+                    }
+                    break;
+                case 35:
+                    for (i = (int)(x - (uint)(1)); Cond.B(((CBool)(i >= 0))); --i, src += 4, dest += 3)
+                    {
+                        dest[0] = src[0];
+                        dest[1] = src[1];
+                        dest[2] = src[2];
+                    }
+                    break;
+                default:
+                    __dotcc_assert(0);
+                    free(data);
+                    free(good);
+                    return (ushort*)(byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1060 /*"unsupported"*/))) ? null : null));
+            }
+        }
+        free(data);
+        return good;
+    }
+
+
+
+    public static unsafe float* stbi__ldr_to_hdr__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* data, int x, int y, int comp)
+    {
+        int i = default, k = default, n = default;
+        float* output = default;
+        if (Cond.B((Cond.B(data) ? 0 : 1)))
+            return null;
+        output = (float*)stbi__malloc_mad4(x, y, comp, unchecked((int)(4UL)), 0);
+        if (Cond.B(((CBool)(output == (void*)0))))
+        {
+            free(data);
+            return (float*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
+        }
+        if (Cond.B(comp & 1))
+            n = comp;
+        else
+            n = comp - 1;
+        for (i = 0; Cond.B(((CBool)(i < x * y))); ++i)
+        {
+            for (k = 0; Cond.B(((CBool)(k < n))); ++k)
+            {
+                output[i * comp + k] = (float)(pow((double)((data[i * comp + k] / 255.0f)), (double)(global::Managed.Forms.Cui.Globals.stbi__l2h_gamma__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9)) * global::Managed.Forms.Cui.Globals.stbi__l2h_scale__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9);
+            }
+        }
+        if (Cond.B(((CBool)(n < comp))))
+        {
+            for (i = 0; Cond.B(((CBool)(i < x * y))); ++i)
+            {
+                output[i * comp + n] = data[i * comp + n] / 255.0f;
+            }
+        }
+        free(data);
+        return output;
+    }
+
+
+
+    public static unsafe int stbi__build_huffman(stbi__huffman* h, int* count)
+    {
+        int i = default, j = default, k = 0;
+        uint code = default;
+        for (i = 0; Cond.B(((CBool)(i < 16))); ++i)
+        {
+            for (j = 0; Cond.B(((CBool)(j < count[i]))); ++j)
+            {
+                h->size[k++] = (byte)(i + 1);
+                if (Cond.B(((CBool)(k >= 257))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S600 /*"bad size list"*/));
+            }
+        }
+        h->size[k] = 0;
+        code = 0;
+        k = 0;
+        for (j = 1; Cond.B(((CBool)(j <= 16))); ++j)
+        {
+            h->delta[j] = (int)((uint)(k) - code);
+            if (Cond.B(((CBool)(h->size[k] == j))))
+            {
+                while (Cond.B(((CBool)(h->size[k] == j))))
+                    h->code[k++] = (ushort)(code++);
+                if (Cond.B(((CBool)(code - (uint)(1) >= 1u << j))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S418 /*"bad code lengths"*/));
+            }
+            h->maxcode[j] = code << 16 - j;
+            code <<= 1;
+        }
+        h->maxcode[j] = 0xffffffffu;
+        memset(h->fast, 255, unchecked((ulong)(1 << 9)));
+        for (i = 0; Cond.B(((CBool)(i < k))); ++i)
+        {
+            int s = h->size[i];
+            if (Cond.B(((CBool)(s <= 9))))
+            {
+                int c = h->code[i] << 9 - s;
+                int m = 1 << 9 - s;
+                for (j = 0; Cond.B(((CBool)(j < m))); ++j)
+                {
+                    h->fast[c + j] = (byte)i;
+                }
+            }
+        }
+        return 1;
+    }
+
+
+
+    public static unsafe void stbi__build_fast_ac(short* fast_ac, stbi__huffman* h)
+    {
+        int i = default;
+        for (i = 0; Cond.B(((CBool)(i < 1 << 9))); ++i)
+        {
+            byte fast = h->fast[i];
+            fast_ac[i] = 0;
+            if (Cond.B(((CBool)(fast < 255))))
+            {
+                int rs = h->values[fast];
+                int run = rs >> 4 & 15;
+                int magbits = rs & 15;
+                int len = h->size[fast];
+                if (Cond.B(((CBool)(Cond.B(magbits) && Cond.B(((CBool)(len + magbits <= 9)))))))
+                {
+                    int k = (i << len & (1 << 9) - 1) >> 9 - magbits;
+                    int m = 1 << magbits - 1;
+                    if (Cond.B(((CBool)(k < m))))
+                        k += (int)(((~0u << magbits) + (uint)(1)));
+                    if (Cond.B(((CBool)(Cond.B(((CBool)(k >= -128))) && Cond.B(((CBool)(k <= 127)))))))
+                        fast_ac[i] = (short)(k * 256 + run * 16 + (len + magbits));
+                }
+            }
+        }
+    }
+
+
+
+    public static unsafe void stbi__grow_buffer_unsafe(stbi__jpeg* j)
+    {
+        do
+        {
+            uint b = (uint)(((int)(Cond.B(j->nomore) ? 0 : (int)(stbi__get8(j->s)))));
+            if (Cond.B(((CBool)(b == (uint)(0xff)))))
+            {
+                int c = stbi__get8(j->s);
+                while (Cond.B(((CBool)(c == 0xff))))
+                    c = stbi__get8(j->s);
+                if (Cond.B(((CBool)(c != 0))))
+                {
+                    j->marker = (byte)c;
+                    j->nomore = 1;
+                    return;
+                }
+            }
+            j->code_buffer |= b << 24 - j->code_bits;
+            j->code_bits += 8;
+        }
+        while (Cond.B(((CBool)(j->code_bits <= 24))));
+    }
+
+
+
+    public static unsafe int stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* j, stbi__huffman* h)
+    {
+        uint temp = default;
+        int c = default, k = default;
+        if (Cond.B(((CBool)(j->code_bits < 16))))
+            stbi__grow_buffer_unsafe(j);
+        c = (int)(j->code_buffer >> 32 - 9 & unchecked((uint)(((1 << 9) - 1))));
+        k = h->fast[c];
+        if (Cond.B(((CBool)(k < 255))))
+        {
+            int s = h->size[k];
+            if (Cond.B(((CBool)(s > j->code_bits))))
+                return -1;
+            j->code_buffer <<= s;
+            j->code_bits -= s;
+            return h->values[k];
+        }
+        temp = j->code_buffer >> 16;
+        for (k = 9 + 1; ; ++k)
+            if (Cond.B(((CBool)(temp < h->maxcode[k]))))
+                break;
+        if (Cond.B(((CBool)(k == 17))))
+        {
+            j->code_bits -= 16;
+            return -1;
+        }
+        if (Cond.B(((CBool)(k > j->code_bits))))
+            return -1;
+        c = (int)((j->code_buffer >> 32 - k & global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k]) + (uint)(h->delta[k]));
+        if (Cond.B(((CBool)(Cond.B(((CBool)(c < 0))) || Cond.B(((CBool)(c >= 256)))))))
+            return -1;
+        __dotcc_assert(((CBool)((j->code_buffer >> 32 - h->size[c] & global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[h->size[c]]) == h->code[c])));
+        j->code_bits -= k;
+        j->code_buffer <<= k;
+        return h->values[c];
+    }
+
+
+
+    public static unsafe int stbi__extend_receive__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* j, int n)
+    {
+        uint k = default;
+        int sgn = default;
+        if (Cond.B(((CBool)(j->code_bits < n))))
+            stbi__grow_buffer_unsafe(j);
+        if (Cond.B(((CBool)(j->code_bits < n))))
+            return 0;
+        sgn = (int)(j->code_buffer >> 31);
+        k = j->code_buffer << n | j->code_buffer >> (-n & 31);
+        j->code_buffer = k & ~global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[n];
+        k &= global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[n];
+        j->code_bits -= n;
+        return (int)(k + (uint)((global::Managed.Forms.Cui.Globals.stbi__jbias__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[n] & sgn - 1)));
+    }
+
+
+
+    public static unsafe int stbi__jpeg_get_bits__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* j, int n)
+    {
+        uint k = default;
+        if (Cond.B(((CBool)(j->code_bits < n))))
+            stbi__grow_buffer_unsafe(j);
+        if (Cond.B(((CBool)(j->code_bits < n))))
+            return 0;
+        k = j->code_buffer << n | j->code_buffer >> (-n & 31);
+        j->code_buffer = k & ~global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[n];
+        k &= global::Managed.Forms.Cui.Globals.stbi__bmask__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[n];
+        j->code_bits -= n;
+        return (int)(k);
+    }
+
+
+
+    public static unsafe int stbi__jpeg_get_bit(stbi__jpeg* j)
+    {
+        uint k = default;
+        if (Cond.B(((CBool)(j->code_bits < 1))))
+            stbi__grow_buffer_unsafe(j);
+        if (Cond.B(((CBool)(j->code_bits < 1))))
+            return 0;
+        k = j->code_buffer;
+        j->code_buffer <<= 1;
+        --j->code_bits;
+        return (int)(k & 0x80000000u);
+    }
+
+
+
+    public static unsafe int stbi__jpeg_decode_block__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* j, short* data, stbi__huffman* hdc, stbi__huffman* hac, short* fac, int b, ushort* dequant)
+    {
+        int diff = default, dc = default, k = default;
+        int t = default;
+        if (Cond.B(((CBool)(j->code_bits < 16))))
+            stbi__grow_buffer_unsafe(j);
+        t = stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, hdc);
+        if (Cond.B(((CBool)(Cond.B(((CBool)(t < 0))) || Cond.B(((CBool)(t > 15)))))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+        memset(data, 0, unchecked((ulong)(64) * ((ulong)(sizeof(short)))));
+        diff = ((int)(Cond.B(t) ? stbi__extend_receive__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, t) : 0));
+        if (Cond.B((Cond.B(stbi__addints_valid(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred, diff)) ? 0 : 1)))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S419 /*"bad delta"*/));
+        dc = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred + diff;
+        ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred = dc;
+        if (Cond.B((Cond.B(stbi__mul2shorts_valid(dc, dequant[0])) ? 0 : 1)))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"can't merge dc and ac"*/));
+        data[0] = (short)(dc * dequant[0]);
+        k = 1;
+        do
+        {
+            uint zig = default;
+            int c = default, r = default, s = default;
+            if (Cond.B(((CBool)(j->code_bits < 16))))
+                stbi__grow_buffer_unsafe(j);
+            c = (int)(j->code_buffer >> 32 - 9 & unchecked((uint)(((1 << 9) - 1))));
+            r = fac[c];
+            if (Cond.B(r))
+            {
+                k += r >> 4 & 15;
+                s = r & 15;
+                if (Cond.B(((CBool)(s > j->code_bits))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                j->code_buffer <<= s;
+                j->code_bits -= s;
+                zig = global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k++];
+                data[zig] = (short)((r >> 8) * dequant[zig]);
+            }
+            else
+            {
+                int rs = stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, hac);
+                if (Cond.B(((CBool)(rs < 0))))
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                s = rs & 15;
+                r = rs >> 4;
+                if (Cond.B(((CBool)(s == 0))))
+                {
+                    if (Cond.B(((CBool)(rs != 0xf0))))
+                        break;
+                    k += 16;
+                }
+                else
+                {
+                    k += r;
+                    zig = global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k++];
+                    data[zig] = (short)(stbi__extend_receive__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, s) * dequant[zig]);
+                }
+            }
+        }
+        while (Cond.B(((CBool)(k < 64))));
+        return 1;
+    }
+
+
+
+    public static unsafe int stbi__jpeg_decode_block_prog_dc(stbi__jpeg* j, short* data, stbi__huffman* hdc, int b)
+    {
+        int diff = default, dc = default;
+        int t = default;
+        if (Cond.B(((CBool)(j->spec_end != 0))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"can't merge dc and ac"*/));
+        if (Cond.B(((CBool)(j->code_bits < 16))))
+            stbi__grow_buffer_unsafe(j);
+        if (Cond.B(((CBool)(j->succ_high == 0))))
+        {
+            memset(data, 0, unchecked((ulong)(64) * ((ulong)(sizeof(short)))));
+            t = stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, hdc);
+            if (Cond.B(((CBool)(Cond.B(((CBool)(t < 0))) || Cond.B(((CBool)(t > 15)))))))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"can't merge dc and ac"*/));
+            diff = ((int)(Cond.B(t) ? stbi__extend_receive__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, t) : 0));
+            if (Cond.B((Cond.B(stbi__addints_valid(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred, diff)) ? 0 : 1)))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S419 /*"bad delta"*/));
+            dc = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred + diff;
+            ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&j->img_comp)[b].dc_pred = dc;
+            if (Cond.B((Cond.B(stbi__mul2shorts_valid(dc, 1 << j->succ_low)) ? 0 : 1)))
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"can't merge dc and ac"*/));
+            data[0] = (short)(dc * (1 << j->succ_low));
+        }
+        else
+        {
+            if (Cond.B(stbi__jpeg_get_bit(j)))
+                data[0] += (short)(1 << j->succ_low);
+        }
+        return 1;
+    }
+
+
+
+    public static unsafe int stbi__jpeg_decode_block_prog_ac__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(stbi__jpeg* j, short* data, stbi__huffman* hac, short* fac)
+    {
+        int k = default;
+        if (Cond.B(((CBool)(j->spec_start == 0))))
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1130 /*"can't merge dc and ac"*/));
+        if (Cond.B(((CBool)(j->succ_high == 0))))
+        {
+            int shift = j->succ_low;
+            if (Cond.B(j->eob_run))
+            {
+                --j->eob_run;
+                return 1;
+            }
+            k = j->spec_start;
+            do
+            {
+                uint zig = default;
+                int c = default, r = default, s = default;
+                if (Cond.B(((CBool)(j->code_bits < 16))))
+                    stbi__grow_buffer_unsafe(j);
+                c = (int)(j->code_buffer >> 32 - 9 & unchecked((uint)(((1 << 9) - 1))));
+                r = fac[c];
+                if (Cond.B(r))
+                {
+                    k += r >> 4 & 15;
+                    s = r & 15;
+                    if (Cond.B(((CBool)(s > j->code_bits))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                    j->code_buffer <<= s;
+                    j->code_bits -= s;
+                    zig = global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k++];
+                    data[zig] = (short)((r >> 8) * (1 << shift));
+                }
+                else
+                {
+                    int rs = stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, hac);
+                    if (Cond.B(((CBool)(rs < 0))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                    s = rs & 15;
+                    r = rs >> 4;
+                    if (Cond.B(((CBool)(s == 0))))
+                    {
+                        if (Cond.B(((CBool)(r < 15))))
+                        {
+                            j->eob_run = 1 << r;
+                            if (Cond.B(r))
+                                j->eob_run += stbi__jpeg_get_bits__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, r);
+                            --j->eob_run;
+                            break;
+                        }
+                        k += 16;
+                    }
+                    else
+                    {
+                        k += r;
+                        zig = global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k++];
+                        data[zig] = (short)(stbi__extend_receive__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, s) * (1 << shift));
+                    }
+                }
+            }
+            while (Cond.B(((CBool)(k <= j->spec_end))));
+        }
+        else
+        {
+            short bit = (short)(1 << j->succ_low);
+            if (Cond.B(j->eob_run))
+            {
+                --j->eob_run;
+                for (k = j->spec_start; Cond.B(((CBool)(k <= j->spec_end))); ++k)
+                {
+                    short* p = &data[global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k]];
+                    if (Cond.B(((CBool)(*p != 0))))
+                        if (Cond.B(stbi__jpeg_get_bit(j)))
+                            if (Cond.B(((CBool)((*p & bit) == 0))))
+                            {
+                                if (Cond.B(((CBool)(*p > 0))))
+                                    *p += bit;
+                                else
+                                    *p -= bit;
+                            }
+                }
+            }
+            else
+            {
+                k = j->spec_start;
+                do
+                {
+                    int r__1 = default, s__1 = default;
+                    int rs__1 = stbi__jpeg_huff_decode__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, hac);
+                    if (Cond.B(((CBool)(rs__1 < 0))))
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                    s__1 = rs__1 & 15;
+                    r__1 = rs__1 >> 4;
+                    if (Cond.B(((CBool)(s__1 == 0))))
+                    {
+                        if (Cond.B(((CBool)(r__1 < 15))))
+                        {
+                            j->eob_run = (1 << r__1) - 1;
+                            if (Cond.B(r__1))
+                                j->eob_run += stbi__jpeg_get_bits__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(j, r__1);
+                            r__1 = 64;
+                        }
+                        else
+                        {
+                        }
+                    }
+                    else
+                    {
+                        if (Cond.B(((CBool)(s__1 != 1))))
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
+                        if (Cond.B(stbi__jpeg_get_bit(j)))
+                            s__1 = bit;
+                        else
+                            s__1 = -bit;
+                    }
+                    while (Cond.B(((CBool)(k <= j->spec_end))))
+                    {
+                        short* p__1 = &data[global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[k++]];
+                        if (Cond.B(((CBool)(*p__1 != 0))))
+                        {
+                            if (Cond.B(stbi__jpeg_get_bit(j)))
+                                if (Cond.B(((CBool)((*p__1 & bit) == 0))))
+                                {
+                                    if (Cond.B(((CBool)(*p__1 > 0))))
+                                        *p__1 += bit;
+                                    else
+                                        *p__1 -= bit;
+                                }
+                        }
+                        else
+                        {
+                            if (Cond.B(((CBool)(r__1 == 0))))
+                            {
+                                *p__1 = (short)s__1;
+                                break;
+                            }
+                            --r__1;
+                        }
+                    }
+                }
+                while (Cond.B(((CBool)(k <= j->spec_end))));
+            }
+        }
+        return 1;
+    }
+
+
+
+    public static unsafe byte stbi__clamp(int x)
+    {
+        if (Cond.B(((CBool)((uint)x > (uint)(255)))))
+        {
+            if (Cond.B(((CBool)(x < 0))))
+                return 0;
+            if (Cond.B(((CBool)(x > 255))))
+                return 255;
+        }
+        return (byte)x;
+    }
+
+
+
+    public static unsafe void stbi__idct_block__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(byte* @out, int out_stride, short* data)
+    {
+        int i = default;
+        int* val = stackalloc int[64];
+        int* v = val;
+        byte* o = default;
+        short* d = data;
+        for (i = 0; Cond.B(((CBool)(i < 8))); ++i, ++d, ++v)
+        {
+            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(d[8] == 0))) && Cond.B(((CBool)(d[16] == 0)))))) && Cond.B(((CBool)(d[24] == 0)))))) && Cond.B(((CBool)(d[32] == 0)))))) && Cond.B(((CBool)(d[40] == 0)))))) && Cond.B(((CBool)(d[48] == 0)))))) && Cond.B(((CBool)(d[56] == 0)))))))
+            {
+                int dcterm = d[0] * 4;
+                v[0] = v[8] = v[16] = v[24] = v[32] = v[40] = v[48] = v[56] = dcterm;
+            }
+            else
+            {
+                int t0 = default, t1 = default, t2 = default, t3 = default, p1 = default, p2 = default, p3 = default, p4 = default, p5 = default, x0 = default, x1 = default, x2 = default, x3 = default;
+                p2 = d[16];
+                p3 = d[48];
+                p1 = (p2 + p3) * unchecked((int)(0.5411961f * 4096 + 0.5));
+                t2 = p1 + p3 * unchecked((int)(-1.847759065f * 4096 + 0.5));
+                t3 = p1 + p2 * unchecked((int)(0.765366865f * 4096 + 0.5));
+                p2 = d[0];
+                p3 = d[32];
+                t0 = (p2 + p3) * 4096;
+                t1 = (p2 - p3) * 4096;
+                x0 = t0 + t3;
+                x3 = t0 - t3;
+                x1 = t1 + t2;
+                x2 = t1 - t2;
+                t0 = d[56];
+                t1 = d[40];
+                t2 = d[24];
+                t3 = d[8];
+                p3 = t0 + t2;
+                p4 = t1 + t3;
+                p1 = t0 + t3;
+                p2 = t1 + t2;
+                p5 = (p3 + p4) * unchecked((int)(1.175875602f * 4096 + 0.5));
+                t0 = t0 * unchecked((int)(0.298631336f * 4096 + 0.5));
+                t1 = t1 * unchecked((int)(2.053119869f * 4096 + 0.5));
+                t2 = t2 * unchecked((int)(3.072711026f * 4096 + 0.5));
+                t3 = t3 * unchecked((int)(1.501321110f * 4096 + 0.5));
+                p1 = p5 + p1 * unchecked((int)(-0.899976223f * 4096 + 0.5));
+                p2 = p5 + p2 * unchecked((int)(-2.562915447f * 4096 + 0.5));
+                p3 = p3 * unchecked((int)(-1.961570560f * 4096 + 0.5));
+                p4 = p4 * unchecked((int)(-0.390180644f * 4096 + 0.5));
+                t3 += p1 + p4;
+                t2 += p2 + p3;
+                t1 += p2 + p4;
+                t0 += p1 + p3;
+                x0 += 512;
+                x1 += 512;
+                x2 += 512;
+                x3 += 512;
+                v[0] = x0 + t3 >> 10;
+                v[56] = x0 - t3 >> 10;
+                v[8] = x1 + t2 >> 10;
+                v[48] = x1 - t2 >> 10;
+                v[16] = x2 + t1 >> 10;
+                v[40] = x2 - t1 >> 10;
+                v[24] = x3 + t0 >> 10;
+                v[32] = x3 - t0 >> 10;
+            }
+        }
+        for (i = 0, v = val, o = @out; Cond.B(((CBool)(i < 8))); ++i, v += 8, o += out_stride)
+        {
+            int t0__1 = default, t1__1 = default, t2__1 = default, t3__1 = default, p1__1 = default, p2__1 = default, p3__1 = default, p4__1 = default, p5__1 = default, x0__1 = default, x1__1 = default, x2__1 = default, x3__1 = default;
+            p2__1 = v[2];
+            p3__1 = v[6];
+            p1__1 = (p2__1 + p3__1) * unchecked((int)(0.5411961f * 4096 + 0.5));
+            t2__1 = p1__1 + p3__1 * unchecked((int)(-1.847759065f * 4096 + 0.5));
+            t3__1 = p1__1 + p2__1 * unchecked((int)(0.765366865f * 4096 + 0.5));
+            p2__1 = v[0];
+            p3__1 = v[4];
+            t0__1 = (p2__1 + p3__1) * 4096;
+            t1__1 = (p2__1 - p3__1) * 4096;
+            x0__1 = t0__1 + t3__1;
+            x3__1 = t0__1 - t3__1;
+            x1__1 = t1__1 + t2__1;
+            x2__1 = t1__1 - t2__1;
+            t0__1 = v[7];
+            t1__1 = v[5];
+            t2__1 = v[3];
+            t3__1 = v[1];
+            p3__1 = t0__1 + t2__1;
+            p4__1 = t1__1 + t3__1;
+            p1__1 = t0__1 + t3__1;
+            p2__1 = t1__1 + t2__1;
+            p5__1 = (p3__1 + p4__1) * unchecked((int)(1.175875602f * 4096 + 0.5));
+            t0__1 = t0__1 * unchecked((int)(0.298631336f * 4096 + 0.5));
+            t1__1 = t1__1 * unchecked((int)(2.053119869f * 4096 + 0.5));
+            t2__1 = t2__1 * unchecked((int)(3.072711026f * 4096 + 0.5));
+            t3__1 = t3__1 * unchecked((int)(1.501321110f * 4096 + 0.5));
+            p1__1 = p5__1 + p1__1 * unchecked((int)(-0.899976223f * 4096 + 0.5));
+            p2__1 = p5__1 + p2__1 * unchecked((int)(-2.562915447f * 4096 + 0.5));
+            p3__1 = p3__1 * unchecked((int)(-1.961570560f * 4096 + 0.5));
+            p4__1 = p4__1 * unchecked((int)(-0.390180644f * 4096 + 0.5));
+            t3__1 += p1__1 + p4__1;
+            t2__1 += p2__1 + p3__1;
+            t1__1 += p2__1 + p4__1;
+            t0__1 += p1__1 + p3__1;
+            x0__1 += 65536 + (128 << 17);
+            x1__1 += 65536 + (128 << 17);
+            x2__1 += 65536 + (128 << 17);
+            x3__1 += 65536 + (128 << 17);
+            o[0] = stbi__clamp(x0__1 + t3__1 >> 17);
+            o[7] = stbi__clamp(x0__1 - t3__1 >> 17);
+            o[1] = stbi__clamp(x1__1 + t2__1 >> 17);
+            o[6] = stbi__clamp(x1__1 - t2__1 >> 17);
+            o[2] = stbi__clamp(x2__1 + t1__1 >> 17);
+            o[5] = stbi__clamp(x2__1 - t1__1 >> 17);
+            o[3] = stbi__clamp(x3__1 + t0__1 >> 17);
+            o[4] = stbi__clamp(x3__1 - t0__1 >> 17);
+        }
+    }
+
+
+
     public static unsafe byte stbi__get_marker(stbi__jpeg* j)
     {
         byte x = default;
@@ -289,10 +2099,10 @@ public static unsafe partial class Cui
         switch (m)
         {
             case 0xff:
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S625 /*"expected marker"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S633 /*"expected marker"*/));
             case 0xDD:
                 if (Cond.B(((CBool)(stbi__get16be(z->s) != 4))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S569 /*"bad DRI len"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S577 /*"bad DRI len"*/));
                 z->restart_interval = stbi__get16be(z->s);
                 return 1;
             case 0xDB:
@@ -303,9 +2113,9 @@ public static unsafe partial class Cui
                     int p = q >> 4, sixteen = ((CBool)(p != 0));
                     int t = q & 15, i = default;
                     if (Cond.B(((CBool)(Cond.B(((CBool)(p != 0))) && Cond.B(((CBool)(p != 1)))))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1448 /*"bad DQT type"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1459 /*"bad DQT type"*/));
                     if (Cond.B(((CBool)(t > 3))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S792 /*"bad DQT table"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S799 /*"bad DQT table"*/));
                     for (i = 0; Cond.B(((CBool)(i < 64))); ++i)
                         (z->dequant + t * 64)[global::Managed.Forms.Cui.Globals.stbi__jpeg_dezigzag__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i]] = (ushort)((int)(Cond.B(sixteen) ? stbi__get16be(z->s) : (int)(stbi__get8(z->s))));
                     L -= ((int)(Cond.B(sixteen) ? 129 : 65));
@@ -328,14 +2138,14 @@ public static unsafe partial class Cui
                     int tc = q__1 >> 4;
                     int th = q__1 & 15;
                     if (Cond.B(((CBool)(Cond.B(((CBool)(tc > 1))) || Cond.B(((CBool)(th > 3)))))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S404 /*"bad DHT header"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S411 /*"bad DHT header"*/));
                     for (i__1 = 0; Cond.B(((CBool)(i__1 < 16))); ++i__1)
                     {
                         sizes[i__1] = stbi__get8(z->s);
                         n += sizes[i__1];
                     }
                     if (Cond.B(((CBool)(n > 256))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S404 /*"bad DHT header"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S411 /*"bad DHT header"*/));
                     L -= 17;
                     if (Cond.B(((CBool)(tc == 0))))
                     {
@@ -363,9 +2173,9 @@ public static unsafe partial class Cui
             if (Cond.B(((CBool)(L < 2))))
             {
                 if (Cond.B(((CBool)(m == 0xFE))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S594 /*"bad COM len"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S602 /*"bad COM len"*/));
                 else
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S91 /*"bad APP len"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S93 /*"bad APP len"*/));
             }
             L -= 2;
             if (Cond.B(((CBool)(Cond.B(((CBool)(m == 0xE0))) && Cond.B(((CBool)(L >= 5)))))))
@@ -400,7 +2210,7 @@ public static unsafe partial class Cui
             stbi__skip(z->s, L);
             return 1;
         }
-        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S267 /*"unknown marker"*/));
+        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S273 /*"unknown marker"*/));
     }
 
 
@@ -411,9 +2221,9 @@ public static unsafe partial class Cui
         int Ls = stbi__get16be(z->s);
         z->scan_n = stbi__get8(z->s);
         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->scan_n < 1))) || Cond.B(((CBool)(z->scan_n > 4)))))) || Cond.B(((CBool)(z->scan_n > (int)z->s->img_n)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S297 /*"bad SOS component count"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S303 /*"bad SOS component count"*/));
         if (Cond.B(((CBool)(Ls != 6 + 2 * z->scan_n))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S676 /*"bad SOS len"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S683 /*"bad SOS len"*/));
         for (i = 0; Cond.B(((CBool)(i < z->scan_n))); ++i)
         {
             int id = stbi__get8(z->s), which = default;
@@ -425,10 +2235,10 @@ public static unsafe partial class Cui
                 return 0;
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].hd = q >> 4;
             if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].hd > 3))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1591 /*"bad DC huff"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1604 /*"bad DC huff"*/));
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].ha = q & 15;
             if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[which].ha > 3))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S316 /*"bad AC huff"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S322 /*"bad AC huff"*/));
             z->order[i] = which;
         }
         {
@@ -441,14 +2251,14 @@ public static unsafe partial class Cui
             if (Cond.B(z->progressive))
             {
                 if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->spec_start > 63))) || Cond.B(((CBool)(z->spec_end > 63)))))) || Cond.B(((CBool)(z->spec_start > z->spec_end)))))) || Cond.B(((CBool)(z->succ_high > 13)))))) || Cond.B(((CBool)(z->succ_low > 13)))))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S349 /*"bad SOS"*/));
             }
             else
             {
                 if (Cond.B(((CBool)(z->spec_start != 0))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S349 /*"bad SOS"*/));
                 if (Cond.B(((CBool)(Cond.B(((CBool)(z->succ_high != 0))) || Cond.B(((CBool)(z->succ_low != 0)))))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S342 /*"bad SOS"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S349 /*"bad SOS"*/));
                 z->spec_end = 63;
             }
         }
@@ -491,23 +2301,23 @@ public static unsafe partial class Cui
         int Lf = default, p = default, i = default, q = default, h_max = 1, v_max = 1, c = default;
         Lf = stbi__get16be(s);
         if (Cond.B(((CBool)(Lf < 11))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1402 /*"bad SOF len"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1413 /*"bad SOF len"*/));
         p = stbi__get8(s);
         if (Cond.B(((CBool)(p != 8))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1378 /*"only 8-bit"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1388 /*"only 8-bit"*/));
         s->img_y = (uint)(stbi__get16be(s));
         if (Cond.B(((CBool)(s->img_y == (uint)(0)))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1120 /*"no header height"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1126 /*"no header height"*/));
         s->img_x = (uint)(stbi__get16be(s));
         if (Cond.B(((CBool)(s->img_x == (uint)(0)))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S653 /*"0 width"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S660 /*"0 width"*/));
         if (Cond.B(((CBool)(s->img_y > unchecked((uint)((1 << 24)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         if (Cond.B(((CBool)(s->img_x > unchecked((uint)((1 << 24)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         c = stbi__get8(s);
         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(c != 3))) && Cond.B(((CBool)(c != 1)))))) && Cond.B(((CBool)(c != 4)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S997 /*"bad component count"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1002 /*"bad component count"*/));
         s->img_n = c;
         for (i = 0; Cond.B(((CBool)(i < c))); ++i)
         {
@@ -515,7 +2325,7 @@ public static unsafe partial class Cui
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf = null;
         }
         if (Cond.B(((CBool)(Lf != 8 + 3 * s->img_n))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1402 /*"bad SOF len"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1413 /*"bad SOF len"*/));
         z->rgb = 0;
         for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
         {
@@ -525,18 +2335,18 @@ public static unsafe partial class Cui
             q = stbi__get8(s);
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h = q >> 4;
             if (Cond.B(((CBool)(Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h) ? 0 : 1)) || Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h > 4)))))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1471 /*"bad H"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1483 /*"bad H"*/));
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v = q & 15;
             if (Cond.B(((CBool)(Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v) ? 0 : 1)) || Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v > 4)))))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S741 /*"bad V"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S748 /*"bad V"*/));
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].tq = stbi__get8(s);
             if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].tq > 3))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1238 /*"bad TQ"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1245 /*"bad TQ"*/));
         }
         if (Cond.B(((CBool)(scan != 0))))
             return 1;
         if (Cond.B((Cond.B(stbi__mad3sizes_valid((int)(s->img_x), (int)(s->img_y), s->img_n, 0)) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
         {
             if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h > h_max))))
@@ -547,9 +2357,9 @@ public static unsafe partial class Cui
         for (i = 0; Cond.B(((CBool)(i < s->img_n))); ++i)
         {
             if (Cond.B(((CBool)(h_max % ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h != 0))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1471 /*"bad H"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1483 /*"bad H"*/));
             if (Cond.B(((CBool)(v_max % ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].v != 0))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S741 /*"bad V"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S748 /*"bad V"*/));
         }
         z->img_h_max = h_max;
         z->img_v_max = v_max;
@@ -568,15 +2378,15 @@ public static unsafe partial class Cui
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].linebuf = null;
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data = stbi__malloc_mad2(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2, 15);
             if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data == (void*)0))))
-                return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/)));
+                return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/)));
             ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].data = (byte*)((ulong)((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_data + (ulong)(15) & unchecked((ulong)(~15)));
             if (Cond.B(z->progressive))
             {
                 ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff_w = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2 / 8;
                 ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff_h = ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2 / 8;
-                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff = stbi__malloc_mad3(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2, (int)(2UL), 15);
+                ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff = stbi__malloc_mad3(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].w2, ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].h2, unchecked((int)(2UL)), 15);
                 if (Cond.B(((CBool)(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff == (void*)0))))
-                    return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/)));
+                    return stbi__free_jpeg_components(z, i + 1, stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/)));
                 ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].coeff = (short*)((ulong)((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[i].raw_coeff + (ulong)(15) & unchecked((ulong)(~15)));
             }
         }
@@ -593,7 +2403,7 @@ public static unsafe partial class Cui
         z->marker = 0xff;
         m = stbi__get_marker(z);
         if (Cond.B((Cond.B(((CBool)(m == 0xd8))) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S531 /*"no SOI"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S539 /*"no SOI"*/));
         if (Cond.B(((CBool)(scan == 1))))
             return 1;
         m = stbi__get_marker(z);
@@ -605,7 +2415,7 @@ public static unsafe partial class Cui
             while (Cond.B(((CBool)(m == 0xff))))
             {
                 if (Cond.B(stbi__at_eof(z->s)))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1223 /*"no SOF"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1230 /*"no SOF"*/));
                 m = stbi__get_marker(z);
             }
         }
@@ -672,9 +2482,9 @@ public static unsafe partial class Cui
                     int Ld = stbi__get16be(j->s);
                     uint NL = (uint)(stbi__get16be(j->s));
                     if (Cond.B(((CBool)(Ld != 4))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S922 /*"bad DNL len"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S928 /*"bad DNL len"*/));
                     if (Cond.B(((CBool)(NL != j->s->img_y))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S557 /*"bad DNL height"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S565 /*"bad DNL height"*/));
                     m = stbi__get_marker(j);
                 }
                 else
@@ -850,7 +2660,7 @@ public static unsafe partial class Cui
         int n = default, decode_n = default, is_rgb = default;
         z->s->img_n = 0;
         if (Cond.B(((CBool)(Cond.B(((CBool)(req_comp < 0))) || Cond.B(((CBool)(req_comp > 4)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1382 /*"bad req_comp"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1393 /*"bad req_comp"*/))) ? null : null));
         if (Cond.B((Cond.B(stbi__decode_jpeg_image(z)) ? 0 : 1)))
         {
             stbi__cleanup_jpeg(z);
@@ -880,7 +2690,7 @@ public static unsafe partial class Cui
                 if (Cond.B((Cond.B(((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].linebuf) ? 0 : 1)))
                 {
                     stbi__cleanup_jpeg(z);
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
                 }
                 r->hs = z->img_h_max / ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].h;
                 r->vs = z->img_v_max / ((__Anon79F2EE2BB475E752F4BE614C40D7BF3E1F8021960BE16F01A37685647610ABEB*)&z->img_comp)[k].v;
@@ -906,7 +2716,7 @@ public static unsafe partial class Cui
             if (Cond.B((Cond.B(output) ? 0 : 1)))
             {
                 stbi__cleanup_jpeg(z);
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
             }
             for (j = 0; Cond.B(((CBool)(j < z->s->img_y))); ++j)
             {
@@ -1057,7 +2867,7 @@ public static unsafe partial class Cui
         byte* result = default;
         stbi__jpeg* j = (stbi__jpeg*)stbi__malloc(((ulong)(sizeof(stbi__jpeg))));
         if (Cond.B((Cond.B(j) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
         memset(j, 0, ((ulong)(sizeof(stbi__jpeg))));
         ;
         j->s = s;
@@ -1074,7 +2884,7 @@ public static unsafe partial class Cui
         int r = default;
         stbi__jpeg* j = (stbi__jpeg*)stbi__malloc(((ulong)(sizeof(stbi__jpeg))));
         if (Cond.B((Cond.B(j) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         memset(j, 0, ((ulong)(sizeof(stbi__jpeg))));
         j->s = s;
         stbi__setup_jpeg(j);
@@ -1109,7 +2919,7 @@ public static unsafe partial class Cui
         int result = default;
         stbi__jpeg* j = (stbi__jpeg*)stbi__malloc(((ulong)(sizeof(stbi__jpeg))));
         if (Cond.B((Cond.B(j) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         memset(j, 0, ((ulong)(sizeof(stbi__jpeg))));
         j->s = s;
         result = stbi__jpeg_info_raw(j, x, y, comp);
@@ -1151,7 +2961,7 @@ public static unsafe partial class Cui
         sizes[0] = 0;
         for (i = 1; Cond.B(((CBool)(i < 16))); ++i)
             if (Cond.B(((CBool)(sizes[i] > 1 << i))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S460 /*"bad sizes"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S468 /*"bad sizes"*/));
         code = 0;
         for (i = 1; Cond.B(((CBool)(i < 16))); ++i)
         {
@@ -1161,7 +2971,7 @@ public static unsafe partial class Cui
             code = code + sizes[i];
             if (Cond.B(sizes[i]))
                 if (Cond.B(((CBool)(code - 1 >= 1 << i))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
             z->maxcode[i] = code << 16 - i;
             code <<= 1;
             k += sizes[i];
@@ -1299,21 +3109,21 @@ public static unsafe partial class Cui
         uint cur = default, limit = default, old_limit = default;
         z->zout = zout;
         if (Cond.B((Cond.B(z->z_expandable) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S499 /*"output buffer limit"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S507 /*"output buffer limit"*/));
         cur = (uint)(z->zout - z->zout_start);
         limit = old_limit = (uint)(z->zout_end - z->zout_start);
         if (Cond.B(((CBool)(4294967295u - cur < (uint)n))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         while (Cond.B(((CBool)(cur + (uint)(n) > limit))))
         {
             if (Cond.B(((CBool)(limit > 4294967295u / (uint)(2)))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
             limit *= (uint)(2);
         }
         q = (byte*)realloc(z->zout_start, (ulong)(limit));
         ;
         if (Cond.B(((CBool)(q == (void*)0))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         z->zout_start = q;
         z->zout = q + cur;
         z->zout_end = q + limit;
@@ -1331,7 +3141,7 @@ public static unsafe partial class Cui
             if (Cond.B(((CBool)(z < 256))))
             {
                 if (Cond.B(((CBool)(z < 0))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"bad huffman code"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
                 if (Cond.B(((CBool)(zout >= a->zout_end))))
                 {
                     if (Cond.B((Cond.B(stbi__zexpand(a, zout, 1)) ? 0 : 1)))
@@ -1349,24 +3159,24 @@ public static unsafe partial class Cui
                     a->zout = zout;
                     if (Cond.B(((CBool)(Cond.B(a->hit_zeof_once) && Cond.B(((CBool)(a->num_bits < 16)))))))
                     {
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S808 /*"unexpected end"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S814 /*"unexpected end"*/));
                     }
                     return 1;
                 }
                 if (Cond.B(((CBool)(z >= 286))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"bad huffman code"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
                 z -= 257;
                 len = global::Managed.Forms.Cui.Globals.stbi__zlength_base__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z];
                 if (Cond.B(global::Managed.Forms.Cui.Globals.stbi__zlength_extra__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z]))
                     len += (int)(stbi__zreceive(a, global::Managed.Forms.Cui.Globals.stbi__zlength_extra__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z]));
                 z = stbi__zhuffman_decode(a, &a->z_distance);
                 if (Cond.B(((CBool)(Cond.B(((CBool)(z < 0))) || Cond.B(((CBool)(z >= 30)))))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1602 /*"bad huffman code"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1614 /*"bad huffman code"*/));
                 dist = global::Managed.Forms.Cui.Globals.stbi__zdist_base__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z];
                 if (Cond.B(global::Managed.Forms.Cui.Globals.stbi__zdist_extra__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z]))
                     dist += (int)(stbi__zreceive(a, global::Managed.Forms.Cui.Globals.stbi__zdist_extra__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[z]));
                 if (Cond.B(((CBool)(zout - a->zout_start < dist))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S512 /*"bad dist"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S520 /*"bad dist"*/));
                 if (Cond.B(((CBool)(len > a->zout_end - zout))))
                 {
                     if (Cond.B((Cond.B(stbi__zexpand(a, zout, len)) ? 0 : 1)))
@@ -1422,7 +3232,7 @@ public static unsafe partial class Cui
         {
             int c = stbi__zhuffman_decode(a, &z_codelength);
             if (Cond.B(((CBool)(Cond.B(((CBool)(c < 0))) || Cond.B(((CBool)(c >= 19)))))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
             if (Cond.B(((CBool)(c < 16))))
                 lencodes[n++] = (byte)c;
             else
@@ -1432,7 +3242,7 @@ public static unsafe partial class Cui
                 {
                     c = (int)(stbi__zreceive(a, 2) + (uint)(3));
                     if (Cond.B(((CBool)(n == 0))))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
                     fill = lencodes[n - 1];
                 }
                 else
@@ -1447,16 +3257,16 @@ public static unsafe partial class Cui
                         }
                         else
                         {
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
                         }
                 if (Cond.B(((CBool)(ntot - n < c))))
-                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+                    return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
                 memset(lencodes + n, (int)(fill), (ulong)(c));
                 n += c;
             }
         }
         if (Cond.B(((CBool)(n != ntot))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1675 /*"bad codelengths"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1688 /*"bad codelengths"*/));
         if (Cond.B((Cond.B(stbi__zbuild_huffman(&a->z_length, lencodes, hlit)) ? 0 : 1)))
             return 0;
         if (Cond.B((Cond.B(stbi__zbuild_huffman(&a->z_distance, lencodes + hlit, hdist)) ? 0 : 1)))
@@ -1480,15 +3290,15 @@ public static unsafe partial class Cui
             a->num_bits -= 8;
         }
         if (Cond.B(((CBool)(a->num_bits < 0))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S748 /*"zlib corrupt"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S756 /*"zlib corrupt"*/));
         while (Cond.B(((CBool)(k < 4))))
             header[k++] = stbi__zget8(a);
         len = header[1] * 256 + header[0];
         nlen = header[3] * 256 + header[2];
         if (Cond.B(((CBool)(nlen != (len ^ 0xffff)))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S748 /*"zlib corrupt"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S756 /*"zlib corrupt"*/));
         if (Cond.B(((CBool)(a->zbuffer + len > a->zbuffer_end))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S430 /*"read past buffer"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S438 /*"read past buffer"*/));
         if (Cond.B(((CBool)(a->zout + len > a->zout_end))))
             if (Cond.B((Cond.B(stbi__zexpand(a, a->zout, len)) ? 0 : 1)))
                 return 0;
@@ -1506,13 +3316,13 @@ public static unsafe partial class Cui
         int cm = cmf & 15;
         int flg = stbi__zget8(a);
         if (Cond.B(stbi__zeof(a)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S523 /*"bad zlib header"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S531 /*"bad zlib header"*/));
         if (Cond.B(((CBool)((cmf * 256 + flg) % 31 != 0))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S523 /*"bad zlib header"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S531 /*"bad zlib header"*/));
         if (Cond.B(flg & 32))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1540 /*"no preset dict"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1552 /*"no preset dict"*/));
         if (Cond.B(((CBool)(cm != 8))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1482 /*"bad compression"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1494 /*"bad compression"*/));
         return 1;
     }
 
@@ -1693,7 +3503,7 @@ public static unsafe partial class Cui
         int i = default;
         for (i = 0; Cond.B(((CBool)(i < 8))); ++i)
             if (Cond.B(((CBool)(stbi__get8(s) != global::Managed.Forms.Cui.Globals.png_sig__s4__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[i]))))
-                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1549 /*"bad png sig"*/));
+                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1561 /*"bad png sig"*/));
         return 1;
     }
 
@@ -1753,18 +3563,18 @@ public static unsafe partial class Cui
         __dotcc_assert(((CBool)(Cond.B(((CBool)(out_n == s->img_n))) || Cond.B(((CBool)(out_n == s->img_n + 1))))));
         a->@out = (byte*)stbi__malloc_mad3((int)(x), (int)(y), output_bytes, 0);
         if (Cond.B((Cond.B(a->@out) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         if (Cond.B((Cond.B(stbi__mad3sizes_valid(img_n, (int)(x), depth, 7)) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         img_width_bytes = (uint)(img_n) * x * (uint)(depth) + (uint)(7) >> 3;
         if (Cond.B((Cond.B(stbi__mad2sizes_valid((int)(img_width_bytes), (int)(y), (int)(img_width_bytes))) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         img_len = (img_width_bytes + (uint)(1)) * y;
         if (Cond.B(((CBool)(raw_len < img_len))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S553 /*"not enough pixels"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S561 /*"not enough pixels"*/));
         filter_buf = (byte*)stbi__malloc_mad2((int)(img_width_bytes), 2, 0);
         if (Cond.B((Cond.B(filter_buf) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         if (Cond.B(((CBool)(depth < 8))))
         {
             filter_bytes = 1;
@@ -1779,7 +3589,7 @@ public static unsafe partial class Cui
             int filter = *raw++;
             if (Cond.B(((CBool)(filter > 4))))
             {
-                all_ok = stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1480 /*"invalid filter"*/));
+                all_ok = stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1492 /*"invalid filter"*/));
                 break;
             }
             if (Cond.B(((CBool)(j == (uint)(0)))))
@@ -1924,7 +3734,7 @@ public static unsafe partial class Cui
             return stbi__create_png_image_raw__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(a, image_data, image_data_len, out_n, a->s->img_x, a->s->img_y, depth, color);
         final = (byte*)stbi__malloc_mad3((int)(a->s->img_x), (int)(a->s->img_y), out_bytes, 0);
         if (Cond.B((Cond.B(final) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         for (p = 0; Cond.B(((CBool)(p < 7))); ++p)
         {
             if (__dotcc_array_storage1 == null)
@@ -2068,7 +3878,7 @@ public static unsafe partial class Cui
         byte* p = default, temp_out = default, orig = a->@out;
         p = (byte*)stbi__malloc_mad2((int)(pixel_count), pal_img_n, 0);
         if (Cond.B(((CBool)(p == (void*)0))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
         temp_out = p;
         if (Cond.B(((CBool)(pal_img_n == 3))))
         {
@@ -2191,71 +4001,71 @@ public static unsafe partial class Cui
             stbi__pngchunk c = stbi__get_chunk_header(s);
             switch (c.type)
             {
-                case unchecked(unchecked(unchecked(((uint)67 << 24) + ((uint)103 << 16)) + ((uint)66 << 8)) + (uint)73):
+                case 1130840649u:
                     is_iphone = 1;
                     stbi__skip(s, (int)(c.length));
                     break;
-                case unchecked(unchecked(unchecked(((uint)73 << 24) + ((uint)72 << 16)) + ((uint)68 << 8)) + (uint)82):
+                case 1229472850u:
                     {
                         int comp = default, filter = default;
                         if (Cond.B((Cond.B(first) ? 0 : 1)))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S457 /*"multiple IHDR"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S465 /*"multiple IHDR"*/));
                         first = 0;
                         if (Cond.B(((CBool)(c.length != (uint)(13)))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S58 /*"bad IHDR len"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S59 /*"bad IHDR len"*/));
                         s->img_x = stbi__get32be(s);
                         s->img_y = stbi__get32be(s);
                         if (Cond.B(((CBool)(s->img_y > unchecked((uint)((1 << 24)))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
                         if (Cond.B(((CBool)(s->img_x > unchecked((uint)((1 << 24)))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
                         z->depth = stbi__get8(s);
                         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(z->depth != 1))) && Cond.B(((CBool)(z->depth != 2)))))) && Cond.B(((CBool)(z->depth != 4)))))) && Cond.B(((CBool)(z->depth != 8)))))) && Cond.B(((CBool)(z->depth != 16)))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S196 /*"1/2/4/8/16-bit only"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S202 /*"1/2/4/8/16-bit only"*/));
                         color = stbi__get8(s);
                         if (Cond.B(((CBool)(color > 6))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1473 /*"bad ctype"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1485 /*"bad ctype"*/));
                         if (Cond.B(((CBool)(Cond.B(((CBool)(color == 3))) && Cond.B(((CBool)(z->depth == 16)))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1473 /*"bad ctype"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1485 /*"bad ctype"*/));
                         if (Cond.B(((CBool)(color == 3))))
                             pal_img_n = 3;
                         else
                             if (Cond.B(color & 1))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1473 /*"bad ctype"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1485 /*"bad ctype"*/));
                         comp = stbi__get8(s);
                         if (Cond.B(comp))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1343 /*"bad comp method"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1353 /*"bad comp method"*/));
                         filter = stbi__get8(s);
                         if (Cond.B(filter))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1213 /*"bad filter method"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1220 /*"bad filter method"*/));
                         interlace = stbi__get8(s);
                         if (Cond.B(((CBool)(interlace > 1))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1479 /*"bad interlace method"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1491 /*"bad interlace method"*/));
                         if (Cond.B(((CBool)(Cond.B((Cond.B(s->img_x) ? 0 : 1)) || Cond.B((Cond.B(s->img_y) ? 0 : 1))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1169 /*"0-pixel image"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1176 /*"0-pixel image"*/));
                         if (Cond.B((Cond.B(pal_img_n) ? 0 : 1)))
                         {
                             s->img_n = ((int)(Cond.B(color & 2) ? 3 : 1)) + ((int)(Cond.B(color & 4) ? 1 : 0));
                             if (Cond.B(((CBool)(unchecked((uint)((1 << 30))) / s->img_x / (uint)(s->img_n) < s->img_y))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
                         }
                         else
                         {
                             s->img_n = 1;
                             if (Cond.B(((CBool)(unchecked((uint)((1 << 30))) / s->img_x / (uint)(4) < s->img_y))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
                         }
                         break;
                     }
-                case unchecked(unchecked(unchecked(((uint)80 << 24) + ((uint)76 << 16)) + ((uint)84 << 8)) + (uint)69):
+                case 1347179589u:
                     {
                         if (Cond.B(first))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S810 /*"first not IHDR"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S816 /*"first not IHDR"*/));
                         if (Cond.B(((CBool)(c.length > unchecked((uint)((256 * 3)))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S463 /*"invalid PLTE"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S471 /*"invalid PLTE"*/));
                         pal_len = c.length / (uint)(3);
                         if (Cond.B(((CBool)(pal_len * (uint)(3) != c.length))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S463 /*"invalid PLTE"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S471 /*"invalid PLTE"*/));
                         for (i = 0; Cond.B(((CBool)(i < pal_len))); ++i)
                         {
                             palette[i * (uint)(4) + (uint)(0)] = stbi__get8(s);
@@ -2265,12 +4075,12 @@ public static unsafe partial class Cui
                         }
                         break;
                     }
-                case unchecked(unchecked(unchecked(((uint)116 << 24) + ((uint)82 << 16)) + ((uint)78 << 8)) + (uint)83):
+                case 1951551059u:
                     {
                         if (Cond.B(first))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S810 /*"first not IHDR"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S816 /*"first not IHDR"*/));
                         if (Cond.B(z->idata))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S555 /*"tRNS after IDAT"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S563 /*"tRNS after IDAT"*/));
                         if (Cond.B(pal_img_n))
                         {
                             if (Cond.B(((CBool)(scan == 2))))
@@ -2279,9 +4089,9 @@ public static unsafe partial class Cui
                                 return 1;
                             }
                             if (Cond.B(((CBool)(pal_len == (uint)(0)))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S906 /*"tRNS before PLTE"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S912 /*"tRNS before PLTE"*/));
                             if (Cond.B(((CBool)(c.length > pal_len))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1718 /*"bad tRNS len"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1731 /*"bad tRNS len"*/));
                             pal_img_n = 4;
                             for (i = 0; Cond.B(((CBool)(i < c.length))); ++i)
                                 palette[i * (uint)(4) + (uint)(3)] = stbi__get8(s);
@@ -2289,9 +4099,9 @@ public static unsafe partial class Cui
                         else
                         {
                             if (Cond.B((Cond.B(s->img_n & 1) ? 0 : 1)))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S850 /*"tRNS with alpha"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S856 /*"tRNS with alpha"*/));
                             if (Cond.B(((CBool)(c.length != (uint)s->img_n * (uint)(2)))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1718 /*"bad tRNS len"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1731 /*"bad tRNS len"*/));
                             has_trans = 1;
                             if (Cond.B(((CBool)(scan == 2))))
                             {
@@ -2311,12 +4121,12 @@ public static unsafe partial class Cui
                         }
                         break;
                     }
-                case unchecked(unchecked(unchecked(((uint)73 << 24) + ((uint)68 << 16)) + ((uint)65 << 8)) + (uint)84):
+                case 1229209940u:
                     {
                         if (Cond.B(first))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S810 /*"first not IHDR"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S816 /*"first not IHDR"*/));
                         if (Cond.B(((CBool)(Cond.B(pal_img_n) && Cond.B((Cond.B(pal_len) ? 0 : 1))))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S971 /*"no PLTE"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S976 /*"no PLTE"*/));
                         if (Cond.B(((CBool)(scan == 2))))
                         {
                             if (Cond.B(pal_img_n))
@@ -2324,7 +4134,7 @@ public static unsafe partial class Cui
                             return 1;
                         }
                         if (Cond.B(((CBool)(c.length > 1u << 30))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S634 /*"IDAT size limit"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S642 /*"IDAT size limit"*/));
                         if (Cond.B(((CBool)((int)(ioff + c.length) < (int)ioff))))
                             return 0;
                         if (Cond.B(((CBool)(ioff + c.length > idata_limit))))
@@ -2338,23 +4148,23 @@ public static unsafe partial class Cui
                             ;
                             p = (byte*)realloc(z->idata, (ulong)(idata_limit));
                             if (Cond.B(((CBool)(p == (void*)0))))
-                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
+                                return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/));
                             z->idata = p;
                         }
                         if (Cond.B((Cond.B(stbi__getn(s, z->idata + ioff, (int)(c.length))) ? 0 : 1)))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S829 /*"outofdata"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S835 /*"outofdata"*/));
                         ioff += c.length;
                         break;
                     }
-                case unchecked(unchecked(unchecked(((uint)73 << 24) + ((uint)69 << 16)) + ((uint)78 << 8)) + (uint)68):
+                case 1229278788u:
                     {
                         uint raw_len = default, bpl = default;
                         if (Cond.B(first))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S810 /*"first not IHDR"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S816 /*"first not IHDR"*/));
                         if (Cond.B(((CBool)(scan != 0))))
                             return 1;
                         if (Cond.B(((CBool)(z->idata == (void*)0))))
-                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1347 /*"no IDAT"*/));
+                            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1357 /*"no IDAT"*/));
                         bpl = (s->img_x * (uint)(z->depth) + (uint)(7)) / (uint)(8);
                         raw_len = bpl * s->img_y * (uint)(s->img_n) + s->img_y;
                         z->expanded = (byte*)stbi_zlib_decode_malloc_guesssize_headerflag((byte*)z->idata, (int)(ioff), (int)(raw_len), (int*)(&raw_len), (Cond.B(is_iphone) ? 0 : 1));
@@ -2404,7 +4214,7 @@ public static unsafe partial class Cui
                     }
                 default:
                     if (Cond.B(first))
-                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S810 /*"first not IHDR"*/));
+                        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S816 /*"first not IHDR"*/));
                     if (Cond.B(((CBool)((c.type & unchecked((uint)((1 << 29)))) == (uint)(0)))))
                     {
                         global::Managed.Forms.Cui.Globals.invalid_chunk__s5__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9[0] = (byte)(c.type >> 24 & (uint)(255));
@@ -2426,7 +4236,7 @@ public static unsafe partial class Cui
     {
         void* result = null;
         if (Cond.B(((CBool)(Cond.B(((CBool)(req_comp < 0))) || Cond.B(((CBool)(req_comp > 4)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1382 /*"bad req_comp"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1393 /*"bad req_comp"*/))) ? null : null));
         if (Cond.B(stbi__parse_png_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(p, 0, req_comp)))
         {
             if (Cond.B(((CBool)(p->depth <= 8))))
@@ -2435,7 +4245,7 @@ public static unsafe partial class Cui
                 if (Cond.B(((CBool)(p->depth == 16))))
                     ri->bits_per_channel = 16;
                 else
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S515 /*"bad bits_per_channel"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S523 /*"bad bits_per_channel"*/))) ? null : null));
             result = p->@out;
             p->@out = null;
             if (Cond.B(((CBool)(Cond.B(req_comp) && Cond.B(((CBool)(req_comp != p->s->img_out_n)))))))
@@ -2650,7 +4460,7 @@ public static unsafe partial class Cui
     {
         int hsz = default;
         if (Cond.B(((CBool)(Cond.B(((CBool)(stbi__get8(s) != 66))) || Cond.B(((CBool)(stbi__get8(s) != 77)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1241 /*"not BMP"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1248 /*"not BMP"*/))) ? null : null));
         stbi__get32le(s);
         stbi__get16le(s);
         stbi__get16le(s);
@@ -2659,9 +4469,9 @@ public static unsafe partial class Cui
         info->mr = info->mg = info->mb = info->ma = 0;
         info->extra_read = 14;
         if (Cond.B(((CBool)(info->offset < 0))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(hsz != 12))) && Cond.B(((CBool)(hsz != 40)))))) && Cond.B(((CBool)(hsz != 56)))))) && Cond.B(((CBool)(hsz != 108)))))) && Cond.B(((CBool)(hsz != 124)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1306 /*"unknown BMP"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1314 /*"unknown BMP"*/))) ? null : null));
         if (Cond.B(((CBool)(hsz == 12))))
         {
             s->img_x = (uint)(stbi__get16le(s));
@@ -2673,17 +4483,17 @@ public static unsafe partial class Cui
             s->img_y = stbi__get32le(s);
         }
         if (Cond.B(((CBool)(stbi__get16le(s) != 1))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
         info->bpp = stbi__get16le(s);
         if (Cond.B(((CBool)(hsz != 12))))
         {
             int compress = (int)(stbi__get32le(s));
             if (Cond.B(((CBool)(Cond.B(((CBool)(compress == 1))) || Cond.B(((CBool)(compress == 2)))))))
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1497 /*"BMP RLE"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1509 /*"BMP RLE"*/))) ? null : null));
             if (Cond.B(((CBool)(compress >= 4))))
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S574 /*"BMP JPEG/PNG"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S582 /*"BMP JPEG/PNG"*/))) ? null : null));
             if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(compress == 3))) && Cond.B(((CBool)(info->bpp != 16)))))) && Cond.B(((CBool)(info->bpp != 32)))))))
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
             stbi__get32le(s);
             stbi__get32le(s);
             stbi__get32le(s);
@@ -2713,18 +4523,18 @@ public static unsafe partial class Cui
                             info->extra_read += 12;
                             if (Cond.B(((CBool)(Cond.B(((CBool)(info->mr == info->mg))) && Cond.B(((CBool)(info->mg == info->mb)))))))
                             {
-                                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+                                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
                             }
                         }
                         else
-                            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+                            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
                 }
             }
             else
             {
                 int i = default;
                 if (Cond.B(((CBool)(Cond.B(((CBool)(hsz != 108))) && Cond.B(((CBool)(hsz != 124)))))))
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S474 /*"bad BMP"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S481 /*"bad BMP"*/))) ? null : null));
                 info->mr = stbi__get32le(s);
                 info->mg = stbi__get32le(s);
                 info->mb = stbi__get32le(s);
@@ -2763,9 +4573,9 @@ public static unsafe partial class Cui
         flip_vertically = ((CBool)((int)s->img_y > 0));
         s->img_y = (uint)(abs((int)s->img_y));
         if (Cond.B(((CBool)(s->img_y > unchecked((uint)((1 << 24)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         if (Cond.B(((CBool)(s->img_x > unchecked((uint)((1 << 24)))))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         mr = info.mr;
         mg = info.mg;
         mb = info.mb;
@@ -2788,11 +4598,11 @@ public static unsafe partial class Cui
             int extra_data_limit = 256 * 4;
             if (Cond.B(((CBool)(Cond.B(((CBool)(bytes_read_so_far <= 0))) || Cond.B(((CBool)(bytes_read_so_far > header_limit)))))))
             {
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1691 /*"bad header"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1704 /*"bad header"*/))) ? null : null));
             }
             if (Cond.B(((CBool)(Cond.B(((CBool)(info.offset < bytes_read_so_far))) || Cond.B(((CBool)(info.offset - bytes_read_so_far > extra_data_limit)))))))
             {
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S291 /*"bad offset"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S297 /*"bad offset"*/))) ? null : null));
             }
             else
             {
@@ -2808,17 +4618,17 @@ public static unsafe partial class Cui
         else
             target = s->img_n;
         if (Cond.B((Cond.B(stbi__mad3sizes_valid(target, (int)(s->img_x), (int)(s->img_y), 0)) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         @out = (byte*)stbi__malloc_mad3(target, (int)(s->img_x), (int)(s->img_y), 0);
         if (Cond.B((Cond.B(@out) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
         if (Cond.B(((CBool)(info.bpp < 16))))
         {
             int z = 0;
             if (Cond.B(((CBool)(Cond.B(((CBool)(psize == 0))) || Cond.B(((CBool)(psize > 256)))))))
             {
                 free(@out);
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1325 /*"invalid"*/))) ? null : null));
+                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1334 /*"invalid"*/))) ? null : null));
             }
             for (i = 0; Cond.B(((CBool)(i < psize))); ++i)
             {
@@ -2841,7 +4651,7 @@ public static unsafe partial class Cui
                     else
                     {
                         free(@out);
-                        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1552 /*"bad bpp"*/))) ? null : null));
+                        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1564 /*"bad bpp"*/))) ? null : null));
                     }
             pad = -width & 3;
             if (Cond.B(((CBool)(info.bpp == 1))))
@@ -2927,7 +4737,7 @@ public static unsafe partial class Cui
                 if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(mr) ? 0 : 1)) || Cond.B((Cond.B(mg) ? 0 : 1))))) || Cond.B((Cond.B(mb) ? 0 : 1))))))
                 {
                     free(@out);
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S685 /*"bad masks"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S692 /*"bad masks"*/))) ? null : null));
                 }
                 rshift = stbi__high_bit(mr) - 7;
                 rcount = stbi__bitcount(mr);
@@ -2940,7 +4750,7 @@ public static unsafe partial class Cui
                 if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(rcount > 8))) || Cond.B(((CBool)(gcount > 8)))))) || Cond.B(((CBool)(bcount > 8)))))) || Cond.B(((CBool)(acount > 8)))))))
                 {
                     free(@out);
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S685 /*"bad masks"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S692 /*"bad masks"*/))) ? null : null));
                 }
             }
             for (j = 0; Cond.B(((CBool)(j < (int)s->img_y))); ++j)
@@ -3203,9 +5013,9 @@ public static unsafe partial class Cui
         ;
         ;
         if (Cond.B(((CBool)(tga_height > 1 << 24))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         if (Cond.B(((CBool)(tga_width > 1 << 24))))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         if (Cond.B(((CBool)(tga_image_type >= 8))))
         {
             tga_image_type -= 8;
@@ -3217,16 +5027,16 @@ public static unsafe partial class Cui
         else
             tga_comp = stbi__tga_get_comp(tga_bits_per_pixel, ((CBool)(tga_image_type == 3)), &tga_rgb16);
         if (Cond.B((Cond.B(tga_comp) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1239 /*"bad format"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1246 /*"bad format"*/))) ? null : null));
         *x = tga_width;
         *y = tga_height;
         if (Cond.B(comp))
             *comp = tga_comp;
         if (Cond.B((Cond.B(stbi__mad3sizes_valid(tga_width, tga_height, tga_comp, 0)) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/))) ? null : null));
         tga_data = (byte*)stbi__malloc_mad3(tga_width, tga_height, tga_comp, 0);
         if (Cond.B((Cond.B(tga_data) ? 0 : 1)))
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
         stbi__skip(s, tga_offset);
         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(tga_indexed) ? 0 : 1)) && Cond.B((Cond.B(tga_is_RLE) ? 0 : 1))))) && Cond.B((Cond.B(tga_rgb16) ? 0 : 1))))))
         {
@@ -3244,14 +5054,14 @@ public static unsafe partial class Cui
                 if (Cond.B(((CBool)(tga_palette_len == 0))))
                 {
                     free(tga_data);
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S931 /*"bad palette"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S937 /*"bad palette"*/))) ? null : null));
                 }
                 stbi__skip(s, tga_palette_start);
                 tga_palette = (byte*)stbi__malloc_mad2(tga_palette_len, tga_comp, 0);
                 if (Cond.B((Cond.B(tga_palette) ? 0 : 1)))
                 {
                     free(tga_data);
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
+                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S367 /*"outofmem"*/))) ? null : null));
                 }
                 if (Cond.B(tga_rgb16))
                 {
@@ -3268,7 +5078,7 @@ public static unsafe partial class Cui
                     {
                         free(tga_data);
                         free(tga_palette);
-                        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S931 /*"bad palette"*/))) ? null : null));
+                        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S937 /*"bad palette"*/))) ? null : null));
                     }
             }
             for (i = 0; Cond.B(((CBool)(i < tga_width * tga_height))); ++i)
@@ -3409,13 +5219,13 @@ public static unsafe partial class Cui
     {
         byte version = default;
         if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(stbi__get8(s) != 71))) || Cond.B(((CBool)(stbi__get8(s) != 73)))))) || Cond.B(((CBool)(stbi__get8(s) != 70)))))) || Cond.B(((CBool)(stbi__get8(s) != 56)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1300 /*"not GIF"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1308 /*"not GIF"*/));
         version = stbi__get8(s);
         if (Cond.B(((CBool)(Cond.B(((CBool)(version != 55))) && Cond.B(((CBool)(version != 57)))))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1300 /*"not GIF"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1308 /*"not GIF"*/));
         if (Cond.B(((CBool)(stbi__get8(s) != 97))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1300 /*"not GIF"*/));
-        global::Managed.Forms.Cui.Globals.stbi__g_failure_reason__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = (nint)((DotCcLiterals.Pointer + DotCcLiterals.S744 /*""*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1308 /*"not GIF"*/));
+        global::Managed.Forms.Cui.Globals.stbi__g_failure_reason__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9 = (nint)((DotCcLiterals.Pointer + DotCcLiterals.S751 /*""*/));
         g->w = stbi__get16le(s);
         g->h = stbi__get16le(s);
         g->flags = stbi__get8(s);
@@ -3423,1650 +5233,15 @@ public static unsafe partial class Cui
         g->ratio = stbi__get8(s);
         g->transparent = -1;
         if (Cond.B(((CBool)(g->w > 1 << 24))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         if (Cond.B(((CBool)(g->h > 1 << 24))))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/));
+            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S720 /*"too large"*/));
         if (Cond.B(((CBool)(comp != null))))
             *comp = 4;
         if (Cond.B(is_info))
             return 1;
         if (Cond.B(g->flags & 0x80))
             stbi__gif_parse_colortable(s, g->pal, 2 << (g->flags & 7), -1);
-        return 1;
-    }
-
-
-
-    public static unsafe int stbi__gif_info_raw(stbi__context* s, int* x, int* y, int* comp)
-    {
-        stbi__gif* g = (stbi__gif*)stbi__malloc(((ulong)(sizeof(stbi__gif))));
-        if (Cond.B((Cond.B(g) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/));
-        if (Cond.B((Cond.B(stbi__gif_header__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(s, g, comp, 1)) ? 0 : 1)))
-        {
-            free(g);
-            stbi__rewind(s);
-            return 0;
-        }
-        if (Cond.B(x))
-            *x = g->w;
-        if (Cond.B(y))
-            *y = g->h;
-        free(g);
-        return 1;
-    }
-
-
-
-    public static unsafe void stbi__out_gif_code(stbi__gif* g, ushort code)
-    {
-        byte* p = default, c = default;
-        int idx = default;
-        if (Cond.B(((CBool)(((stbi__gif_lzw*)&g->codes)[code].prefix >= 0))))
-            stbi__out_gif_code(g, (ushort)(((stbi__gif_lzw*)&g->codes)[code].prefix));
-        if (Cond.B(((CBool)(g->cur_y >= g->max_y))))
-            return;
-        idx = g->cur_x + g->cur_y;
-        p = &g->@out[idx];
-        g->history[idx / 4] = 1;
-        c = &g->color_table[((stbi__gif_lzw*)&g->codes)[code].suffix * 4];
-        if (Cond.B(((CBool)(c[3] > 128))))
-        {
-            p[0] = c[2];
-            p[1] = c[1];
-            p[2] = c[0];
-            p[3] = c[3];
-        }
-        g->cur_x += 4;
-        if (Cond.B(((CBool)(g->cur_x >= g->max_x))))
-        {
-            g->cur_x = g->start_x;
-            g->cur_y += g->step;
-            while (Cond.B(((CBool)(Cond.B(((CBool)(g->cur_y >= g->max_y))) && Cond.B(((CBool)(g->parse > 0)))))))
-            {
-                g->step = (1 << g->parse) * g->line_size;
-                g->cur_y = g->start_y + (g->step >> 1);
-                --g->parse;
-            }
-        }
-    }
-
-
-
-    public static unsafe byte* stbi__process_gif_raster(stbi__context* s, stbi__gif* g)
-    {
-        byte lzw_cs = default;
-        int len = default, init_code = default;
-        uint first = default;
-        int codesize = default, codemask = default, avail = default, oldcode = default, bits = default, valid_bits = default, clear = default;
-        stbi__gif_lzw* p = default;
-        lzw_cs = stbi__get8(s);
-        if (Cond.B(((CBool)(lzw_cs > 12))))
-            return null;
-        clear = 1 << (int)(lzw_cs);
-        first = 1;
-        codesize = lzw_cs + 1;
-        codemask = (1 << codesize) - 1;
-        bits = 0;
-        valid_bits = 0;
-        for (init_code = 0; Cond.B(((CBool)(init_code < clear))); init_code++)
-        {
-            ((stbi__gif_lzw*)&g->codes)[init_code].prefix = (short)(-1);
-            ((stbi__gif_lzw*)&g->codes)[init_code].first = (byte)init_code;
-            ((stbi__gif_lzw*)&g->codes)[init_code].suffix = (byte)init_code;
-        }
-        avail = clear + 2;
-        oldcode = -1;
-        len = 0;
-        for (; ; )
-        {
-            if (Cond.B(((CBool)(valid_bits < codesize))))
-            {
-                if (Cond.B(((CBool)(len == 0))))
-                {
-                    len = stbi__get8(s);
-                    if (Cond.B(((CBool)(len == 0))))
-                        return g->@out;
-                }
-                --len;
-                bits |= (int)stbi__get8(s) << valid_bits;
-                valid_bits += 8;
-            }
-            else
-            {
-                int code = bits & codemask;
-                bits >>= codesize;
-                valid_bits -= codesize;
-                if (Cond.B(((CBool)(code == clear))))
-                {
-                    codesize = lzw_cs + 1;
-                    codemask = (1 << codesize) - 1;
-                    avail = clear + 2;
-                    oldcode = -1;
-                    first = 0;
-                }
-                else
-                    if (Cond.B(((CBool)(code == clear + 1))))
-                    {
-                        stbi__skip(s, len);
-                        while (Cond.B(((CBool)((len = stbi__get8(s)) > 0))))
-                            stbi__skip(s, len);
-                        return g->@out;
-                    }
-                    else
-                        if (Cond.B(((CBool)(code <= avail))))
-                        {
-                            if (Cond.B(first))
-                            {
-                                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S264 /*"no clear code"*/))) ? null : null));
-                            }
-                            if (Cond.B(((CBool)(oldcode >= 0))))
-                            {
-                                p = &((stbi__gif_lzw*)&g->codes)[avail++];
-                                if (Cond.B(((CBool)(avail > 8192))))
-                                {
-                                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S679 /*"too many codes"*/))) ? null : null));
-                                }
-                                p->prefix = (short)oldcode;
-                                p->first = ((stbi__gif_lzw*)&g->codes)[oldcode].first;
-                                p->suffix = (byte)(((int)(Cond.B(((CBool)(code == avail))) ? (int)(p->first) : (int)(((stbi__gif_lzw*)&g->codes)[code].first))));
-                            }
-                            else
-                                if (Cond.B(((CBool)(code == avail))))
-                                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S72 /*"illegal code in raster"*/))) ? null : null));
-                            stbi__out_gif_code(g, (ushort)code);
-                            if (Cond.B(((CBool)(Cond.B(((CBool)((avail & codemask) == 0))) && Cond.B(((CBool)(avail <= 0x0FFF)))))))
-                            {
-                                codesize++;
-                                codemask = (1 << codesize) - 1;
-                            }
-                            oldcode = code;
-                        }
-                        else
-                        {
-                            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S72 /*"illegal code in raster"*/))) ? null : null));
-                        }
-            }
-        }
-    }
-
-
-
-    public static unsafe byte* stbi__gif_load_next(stbi__context* s, stbi__gif* g, int* comp, int req_comp, byte* two_back)
-    {
-        int dispose = default;
-        int first_frame = default;
-        int pi = default;
-        int pcount = default;
-        ;
-        first_frame = 0;
-        if (Cond.B(((CBool)(g->@out == null))))
-        {
-            if (Cond.B((Cond.B(stbi__gif_header__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(s, g, comp, 0)) ? 0 : 1)))
-                return null;
-            if (Cond.B((Cond.B(stbi__mad3sizes_valid(4, g->w, g->h, 0)) ? 0 : 1)))
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S713 /*"too large"*/))) ? null : null));
-            pcount = g->w * g->h;
-            g->@out = (byte*)stbi__malloc((ulong)(4 * pcount));
-            g->background = (byte*)stbi__malloc((ulong)(4 * pcount));
-            g->history = (byte*)stbi__malloc((ulong)(pcount));
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(g->@out) ? 0 : 1)) || Cond.B((Cond.B(g->background) ? 0 : 1))))) || Cond.B((Cond.B(g->history) ? 0 : 1))))))
-                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
-            memset(g->@out, 0x00, (ulong)(4 * pcount));
-            memset(g->background, 0x00, (ulong)(4 * pcount));
-            memset(g->history, 0x00, (ulong)(pcount));
-            first_frame = 1;
-        }
-        else
-        {
-            dispose = (g->eflags & 0x1C) >> 2;
-            pcount = g->w * g->h;
-            if (Cond.B(((CBool)(Cond.B(((CBool)(dispose == 3))) && Cond.B(((CBool)(two_back == null)))))))
-            {
-                dispose = 2;
-            }
-            if (Cond.B(((CBool)(dispose == 3))))
-            {
-                for (pi = 0; Cond.B(((CBool)(pi < pcount))); ++pi)
-                {
-                    if (Cond.B(g->history[pi]))
-                    {
-                        memcpy(&g->@out[pi * 4], &two_back[pi * 4], (ulong)(4));
-                    }
-                }
-            }
-            else
-                if (Cond.B(((CBool)(dispose == 2))))
-                {
-                    for (pi = 0; Cond.B(((CBool)(pi < pcount))); ++pi)
-                    {
-                        if (Cond.B(g->history[pi]))
-                        {
-                            memcpy(&g->@out[pi * 4], &g->background[pi * 4], (ulong)(4));
-                        }
-                    }
-                }
-                else
-                {
-                }
-            memcpy(g->background, g->@out, (ulong)(4 * g->w * g->h));
-        }
-        memset(g->history, 0x00, (ulong)(g->w * g->h));
-        for (; ; )
-        {
-            int tag = stbi__get8(s);
-            switch (tag)
-            {
-                case 0x2C:
-                    {
-                        int x = default, y = default, w = default, h = default;
-                        byte* o = default;
-                        x = stbi__get16le(s);
-                        y = stbi__get16le(s);
-                        w = stbi__get16le(s);
-                        h = stbi__get16le(s);
-                        if (Cond.B(((CBool)(Cond.B(((CBool)(x + w > g->w))) || Cond.B(((CBool)(y + h > g->h)))))))
-                            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1612 /*"bad Image Descriptor"*/))) ? null : null));
-                        g->line_size = g->w * 4;
-                        g->start_x = x * 4;
-                        g->start_y = y * g->line_size;
-                        g->max_x = g->start_x + w * 4;
-                        g->max_y = g->start_y + h * g->line_size;
-                        g->cur_x = g->start_x;
-                        g->cur_y = g->start_y;
-                        if (Cond.B(((CBool)(w == 0))))
-                            g->cur_y = g->max_y;
-                        g->lflags = stbi__get8(s);
-                        if (Cond.B(g->lflags & 0x40))
-                        {
-                            g->step = 8 * g->line_size;
-                            g->parse = 3;
-                        }
-                        else
-                        {
-                            g->step = g->line_size;
-                            g->parse = 0;
-                        }
-                        if (Cond.B(g->lflags & 0x80))
-                        {
-                            stbi__gif_parse_colortable(s, g->lpal, 2 << (g->lflags & 7), ((int)(Cond.B(g->eflags & 0x01) ? g->transparent : -1)));
-                            g->color_table = (byte*)g->lpal;
-                        }
-                        else
-                            if (Cond.B(g->flags & 0x80))
-                            {
-                                g->color_table = (byte*)g->pal;
-                            }
-                            else
-                                return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1645 /*"missing color table"*/))) ? null : null));
-                        o = stbi__process_gif_raster(s, g);
-                        if (Cond.B((Cond.B(o) ? 0 : 1)))
-                            return null;
-                        pcount = g->w * g->h;
-                        if (Cond.B(((CBool)(Cond.B(first_frame) && Cond.B(((CBool)(g->bgindex > 0)))))))
-                        {
-                            for (pi = 0; Cond.B(((CBool)(pi < pcount))); ++pi)
-                            {
-                                if (Cond.B(((CBool)(g->history[pi] == 0))))
-                                {
-                                    (g->pal + g->bgindex * 4)[3] = 255;
-                                    memcpy(&g->@out[pi * 4], g->pal + g->bgindex * 4, (ulong)(4));
-                                }
-                            }
-                        }
-                        return o;
-                    }
-                case 0x21:
-                    {
-                        int len = default;
-                        int ext = stbi__get8(s);
-                        if (Cond.B(((CBool)(ext == 0xF9))))
-                        {
-                            len = stbi__get8(s);
-                            if (Cond.B(((CBool)(len == 4))))
-                            {
-                                g->eflags = stbi__get8(s);
-                                g->delay = 10 * stbi__get16le(s);
-                                if (Cond.B(((CBool)(g->transparent >= 0))))
-                                {
-                                    (g->pal + g->transparent * 4)[3] = 255;
-                                }
-                                if (Cond.B(g->eflags & 0x01))
-                                {
-                                    g->transparent = stbi__get8(s);
-                                    if (Cond.B(((CBool)(g->transparent >= 0))))
-                                    {
-                                        (g->pal + g->transparent * 4)[3] = 0;
-                                    }
-                                }
-                                else
-                                {
-                                    stbi__skip(s, 1);
-                                    g->transparent = -1;
-                                }
-                            }
-                            else
-                            {
-                                stbi__skip(s, len);
-                                break;
-                            }
-                        }
-                        while (Cond.B(((CBool)((len = stbi__get8(s)) != 0))))
-                        {
-                            stbi__skip(s, len);
-                        }
-                        break;
-                    }
-                case 0x3B:
-                    return (byte*)s;
-                default:
-                    return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S60 /*"unknown code"*/))) ? null : null));
-            }
-        }
-    }
-
-
-
-    public static unsafe void* stbi__load_gif_main_outofmem(stbi__gif* g, byte* @out, int** delays)
-    {
-        free(g->@out);
-        free(g->history);
-        free(g->background);
-        if (Cond.B(@out))
-            free(@out);
-        if (Cond.B(((CBool)(Cond.B(delays) && Cond.B(*delays)))))
-            free(*delays);
-        return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S361 /*"outofmem"*/))) ? null : null));
-    }
-
-
-
-    public static unsafe void* stbi__load_gif_main(stbi__context* s, int** delays, int* x, int* y, int* z, int* comp, int req_comp)
-    {
-        if (Cond.B(stbi__gif_test(s)))
-        {
-            int layers = 0;
-            byte* u = null;
-            byte* @out = null;
-            byte* two_back = null;
-            stbi__gif g = default;
-            int stride = default;
-            int out_size = 0;
-            int delays_size = 0;
-            ;
-            ;
-            memset(&g, 0, ((ulong)(sizeof(stbi__gif))));
-            if (Cond.B(delays))
-            {
-                *delays = null;
-            }
-            do
-            {
-                u = stbi__gif_load_next(s, &g, comp, req_comp, two_back);
-                if (Cond.B(((CBool)(u == (byte*)s))))
-                    u = null;
-                if (Cond.B(u))
-                {
-                    *x = g.w;
-                    *y = g.h;
-                    ++layers;
-                    stride = g.w * g.h * 4;
-                    if (Cond.B(@out))
-                    {
-                        void* tmp = (byte*)realloc(@out, (ulong)(layers * stride));
-                        if (Cond.B((Cond.B(tmp) ? 0 : 1)))
-                            return stbi__load_gif_main_outofmem(&g, @out, delays);
-                        else
-                        {
-                            @out = (byte*)tmp;
-                            out_size = layers * stride;
-                        }
-                        if (Cond.B(delays))
-                        {
-                            int* new_delays = (int*)realloc(*delays, 4UL * (ulong)(layers));
-                            if (Cond.B((Cond.B(new_delays) ? 0 : 1)))
-                                return stbi__load_gif_main_outofmem(&g, @out, delays);
-                            *delays = new_delays;
-                            delays_size = (int)((ulong)(layers) * 4UL);
-                        }
-                    }
-                    else
-                    {
-                        @out = (byte*)stbi__malloc((ulong)(layers * stride));
-                        if (Cond.B((Cond.B(@out) ? 0 : 1)))
-                            return stbi__load_gif_main_outofmem(&g, @out, delays);
-                        out_size = layers * stride;
-                        if (Cond.B(delays))
-                        {
-                            *delays = (int*)stbi__malloc((ulong)(layers) * 4UL);
-                            if (Cond.B((Cond.B(*delays) ? 0 : 1)))
-                                return stbi__load_gif_main_outofmem(&g, @out, delays);
-                            delays_size = (int)((ulong)(layers) * 4UL);
-                        }
-                    }
-                    memcpy(@out + (layers - 1) * stride, u, (ulong)(stride));
-                    if (Cond.B(((CBool)(layers >= 2))))
-                    {
-                        two_back = @out - 2 * stride;
-                    }
-                    if (Cond.B(delays))
-                    {
-                        (*delays)[(uint)(layers) - 1u] = g.delay;
-                    }
-                }
-            }
-            while (Cond.B(((CBool)(u != null))));
-            free(g.@out);
-            free(g.history);
-            free(g.background);
-            if (Cond.B(((CBool)(Cond.B(req_comp) && Cond.B(((CBool)(req_comp != 4)))))))
-                @out = stbi__convert_format(@out, 4, req_comp, (uint)(layers * g.w), (uint)(g.h));
-            *z = layers;
-            return @out;
-        }
-        else
-        {
-            return (byte*)(ulong)((void*)(Cond.B(stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S1300 /*"not GIF"*/))) ? null : null));
-        }
-    }
-
-
-
-    public static unsafe void* stbi__gif_load(stbi__context* s, int* x, int* y, int* comp, int req_comp, stbi__result_info* ri)
-    {
-        byte* u = null;
-        stbi__gif g = default;
-        memset(&g, 0, ((ulong)(sizeof(stbi__gif))));
-        ;
-        u = stbi__gif_load_next(s, &g, comp, req_comp, null);
-        if (Cond.B(((CBool)(u == (byte*)s))))
-            u = null;
-        if (Cond.B(u))
-        {
-            *x = g.w;
-            *y = g.h;
-            if (Cond.B(((CBool)(Cond.B(req_comp) && Cond.B(((CBool)(req_comp != 4)))))))
-                u = stbi__convert_format(u, 4, req_comp, (uint)(g.w), (uint)(g.h));
-        }
-        else
-            if (Cond.B(g.@out))
-            {
-                free(g.@out);
-            }
-        free(g.history);
-        free(g.background);
-        return u;
-    }
-
-
-
-    public static unsafe int stbi__gif_info(stbi__context* s, int* x, int* y, int* comp)
-    {
-        return stbi__gif_info_raw(s, x, y, comp);
-    }
-
-
-
-    public static unsafe int stbi__bmp_info(stbi__context* s, int* x, int* y, int* comp)
-    {
-        void* p = default;
-        stbi__bmp_data info = default;
-        info.all_a = 255;
-        p = stbi__bmp_parse_header(s, &info);
-        if (Cond.B(((CBool)(p == (void*)0))))
-        {
-            stbi__rewind(s);
-            return 0;
-        }
-        if (Cond.B(x))
-            *x = (int)(s->img_x);
-        if (Cond.B(y))
-            *y = (int)(s->img_y);
-        if (Cond.B(comp))
-        {
-            if (Cond.B(((CBool)(Cond.B(((CBool)(info.bpp == 24))) && Cond.B(((CBool)(info.ma == 0xff000000u)))))))
-                *comp = 3;
-            else
-                *comp = ((int)(Cond.B(info.ma) ? 4 : 3));
-        }
-        return 1;
-    }
-
-
-
-    public static unsafe int stbi__info_main(stbi__context* s, int* x, int* y, int* comp)
-    {
-        if (Cond.B(stbi__jpeg_info(s, x, y, comp)))
-            return 1;
-        if (Cond.B(stbi__png_info(s, x, y, comp)))
-            return 1;
-        if (Cond.B(stbi__gif_info(s, x, y, comp)))
-            return 1;
-        if (Cond.B(stbi__bmp_info(s, x, y, comp)))
-            return 1;
-        if (Cond.B(stbi__tga_info(s, x, y, comp)))
-            return 1;
-        return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S546 /*"unknown image type"*/));
-    }
-
-
-
-    public static unsafe int stbi__is_16_main(stbi__context* s)
-    {
-        if (Cond.B(stbi__png_is16(s)))
-            return 1;
-        return 0;
-    }
-
-
-
-    public static unsafe int stbi_info(byte* filename, int* x, int* y, int* comp)
-    {
-        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1633 /*"rb"*/));
-        int result = default;
-        if (Cond.B((Cond.B(f) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S854 /*"can't fopen"*/));
-        result = stbi_info_from_file(f, x, y, comp);
-        fclose(f);
-        return result;
-    }
-
-
-
-    public static unsafe int stbi_info_from_file(FILE* f, int* x, int* y, int* comp)
-    {
-        int r = default;
-        stbi__context s = default;
-        long pos = ftell(f);
-        stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, f);
-        r = stbi__info_main(&s, x, y, comp);
-        fseek(f, pos, 0);
-        return r;
-    }
-
-
-
-    public static unsafe int stbi_is_16_bit(byte* filename)
-    {
-        FILE* f = stbi__fopen(filename, (DotCcLiterals.Pointer + DotCcLiterals.S1633 /*"rb"*/));
-        int result = default;
-        if (Cond.B((Cond.B(f) ? 0 : 1)))
-            return stbi__err__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9((DotCcLiterals.Pointer + DotCcLiterals.S854 /*"can't fopen"*/));
-        result = stbi_is_16_bit_from_file(f);
-        fclose(f);
-        return result;
-    }
-
-
-
-    public static unsafe int stbi_is_16_bit_from_file(FILE* f)
-    {
-        int r = default;
-        stbi__context s = default;
-        long pos = ftell(f);
-        stbi__start_file__unit_9B6665312CB6CC29048C9BBBC28CD27AD711B1BC44EA80D24AB2DD1ABD8375E9(&s, f);
-        r = stbi__is_16_main(&s);
-        fseek(f, pos, 0);
-        return r;
-    }
-
-
-
-    public static unsafe int stbi_info_from_memory(byte* buffer, int len, int* x, int* y, int* comp)
-    {
-        stbi__context s = default;
-        stbi__start_mem(&s, buffer, len);
-        return stbi__info_main(&s, x, y, comp);
-    }
-
-
-
-    public static unsafe int stbi_info_from_callbacks(stbi_io_callbacks* c, void* user, int* x, int* y, int* comp)
-    {
-        stbi__context s = default;
-        stbi__start_callbacks(&s, (stbi_io_callbacks*)c, user);
-        return stbi__info_main(&s, x, y, comp);
-    }
-
-
-
-    public static unsafe int stbi_is_16_bit_from_memory(byte* buffer, int len)
-    {
-        stbi__context s = default;
-        stbi__start_mem(&s, buffer, len);
-        return stbi__is_16_main(&s);
-    }
-
-
-
-    public static unsafe int stbi_is_16_bit_from_callbacks(stbi_io_callbacks* c, void* user)
-    {
-        stbi__context s = default;
-        stbi__start_callbacks(&s, (stbi_io_callbacks*)c, user);
-        return stbi__is_16_main(&s);
-    }
-
-
-
-    public static unsafe byte* cui__png_decode(byte* data, int len, int* w, int* h)
-    {
-        int comp = 0;
-        return stbi_load_from_memory(data, len, w, h, &comp, 4);
-    }
-
-
-
-    public static unsafe void cui__png_free(byte* px)
-    {
-        stbi_image_free(px);
-    }
-
-
-
-    public static unsafe ulong cui_image_load(cui_ctx* ui, byte* path, int* w, int* h)
-    {
-        int iw = 0, ih = 0, comp = 0;
-        byte* px = stbi_load(path, &iw, &ih, &comp, 4);
-        if (Cond.B((Cond.B(px) ? 0 : 1)))
-            return 0;
-        ulong t = cui_image_create(ui, iw, ih, px);
-        stbi_image_free(px);
-        if (Cond.B(w))
-            *w = iw;
-        if (Cond.B(h))
-            *h = ih;
-        return t;
-    }
-
-
-
-    public static unsafe cui__ne_reg* cui__ne_registry(cui_ctx* ui)
-    {
-        return (cui__ne_reg*)(cui_state(ui, cui__hash_str((DotCcLiterals.Pointer + DotCcLiterals.S45 /*"cui.node_editor"*/), 0x4E0Du), ((ulong)(sizeof(cui__ne_reg)))));
-    }
-
-
-
-    public static unsafe cui__ne_build* cui__ne_cur(cui_ctx* ui)
-    {
-        cui__ne_reg* reg = cui__ne_registry(ui);
-        if (Cond.B(((CBool)(Cond.B(reg->cur) && Cond.B(((CBool)(reg->cur->frame != ui->frame)))))))
-            reg->cur = null;
-        return reg->cur;
-    }
-
-
-
-    public static unsafe void cui__ne_push(cui_ctx* ui, cui__ne_ints* a, int v)
-    {
-        do
-        {
-            if (Cond.B(((CBool)(a->n + 1 > a->cap))))
-            {
-                int ncap__ = ((int)(Cond.B(a->cap) ? a->cap * 2 : 64));
-                while (Cond.B(((CBool)(ncap__ < a->n + 1))))
-                    ncap__ *= 2;
-                a->v = (int*)(cui__realloc(ui, a->v, ((ulong)(sizeof(int))) * (ulong)ncap__));
-                a->cap = ncap__;
-            }
-        }
-        while (false);
-        a->v[a->n++] = v;
-    }
-
-
-
-    public static unsafe CBool cui__ne_has(cui__ne_ints* a, int v)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < a->n))); i++)
-            if (Cond.B(((CBool)(a->v[i] == v))))
-                return 1;
-        return 0;
-    }
-
-
-
-    public static unsafe void cui__ne_remove(cui__ne_ints* a, int v)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < a->n))); i++)
-            if (Cond.B(((CBool)(a->v[i] == v))))
-            {
-                a->v[i] = a->v[--a->n];
-                return;
-            }
-    }
-
-
-
-    public static unsafe void cui__ne_dtor__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D(cui_ctx* ui, void* data)
-    {
-        cui__ne_state* st = (cui__ne_state*)(data);
-        for (int k = 0; Cond.B(((CBool)(k < 2))); k++)
-        {
-            cui__free(ui, ((cui__ne_set*)&st->set)[k].nodes);
-            cui__free(ui, ((cui__ne_set*)&st->set)[k].pins);
-            cui__free(ui, ((cui__ne_set*)&st->set)[k].links);
-        }
-        cui__free(ui, st->rows);
-        cui__free(ui, st->sel.v);
-        cui__free(ui, st->mq_base.v);
-        cui__free(ui, st->ev_new.v);
-        cui__free(ui, st->ev_rm.v);
-        cui__free(ui, st->ev_del.v);
-    }
-
-
-
-    public static unsafe uint cui__ne_card_id(uint eid, int node)
-    {
-        return cui__hash(&node, ((ulong)(sizeof(int))), eid ^ 0x4E0Du);
-    }
-
-
-
-    public static unsafe uint cui__ne_pin_id(uint eid, int pin)
-    {
-        return cui__hash(&pin, ((ulong)(sizeof(int))), eid ^ 0x9113u);
-    }
-
-
-
-    public static unsafe uint cui__ne_scroll_id(uint eid)
-    {
-        return eid ^ 0x5C2E11u;
-    }
-
-
-
-    public static unsafe uint cui__ne_minimap_id(uint eid)
-    {
-        return eid ^ 0x313A9u;
-    }
-
-
-
-    public static unsafe cui__ne_pin* cui__ne_find_pin(cui__ne_pin* p, int n, int pin)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < n))); i++)
-            if (Cond.B(((CBool)(p[i].pin == pin))))
-                return &p[i];
-        return null;
-    }
-
-
-
-    public static unsafe cui__ne_node* cui__ne_find_node(cui__ne_node* p, int n, int id)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < n))); i++)
-            if (Cond.B(((CBool)(p[i].id == id))))
-                return &p[i];
-        return null;
-    }
-
-
-
-    public static unsafe cui_color cui__ne_type_color(cui_ctx* ui, int type)
-    {
-        if (Cond.B(((CBool)(type <= 0))))
-            return ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_MUTED];
-        return ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SERIES_1 + (type - 1) % 6];
-    }
-
-
-
-    public static unsafe cui_color cui__ne_accent(cui_ctx* ui)
-    {
-        return ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT];
-    }
-
-
-
-    public static unsafe int cui__ne_curve(cui_vec2 a, cui_vec2 d, float z, cui_vec2* @out, int max)
-    {
-        float dx = d.x - a.x, dy = d.y - a.y;
-        float k = ((float)(Cond.B(((CBool)(fabsf(dx) * 0.5f > ((float)(Cond.B(((CBool)(40.0f * z < sqrtf(dx * dx + dy * dy) * 0.5f))) ? 40.0f * z : sqrtf(dx * dx + dy * dy) * 0.5f))))) ? fabsf(dx) * 0.5f : ((float)(Cond.B(((CBool)(40.0f * z < sqrtf(dx * dx + dy * dy) * 0.5f))) ? 40.0f * z : sqrtf(dx * dx + dy * dy) * 0.5f))));
-        if (Cond.B(((CBool)(dx < 0))))
-            k = ((float)(Cond.B(((CBool)(k > ((float)(Cond.B(((CBool)(fabsf(dx) * 0.5f + fabsf(dy) * 0.25f < 160.0f * z))) ? fabsf(dx) * 0.5f + fabsf(dy) * 0.25f : 160.0f * z))))) ? k : ((float)(Cond.B(((CBool)(fabsf(dx) * 0.5f + fabsf(dy) * 0.25f < 160.0f * z))) ? fabsf(dx) * 0.5f + fabsf(dy) * 0.25f : 160.0f * z))));
-        cui_vec2 b = new cui_vec2 { x = a.x + k, y = a.y }, c = new cui_vec2 { x = d.x - k, y = d.y };
-        float len = sqrtf(dx * dx + dy * dy) + 2 * k;
-        int n = (int)((float)(Cond.B(((CBool)(((float)(Cond.B(((CBool)(len / 5.0f > 12.0f))) ? len / 5.0f : 12.0f)) < (float)(max - 1)))) ? ((float)(Cond.B(((CBool)(len / 5.0f > 12.0f))) ? len / 5.0f : 12.0f)) : (float)(max - 1)));
-        for (int i = 0; Cond.B(((CBool)(i <= n))); i++)
-        {
-            float t = (float)i / (float)n, u = 1 - t;
-            float w0 = u * u * u, w1 = 3 * u * u * t, w2 = 3 * u * t * t, w3 = t * t * t;
-            @out[i].x = w0 * a.x + w1 * b.x + w2 * c.x + w3 * d.x;
-            @out[i].y = w0 * a.y + w1 * b.y + w2 * c.y + w3 * d.y;
-        }
-        return n + 1;
-    }
-
-
-
-    public static unsafe float cui__ne_seg_dist(cui_vec2 p, cui_vec2 a, cui_vec2 b)
-    {
-        float vx = b.x - a.x, vy = b.y - a.y, wx = p.x - a.x, wy = p.y - a.y;
-        float l2 = vx * vx + vy * vy;
-        float t = ((float)(Cond.B(((CBool)(l2 > 0))) ? cui__clampf((wx * vx + wy * vy) / l2, 0, 1) : (float)(0)));
-        float ex = a.x + vx * t - p.x, ey = a.y + vy * t - p.y;
-        return sqrtf(ex * ex + ey * ey);
-    }
-
-
-
-    public static unsafe cui_vec2 cui__ne_screen(cui__ne_build* b, float x, float y)
-    {
-        cui_vec2 v = new cui_vec2 { x = b->ox + x * b->z, y = b->oy + y * b->z };
-        return v;
-    }
-
-
-
-    public static unsafe CBool cui__ne_compatible(cui__ne_state* st, cui__ne_pin* p)
-    {
-        if (Cond.B(((CBool)(Cond.B(((CBool)(p->kind == st->wire_kind))) || Cond.B(((CBool)(p->node == st->wire_node)))))))
-            return 0;
-        return ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->wire_type <= 0))) || Cond.B(((CBool)(p->type <= 0)))))) || Cond.B(((CBool)(p->type == st->wire_type)))));
-    }
-
-
-
-    public static unsafe void cui__ne_select_only(cui_ctx* ui, cui__ne_state* st, int node)
-    {
-        st->sel.n = 0;
-        cui__ne_push(ui, &st->sel, node);
-        st->link_selected = 0;
-    }
-
-
-
-    public static unsafe void cui__ne_draw_wire(cui_ctx* ui, cui_vec2 a, cui_vec2 d, float z, float thick, cui_color c)
-    {
-        cui_vec2* pts = stackalloc cui_vec2[96];
-        int n = cui__ne_curve(a, d, z, pts, 96);
-        cui_draw_polyline(ui, pts, n, thick, c, 0);
-    }
-
-
-
-    public static unsafe float cui__ne_wire_thickness(float z)
-    {
-        return cui__clampf(1.75f * z, 1.1f, 3.0f);
-    }
-
-
-
-    public static unsafe void cui__paint_ne_canvas__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__ne_build* b = (cui__ne_build*)(data);
-        cui__ne_state* st = b->st;
-        cui_rect r = n->rect;
-        if (Cond.B((Cond.B(b->disabled) ? 0 : 1)))
-        {
-            cui_rect clip = ((cui_rect*)&ui->dl.clip_stack)[ui->dl.clip_depth - 1];
-            float s = ui->scale;
-            cui_rect cp = new cui_rect { x = clip.x / s, y = clip.y / s, w = clip.w / s, h = clip.h / s };
-            uint sid = cui__ne_scroll_id(b->id);
-            cui_scroll_state* ss = (cui_scroll_state*)(cui_state(ui, sid, ((ulong)(sizeof(cui_scroll_state)))));
-            ss->view_w = r.w;
-            ss->view_h = r.h;
-            ss->content_w = r.w + 1e6f;
-            ss->content_h = r.h + 1e6f;
-            cui__paint_add_hit(ui, sid, cui__rect_intersect(r, cp), unchecked((uint)(4 | 8)));
-        }
-        float z = b->z;
-        cui_push_clip(ui, cui__rect_inset(r, 1));
-        if (Cond.B(b->grid))
-        {
-            float step = 24.0f * z;
-            while (Cond.B(((CBool)(step < 14.0f))))
-                step *= 2;
-            cui_color dot = cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG], ((float)(Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? 0.32f : 0.42f)));
-            float x0 = b->ox + ceilf((r.x - b->ox) / step) * step;
-            float y0 = b->oy + ceilf((r.y - b->oy) / step) * step;
-            float d = 1.1f;
-            for (float y = y0; Cond.B(((CBool)(y < r.y + r.h))); y += step)
-                for (float x = x0; Cond.B(((CBool)(x < r.x + r.w))); x += step)
-                    cui_draw_rect(ui, new cui_rect { x = x - d * 0.5f, y = y - d * 0.5f, w = d, h = d }, new cui_corners { tl = d * 0.5f, tr = d * 0.5f, br = d * 0.5f, bl = d * 0.5f }, dot);
-        }
-        float th = cui__ne_wire_thickness(z);
-        for (int i = 0; Cond.B(((CBool)(i < b->link_n))); i++)
-        {
-            cui__ne_link* l = &b->links[i];
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 6))) && Cond.B(st->wire_detached)))) && Cond.B(((CBool)(l->id == st->wire_link)))))))
-                continue;
-            cui__ne_pin* pa = cui__ne_find_pin(b->pins, b->pin_n, l->from);
-            cui__ne_pin* pd = cui__ne_find_pin(b->pins, b->pin_n, l->to);
-            if (Cond.B(((CBool)(Cond.B((Cond.B(pa) ? 0 : 1)) || Cond.B((Cond.B(pd) ? 0 : 1))))))
-                continue;
-            CBool sel = ((CBool)(Cond.B(st->link_selected) && Cond.B(((CBool)(st->sel_link == l->id)))));
-            cui_color c = (Cond.B(sel) ? cui__ne_accent(ui) : cui_alpha(cui__ne_type_color(ui, pa->type), 0.85f));
-            cui__ne_draw_wire(ui, cui__ne_screen(b, pa->x, pa->y), cui__ne_screen(b, pd->x, pd->y), z, ((float)(Cond.B(sel) ? th + 0.5f : th)), c);
-        }
-        cui_pop_clip(ui);
-    }
-
-
-
-    public static unsafe void cui__paint_ne_overlay__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__ne_build* b = (cui__ne_build*)(data);
-        cui__ne_state* st = b->st;
-        float z = b->z;
-        cui_rect r = ui->nodes[b->editor_node].rect;
-        cui_color acc = cui__ne_accent(ui);
-        if (Cond.B(((CBool)(st->mode == 6))))
-        {
-            cui__ne_pin* src = cui__ne_find_pin(b->pins, b->pin_n, st->wire_pin);
-            if (Cond.B(src))
-            {
-                cui_vec2 a = cui__ne_screen(b, src->x, src->y), m = new cui_vec2 { x = ui->mx, y = ui->my };
-                cui__ne_pin* tp = ((cui__ne_pin*)(Cond.B(st->has_target) ? cui__ne_find_pin(b->pins, b->pin_n, st->target_pin) : null));
-                if (Cond.B(tp))
-                    m = cui__ne_screen(b, tp->x, tp->y);
-                if (Cond.B(((CBool)(src->kind == 1))))
-                    cui__ne_draw_wire(ui, a, m, z, cui__ne_wire_thickness(z), acc);
-                else
-                    cui__ne_draw_wire(ui, m, a, z, cui__ne_wire_thickness(z), acc);
-                if (Cond.B((Cond.B(tp) ? 0 : 1)))
-                    cui_draw_circle(ui, m, ((float)(Cond.B(((CBool)(2.5f > 3.0f * z))) ? 2.5f : 3.0f * z)), acc);
-            }
-        }
-        if (Cond.B(((CBool)(st->mode == 5))))
-        {
-            float x0 = ((float)(Cond.B(((CBool)(st->mq_x0 < st->mq_x1))) ? st->mq_x0 : st->mq_x1)), y0 = ((float)(Cond.B(((CBool)(st->mq_y0 < st->mq_y1))) ? st->mq_y0 : st->mq_y1));
-            float x1 = ((float)(Cond.B(((CBool)(st->mq_x0 > st->mq_x1))) ? st->mq_x0 : st->mq_x1)), y1 = ((float)(Cond.B(((CBool)(st->mq_y0 > st->mq_y1))) ? st->mq_y0 : st->mq_y1));
-            cui_vec2 p0 = cui__ne_screen(b, x0, y0), p1 = cui__ne_screen(b, x1, y1);
-            cui_rect mr = new cui_rect { x = p0.x, y = p0.y, w = p1.x - p0.x, h = p1.y - p0.y };
-            CBool neutral = ((CBool)((int)ui->accent == (int)__DotCcEnum_6375695F616363656E74.CUI_ACCENT_NEUTRAL));
-            cui_draw_rect_border(ui, mr, new cui_corners { tl = 2, tr = 2, br = 2, bl = 2 }, (Cond.B(neutral) ? cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.04f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_ACCENT_SUBTLE]), cui_alpha(acc, 0.55f), 1);
-        }
-        if (Cond.B(b->bg_focus))
-        {
-            float rad = ui->theme.radius_panel;
-            cui_draw_rect_border(ui, cui__rect_inset(r, 1), new cui_corners { tl = rad - 1, tr = rad - 1, br = rad - 1, bl = rad - 1 }, cui__rgba(0, 0, 0, 0), ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOCUS_RING], 2);
-        }
-        st->mm_valid = 0;
-        if (Cond.B(((CBool)(Cond.B(b->minimap) && Cond.B(((CBool)(b->node_n > 0)))))))
-        {
-            float k = ((float)(Cond.B(((CBool)(((float)(Cond.B(((CBool)(r.w * 0.28f / 168.0f > 0.5f))) ? r.w * 0.28f / 168.0f : 0.5f)) < 1.0f))) ? ((float)(Cond.B(((CBool)(r.w * 0.28f / 168.0f > 0.5f))) ? r.w * 0.28f / 168.0f : 0.5f)) : 1.0f));
-            float mw = 168 * k, mh = 108 * k, m__1 = 12;
-            cui_rect mm = new cui_rect { x = r.x + r.w - mw - m__1, y = r.y + r.h - mh - m__1, w = mw, h = mh };
-            if (Cond.B(((CBool)(Cond.B(((CBool)(mm.x > r.x + m__1))) && Cond.B(((CBool)(mm.y > r.y + m__1)))))))
-            {
-                float bx0 = 1e9f, by0 = 1e9f, bx1 = -1e9f, by1 = -1e9f;
-                for (int i = 0; Cond.B(((CBool)(i < b->node_n))); i++)
-                {
-                    cui__ne_node* nd = &b->nodes[i];
-                    bx0 = ((float)(Cond.B(((CBool)(bx0 < nd->x))) ? bx0 : nd->x));
-                    by0 = ((float)(Cond.B(((CBool)(by0 < nd->y))) ? by0 : nd->y));
-                    bx1 = ((float)(Cond.B(((CBool)(bx1 > nd->x + nd->w))) ? bx1 : nd->x + nd->w));
-                    by1 = ((float)(Cond.B(((CBool)(by1 > nd->y + nd->h))) ? by1 : nd->y + nd->h));
-                }
-                float vx0 = (r.x - b->ox) / z, vy0 = (r.y - b->oy) / z, vx1 = vx0 + r.w / z, vy1 = vy0 + r.h / z;
-                bx0 = ((float)(Cond.B(((CBool)(bx0 < vx0))) ? bx0 : vx0));
-                by0 = ((float)(Cond.B(((CBool)(by0 < vy0))) ? by0 : vy0));
-                bx1 = ((float)(Cond.B(((CBool)(bx1 > vx1))) ? bx1 : vx1));
-                by1 = ((float)(Cond.B(((CBool)(by1 > vy1))) ? by1 : vy1));
-                float pad = 8;
-                float s = ((float)(Cond.B(((CBool)((mw - 2 * pad) / ((float)(Cond.B(((CBool)(1.0f > bx1 - bx0))) ? 1.0f : bx1 - bx0)) < (mh - 2 * pad) / ((float)(Cond.B(((CBool)(1.0f > by1 - by0))) ? 1.0f : by1 - by0))))) ? (mw - 2 * pad) / ((float)(Cond.B(((CBool)(1.0f > bx1 - bx0))) ? 1.0f : bx1 - bx0)) : (mh - 2 * pad) / ((float)(Cond.B(((CBool)(1.0f > by1 - by0))) ? 1.0f : by1 - by0))));
-                float offx = mm.x + pad + (mw - 2 * pad - (bx1 - bx0) * s) * 0.5f;
-                float offy = mm.y + pad + (mh - 2 * pad - (by1 - by0) * s) * 0.5f;
-                st->mm_valid = 1;
-                st->mm_rect = mm;
-                st->mm_s = s;
-                st->mm_x = offx;
-                st->mm_y = offy;
-                st->mm_bx = bx0;
-                st->mm_by = by0;
-                cui_color bg = (Cond.B(((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK))) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE]);
-                float rad__1 = ((float)(Cond.B(((CBool)(6.0f > ui->theme.radius_panel - 6.0f))) ? 6.0f : ui->theme.radius_panel - 6.0f));
-                cui_draw_rect_border(ui, mm, new cui_corners { tl = rad__1, tr = rad__1, br = rad__1, bl = rad__1 }, bg, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER], 1);
-                cui_push_clip(ui, cui__rect_inset(mm, 1));
-                for (int i__1 = 0; Cond.B(((CBool)(i__1 < b->node_n))); i__1++)
-                {
-                    cui__ne_node* nd__1 = &b->nodes[i__1];
-                    cui_rect q = new cui_rect { x = offx + (nd__1->x - bx0) * s, y = offy + (nd__1->y - by0) * s, w = ((float)(Cond.B(((CBool)(2.0f > nd__1->w * s))) ? 2.0f : nd__1->w * s)), h = ((float)(Cond.B(((CBool)(2.0f > nd__1->h * s))) ? 2.0f : nd__1->h * s)) };
-                    CBool sel = cui__ne_has(&st->sel, nd__1->id);
-                    cui_draw_rect(ui, q, new cui_corners { tl = 1.5f, tr = 1.5f, br = 1.5f, bl = 1.5f }, (Cond.B(sel) ? cui_alpha(acc, 0.7f) : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG], 0.35f)));
-                }
-                cui_rect vr = new cui_rect { x = offx + (vx0 - bx0) * s, y = offy + (vy0 - by0) * s, w = (vx1 - vx0) * s, h = (vy1 - vy0) * s };
-                cui_draw_rect_border(ui, vr, new cui_corners { tl = 2, tr = 2, br = 2, bl = 2 }, cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.025f), cui_alpha(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], 0.3f), 1);
-                cui_pop_clip(ui);
-            }
-        }
-        ;
-    }
-
-
-
-    public static unsafe void cui__ne_draw_pin(cui_ctx* ui, cui__ne_build* b, cui__ne_row* row, cui_vec2 c, cui_color card_bg)
-    {
-        cui__ne_state* st = b->st;
-        float z = b->z;
-        float pr = ((float)(Cond.B(((CBool)(2.5f > 4.5f * z))) ? 2.5f : 4.5f * z)) * (1.0f + 0.22f * row->hover);
-        cui_color tc = cui__ne_type_color(ui, row->type);
-        cui_color acc = cui__ne_accent(ui);
-        CBool wiring = ((CBool)(st->mode == 6));
-        cui__ne_pin* p = cui__ne_find_pin(b->pins, b->pin_n, row->pin);
-        CBool compat = ((CBool)(Cond.B(((CBool)(Cond.B(wiring) && Cond.B(p)))) && Cond.B(cui__ne_compatible(st, p))));
-        CBool target = ((CBool)(Cond.B(((CBool)(Cond.B(wiring) && Cond.B(st->has_target)))) && Cond.B(((CBool)(st->target_pin == row->pin)))));
-        CBool source = ((CBool)(Cond.B(wiring) && Cond.B(((CBool)(st->wire_pin == row->pin)))));
-        if (Cond.B(((CBool)(Cond.B(compat) && Cond.B((Cond.B(target) ? 0 : 1))))))
-        {
-            cui_draw_rect_border(ui, new cui_rect { x = c.x - pr - 3, y = c.y - pr - 3, w = (pr + 3) * 2, h = (pr + 3) * 2 }, new cui_corners { tl = pr + 3, tr = pr + 3, br = pr + 3, bl = pr + 3 }, cui__rgba(0, 0, 0, 0), cui_alpha(acc, 0.45f), 1);
-        }
-        if (Cond.B(target))
-        {
-            float tr = pr * 1.3f;
-            cui_draw_circle(ui, c, tr + 2.5f, cui_alpha(acc, 0.18f));
-            cui_draw_circle(ui, c, tr, acc);
-            return;
-        }
-        CBool filled = ((CBool)(Cond.B(row->connected) || Cond.B(source)));
-        float bw = ((float)(Cond.B(((CBool)(1.0f > 1.5f * z))) ? 1.0f : 1.5f * z));
-        cui_rect pr_r = new cui_rect { x = c.x - pr, y = c.y - pr, w = pr * 2, h = pr * 2 };
-        if (Cond.B(filled))
-            cui_draw_rect_border(ui, pr_r, new cui_corners { tl = pr, tr = pr, br = pr, bl = pr }, (Cond.B(source) ? acc : tc), card_bg, ((float)(Cond.B(((CBool)(bw < 1.25f))) ? bw : 1.25f)));
-        else
-            cui_draw_rect_border(ui, pr_r, new cui_corners { tl = pr, tr = pr, br = pr, bl = pr }, card_bg, tc, bw);
-    }
-
-
-
-    public static unsafe void cui__paint_ne_card__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D(cui_ctx* ui, cui_node* n, void* data)
-    {
-        cui__ne_card* cp = (cui__ne_card*)(data);
-        cui__ne_build* b = cp->b;
-        float z = b->z;
-        cui_rect r = n->rect;
-        float rad = ui->theme.radius_control * z;
-        cui_corners rc = new cui_corners { tl = rad, tr = rad, br = rad, bl = rad };
-        CBool dark = ((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK));
-        cui_color bg = (Cond.B(dark) ? ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_RAISED] : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE]);
-        cui_color acc = cui__ne_accent(ui);
-        if (Cond.B(((CBool)(cp->lift > 0.01f))))
-            cui__draw_elevation(ui, r, rc, __DotCcEnum_6375695F656C65766174696F6E.CUI_ELEVATION_FLOATING, cp->lift);
-        cui_color edge = (Cond.B(cp->selected) ? acc : cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER_STRONG], cp->hover * 0.7f));
-        cui_draw_rect_border(ui, r, rc, bg, edge, 1.0f);
-        if (Cond.B(dark))
-            cui__draw_top_light(ui, r, rc, 0.045f);
-        float head = 34.0f * z;
-        float ts = cui__fs(ui, ui->theme.text_body) * z;
-        float x = r.x + 12 * z;
-        if (Cond.B(cp->icon))
-        {
-            float @is = 14 * z;
-            if (Cond.B(((CBool)(@is >= 4))))
-                cui_draw_icon(ui, cp->icon, new cui_rect { x = x, y = r.y, w = @is, h = head }, @is, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY]);
-            x += @is + 7 * z;
-        }
-        if (Cond.B(((CBool)(ts >= 3))))
-        {
-            float fh = cui__font_line_height(ui, 1, ts);
-            cui__draw_text_ellipsis(ui, 1, ts, x, r.y + (head - fh) * 0.5f, r.x + r.w - 12 * z - x, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_FOREGROUND], cp->title, cp->title_len, 0);
-        }
-        float hair = 1.0f;
-        cui_draw_rect(ui, new cui_rect { x = r.x + 1, y = r.y + head, w = r.w - 2, h = hair }, new cui_corners { tl = 0, tr = 0, br = 0, bl = 0 }, ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER]);
-        float ls = cui__fs(ui, ui->theme.text_sm) * z;
-        float lfh = cui__font_line_height(ui, 0, ls);
-        float inset = 14.0f * z;
-        for (int k = 0; Cond.B(((CBool)(k < cp->row_n))); k++)
-        {
-            cui__ne_row* row = &b->rows[cp->row_first + k];
-            if (Cond.B(((CBool)(row->kind == 2))))
-                continue;
-            float cy = r.y + (row->y + row->h * 0.5f) * z;
-            if (Cond.B(((CBool)(Cond.B(((CBool)(ls >= 3))) && Cond.B(((CBool)(row->label_len > 0)))))))
-            {
-                cui_color lc = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_TEXT_SECONDARY];
-                float maxw = r.w - 2 * inset;
-                if (Cond.B(((CBool)(row->kind == 0))))
-                {
-                    cui__draw_text_ellipsis(ui, 0, ls, r.x + inset, cy - lfh * 0.5f, maxw, lc, row->label, row->label_len, 0);
-                }
-                else
-                {
-                    float w = ((float)(Cond.B(((CBool)(maxw < cui__text_width(ui, 0, ls, row->label, row->label_len, 0)))) ? maxw : cui__text_width(ui, 0, ls, row->label, row->label_len, 0)));
-                    cui__draw_text_ellipsis(ui, 0, ls, r.x + r.w - inset - w, cy - lfh * 0.5f, maxw, lc, row->label, row->label_len, 0);
-                }
-            }
-            cui_vec2 pc = new cui_vec2 { x = ((float)(Cond.B(((CBool)(row->kind == 0))) ? r.x : r.x + r.w)), y = cy };
-            cui__ne_draw_pin(ui, b, row, pc, bg);
-        }
-        if (Cond.B(((CBool)(cp->focus > 0.01f))))
-            cui__draw_focus_ring(ui, r, rc, cp->focus);
-    }
-
-
-
-    public static unsafe void cui__ne_delete_selection(cui_ctx* ui, cui__ne_state* st, cui__ne_set* prev)
-    {
-        for (int i = 0; Cond.B(((CBool)(i < st->sel.n))); i++)
-            if (Cond.B(cui__ne_find_node(prev->nodes, prev->node_n, st->sel.v[i])))
-                cui__ne_push(ui, &st->ev_del, st->sel.v[i]);
-        for (int i__1 = 0; Cond.B(((CBool)(i__1 < prev->link_n))); i__1++)
-        {
-            cui__ne_link* l = &prev->links[i__1];
-            cui__ne_pin* pa = cui__ne_find_pin(prev->pins, prev->pin_n, l->from);
-            cui__ne_pin* pd = cui__ne_find_pin(prev->pins, prev->pin_n, l->to);
-            CBool gone = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(pa) && Cond.B(cui__ne_has(&st->sel, pa->node))))) || Cond.B(((CBool)(Cond.B(pd) && Cond.B(cui__ne_has(&st->sel, pd->node)))))))) || Cond.B(((CBool)(Cond.B(st->link_selected) && Cond.B(((CBool)(st->sel_link == l->id))))))));
-            if (Cond.B(gone))
-                cui__ne_push(ui, &st->ev_rm, l->id);
-        }
-        st->sel.n = 0;
-        st->link_selected = 0;
-    }
-
-
-
-    public static unsafe void cui__ne_zoom_at(cui__ne_build* b, float nz, float sx, float sy)
-    {
-        cui_node_view* v = b->view;
-        nz = cui__clampf(nz, b->min_zoom, b->max_zoom);
-        float cx = (sx - b->ox) / b->z, cy = (sy - b->oy) / b->z;
-        v->x = sx - b->r.x - cx * nz;
-        v->y = sy - b->r.y - cy * nz;
-        v->zoom = nz;
-        b->z = nz;
-        b->ox = b->r.x + v->x;
-        b->oy = b->r.y + v->y;
-    }
-
-
-
-    public static unsafe void cui__ne_finish_wire(cui_ctx* ui, cui__ne_state* st, cui__ne_set* prev)
-    {
-        float dx = st->last_x - st->press_x, dy = st->last_y - st->press_y;
-        if (Cond.B(((CBool)(dx * dx + dy * dy < 3.0f * 3.0f))))
-            return;
-        cui__ne_pin* tgt = ((cui__ne_pin*)(Cond.B(st->has_target) ? cui__ne_find_pin(prev->pins, prev->pin_n, st->target_pin) : null));
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(st->wire_detached) && Cond.B(tgt)))) && Cond.B(((CBool)(tgt->pin == st->wire_orig)))))))
-            return;
-        if (Cond.B(st->wire_detached))
-            cui__ne_push(ui, &st->ev_rm, st->wire_link);
-        if (Cond.B((Cond.B(tgt) ? 0 : 1)))
-            return;
-        int @out = ((int)(Cond.B(((CBool)(st->wire_kind == 1))) ? st->wire_pin : tgt->pin));
-        int @in = ((int)(Cond.B(((CBool)(st->wire_kind == 1))) ? tgt->pin : st->wire_pin));
-        CBool dup = 0;
-        for (int i = 0; Cond.B(((CBool)(i < prev->link_n))); i++)
-        {
-            cui__ne_link* l = &prev->links[i];
-            if (Cond.B(((CBool)(Cond.B(st->wire_detached) && Cond.B(((CBool)(l->id == st->wire_link)))))))
-                continue;
-            if (Cond.B(((CBool)(Cond.B(((CBool)(l->to == @in))) && Cond.B(((CBool)(l->from == @out)))))))
-                dup = 1;
-            else
-                if (Cond.B(((CBool)(Cond.B(((CBool)(l->to == @in))) && Cond.B((Cond.B(cui__ne_has(&st->ev_rm, l->id)) ? 0 : 1))))))
-                    cui__ne_push(ui, &st->ev_rm, l->id);
-        }
-        if (Cond.B((Cond.B(dup) ? 0 : 1)))
-        {
-            cui__ne_push(ui, &st->ev_new, @out);
-            cui__ne_push(ui, &st->ev_new, @in);
-        }
-    }
-
-
-
-    public static unsafe void cui__ne_wheel(cui_ctx* ui, cui__ne_build* b)
-    {
-        if (Cond.B((Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(b->has_rect) && Cond.B(((CBool)(ui->scroll_target == cui__ne_scroll_id(b->id))))))) && Cond.B(((CBool)(Cond.B(((CBool)(ui->scroll_dy != 0))) || Cond.B(((CBool)(ui->scroll_dx != 0))))))))) ? 0 : 1)))
-            return;
-        if (Cond.B(((CBool)(ui->scroll_dy != 0))))
-            cui__ne_zoom_at(b, b->z * powf(1.12f, ui->scroll_dy), ui->mx, ui->my);
-        if (Cond.B(((CBool)(ui->scroll_dx != 0))))
-        {
-            b->view->x += ui->scroll_dx * 40.0f;
-            b->ox = b->r.x + b->view->x;
-        }
-        ui->scroll_dx = ui->scroll_dy = 0;
-    }
-
-
-
-    public static unsafe void cui__ne_keys(cui_ctx* ui, cui__ne_build* b, cui__ne_set* prev)
-    {
-        cui__ne_state* st = b->st;
-        CBool prim = ((CBool)((ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL) != 0));
-        if (Cond.B(((CBool)(Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DELETE)) || Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_BACKSPACE))))))
-        {
-            cui__ne_delete_selection(ui, st, prev);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_DELETE] = ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_BACKSPACE] = 0;
-        }
-        if (Cond.B(((CBool)(Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_F)) && Cond.B((Cond.B(prim) ? 0 : 1))))))
-        {
-            st->frame_all = 1;
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_F] = 0;
-        }
-        if (Cond.B(((CBool)(Cond.B(prim) && Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_A))))))
-        {
-            st->sel.n = 0;
-            for (int i = 0; Cond.B(((CBool)(i < prev->node_n))); i++)
-                cui__ne_push(ui, &st->sel, prev->nodes[i].id);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_A] = 0;
-        }
-        if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE)))
-        {
-            if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 6))) || Cond.B(((CBool)(st->mode == 5)))))))
-                st->mode = 0;
-            else
-            {
-                st->sel.n = 0;
-                st->link_selected = 0;
-            }
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_ESCAPE] = 0;
-        }
-        if (Cond.B(((CBool)(st->sel.n > 0))))
-        {
-            float step = ((float)(Cond.B(ui->mods & (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT) ? 1.0f : 10.0f));
-            if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_LEFT)))
-            {
-                st->move_dx -= step;
-                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_LEFT] = 0;
-            }
-            if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT)))
-            {
-                st->move_dx += step;
-                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_RIGHT] = 0;
-            }
-            if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_UP)))
-            {
-                st->move_dy -= step;
-                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_UP] = 0;
-            }
-            if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_DOWN)))
-            {
-                st->move_dy += step;
-                ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_DOWN] = 0;
-            }
-        }
-        float cx = b->r.x + b->r.w * 0.5f, cy = b->r.y + b->r.h * 0.5f;
-        if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_EQUAL)))
-        {
-            cui__ne_zoom_at(b, b->z * 1.25f, cx, cy);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_EQUAL] = 0;
-        }
-        if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_MINUS)))
-        {
-            cui__ne_zoom_at(b, b->z / 1.25f, cx, cy);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_MINUS] = 0;
-        }
-        if (Cond.B(cui_key_pressed(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_0)))
-        {
-            cui__ne_zoom_at(b, 1.0f, cx, cy);
-            ui->kpressed[(int)__DotCcEnum_6375695F6B6579.CUI_KEY_0] = 0;
-        }
-    }
-
-
-
-    public static unsafe void cui__ne_frame_all(cui__ne_build* b, cui__ne_set* prev)
-    {
-        cui_node_view* view = b->view;
-        if (Cond.B(((CBool)(prev->node_n <= 0))))
-            return;
-        float bx0 = 1e9f, by0 = 1e9f, bx1 = -1e9f, by1 = -1e9f;
-        for (int i = 0; Cond.B(((CBool)(i < prev->node_n))); i++)
-        {
-            cui__ne_node* nd = &prev->nodes[i];
-            bx0 = ((float)(Cond.B(((CBool)(bx0 < nd->x))) ? bx0 : nd->x));
-            by0 = ((float)(Cond.B(((CBool)(by0 < nd->y))) ? by0 : nd->y));
-            bx1 = ((float)(Cond.B(((CBool)(bx1 > nd->x + nd->w))) ? bx1 : nd->x + nd->w));
-            by1 = ((float)(Cond.B(((CBool)(by1 > nd->y + nd->h))) ? by1 : nd->y + nd->h));
-        }
-        float m = 40;
-        float nz = ((float)(Cond.B(((CBool)((b->r.w - 2 * m) / ((float)(Cond.B(((CBool)(1.0f > bx1 - bx0))) ? 1.0f : bx1 - bx0)) < (b->r.h - 2 * m) / ((float)(Cond.B(((CBool)(1.0f > by1 - by0))) ? 1.0f : by1 - by0))))) ? (b->r.w - 2 * m) / ((float)(Cond.B(((CBool)(1.0f > bx1 - bx0))) ? 1.0f : bx1 - bx0)) : (b->r.h - 2 * m) / ((float)(Cond.B(((CBool)(1.0f > by1 - by0))) ? 1.0f : by1 - by0))));
-        nz = cui__clampf(((float)(Cond.B(((CBool)(nz < 1.0f))) ? nz : 1.0f)), b->min_zoom, b->max_zoom);
-        view->zoom = b->z = nz;
-        view->x = b->r.w * 0.5f - (bx0 + bx1) * 0.5f * nz;
-        view->y = b->r.h * 0.5f - (by0 + by1) * 0.5f * nz;
-        b->ox = b->r.x + view->x;
-        b->oy = b->r.y + view->y;
-    }
-
-
-
-    public static unsafe void cui__ne_drag_nodes(cui_ctx* ui, cui__ne_build* b)
-    {
-        cui__ne_state* st = b->st;
-        float mx = ui->mx, my = ui->my;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 2))) && Cond.B(((CBool*)&ui->mdown)[0])))))
-        {
-            float dx = mx - st->press_x, dy = my - st->press_y;
-            if (Cond.B(((CBool)(dx * dx + dy * dy > 3.0f * 3.0f))))
-                st->mode = 3;
-        }
-        if (Cond.B(((CBool)(st->mode == 3))))
-        {
-            st->move_dx += (mx - st->last_x) / b->z;
-            st->move_dy += (my - st->last_y) / b->z;
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_MOVE);
-            ui->animating = 1;
-        }
-        st->last_x = mx;
-        st->last_y = my;
-        if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-        {
-            if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 2))) && Cond.B((Cond.B(st->press_mod) ? 0 : 1))))) && Cond.B(st->press_was_sel)))))
-                cui__ne_select_only(ui, st, st->press_node);
-            st->mode = 0;
-        }
-    }
-
-
-
-    public static unsafe void cui__ne_marquee(cui_ctx* ui, cui__ne_build* b, cui__ne_set* prev)
-    {
-        cui__ne_state* st = b->st;
-        float mx = ui->mx, my = ui->my;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(st->mode == 4))) && Cond.B(((CBool*)&ui->mdown)[0])))))
-        {
-            float dx = mx - st->press_x, dy = my - st->press_y;
-            if (Cond.B(((CBool)(dx * dx + dy * dy > 3.0f * 3.0f))))
-                st->mode = 5;
-        }
-        st->mq_x1 = (mx - b->ox) / b->z;
-        st->mq_y1 = (my - b->oy) / b->z;
-        if (Cond.B(((CBool)(st->mode == 5))))
-        {
-            float x0 = ((float)(Cond.B(((CBool)(st->mq_x0 < st->mq_x1))) ? st->mq_x0 : st->mq_x1)), y0 = ((float)(Cond.B(((CBool)(st->mq_y0 < st->mq_y1))) ? st->mq_y0 : st->mq_y1));
-            float x1 = ((float)(Cond.B(((CBool)(st->mq_x0 > st->mq_x1))) ? st->mq_x0 : st->mq_x1)), y1 = ((float)(Cond.B(((CBool)(st->mq_y0 > st->mq_y1))) ? st->mq_y0 : st->mq_y1));
-            st->sel.n = 0;
-            for (int i = 0; Cond.B(((CBool)(i < st->mq_base.n))); i++)
-                cui__ne_push(ui, &st->sel, st->mq_base.v[i]);
-            for (int i__1 = 0; Cond.B(((CBool)(i__1 < prev->node_n))); i__1++)
-            {
-                cui__ne_node* nd = &prev->nodes[i__1];
-                CBool hit = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(nd->x < x1))) && Cond.B(((CBool)(nd->x + nd->w > x0)))))) && Cond.B(((CBool)(nd->y < y1)))))) && Cond.B(((CBool)(nd->y + nd->h > y0)))));
-                if (Cond.B(((CBool)(Cond.B(hit) && Cond.B((Cond.B(cui__ne_has(&st->sel, nd->id)) ? 0 : 1))))))
-                    cui__ne_push(ui, &st->sel, nd->id);
-            }
-            ui->animating = 1;
-        }
-        if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-            st->mode = 0;
-    }
-
-
-
-    public static unsafe void cui__ne_wire(cui_ctx* ui, cui__ne_build* b, cui__ne_set* prev)
-    {
-        cui__ne_state* st = b->st;
-        float mx = ui->mx, my = ui->my;
-        st->last_x = mx;
-        st->last_y = my;
-        st->has_target = 0;
-        float best = 18.0f;
-        for (int i = 0; Cond.B(((CBool)(i < prev->pin_n))); i++)
-        {
-            cui__ne_pin* p = &prev->pins[i];
-            if (Cond.B((Cond.B(cui__ne_compatible(st, p)) ? 0 : 1)))
-                continue;
-            cui_vec2 s = cui__ne_screen(b, p->x, p->y);
-            float dd = hypotf(s.x - mx, s.y - my);
-            if (Cond.B(((CBool)(dd < best))))
-            {
-                best = dd;
-                st->has_target = 1;
-                st->target_pin = p->pin;
-            }
-        }
-        ui->animating = 1;
-        if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-        {
-            cui__ne_finish_wire(ui, st, prev);
-            st->mode = 0;
-            st->has_target = 0;
-        }
-    }
-
-
-
-    public static unsafe void cui__ne_gesture(cui_ctx* ui, cui__ne_build* b, cui__ne_set* prev, uint mmid)
-    {
-        cui__ne_state* st = b->st;
-        cui_node_view* view = b->view;
-        float mx = ui->mx, my = ui->my;
-        switch (st->mode)
-        {
-            case 1:
-                if (Cond.B(((CBool)(Cond.B((Cond.B(((CBool*)&ui->mdown)[(int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_MIDDLE]) ? 0 : 1)) && Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1))))))
-                {
-                    st->mode = 0;
-                    break;
-                }
-                view->x += mx - st->last_x;
-                view->y += my - st->last_y;
-                b->ox = b->r.x + view->x;
-                b->oy = b->r.y + view->y;
-                st->last_x = mx;
-                st->last_y = my;
-                ui->active = b->id;
-                cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_MOVE);
-                break;
-            case 2:
-            case 3:
-                cui__ne_drag_nodes(ui, b);
-                break;
-            case 4:
-            case 5:
-                cui__ne_marquee(ui, b, prev);
-                break;
-            case 6:
-                cui__ne_wire(ui, b, prev);
-                break;
-            case 7:
-                if (Cond.B((Cond.B(((CBool*)&ui->mdown)[0]) ? 0 : 1)))
-                {
-                    st->mode = 0;
-                    break;
-                }
-                if (Cond.B(((CBool)(Cond.B(st->mm_valid) && Cond.B(((CBool)(st->mm_s > 0)))))))
-                {
-                    float cx = st->mm_bx + (mx - st->mm_x) / st->mm_s, cy = st->mm_by + (my - st->mm_y) / st->mm_s;
-                    view->x = b->r.w * 0.5f - cx * b->z;
-                    view->y = b->r.h * 0.5f - cy * b->z;
-                    b->ox = b->r.x + view->x;
-                    b->oy = b->r.y + view->y;
-                }
-                ui->active = mmid;
-                break;
-            default:
-                break;
-        }
-    }
-
-
-
-    public static unsafe int cui__ne_link_at(cui__ne_build* b, cui__ne_set* prev, float mx, float my)
-    {
-    byte* __dotcc_array_storage0 = null;
-        int hit_link = -1;
-        float best = 5.0f;
-        for (int i = 0; Cond.B(((CBool)(i < prev->link_n))); i++)
-        {
-            cui__ne_pin* pa = cui__ne_find_pin(prev->pins, prev->pin_n, prev->links[i].from);
-            cui__ne_pin* pd = cui__ne_find_pin(prev->pins, prev->pin_n, prev->links[i].to);
-            if (Cond.B(((CBool)(Cond.B((Cond.B(pa) ? 0 : 1)) || Cond.B((Cond.B(pd) ? 0 : 1))))))
-                continue;
-            if (__dotcc_array_storage0 == null)
-            {
-                byte* __dotcc_array_storage0_new = stackalloc byte[checked(sizeof(cui_vec2) * 96)];
-                __dotcc_array_storage0 = __dotcc_array_storage0_new;
-            }
-            cui_vec2* pts = (cui_vec2*)__dotcc_array_storage0;
-            new global::System.Span<byte>((void*)pts, checked(sizeof(cui_vec2) * 96)).Clear();
-            int n = cui__ne_curve(cui__ne_screen(b, pa->x, pa->y), cui__ne_screen(b, pd->x, pd->y), b->z, pts, 96);
-            for (int k = 0; Cond.B(((CBool)(k + 1 < n))); k++)
-            {
-                float dd = cui__ne_seg_dist(new cui_vec2 { x = mx, y = my }, pts[k], pts[k + 1]);
-                if (Cond.B(((CBool)(dd < best))))
-                {
-                    best = dd;
-                    hit_link = i;
-                }
-            }
-        }
-        return hit_link;
-    }
-
-
-
-    public static unsafe void cui__ne_press_canvas(cui_ctx* ui, cui__ne_build* b, cui__ne_set* prev)
-    {
-        cui__ne_state* st = b->st;
-        float mx = ui->mx, my = ui->my;
-        b->consumed = 1;
-        CBool add = ((CBool)((ui->mods & ((int)__DotCcEnum_6375695F6D6F64.CUI_MOD_SHIFT | (int)__DotCcEnum_6375695F6D6F64.CUI_MOD_CTRL)) != 0));
-        int hit_link = cui__ne_link_at(b, prev, mx, my);
-        if (Cond.B(((CBool)(hit_link >= 0))))
-        {
-            if (Cond.B((Cond.B(add) ? 0 : 1)))
-                st->sel.n = 0;
-            st->link_selected = 1;
-            st->sel_link = prev->links[hit_link].id;
-        }
-        else
-        {
-            st->link_selected = 0;
-            st->mq_base.n = 0;
-            if (Cond.B(add))
-                for (int i = 0; Cond.B(((CBool)(i < st->sel.n))); i++)
-                    cui__ne_push(ui, &st->mq_base, st->sel.v[i]);
-            else
-                st->sel.n = 0;
-            st->mode = 4;
-            st->press_x = mx;
-            st->press_y = my;
-            st->mq_x0 = st->mq_x1 = (mx - b->ox) / b->z;
-            st->mq_y0 = st->mq_y1 = (my - b->oy) / b->z;
-        }
-    }
-
-
-
-    public static unsafe void cui__ne_build_canvas(cui_ctx* ui, cui__ne_build* b, cui_node_editor_opts* o, CBool focus_visible, CBool hot_mine)
-    {
-        int en = cui__node_new(ui, b->id);
-        cui_node* n = &ui->nodes[en];
-        CBool dark = ((CBool)((int)ui->mode == (int)__DotCcEnum_6375695F7468656D655F6D6F6465.CUI_THEME_DARK));
-        n->w = (Cond.B(((CBool)(Cond.B(((CBool)((int)o->width.kind == (int)__DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT))) && Cond.B(((CBool)(o->width.value == 0)))))) ? new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_GROW, value = 1 } : o->width);
-        n->h = (Cond.B(((CBool)(Cond.B(((CBool)((int)o->height.kind == (int)__DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIT))) && Cond.B(((CBool)(o->height.value == 0)))))) ? new cui_size { kind = __DotCcEnum_6375695F73697A655F6B696E64.CUI_SIZE_FIXED, value = (float)440 } : o->height);
-        n->bg = (Cond.B(dark) ? cui_mix(((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BACKGROUND], ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE], 0.45f) : ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_SURFACE_MUTED]);
-        n->border = 1;
-        n->border_color = ((cui_color*)&ui->theme.colors)[(int)__DotCcEnum_6375695F746F6B656E.CUI_TOKEN_BORDER];
-        n->radius = new cui_corners { tl = ui->theme.radius_panel, tr = ui->theme.radius_panel, br = ui->theme.radius_panel, bl = ui->theme.radius_panel };
-        n->flags |= (uint)(16);
-        n->pad[0] = n->pad[1] = n->pad[2] = n->pad[3] = 12;
-        n->gap = 8;
-        n->align = (byte)(__DotCcEnum_6375695F616C69676E.CUI_ALIGN_START);
-        n->paint = DotCcPointers.cui__paint_ne_canvas__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D;
-        n->paint_data = b;
-        cui__mark_interactive(ui, en, 1);
-        b->bg_focus = focus_visible;
-        b->editor_node = en;
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(hot_mine) && Cond.B(((CBool)(b->st->mode == 0)))))) && Cond.B(cui_key_action_down(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_SPACE))))))
-            cui__set_cursor(ui, __DotCcEnum_6375695F637572736F72.CUI_CURSOR_MOVE);
-        cui__open(ui, en);
-    }
-
-
-
-    public static unsafe CBool cui_node_editor_begin_ex(cui_ctx* ui, byte* id_str, cui_node_view* view, cui_node_editor_opts* o)
-    {
-        cui_node_editor_opts d = default;
-        memset(&d, 0, ((ulong)(sizeof(cui_node_editor_opts))));
-        if (Cond.B((Cond.B(o) ? 0 : 1)))
-            o = &d;
-        if (Cond.B(((CBool)(Cond.B((Cond.B(view) ? 0 : 1)) || Cond.B(cui__ne_cur(ui))))))
-            return 0;
-        cui__ne_reg* reg = cui__ne_registry(ui);
-        cui__ne_build* b = (cui__ne_build*)(cui__frame_alloc(ui, ((ulong)(sizeof(cui__ne_build)))));
-        memset(b, 0, ((ulong)(sizeof(cui__ne_build))));
-        b->id = cui_make_id(ui, ((byte*)(Cond.B(id_str) ? id_str : (DotCcLiterals.Pointer + DotCcLiterals.S664 /*"node-editor"*/))));
-        b->frame = ui->frame;
-        b->view = view;
-        b->disabled = cui_is_disabled(ui);
-        b->min_zoom = ((float)(Cond.B(((CBool)(o->min_zoom > 0))) ? o->min_zoom : 0.25f));
-        b->max_zoom = ((float)(Cond.B(((CBool)(o->max_zoom > b->min_zoom))) ? o->max_zoom : ((float)(Cond.B(((CBool)(2.0f > b->min_zoom))) ? 2.0f : b->min_zoom))));
-        b->grid = (Cond.B(o->no_grid) ? 0 : 1);
-        b->minimap = o->minimap;
-        cui__ne_state* st = (cui__ne_state*)(cui_state(ui, b->id, ((ulong)(sizeof(cui__ne_state)))));
-        cui__state_set_dtor(ui, b->id, DotCcPointers.cui__ne_dtor__unit_37A6F92374D1B229E04AF5B97355D13DE132F6560C2A00B397F76B72A0621B5D);
-        b->st = st;
-        st->cur ^= 1;
-        cui__ne_set* cur = &((cui__ne_set*)&st->set)[st->cur], prev = &((cui__ne_set*)&st->set)[st->cur ^ 1];
-        cur->node_n = cur->pin_n = cur->link_n = 0;
-        st->row_n = 0;
-        st->ev_new.n = st->ev_rm.n = st->ev_del.n = 0;
-        st->ev_new_read = st->ev_rm_read = st->ev_del_read = 0;
-        st->move_dx = st->move_dy = 0;
-        if (Cond.B(((CBool)(view->zoom <= 0))))
-            view->zoom = 1;
-        view->zoom = cui__clampf(view->zoom, b->min_zoom, b->max_zoom);
-        b->has_rect = cui__has_prev_rect(ui, b->id);
-        b->r = cui__prev_rect(ui, b->id);
-        b->z = view->zoom;
-        b->ox = b->r.x + view->x;
-        b->oy = b->r.y + view->y;
-        cui_interact bi = cui__interact(ui, b->id, 1 | 2);
-        uint mmid = cui__ne_minimap_id(b->id);
-        cui_interact mi = cui__interact(ui, mmid, 2 | 4);
-        CBool hot_mine = ((CBool)(Cond.B(((CBool)(ui->hot == b->id))) || Cond.B(((CBool)(ui->hot == mmid)))));
-        CBool focus_mine = ((CBool)(ui->focus == b->id));
-        for (int i = 0; Cond.B(((CBool)(i < prev->node_n))); i++)
-        {
-            uint cid = cui__ne_card_id(b->id, prev->nodes[i].id);
-            if (Cond.B(((CBool)(ui->hot == cid))))
-                hot_mine = 1;
-            if (Cond.B(((CBool)(ui->focus == cid))))
-                focus_mine = 1;
-        }
-        for (int i__1 = 0; Cond.B(((CBool)(Cond.B(((CBool)(i__1 < prev->pin_n))) && Cond.B((Cond.B(hot_mine) ? 0 : 1))))); i__1++)
-            if (Cond.B(((CBool)(ui->hot == cui__ne_pin_id(b->id, prev->pins[i__1].pin)))))
-                hot_mine = 1;
-        float mx = ui->mx, my = ui->my;
-        if (Cond.B(b->disabled))
-        {
-            st->mode = 0;
-            st->has_target = 0;
-        }
-        else
-        {
-            cui__ne_wheel(ui, b);
-            if (Cond.B(((CBool)(Cond.B(focus_mine) && Cond.B((Cond.B(ui->edit_prev) ? 0 : 1))))))
-                cui__ne_keys(ui, b, prev);
-        }
-        if (Cond.B(((CBool)(Cond.B(st->frame_all) && Cond.B(b->has_rect)))))
-        {
-            st->frame_all = 0;
-            cui__ne_frame_all(b, prev);
-        }
-        CBool over = ((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(b->has_rect) && Cond.B(cui__rect_contains(b->r, mx, my))))) && Cond.B(((CBool)(ui->hot_layer == ui->current_layer)))))) && Cond.B(((CBool)(Cond.B(hot_mine) || Cond.B(((CBool)(ui->hot != (uint)(0)))))))));
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B((Cond.B(b->disabled) ? 0 : 1)) && Cond.B(over)))) && Cond.B(((CBool)(st->mode == 0)))))) && Cond.B((Cond.B(ui->edit_prev) ? 0 : 1))))) && Cond.B(((CBool)(Cond.B(((CBool*)&ui->mpressed)[(int)__DotCcEnum_6375695F6D6F7573655F627574746F6E.CUI_MOUSE_MIDDLE]) || Cond.B(((CBool)(Cond.B(((CBool*)&ui->mpressed)[0]) && Cond.B(cui_key_action_down(ui, __DotCcEnum_6375695F6B6579.CUI_KEY_SPACE))))))))))))
-        {
-            st->mode = 1;
-            st->last_x = mx;
-            st->last_y = my;
-            b->consumed = 1;
-        }
-        if (Cond.B((Cond.B(b->disabled) ? 0 : 1)))
-            cui__ne_gesture(ui, b, prev, mmid);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(mi.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))) && Cond.B((Cond.B(b->consumed) ? 0 : 1))))) && Cond.B(((CBool)(st->mode == 0)))))))
-        {
-            st->mode = 7;
-            b->consumed = 1;
-        }
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(bi.hovered) && Cond.B(((CBool*)&ui->mpressed)[0])))) && Cond.B((Cond.B(b->consumed) ? 0 : 1))))) && Cond.B(((CBool)(st->mode == 0)))))))
-            cui__ne_press_canvas(ui, b, prev);
-        if (Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(Cond.B(((CBool)(st->mode != 0))) && Cond.B(((CBool)(st->mode != 1)))))) && Cond.B(((CBool)(st->mode != 7)))))) && Cond.B(((CBool*)&ui->mdown)[0])))) && Cond.B(((CBool)(ui->active == (uint)(0))))))))
-            ui->active = b->id;
-        cui__spring(ui, &st->lift, ((float)(Cond.B(((CBool)(st->mode == 3))) ? 1.0f : 0.0f)), 0.26f, 0.12f);
-        cui__ne_build_canvas(ui, b, o, bi.focus_visible, ((CBool)(Cond.B(hot_mine) && Cond.B((Cond.B(b->disabled) ? 0 : 1)))));
-        cui_push_id(ui, ((byte*)(Cond.B(id_str) ? id_str : (DotCcLiterals.Pointer + DotCcLiterals.S664 /*"node-editor"*/))));
-        b->prev = reg->cur;
-        reg->cur = b;
         return 1;
     }
 

@@ -10,7 +10,8 @@ using static Managed.Forms.Cui;
 
 namespace Managed.Forms;
 
-// Only the owner thread enters GLFW. Opaque identifiers are never dereferenced
+// Only the owner thread enters GLFW except for the thread-safe event wakeup.
+// Opaque identifiers are never dereferenced
 // and are never reused, including across initialization cycles. The dictionaries
 // root windows and their managed callback delegates until destruction completes.
 internal static unsafe partial class GlfwHost
@@ -190,6 +191,8 @@ internal static unsafe partial class GlfwHost
         if (y != null) *y = py;
     }
     public static int glfwGetWindowAttrib(GLFWwindow* w, int attribute) => G.glfwGetWindowAttrib(Window(w), attribute);
+    public static void glfwSetWindowAttrib(GLFWwindow* w, int attribute, int value) => G.glfwSetWindowAttrib(Window(w), attribute, value);
+    public static void glfwSetWindowShouldClose(GLFWwindow* w, int value) => G.glfwSetWindowShouldClose(Window(w), value);
     public static void glfwMaximizeWindow(GLFWwindow* w) => G.glfwMaximizeWindow(Window(w));
     public static void glfwIconifyWindow(GLFWwindow* w) => G.glfwIconifyWindow(Window(w));
     public static void glfwRestoreWindow(GLFWwindow* w) => G.glfwRestoreWindow(Window(w));
@@ -256,9 +259,18 @@ internal static unsafe partial class GlfwHost
     public static delegate*<void> glfwGetProcAddress(byte* name) { CheckThread(); return (delegate*<void>)OpenGlHost.GetProc(name); }
     public static double glfwGetTime() { CheckThread(); return G.glfwGetTime(); }
     public static void glfwPollEvents() { CheckOutsideCallback(); G.glfwPollEvents(); ThrowCallbackError(); }
+    public static void glfwPostEmptyEvent() => G.glfwPostEmptyEvent();
     public static void glfwWaitEvents() { CheckOutsideCallback(); G.glfwWaitEvents(); ThrowCallbackError(); }
     public static void glfwWaitEventsTimeout(double timeout) { CheckOutsideCallback(); G.glfwWaitEventsTimeout(timeout); ThrowCallbackError(); }
     public static GLFWmonitor* glfwGetWindowMonitor(GLFWwindow* w) => (GLFWmonitor*)Token(G.glfwGetWindowMonitor(Window(w)));
+    public static void glfwSetWindowMonitor(GLFWwindow* w, GLFWmonitor* monitor, int x, int y, int width, int height, int refreshRate) =>
+        G.glfwSetWindowMonitor(Window(w), monitor == null ? null : Get<global::Glfw.GlfwMonitor>(monitor), x, y, width, height, refreshRate);
+    public static void glfwGetMonitorPos(GLFWmonitor* monitor, int* x, int* y)
+    {
+        G.glfwGetMonitorPos(Get<global::Glfw.GlfwMonitor>(monitor), out var px, out var py);
+        if (x != null) *x = px;
+        if (y != null) *y = py;
+    }
     public static GLFWmonitor* glfwGetPrimaryMonitor() { CheckThread(); return (GLFWmonitor*)Token(G.glfwGetPrimaryMonitor()); }
     public static GLFWmonitor** glfwGetMonitors(int* count)
     {

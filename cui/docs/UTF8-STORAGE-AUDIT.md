@@ -1,7 +1,7 @@
 # Scoped UTF-8 input storage
 
 The safe wrapper uses call-scoped marshalling for **233 audited native entrypoints**
-through CUI revision `f9597a30d3bba4f7ef3e0f918e31c28bdcd4d2a3`, including their
+through CUI revision `29d34e4ba6194511325eec8626993536b2118cc8`, including their
 string, byte-span and `TextBuffer` overloads. Convenience overloads forward to
 these implementations. `Text(ReadOnlySpan<char>)` uses the same scoped encoder.
 The retained arguments below, collections and option pointees keep their
@@ -10,13 +10,22 @@ supersedes the blanket stable-string policy in earlier storage/UTF-8 documentati
 only for the listed arguments.
 
 The complete argument inventory, reasons and native definition hashes are in
-[`utf8-lifetimes.json`](../scripts/managed-api/utf8-lifetimes.json). Sixty-seven supporting
+[`utf8-lifetimes.json`](../scripts/managed-api/utf8-lifetimes.json). Seventy-two supporting
 definitions bind the copy, hashing, rendering, shaping and arena behavior used
 in the review. The source is the pinned CUI profile with the committed source
 adaptations. `generate.py --check --native-root "$CUI_STAGED_SOURCE"` validates these
 definitions in addition to the existing singleton/storage evidence. A changed
 definition requires another retention review. Host source hashes also bind the
 managed filesystem and clipboard bridges used by the translated APIs.
+
+### CUI 1.6.0 review
+
+The new ID and popover helpers hash names immediately. Tooltip state copies
+the selected UTF-8 bytes, and JSON selection copies its path and value into
+state storage. The new shape-line helper uses the paragraph cache's owned
+copy and stores glyph data and offsets. These five helpers are included in
+the checked definitions. The new GLFW window and wakeup methods leave
+clipboard ownership unchanged.
 
 ## Why a temporary pointer is valid on these paths
 

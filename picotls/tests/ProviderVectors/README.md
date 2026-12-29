@@ -27,8 +27,8 @@ clone mechanics have BCL cross-checks; those checks are not independent primitiv
 known-answer vectors.
 
 Failed hash cloning returns a process-lifetime poison context after recording the
-original callback exception. This is required because the pinned ticket-issuance
-path restores an unchecked clone result and later cleanup dereferences it. The
+original callback exception. The pinned ticket-issuance path now checks for a
+null clone. The provider keeps its existing failure contract. The
 poison context owns no handle, never writes digest output and cannot become valid
 in a fresh callback scope. Its free operation permits repeated cleanup without
 freeing the algorithm table. Ordinary hash creation still returns null on failure.
